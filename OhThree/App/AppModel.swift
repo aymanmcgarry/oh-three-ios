@@ -10,12 +10,15 @@ final class AppModel {
 
     struct Finished: Identifiable, Equatable {
         enum Saving: Equatable { case working, saved, albumOnly }
-        let item: Album.Item
+        let id: String
+        var item: Album.Item
+        /// The second picture, taken a moment after the pose.
+        var after: Album.Item?
         let look: CameraLook
         /// "That was free try 3 of 3", when a try was used.
         let note: String?
         var saving: Saving
-        var id: String { item.id }
+        var items: [Album.Item] { [item] + (after.map { [$0] } ?? []) }
     }
 
     enum PayReason: Identifiable, Equatable {
@@ -42,6 +45,10 @@ final class AppModel {
     @ObservationIgnored private var afterHeadsUp: [CheckedContinuation<Void, Never>] = []
     private(set) var countdown: Int?
     private(set) var isTaking = false
+    /// Between the pose and the picture after it.
+    private(set) var isOneMoreComing = false
+    /// How long the second picture waits, so people have time to relax.
+    private static let pause = Duration.seconds(1.2)
     private var isRatingMoment = false
     /// Goes up when a try is used, so the counters on screen refresh.
     private var triesVersion = 0
@@ -184,29 +191,76 @@ final class AppModel {
     private func takePhoto() async {
         isTaking = true
         defer { isTaking = false }
-        let look = look, stamp = prefs.stampText, year = prefs.stampYear, plainWanted = prefs.keepPlainCopy
+        let look = look, isPair = prefs.oneAfter
         do {
-            let plain = try await camera.takePhoto(flash: prefs.flash, silent: !prefs.sounds)
-            let data = await Task.detached(priority: .userInitiated) {
-                LookRenderer.shared.photo(from: plain, look: look, year: year, stamp: stamp)
-            }.value
-            guard let data else { throw CameraController.CameraError.noPicture }
-            finish(try album.add(photo: data), look: look, note: useTry(look))
-            // The person can already be taking the next photo while this one is saved.
-            Task { await saveToPhotos(data, plain: plainWanted ? plain : nil) }
+            let plain = try await camera.takePhoto(isPair ? .pose : .only, flash: prefs.flash, silent: !prefs.sounds)
+            // The light glows while the first picture is being made. That one is safe in the album before the second is taken.
+            let second = isPair ? Task { try await takeOneAfter() } : nil
+            let first: Made
+            let note: String?
+            do {
+                first = try await make(from: plain, look: look)
+                note = useTry(look)
+            } catch {
+                second?.cancel()
+                _ = await second?.result
+                throw error
+            }
+            var made = [first]
+            // Without the second picture there is still the first, so that is no reason to complain.
+            if let after = try? await second?.value, let extra = try? await make(from: after, look: look) { made.append(extra) }
+            finish(first.item, after: made.count > 1 ? made[1].item : nil, look: look, note: note)
+            // The person can already be taking the next photo while these are saved.
+            Task { await saveToPhotos(made) }
         } catch { problem = Self.words(for: error) }
     }
 
-    private func saveToPhotos(_ data: Data, plain: CIImage?) async {
+    /// A finished photo, already in the album.
+    private struct Made {
+        let item: Album.Item
+        let data: Data
+        /// Only when the person wants the plain copy too.
+        let plain: CIImage?
+    }
+
+    private func make(from plain: CIImage, look: CameraLook) async throws -> Made {
+        let stamp = prefs.stampText, year = prefs.stampYear
+        let data = await Task.detached(priority: .userInitiated) {
+            LookRenderer.shared.photo(from: plain, look: look, year: year, stamp: stamp)
+        }.value
+        guard let data else { throw CameraController.CameraError.noPicture }
+        return Made(item: try album.add(photo: data), data: data, plain: prefs.keepPlainCopy ? plain : nil)
+    }
+
+    /// Says that one more is coming, waits, and takes it.
+    private func takeOneAfter() async throws -> CIImage {
+        isOneMoreComing = true
+        camera.glow(true)
+        defer { isOneMoreComing = false; camera.glow(false) }
+        try await Task.sleep(for: Self.pause / 2)
+        // Off again well before the picture, so the light in it is right.
+        camera.glow(false)
+        try await Task.sleep(for: Self.pause / 2)
+        isOneMoreComing = false
+        return try await camera.takePhoto(.oneAfter, flash: prefs.flash, silent: !prefs.sounds)
+    }
+
+    private func saveToPhotos(_ made: [Made]) async {
         let id = finished?.id
         await explain(.photos)
-        let outcome = await PhotoLibrary.add(photo: data)
-        settle(outcome, for: id)
-        guard let plain, outcome == .saved else { return }
-        let copy = await Task.detached {
-            LookRenderer.shared.context.jpegRepresentation(of: plain, colorSpace: LookRenderer.colorSpace)
-        }.value
-        if let copy { _ = await PhotoLibrary.add(photo: copy) }
+        var isSaved = true
+        for one in made {
+            let outcome = await PhotoLibrary.add(photo: one.data)
+            if outcome != .saved { isSaved = false }
+        }
+        settle(isSaved ? .saved : .failed, for: id)
+        guard isSaved else { return }
+        for plain in made.compactMap(\.plain) {
+            let copy = await Task.detached {
+                LookRenderer.shared.context.jpegRepresentation(of: plain, colorSpace: LookRenderer.colorSpace)
+            }.value
+            if let copy { _ = await PhotoLibrary.add(photo: copy) }
+        }
     }
 
     private func useTry(_ look: CameraLook) -> String? {
@@ -250,8 +304,9 @@ final class AppModel {
         }.value
         do {
             guard let data else { throw CameraController.CameraError.noPicture }
-            finish(try album.add(photo: data), look: look, note: useTry(look))
-            Task { await saveToPhotos(data, plain: nil) }
+            let copy = Made(item: try album.add(photo: data), data: data, plain: nil)
+            finish(copy.item, look: look, note: useTry(look))
+            Task { await saveToPhotos([copy]) }
             return true
         } catch {
             problem = Self.words(for: error)
@@ -261,9 +316,9 @@ final class AppModel {
 
     // MARK: After the picture
 
-    private func finish(_ item: Album.Item, look: CameraLook, note: String?) {
+    private func finish(_ item: Album.Item, after: Album.Item? = nil, look: CameraLook, note: String?) {
         isRatingMoment = prefs.countPicture()
-        finished = Finished(item: item, look: look, note: note, saving: .working)
+        finished = Finished(id: item.id, item: item, after: after, look: look, note: note, saving: .working)
     }
 
     /// "Next photo": back to the camera. After the first finished picture the price page comes up on the way, once ever.
@@ -294,10 +349,17 @@ final class AppModel {
         finished?.saving = outcome == .saved ? .saved : .albumOnly
     }
 
-    func delete(_ item: Album.Item) {
+    func delete(_ items: [Album.Item]) {
         do {
-            try album.delete(item)
-            if finished?.item == item { finished = nil }
+            for item in items {
+                try album.delete(item)
+                guard let shown = finished, shown.items.contains(item) else { continue }
+                // The other one of a pair stays on screen.
+                if let left = shown.items.first(where: { $0 != item }) {
+                    finished?.item = left
+                    finished?.after = nil
+                } else { finished = nil }
+            }
         } catch { problem = String(localized: "That couldn’t be deleted. Try again.") }
     }
 

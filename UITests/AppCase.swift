@@ -67,6 +67,12 @@ class AppCase: XCTestCase {
         XCTAssertTrue(button.waitForExistence(timeout: 10))
     }
 
+    /// Switches off the second picture.
+    func takeSinglePictures() {
+        app.buttons["oneAfter"].tap()
+        XCTAssertEqual(app.buttons["oneAfter"].value as? String, "Off")
+    }
+
     func goToSummer() {
         for _ in 0..<6 where !pickerSays.contains("Summer 01") { picker.swipeLeft(); sleep(1) }
         XCTAssertTrue(pickerSays.contains("Summer 01"), pickerSays)

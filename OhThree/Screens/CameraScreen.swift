@@ -54,10 +54,15 @@ struct CameraScreen: View {
                 Text("\(left)").font(.host(140, .heavy)).foregroundStyle(.white).shadow(radius: 12)
                     .contentTransition(.numericText(countsDown: true))
             }
-            Color.white.opacity(model.isTaking ? 0.72 : 0).allowsHitTesting(false)
+            if model.isOneMoreComing {
+                Text("And one more").font(.host(28, .heavy)).foregroundStyle(Color.ink).multilineTextAlignment(.center)
+                    .padding(.horizontal, 24).padding(.vertical, 14).background(.white, in: .capsule).padding(24)
+                    .accessibilityIdentifier("oneMore")
+            }
+            Color.white.opacity(model.isTaking && !model.isOneMoreComing ? 0.72 : 0).allowsHitTesting(false)
         }
         .overlay(alignment: .bottomTrailing) { date(width: width) }
-        .overlay(alignment: .top) { topRow.padding(.horizontal, 14).padding(.top, max(top, 14)) }
+        .overlay(alignment: .top) { topRow(spacing: width < 300 ? 4 : 8).padding(.horizontal, 14).padding(.top, max(top, 14)) }
         .frame(width: width, height: height)
         .clipped()
         .frame(maxWidth: .infinity)
@@ -85,7 +90,7 @@ struct CameraScreen: View {
         }
     }
 
-    @ViewBuilder private var topRow: some View {
+    @ViewBuilder private func topRow(spacing: CGFloat) -> some View {
         if model.camera.isRecording {
             HStack(spacing: 8) {
                 Circle().fill(.white).frame(width: 10, height: 10)
@@ -96,7 +101,7 @@ struct CameraScreen: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityLabel("Recording, \(Int(model.camera.clipSeconds)) seconds")
         } else {
-            HStack(spacing: 8) {
+            HStack(spacing: spacing) {
                 if !isVideo, model.camera.hasFlash {
                     Button { model.prefs.flash = model.prefs.flash.next } label: {
                         RoundIcon(symbol: model.prefs.flash == .off ? "bolt.slash.fill" : model.prefs.flash == .auto ? "bolt.badge.automatic.fill" : "bolt.fill")
@@ -112,9 +117,18 @@ struct CameraScreen: View {
                     }
                 }
                 .accessibilityLabel("Self timer").accessibilityValue(model.prefs.timer.label)
+                if !isVideo {
+                    Button { model.prefs.oneAfter.toggle() } label: {
+                        Text(verbatim: "+1").font(.host(16, .bold)).foregroundStyle(model.prefs.oneAfter ? Color.black : Color.white)
+                            .strikethrough(!model.prefs.oneAfter)
+                            .frame(width: 44, height: 44).background(model.prefs.oneAfter ? Color.white : Color.black.opacity(0.45), in: .circle)
+                    }
+                    .accessibilityLabel("The one after").accessibilityIdentifier("oneAfter")
+                    .accessibilityValue(model.prefs.oneAfter ? "On" : "Off")
+                }
                 Button { showsOptions = true } label: { RoundIcon(symbol: "slider.horizontal.3") }
                     .accessibilityLabel("Options").accessibilityIdentifier("options")
-                Spacer()
+                Spacer(minLength: 0)
                 Button { model.camera.turnAround() } label: { RoundIcon(symbol: "arrow.triangle.2.circlepath") }
                     .accessibilityLabel("Turn camera around")
             }

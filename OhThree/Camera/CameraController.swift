@@ -243,13 +243,20 @@ final class CameraController: NSObject, @unchecked Sendable {
 
     // MARK: Photo
 
+    enum Shot { case only, pose, oneAfter }
+
     /// Takes a plain photo, trimmed to 3:4. The look is added afterwards.
-    func takePhoto(flash: FlashMode, silent: Bool) async throws -> CIImage {
+    func takePhoto(_ shot: Shot = .only, flash: FlashMode, silent: Bool) async throws -> CIImage {
         #if targetEnvironment(simulator)
-        if ProcessInfo.processInfo.arguments.contains("-photoFails") { throw CameraError.noPicture }
-        guard let picture = demoPicture else { throw CameraError.notReady }
-        demoIndex += 1
-        return zoomed(picture)
+        let wanted = ProcessInfo.processInfo.arguments
+        if wanted.contains("-photoFails") { throw CameraError.noPicture }
+        if shot == .oneAfter, wanted.contains("-secondFails") { throw CameraError.noPicture }
+        if shot == .oneAfter, wanted.contains("-secondNeverComes") { try await Task.sleep(for: .seconds(600)) }
+        guard let picture = demoPicture.map(zoomed) else { throw CameraError.notReady }
+        // Both pictures of a pair show the same place. The second is a little closer, so the two can be told apart.
+        if shot != .pose { demoIndex += 1 }
+        let edge = picture.extent
+        return shot == .oneAfter ? picture.cropped(to: edge.insetBy(dx: edge.width * 0.05, dy: edge.height * 0.05)) : picture
         #else
         return try await withCheckedThrowingContinuation { done in
             queue.async {
@@ -276,6 +283,15 @@ final class CameraController: NSObject, @unchecked Sendable {
             }
         }
         #endif
+    }
+
+    /// The small light on the back glows for a moment, so the people in the picture know there is one more to come.
+    /// On the selfie side they can read it on the screen.
+    func glow(_ isOn: Bool) {
+        change { device in
+            guard device.hasTorch, device.isTorchAvailable else { return }
+            if isOn { try? device.setTorchModeOn(level: 0.2) } else { device.torchMode = .off }
+        }
     }
 
     // MARK: Clip

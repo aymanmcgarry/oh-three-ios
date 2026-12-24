@@ -52,7 +52,7 @@ final class WalkthroughTests: AppCase {
         app.buttons["Album"].tap()
         XCTAssertTrue(app.buttons["Use a photo you already have"].waitForExistence(timeout: 3))
         sleep(1)
-        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == 'Photo'")).count, 4)
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == 'Photo'")).count, 8)
         keep("09-album")
     }
 

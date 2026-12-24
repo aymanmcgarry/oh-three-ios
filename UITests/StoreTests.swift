@@ -49,6 +49,8 @@ final class StoreTests: AppCase {
         app.launchEnvironment["DEMO_PHOTO"] = order.joined(separator: ",")
         app.launchArguments = ["-freshStart", "-AppleLanguages", "(\(language))", "-AppleLocale", language.replacingOccurrences(of: "-", with: "_")]
         openCamera()
+        // These screens show one large picture.
+        app.buttons["oneAfter"].tap()
         sleep(1)
         // The plain copy is what the last screen is made from.
         app.buttons["options"].tap()

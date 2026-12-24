@@ -86,7 +86,7 @@ final class HardTests: AppCase {
         XCTAssertTrue(app.buttons["Photo"].waitForExistence(timeout: 5))
     }
 
-    func testPressingTwiceTakesOnePhoto() {
+    func testPressingTwiceTakesOnePair() {
         openCamera()
         button.doubleTap()
         answerSystemQuestion()
@@ -96,7 +96,7 @@ final class HardTests: AppCase {
         XCTAssertFalse(app.buttons["Next photo"].exists)
         app.buttons["Album"].tap()
         XCTAssertTrue(app.buttons["Photo"].waitForExistence(timeout: 5))
-        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == 'Photo'")).count, 1)
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == 'Photo'")).count, 2, "one press, one pair")
     }
 
     func testTimerCountsDownAndCanBeCancelled() {
@@ -173,7 +173,7 @@ final class HardTests: AppCase {
         XCTAssertTrue(pickerSays.contains("3 free tries left"), pickerSays)
         app.buttons["Album"].tap()
         XCTAssertTrue(app.buttons["Photo"].firstMatch.waitForExistence(timeout: 5))
-        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == 'Photo'")).count, 4)
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == 'Photo'")).count, 8)
     }
 
     /// A new person has a finished photo within two minutes, questions from the iPhone included.
@@ -328,6 +328,7 @@ final class HardTests: AppCase {
     /// Every button does something, and every screen has a way back.
     func testEveryButton() {
         openCamera()
+        takeSinglePictures()
         let flash = app.buttons["Flash"], timer = app.buttons["Self timer"]
         XCTAssertEqual(flash.value as? String, "Auto")
         for wanted in ["On", "Off", "Auto"] { flash.tap(); XCTAssertEqual(flash.value as? String, wanted) }
@@ -393,7 +394,66 @@ final class HardTests: AppCase {
         XCTAssertTrue(button.waitForExistence(timeout: 5))
     }
 
-    /// The one thing no other camera app we compared does: tap the date, slide to a year, and the picture ages with it.
+    /// One press gives the pose and the moment after it. Either one can go, and +1 switches the second one off.
+    func testTheOneAfter() {
+        openCamera()
+        XCTAssertEqual(app.buttons["oneAfter"].value as? String, "On")
+        button.tap()
+        XCTAssertTrue(app.staticTexts["oneMore"].waitForExistence(timeout: 5), "it says that one more is coming")
+        keep("66-one-more-coming")
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
+        answerSystemQuestion()
+        XCTAssertTrue(text("Saved to Photos").waitForExistence(timeout: 20))
+        sleep(1)
+        keep("67-the-one-after")
+        app.buttons["The one after"].tap()
+        XCTAssertTrue(app.buttons["Close"].waitForExistence(timeout: 5))
+        sleep(1)
+        keep("68-the-one-after-large")
+        app.buttons["Close"].tap()
+        sleep(1)
+        app.buttons["Delete"].tap()
+        XCTAssertTrue(app.buttons["Delete both"].waitForExistence(timeout: 5))
+        keep("69-delete-one-of-two")
+        app.buttons["Delete the pose"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["The pose"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Next photo"].exists, "the other one stays")
+        goOn()
+        takeSinglePictures()
+        button.tap()
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
+        XCTAssertFalse(app.buttons["The one after"].exists)
+        goOn()
+        app.buttons["Album"].tap()
+        XCTAssertTrue(app.buttons["Photo"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == 'Photo'")).count, 2)
+    }
+
+    /// The first picture never depends on the second.
+    func testThePoseIsKeptWhenTheOneAfterFails() {
+        app.launchArguments.append("-secondFails")
+        openCamera()
+        goToSummer()
+        button.tap()
+        answerSystemQuestion()
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
+        XCTAssertFalse(app.alerts["Something went wrong"].exists)
+        XCTAssertTrue(text("free try 1 of 3").waitForExistence(timeout: 10), "a pair is one try")
+
+        app.terminate()
+        app.launchArguments = ["-freshStart", "-secondNeverComes"]
+        openCamera()
+        button.tap()
+        sleep(6)
+        app.terminate()
+        app.launchArguments = ["-sameAsBefore"]
+        app.launch()
+        XCTAssertTrue(button.waitForExistence(timeout: 10))
+        app.buttons["Album"].tap()
+        XCTAssertTrue(app.buttons["Photo"].waitForExistence(timeout: 5), "closed during the wait, and the pose is there")
+    }
+
+    /// Tap the date, slide to a year, and the picture ages with it.
     func testYearOnTheDate() {
         openCamera()
         XCTAssertTrue(text("Tap the date").exists)
@@ -546,7 +606,7 @@ final class AccessibilityTests: AppCase {
         goOn()
         app.buttons["Album"].tap()
         try check("album")
-        app.buttons["Photo"].tap()
+        app.buttons["Photo"].firstMatch.tap()
         try check("album photo")
         XCTAssertEqual(found, [], found.joined(separator: "\n"))
     }

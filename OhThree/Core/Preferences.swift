@@ -29,6 +29,8 @@ final class Preferences {
     var timer: SelfTimer { didSet { defaults.set(timer.rawValue, forKey: "timer") } }
     var stampOn: Bool { didSet { defaults.set(stampOn, forKey: "stampOn") } }
     var stampYear: Int { didSet { defaults.set(stampYear, forKey: "stampYear") } }
+    /// Every photo gets a second one, a moment after the pose.
+    var oneAfter: Bool { didSet { defaults.set(oneAfter, forKey: "oneAfter") } }
     var keepPlainCopy: Bool { didSet { defaults.set(keepPlainCopy, forKey: "keepPlainCopy") } }
     var sounds: Bool { didSet { defaults.set(sounds, forKey: "sounds") } }
     private(set) var picturesTaken: Int { didSet { defaults.set(picturesTaken, forKey: "picturesTaken") } }
@@ -43,6 +45,7 @@ final class Preferences {
         timer = SelfTimer(rawValue: defaults.integer(forKey: "timer")) ?? .off
         stampOn = defaults.object(forKey: "stampOn") as? Bool ?? true
         stampYear = defaults.object(forKey: "stampYear") as? Int ?? DateStamp.defaultYear
+        oneAfter = defaults.object(forKey: "oneAfter") as? Bool ?? true
         keepPlainCopy = defaults.bool(forKey: "keepPlainCopy")
         sounds = defaults.object(forKey: "sounds") as? Bool ?? true
         picturesTaken = defaults.integer(forKey: "picturesTaken")

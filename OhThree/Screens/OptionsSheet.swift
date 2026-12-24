@@ -18,6 +18,9 @@ struct OptionsSheet: View {
                     OptionRow(symbol: "timer", title: "Self timer") {
                         Picker("Self timer", selection: $prefs.timer) { ForEach(SelfTimer.allCases, id: \.self) { Text($0.label) } }
                     }
+                    OptionRow(symbol: "plus.square.on.square", title: "The one after", detail: "A second picture just after the pose, once everyone relaxes. The light glows first.") {
+                        Toggle("The one after", isOn: $prefs.oneAfter).labelsHidden()
+                    }
                     OptionRow(symbol: "calendar", title: "Date stamp", detail: "Printed on the photo") {
                         Toggle("Date stamp", isOn: $prefs.stampOn).labelsHidden()
                     }

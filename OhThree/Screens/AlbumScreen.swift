@@ -70,7 +70,7 @@ struct ItemScreen: View {
             .padding(.horizontal, 20)
             ItemView(item: item).frame(maxHeight: .infinity)
             HStack(spacing: 12) {
-                DeleteButton(item: item, deleted: { dismiss() }) { RoundIcon(symbol: "trash", size: 60, back: .white.opacity(0.17)) }
+                DeleteButton(items: [item], deleted: { dismiss() }) { RoundIcon(symbol: "trash", size: 60, back: .white.opacity(0.17)) }
                 ShareLink(item: item.url) { Text("Share") }.buttonStyle(WideButton(back: .white, front: .ink))
             }
             .padding(.horizontal, 24).padding(.bottom, 16)

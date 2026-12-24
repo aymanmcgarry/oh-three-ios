@@ -28,7 +28,8 @@ struct ItemView: View {
 
 /// Delete asks first, and says plainly what stays behind.
 struct DeleteButton<Label: View>: View {
-    let item: Album.Item
+    /// One, or the two of a pair.
+    let items: [Album.Item]
     let deleted: () -> Void
     @ViewBuilder let label: () -> Label
     @Environment(AppModel.self) private var model
@@ -38,7 +39,13 @@ struct DeleteButton<Label: View>: View {
         Button { asks = true } label: { label() }
             .accessibilityLabel("Delete")
             .confirmationDialog("Delete from this album?", isPresented: $asks, titleVisibility: .visible) {
-                Button("Delete", role: .destructive) { model.delete(item); deleted() }
+                if items.count == 2 {
+                    Button("Delete the pose", role: .destructive) { model.delete([items[0]]); deleted() }
+                    Button("Delete the one after", role: .destructive) { model.delete([items[1]]); deleted() }
+                    Button("Delete both", role: .destructive) { model.delete(items); deleted() }
+                } else {
+                    Button("Delete", role: .destructive) { model.delete(items); deleted() }
+                }
             } message: { Text("If it was also saved to the Photos app, that copy stays until you delete it there.") }
     }
 }
