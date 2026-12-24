@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds once, then runs tests on several pretend devices. Used by .github/workflows/check.yml.
-# Each line in $RUNS is: name | device | iOS version start | tests to run (empty = all but the random tapping)
+# Each line in $RUNS is: name | device | iOS version start | tests to run (empty = all but the random tapping and the store pictures)
 set -uo pipefail
 RESULTS="${RESULTS:-results}"; mkdir -p "$RESULTS"; FAILED=0
 xcodebuild -version
@@ -18,7 +18,7 @@ print(found[-1]['identifier'] if found else '')" "$ios")
   id=$(xcrun simctl create "check-$name" "$device" "$runtime") || { echo "NO DEVICE: $name ($device, iOS $ios)"; FAILED=1; continue; }
   echo "=== $name: $device, $runtime"
   pick=(); for t in $tests; do pick+=("-only-testing:$t"); done
-  [ -z "$tests" ] && pick=("-skip-testing:OhThreeUITests/RandomTappingTests")
+  [ -z "$tests" ] && pick=("-skip-testing:OhThreeUITests/RandomTappingTests" "-skip-testing:OhThreeUITests/StoreTests")
   xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination "id=$id" -derivedDataPath build \
     -parallel-testing-enabled NO -resultBundlePath "out-$name.xcresult" > "$RESULTS/$name.log" 2>&1 "${pick[@]}" || FAILED=1
   grep -E "Test Case.*(passed|failed)|error:|^AUDIT|^memory|^random|\*\* " "$RESULTS/$name.log" | cut -c1-400

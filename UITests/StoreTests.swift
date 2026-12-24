@@ -1,0 +1,102 @@
+import XCTest
+
+/// Takes the five screens for the App Store page, in every language. `tools/store_pictures.py` adds the captions.
+final class StoreTests: AppCase {
+    private func goTo(_ camera: String) {
+        for _ in 0..<12 where !pickerSays.contains(camera) { picker.swipeLeft(); sleep(1) }
+        XCTAssertTrue(pickerSays.contains(camera), pickerSays)
+    }
+
+    private func setYear(_ place: Double, keepAs name: String? = nil) {
+        app.buttons["date"].tap()
+        let years = app.sliders["year"]
+        XCTAssertTrue(years.waitForExistence(timeout: 5))
+        years.adjust(toNormalizedSliderPosition: place)
+        sleep(2)
+        if let name { keep(name) }
+        app.buttons["date"].tap()
+        XCTAssertTrue(years.waitForNonExistence(timeout: 5))
+    }
+
+    /// Back to the camera. The price page comes up once on the way.
+    private func leave() {
+        app.buttons["next"].tap()
+        if app.buttons["closePrices"].waitForExistence(timeout: 4) {
+            sleep(1)
+            app.buttons["closePrices"].tap()
+            XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 5))
+            sleep(1)
+            app.buttons["next"].tap()
+        }
+        XCTAssertTrue(app.buttons["next"].waitForNonExistence(timeout: 5))
+        sleep(1)
+    }
+
+    private func take(_ language: String) {
+        // One bright picture for each screen, in this order.
+        let samples = (ProcessInfo.processInfo.environment["DEMO_PHOTO"] ?? "").split(separator: ",").map(String.init)
+        let order = ["lifeguard", "coaster", "pool", "resort"].compactMap { name in samples.first { $0.contains(name) } }
+        app.launchEnvironment["DEMO_PHOTO"] = order.joined(separator: ",")
+        app.launchArguments = ["-freshStart", "-AppleLanguages", "(\(language))", "-AppleLocale", language.replacingOccurrences(of: "-", with: "_")]
+        openCamera()
+        sleep(1)
+        // The plain copy is what the last screen is made from.
+        app.buttons["options"].tap()
+        let plain = app.switches["plainCopy"].firstMatch
+        XCTAssertTrue(plain.waitForExistence(timeout: 5))
+        plain.switches.firstMatch.exists ? plain.switches.firstMatch.tap() : plain.tap()
+        app.buttons["done"].tap()
+        sleep(1)
+
+        setYear(5.0 / 11, keepAs: "store-\(language)-1-year")
+        setYear(0)
+        button.tap()
+        XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 25))
+        answerSystemQuestion()
+        sleep(3)
+        keep("store-\(language)-4-date")
+        leave()
+
+        setYear(5.0 / 11)
+        goTo("Summer 01")
+        keep("store-\(language)-2-cameras")
+        button.tap()
+        XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 25))
+        sleep(3)
+        leave()
+
+        goTo("Cool Blue")
+        app.buttons["mode"].tap()
+        button.tap()
+        answerSystemQuestion()
+        sleep(6)
+        keep("store-\(language)-3-video")
+        button.tap()
+        XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 25))
+        sleep(2)
+        leave()
+
+        app.buttons["album"].tap()
+        XCTAssertTrue(app.buttons["oldPhoto"].waitForExistence(timeout: 5))
+        app.buttons["oldPhoto"].tap()
+        // The picker belongs to iOS, so it only takes taps by position. The newest picture comes first.
+        let first = app.images.matching(NSPredicate(format: "identifier == 'PXGGridLayout-Info'")).firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout: 15))
+        sleep(1)
+        first.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        XCTAssertTrue(app.descendants(matching: .any)["comparison"].firstMatch.waitForExistence(timeout: 25))
+        sleep(1)
+        keep("store-\(language)-5-old-photo")
+    }
+
+    func testEnglish() { take("en-US") }
+    func testMexico() { take("es-MX") }
+    func testBrazil() { take("pt-BR") }
+    func testJapan() { take("ja-JP") }
+    func testGermany() { take("de-DE") }
+    func testFrance() { take("fr-FR") }
+    func testSpain() { take("es-ES") }
+    func testItaly() { take("it-IT") }
+    func testKorea() { take("ko-KR") }
+    func testTaiwan() { take("zh-Hant-TW") }
+}

@@ -37,7 +37,7 @@ struct OptionsSheet: View {
                             .accessibilityLabel("Stamp example")
                     }
                     OptionRow(symbol: "photo.on.rectangle", title: "Keep a plain copy too", detail: "Saved to Photos next to the finished one") {
-                        Toggle("Keep a plain copy too", isOn: $prefs.keepPlainCopy).labelsHidden()
+                        Toggle("Keep a plain copy too", isOn: $prefs.keepPlainCopy).labelsHidden().accessibilityIdentifier("plainCopy")
                     }
                     Button { showsSettings = true } label: {
                         OptionRow(symbol: "gearshape", title: "Settings", detail: "Your cameras, privacy, help") { Chevron() }

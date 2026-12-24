@@ -35,6 +35,7 @@ struct AlbumScreen: View {
                 }
             }
             OldPhotoButton(title: "Use a photo you already have", style: WideButton(back: .white, front: .ink), saved: { dismiss() })
+                .accessibilityIdentifier("oldPhoto")
                 .padding(.horizontal, 24).padding(.vertical, 16)
         }
         .foregroundStyle(.white)

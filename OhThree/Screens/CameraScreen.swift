@@ -76,7 +76,7 @@ struct CameraScreen: View {
                 Button { showsYears.toggle(); hasSeenYears = true } label: { StampText(text: stamp, width: width).contentShape(.rect) }
                     .buttonStyle(.plain)
                     .allowsHitTesting(!isBusy)
-                    .accessibilityHint("Changes the year")
+                    .accessibilityHint("Changes the year").accessibilityIdentifier("date")
             }
             if showsYears, !isBusy {
                 YearDial(year: Binding(get: { model.prefs.stampYear }, set: model.chooseYear))
@@ -143,7 +143,7 @@ struct CameraScreen: View {
             Button { model.mode = isVideo ? .photo : .video } label: {
                 RoundIcon(symbol: isVideo ? "camera" : "video", size: 52, back: look.tint, front: look.front)
             }
-            .accessibilityLabel(isVideo ? "Switch to photos" : "Switch to video")
+            .accessibilityLabel(isVideo ? "Switch to photos" : "Switch to video").accessibilityIdentifier("mode")
             .opacity(model.camera.isRecording ? 0 : 1)
         }
         .padding(.horizontal, 30)

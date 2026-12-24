@@ -55,7 +55,7 @@ struct OldPhotoScreen: View {
                 .gesture(DragGesture(minimumDistance: 0).onChanged { split = max(0.02, min(0.98, $0.location.x / width)) })
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Your photo, before and after")
+                .accessibilityLabel("Your photo, before and after").accessibilityIdentifier("comparison")
             } else {
                 ProgressView().tint(look.front).frame(maxWidth: .infinity, maxHeight: .infinity)
             }
