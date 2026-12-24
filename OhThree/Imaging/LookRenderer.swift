@@ -249,7 +249,8 @@ final class LookRenderer: @unchecked Sendable {
     private static func dotTile() -> CIImage {
         let order: [Double] = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
         let bytes = order.flatMap { place -> [UInt8] in
-            let shade = UInt8((127.5 + ((place + 0.5) / 16 - 0.5) * 0.25 / 2 * 255).rounded())
+            let fromMiddle: Double = (place + 0.5) / 16 - 0.5
+            let shade = UInt8((127.5 + fromMiddle * 31.875).rounded())
             return [shade, shade, shade, 255]
         }
         return CIImage(bitmapData: Data(bytes), bytesPerRow: 16, size: CGSize(width: 4, height: 4), format: .RGBA8, colorSpace: colorSpace)
