@@ -15,7 +15,9 @@ struct WelcomeScreen: View {
                 .font(.host(18, .medium))
                 .frame(maxWidth: 310, alignment: .leading)
             Spacer()
-            Button("Start shooting") {
+            Text("Next, your iPhone asks about the camera.").font(.host(16, .medium)).frame(maxWidth: .infinity)
+                .multilineTextAlignment(.center)
+            Button("Continue") {
                 isStarting = true
                 Task { await model.startShooting(); isStarting = false }
             }

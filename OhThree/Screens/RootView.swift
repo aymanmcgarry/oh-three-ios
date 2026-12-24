@@ -16,8 +16,12 @@ struct RootView: View {
             if let finished = model.finished {
                 ResultScreen(finished: finished).transition(.move(edge: .bottom))
             }
+            if let next = model.headsUp {
+                HeadsUpCard(next: next, goAhead: model.continueAfterHeadsUp).transition(.opacity)
+            }
         }
         .animation(.snappy(duration: 0.3), value: model.finished?.id)
+        .animation(.snappy(duration: 0.2), value: model.headsUp)
         .fullScreenCover(item: $model.payReason) { reason in
             PayScreen(reason: reason, close: model.keepFreeCameras, done: { model.payReason = nil })
         }

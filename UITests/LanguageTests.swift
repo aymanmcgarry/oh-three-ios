@@ -26,12 +26,14 @@ final class LanguageTests: AppCase {
         app.buttons["done"].tap()
 
         button.tap()
+        XCTAssertTrue(app.buttons["goAhead"].waitForExistence(timeout: 25))
+        try look("4-before-photos-question")
         answerSystemQuestion()
         XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 25))
-        try look("4-photo")
+        try look("5-photo")
         app.buttons["next"].tap()
         XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
-        try look("5-price")
+        try look("6-price")
         app.buttons["closePrices"].tap()
         sleep(1)
         app.buttons["next"].tap()
@@ -43,19 +45,19 @@ final class LanguageTests: AppCase {
         for _ in 0..<4 where !row.isHittable { app.swipeUp() }
         row.tap()
         XCTAssertTrue(app.staticTexts[settings].waitForExistence(timeout: 5))
-        try look("6-settings")
+        try look("7-settings")
         app.buttons["privacy"].tap()
-        try look("7-privacy")
+        try look("8-privacy")
         XCTAssertEqual(cut, [], cut.joined(separator: "\n"))
     }
 
-    func testMexico() throws { try walk("es-MX", start: "Empezar", settings: "Configuración") }
-    func testBrazil() throws { try walk("pt-BR", start: "Começar", settings: "Ajustes") }
-    func testJapan() throws { try walk("ja-JP", start: "撮影を始める", settings: "設定") }
-    func testGermany() throws { try walk("de-DE", start: "Loslegen", settings: "Einstellungen") }
-    func testFrance() throws { try walk("fr-FR", start: "Commencer", settings: "Réglages") }
-    func testSpain() throws { try walk("es-ES", start: "Empezar", settings: "Ajustes") }
-    func testItaly() throws { try walk("it-IT", start: "Inizia", settings: "Impostazioni") }
-    func testKorea() throws { try walk("ko-KR", start: "촬영 시작", settings: "설정") }
-    func testTaiwan() throws { try walk("zh-Hant-TW", start: "開始拍照", settings: "設定") }
+    func testMexico() throws { try walk("es-MX", start: "Continuar", settings: "Configuración") }
+    func testBrazil() throws { try walk("pt-BR", start: "Continuar", settings: "Ajustes") }
+    func testJapan() throws { try walk("ja-JP", start: "続ける", settings: "設定") }
+    func testGermany() throws { try walk("de-DE", start: "Weiter", settings: "Einstellungen") }
+    func testFrance() throws { try walk("fr-FR", start: "Continuer", settings: "Réglages") }
+    func testSpain() throws { try walk("es-ES", start: "Continuar", settings: "Ajustes") }
+    func testItaly() throws { try walk("it-IT", start: "Continua", settings: "Impostazioni") }
+    func testKorea() throws { try walk("ko-KR", start: "계속", settings: "설정") }
+    func testTaiwan() throws { try walk("zh-Hant-TW", start: "繼續", settings: "設定") }
 }

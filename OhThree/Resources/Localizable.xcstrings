@@ -1417,6 +1417,65 @@
         }
       }
     },
+    "Continue": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Continuar"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Continuar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "続ける"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Weiter"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Continuer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Continuar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Continua"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "계속"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "繼續"
+          }
+        }
+      }
+    },
     "Date stamp": {
       "extractionState": "manual",
       "localizations": {
@@ -2538,6 +2597,65 @@
         }
       }
     },
+    "It records the sound in your videos. Without it, they are silent.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Graba el sonido de tus videos. Sin él, no tendrán sonido."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ele grava o som dos seus vídeos. Sem ele, os vídeos ficam sem som."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ビデオの音声を録音するためです。許可しないと、ビデオは音なしになります。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Es nimmt den Ton deiner Videos auf. Ohne Mikrofon bleiben sie stumm."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Il enregistre le son de vos vidéos. Sans lui, elles sont muettes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Graba el sonido de tus vídeos. Sin él, no tendrán sonido."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Registra l’audio dei tuoi video. Senza, restano muti."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "비디오의 소리를 녹음해요. 허용하지 않으면 소리가 없어요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "用來收錄影片的聲音。沒有它，影片就沒有聲音。"
+          }
+        }
+      }
+    },
     "It’s 2003 again.": {
       "extractionState": "manual",
       "localizations": {
@@ -3301,6 +3419,183 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "再拍一張"
+          }
+        }
+      }
+    },
+    "Next, your iPhone asks about Photos": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ahora tu iPhone te preguntará por Fotos"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Agora o iPhone vai perguntar sobre o Fotos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "次に、「写真」についてiPhoneから確認があります"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Als Nächstes fragt dein iPhone nach „Fotos“"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Votre iPhone va vous interroger sur Photos"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ahora tu iPhone te preguntará por Fotos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ora iPhone ti chiederà di Foto"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "다음으로 iPhone이 사진 앱에 대해 물어봐요"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "接下來，iPhone 會詢問「照片」權限"
+          }
+        }
+      }
+    },
+    "Next, your iPhone asks about the camera.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ahora tu iPhone te preguntará por la cámara."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Agora o iPhone vai perguntar sobre a câmera."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "次に、カメラの使用についてiPhoneから確認があります。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Als Nächstes fragt dein iPhone nach der Kamera."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Votre iPhone va vous interroger sur l’appareil photo."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ahora tu iPhone te preguntará por la cámara."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ora iPhone ti chiederà della fotocamera."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "다음으로 iPhone이 카메라 사용을 물어봐요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "接下來，iPhone 會詢問相機權限。"
+          }
+        }
+      }
+    },
+    "Next, your iPhone asks about the microphone": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ahora tu iPhone te preguntará por el micrófono"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Agora o iPhone vai perguntar sobre o microfone"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "次に、マイクについてiPhoneから確認があります"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Als Nächstes fragt dein iPhone nach dem Mikrofon"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Votre iPhone va vous interroger sur le micro"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ahora tu iPhone te preguntará por el micrófono"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ora iPhone ti chiederà del microfono"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "다음으로 iPhone이 마이크 사용을 물어봐요"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "接下來，iPhone 會詢問麥克風權限"
           }
         }
       }
@@ -5547,65 +5842,6 @@
         }
       }
     },
-    "Start shooting": {
-      "extractionState": "manual",
-      "localizations": {
-        "es-MX": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Empezar"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Começar"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "撮影を始める"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Loslegen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Commencer"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Empezar"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Inizia"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "촬영 시작"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "開始拍照"
-          }
-        }
-      }
-    },
     "Start video": {
       "extractionState": "manual",
       "localizations": {
@@ -6310,6 +6546,65 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "沒有成功，請再試一次。免費試用次數沒有減少。"
+          }
+        }
+      }
+    },
+    "That is how your pictures get saved there. The app can’t see your other photos.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Así se guardan ahí tus imágenes. La app no puede ver tus otras fotos."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "É assim que suas imagens são salvas lá. O app não pode ver suas outras fotos."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "撮ったものを「写真」に保存するためです。ほかの写真を見ることはできません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "So werden deine Bilder dort gesichert. Deine anderen Fotos kann die App nicht sehen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "C’est ainsi que vos images y sont enregistrées. L’app ne peut pas voir vos autres photos."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Así se guardan allí tus imágenes. La app no puede ver tus otras fotos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Così le tue immagini vengono salvate lì. L’app non può vedere le altre tue foto."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "찍은 것을 사진 앱에 저장하기 위해서예요. 다른 사진은 볼 수 없어요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "這樣才能把你拍的內容存到那裡。這個 App 看不到你的其他照片。"
           }
         }
       }

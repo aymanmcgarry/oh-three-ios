@@ -78,7 +78,7 @@ final class HardTests: AppCase {
         app.launchArguments = ["-sameAsBefore"]
         app.launch()
         XCTAssertTrue(button.waitForExistence(timeout: 10), "opens on the camera, with no welcome")
-        XCTAssertFalse(app.buttons["Start shooting"].exists)
+        XCTAssertFalse(app.buttons["start"].exists)
         XCTAssertTrue(pickerSays.contains("Summer 01"), "the last camera is remembered: \(pickerSays)")
         XCTAssertTrue(pickerSays.contains("2 free tries left"), pickerSays)
         XCTAssertEqual(app.buttons["Self timer"].value as? String, "3 seconds")
@@ -180,7 +180,7 @@ final class HardTests: AppCase {
     func testFirstPictureTakesUnderTwoMinutes() {
         app.launch()
         let began = Date.now
-        app.buttons["Start shooting"].tap()
+        app.buttons["start"].tap()
         XCTAssertTrue(button.waitForExistence(timeout: 20))
         button.tap()
         answerSystemQuestion()
@@ -411,9 +411,9 @@ final class LargeTextTests: AppCase {
     func testLargestText() {
         app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         app.launch()
-        XCTAssertTrue(app.buttons["Start shooting"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 10))
         keep("40-large-first-open")
-        app.buttons["Start shooting"].tap()
+        app.buttons["start"].tap()
         XCTAssertTrue(button.waitForExistence(timeout: 10))
         sleep(1)
         keep("41-large-camera")
@@ -463,9 +463,9 @@ final class AccessibilityTests: AppCase {
 
     func testEveryScreen() throws {
         app.launch()
-        XCTAssertTrue(app.buttons["Start shooting"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 10))
         try check("first open")
-        app.buttons["Start shooting"].tap()
+        app.buttons["start"].tap()
         XCTAssertTrue(button.waitForExistence(timeout: 10))
         try check("camera")
         app.buttons["Options"].tap()
@@ -487,6 +487,8 @@ final class AccessibilityTests: AppCase {
         app.buttons["Done"].tap()
         sleep(1)
         button.tap()
+        XCTAssertTrue(app.buttons["goAhead"].waitForExistence(timeout: 25), "the app explains the Photos question first")
+        try check("before the Photos question")
         answerSystemQuestion()
         XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
         try check("photo taken")
@@ -501,7 +503,7 @@ final class AccessibilityTests: AppCase {
     func testCameraOffScreen() throws {
         app.launchArguments.append("-cameraRefused")
         app.launch()
-        app.buttons["Start shooting"].tap()
+        app.buttons["start"].tap()
         XCTAssertTrue(app.buttons["Open iPhone Settings"].waitForExistence(timeout: 5))
         try check("camera off")
         XCTAssertEqual(found, [], found.joined(separator: "\n"))
@@ -524,7 +526,7 @@ final class RandomTappingTests: AppCase {
     private func tapAround(seed: UInt64) {
         var dice = Dice(state: seed)
         app.launch()
-        app.buttons["Start shooting"].tap()
+        app.buttons["start"].tap()
         let end = Date.now.addingTimeInterval(300)
         var taps = 0
         while Date.now < end {

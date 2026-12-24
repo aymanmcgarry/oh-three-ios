@@ -4,9 +4,9 @@ import XCTest
 final class WalkthroughTests: AppCase {
     func testFromFirstOpenToPaidScreen() {
         app.launch()
-        XCTAssertTrue(app.buttons["Start shooting"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 10))
         keep("01-first-open")
-        app.buttons["Start shooting"].tap()
+        app.buttons["start"].tap()
 
         let button = app.buttons["mainButton"], picker = app.descendants(matching: .any)["cameraPicker"].firstMatch
         XCTAssertTrue(button.waitForExistence(timeout: 5))
@@ -58,7 +58,7 @@ final class WalkthroughTests: AppCase {
 
     func testClip() {
         app.launch()
-        app.buttons["Start shooting"].tap()
+        app.buttons["start"].tap()
         let button = app.buttons["mainButton"]
         XCTAssertTrue(button.waitForExistence(timeout: 5))
         app.buttons["Switch to video"].tap()
@@ -79,7 +79,7 @@ final class WalkthroughTests: AppCase {
 
     func testOldPhoto() {
         app.launch()
-        app.buttons["Start shooting"].tap()
+        app.buttons["start"].tap()
         XCTAssertTrue(app.buttons["Album"].waitForExistence(timeout: 5))
         app.buttons["Album"].tap()
         XCTAssertTrue(app.buttons["Use a photo you already have"].waitForExistence(timeout: 5))
@@ -106,7 +106,7 @@ final class WalkthroughTests: AppCase {
 
     func testPaying() {
         app.launch()
-        app.buttons["Start shooting"].tap()
+        app.buttons["start"].tap()
         XCTAssertTrue(app.buttons["Options"].waitForExistence(timeout: 5))
         app.buttons["Options"].tap()
         app.buttons.matching(NSPredicate(format: "label CONTAINS 'Settings'")).firstMatch.tap()
@@ -127,14 +127,14 @@ final class WalkthroughTests: AppCase {
     func testCameraRefused() {
         app.launchArguments.append("-cameraRefused")
         app.launch()
-        app.buttons["Start shooting"].tap()
+        app.buttons["start"].tap()
         XCTAssertTrue(app.buttons["Open iPhone Settings"].waitForExistence(timeout: 5))
         keep("12-camera-off")
     }
 
     func testSettings() {
         app.launch()
-        app.buttons["Start shooting"].tap()
+        app.buttons["start"].tap()
         XCTAssertTrue(app.buttons["Options"].waitForExistence(timeout: 5))
         app.buttons["Options"].tap()
         app.swipeUp()

@@ -103,6 +103,8 @@ final class CameraController: NSObject, @unchecked Sendable {
         if state == .running { state = .idle }
     }
 
+    static func hasNotAsked(_ media: AVMediaType) -> Bool { AVCaptureDevice.authorizationStatus(for: media) == .notDetermined }
+
     static func allowed(_ media: AVMediaType) async -> Bool {
         switch AVCaptureDevice.authorizationStatus(for: media) {
         case .authorized: true

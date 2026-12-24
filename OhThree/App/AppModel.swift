@@ -25,6 +25,9 @@ final class AppModel {
         var id: String { "\(self)" }
     }
 
+    /// Shown just before iPhone asks its own question, so the question never comes out of nowhere.
+    enum HeadsUp { case photos, sound }
+
     let prefs: Preferences
     let album: Album
     let camera = CameraController()
@@ -35,6 +38,8 @@ final class AppModel {
     var finished: Finished?
     var payReason: PayReason?
     var problem: String?
+    private(set) var headsUp: HeadsUp?
+    @ObservationIgnored private var afterHeadsUp: [CheckedContinuation<Void, Never>] = []
     private(set) var countdown: Int?
     private(set) var isTaking = false
     private var isRatingMoment = false
@@ -83,6 +88,24 @@ final class AppModel {
         Task { await purchases.refresh() }
         guard prefs.hasStarted else { return }
         Task { await camera.start() }
+    }
+
+    /// Returns when the person has pressed Continue. Returns at once when iPhone has already asked.
+    private func explain(_ next: HeadsUp) async {
+        let isNew = switch next {
+        case .photos: PhotoLibrary.hasNotAsked
+        case .sound: CameraController.hasNotAsked(.audio)
+        }
+        guard isNew else { return }
+        headsUp = next
+        await withCheckedContinuation { afterHeadsUp.append($0) }
+    }
+
+    func continueAfterHeadsUp() {
+        headsUp = nil
+        let waiting = afterHeadsUp
+        afterHeadsUp = []
+        waiting.forEach { $0.resume() }
     }
 
     // MARK: Choosing
@@ -170,6 +193,7 @@ final class AppModel {
 
     private func saveToPhotos(_ data: Data, plain: CIImage?) async {
         let id = finished?.id
+        await explain(.photos)
         let outcome = await PhotoLibrary.add(photo: data)
         settle(outcome, for: id)
         guard let plain, outcome == .saved else { return }
@@ -191,6 +215,7 @@ final class AppModel {
     private func startClip() async {
         guard !CameraController.isNearlyFull else { problem = Self.fullPhone; return }
         clipLook = look
+        await explain(.sound)
         let sound = await CameraController.allowed(.audio)
         guard camera.state == .running else { return }
         camera.startClip(stamp: prefs.stampText, withSound: sound)
@@ -200,7 +225,10 @@ final class AppModel {
         do {
             let item = try album.add(videoAt: result.get())
             finish(item, look: clipLook, note: useTry(clipLook))
-            Task { settle(await PhotoLibrary.add(videoAt: item.url), for: item.id) }
+            Task {
+                await explain(.photos)
+                settle(await PhotoLibrary.add(videoAt: item.url), for: item.id)
+            }
         } catch { problem = CameraController.CameraError.clipFailed.errorDescription }
     }
 

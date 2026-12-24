@@ -4,6 +4,8 @@ import Photos
 enum PhotoLibrary {
     enum Outcome { case saved, refused, failed }
 
+    static var hasNotAsked: Bool { PHPhotoLibrary.authorizationStatus(for: .addOnly) == .notDetermined }
+
     static func add(photo data: Data) async -> Outcome {
         await add { PHAssetCreationRequest.forAsset().addResource(with: .photo, data: data, options: nil) }
     }

@@ -26,7 +26,10 @@ class AppCase: XCTestCase {
         add(shot)
     }
 
+    /// Presses Continue on the app's own explanation first, then answers iPhone's question.
     func answerSystemQuestion(yes: Bool = true) {
+        let explanation = app.buttons["goAhead"]
+        if explanation.waitForExistence(timeout: 5) { explanation.tap() }
         let home = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let no = home.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Don'")).firstMatch
         guard no.waitForExistence(timeout: 10) else { return }
@@ -59,7 +62,7 @@ class AppCase: XCTestCase {
 
     func openCamera() {
         app.launch()
-        app.buttons["Start shooting"].tap()
+        app.buttons["start"].tap()
         XCTAssertTrue(button.waitForExistence(timeout: 10))
     }
 
