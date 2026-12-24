@@ -36,8 +36,10 @@ jobs:
               macs = [dict(name="one", on=mac, xcode=x27 if mac == "xcode-27" else x26, runs=one, release="")]
           else:
               macs = [
-                  dict(name="ios26", on="macos-15", xcode=x26, release="", runs=f"iphone17|iPhone 17|26.2|\nse|iPhone SE (3rd generation)|26.2|{looks}\niphone16|iPhone 16|18|{walk}"),
-                  dict(name="ios27", on="xcode-27", xcode=x27, release="", runs=f"iphone17|iPhone 17|27.2|\npromax|iPhone 18 Pro Max|27.2|{looks}\nipad|iPad (A16)|27.2|{walk}\nduo|iPhone Duo|27.2|{walk}"),
+                  dict(name="ios26", on="macos-15", xcode=x26, release="", runs="iphone17|iPhone 17|26.2|"),
+                  dict(name="sizes26", on="macos-15", xcode=x26, release="", runs=f"se|iPhone SE (3rd generation)|26.2|{looks}\niphone16|iPhone 16|18|{walk}"),
+                  dict(name="ios27", on="xcode-27", xcode=x27, release="", runs="iphone17|iPhone 17|27.2|"),
+                  dict(name="sizes27", on="xcode-27", xcode=x27, release="", runs=f"promax|iPhone 18 Pro Max|27.2|{looks}\nipad|iPad (A16)|27.2|{walk}\nduo|iPhone Duo|27.2|{walk}"),
                   dict(name="soak", on="macos-15", xcode=x26, release="yes", runs="random|iPhone 17|26.2|OhThreeUITests/RandomTappingTests"),
                   # The screens for the App Store pictures, in every language. Only runs when asked for by name.
                   dict(name="store", on="xcode-27", xcode=x27, release="", runs="store|iPhone 18 Pro Max|27.2|OhThreeUITests/StoreTests"),

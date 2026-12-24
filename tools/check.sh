@@ -21,8 +21,10 @@ print((fits or found)[-1]['identifier'] if found else '')" "$ios" "$device")
   echo "=== $name: $device, $runtime"
   pick=(); for t in $tests; do pick+=("-only-testing:$t"); done
   [ -z "$tests" ] && pick=("-skip-testing:OhThreeUITests/RandomTappingTests" "-skip-testing:OhThreeUITests/StoreTests")
+  # From iOS 27 on, the pretend App Store doesn't answer tests that run inside the app. Those run on iOS 26.
+  [ -z "$tests" ] && [[ "$ios" == 27* ]] && pick+=("-skip-testing:OhThreeTests/PurchaseTests")
   xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination "id=$id" -derivedDataPath build \
-    -parallel-testing-enabled NO -resultBundlePath "out-$name.xcresult" > "$RESULTS/$name.log" 2>&1 "${pick[@]}" || FAILED=1
+    -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 1200 -resultBundlePath "out-$name.xcresult" > "$RESULTS/$name.log" 2>&1 "${pick[@]}" || FAILED=1
   grep -E "Test Case.*(passed|failed)|error:|^AUDIT|^memory|^random|\*\* " "$RESULTS/$name.log" | cut -c1-400
   xcrun xcresulttool export attachments --path "out-$name.xcresult" --output-path "$RESULTS/$name" > /dev/null || true
   find "$RESULTS/$name" -name '*.mp4' -delete # screen recordings are too big to keep

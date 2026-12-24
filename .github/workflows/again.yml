@@ -1,0 +1,22 @@
+# GitHub drops a Mac job that waits too long. This asks for that job again, one at a time and at most 8 times.
+# A job that really started is never repeated, so a failed test stays failed. Neither is a run that was stopped by hand.
+name: Ask for a Mac again
+on:
+  workflow_run: { workflows: [Check], types: [completed] }
+permissions: { actions: write, checks: read }
+jobs:
+  again:
+    if: github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.run_attempt < 9
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: "${{ github.token }}"
+      REPO: "repos/${{ github.repository }}"
+      RUN: "${{ github.event.workflow_run.id }}"
+    steps:
+      - run: |
+          for job in $(gh api "$REPO/actions/runs/$RUN/jobs" -q '.jobs[] | select(.conclusion != "success" and (.steps | length) == 0) | .id'); do
+            if gh api "$REPO/check-runs/$job/annotations" -q '.[].message' | grep -q "not acquired by Runner"; then
+              gh api -X POST "$REPO/actions/jobs/$job/rerun"; echo "Asked again for $job"; exit 0
+            fi
+          done
+          echo "Nothing was dropped."
