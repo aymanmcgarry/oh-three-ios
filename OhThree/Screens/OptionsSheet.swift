@@ -39,7 +39,7 @@ struct OptionsSheet: View {
                         Toggle("Keep a plain copy too", isOn: $prefs.keepPlainCopy).labelsHidden()
                     }
                     Button { showsSettings = true } label: {
-                        OptionRow(symbol: "gearshape", title: "Settings", detail: "Plan, privacy, help") { Chevron() }
+                        OptionRow(symbol: "gearshape", title: "Settings", detail: "Your cameras, privacy, help") { Chevron() }
                     }
                     .buttonStyle(.plain)
                 }

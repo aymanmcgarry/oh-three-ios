@@ -51,7 +51,7 @@ struct PayScreen: View {
             group
             VStack(alignment: .leading, spacing: 4) {
                 Text(lead).font(.host(19, .bold))
-                Text(reason == .asked ? "Every look, for photos and video." : "Get it and the 6 other cameras, for photos and video.").font(.host(16, .medium))
+                Text(reason == .asked ? "Every look, for photos and video." : "Get all 7 paid cameras, for photos and video.").font(.host(16, .medium))
             }
             .fixedSize(horizontal: false, vertical: true)
             prices
