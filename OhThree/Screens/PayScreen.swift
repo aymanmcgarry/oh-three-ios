@@ -49,8 +49,8 @@ struct PayScreen: View {
 
     private var offer: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Shoot with the full set").font(.host(42, .heavy)).tracking(-1.5)
-                .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+            Text("Shoot with\nthe full set").font(.host(42, .heavy)).tracking(-1.5)
+                .fixedSize(horizontal: false, vertical: true).accessibilityLabel("Shoot with the full set").accessibilityAddTraits(.isHeader)
             group
             VStack(alignment: .leading, spacing: 6) {
                 Text(lead).font(.host(18, .bold))
@@ -116,7 +116,7 @@ struct PayScreen: View {
     private var thanks: some View {
         VStack(alignment: .leading, spacing: 14) {
             group
-            Text("The full set is open").font(.host(46, .heavy)).tracking(-1.6).accessibilityAddTraits(.isHeader)
+            Text("The full set\nis open").font(.host(46, .heavy)).tracking(-1.6).accessibilityLabel("The full set is open").accessibilityAddTraits(.isHeader)
             Text("Thank you. Your plan renews every month until you cancel, in this app’s Settings or in iPhone Settings.")
                 .font(.host(17, .medium))
             Button(backWords, action: done).buttonStyle(WideButton(back: .payInk, front: .white)).padding(.top, 8)
