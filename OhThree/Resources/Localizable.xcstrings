@@ -1387,7 +1387,7 @@
         "es-MX": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "No"
+            "value": "Desactivado"
           }
         },
         "pt-BR": {
@@ -1410,7 +1410,7 @@
         "es-MX": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Sí"
+            "value": "Activado"
           }
         },
         "pt-BR": {
@@ -1916,7 +1916,7 @@
         "es-MX": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Dispara con\ntodas"
+            "value": "Toma fotos\ncon todas"
           }
         },
         "pt-BR": {
@@ -1939,7 +1939,7 @@
         "es-MX": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Dispara con todas"
+            "value": "Toma fotos con todas"
           }
         },
         "pt-BR": {
