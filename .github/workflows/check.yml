@@ -9,7 +9,7 @@ on:
         options: [build, test]
         default: test
 concurrency: { group: check, cancel-in-progress: true }
-permissions: { contents: read }
+permissions: { contents: write } # only to save the results on their own branch
 jobs:
   check:
     runs-on: macos-15
@@ -34,11 +34,11 @@ jobs:
       - name: Take out the pictures
         if: always() && inputs.what == 'test'
         run: xcrun xcresulttool export attachments --path out.xcresult --output-path pictures || true
-      - uses: actions/upload-artifact@v4
+      - name: Save logs and screenshots on the check-results branch
         if: always()
-        with:
-          name: results
-          path: |
-            pictures
-            *.log
-          retention-days: 7
+        run: |
+          mkdir -p "$RUNNER_TEMP/r" && cp -r pictures "$RUNNER_TEMP/r/" 2>/dev/null || true
+          cp ./*.log "$RUNNER_TEMP/r/" 2>/dev/null || true
+          cd "$RUNNER_TEMP/r" && git init -q -b check-results && git add -A
+          git -c user.name=check -c user.email=check@users.noreply.github.com commit -qm "Results of ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" check-results
