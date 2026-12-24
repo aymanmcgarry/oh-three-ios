@@ -20,7 +20,7 @@ final class PictureTests: XCTestCase {
 
     /// Every camera makes a full-size photo, and the pictures are attached to the test report to look at.
     func testEveryCameraMakesAPhoto() throws {
-        for name in ["umbrella", "neon"] {
+        for name in ["lifeguard", "neon"] {
             let picture = LookRenderer.croppedToCameraShape(try sample(name))
             for look in CameraLook.all {
                 let data = try XCTUnwrap(LookRenderer.shared.photo(from: picture, look: look, stamp: "'03 12 24", frame: 1), look.name)
@@ -51,7 +51,7 @@ final class PictureTests: XCTestCase {
     }
 
     func testMonoHasNoColor() throws {
-        let color = average(LookRenderer.shared.apply(CameraLook.look(.mono).recipe, to: try sample("umbrella")))
+        let color = average(LookRenderer.shared.apply(CameraLook.look(.mono).recipe, to: try sample("lifeguard")))
         XCTAssertLessThan(color.max()! - color.min()!, 3)
     }
 
@@ -62,7 +62,7 @@ final class PictureTests: XCTestCase {
     }
 
     func testLiveFrameIsQuick() throws {
-        let picture = LookRenderer.croppedToCameraShape(try sample("umbrella"))
+        let picture = LookRenderer.croppedToCameraShape(try sample("lifeguard"))
         measure {
             let image = LookRenderer.shared.apply(CameraLook.look(.flash).recipe, to: picture, maxEdge: 900)
             _ = LookRenderer.shared.context.createCGImage(image, from: image.extent)
@@ -111,7 +111,7 @@ final class PictureTests: XCTestCase {
             }
             return Double(info.phys_footprint) / 1_000_000
         }
-        let picture = LookRenderer.croppedToCameraShape(try sample("umbrella"))
+        let picture = LookRenderer.croppedToCameraShape(try sample("lifeguard"))
         let recorder = ClipRecorder(stamp: "'03 12 24", turn: 0, withSound: false)
         var early = 0.0
         for i in 0..<2000 {

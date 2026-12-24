@@ -33,6 +33,6 @@ if [ "${RELEASE:-}" = yes ]; then
   APP=release/Build/Products/Release-iphoneos/OhThree.app
   find "$APP" -type f | sort > "$RESULTS/release-files.txt"; du -sh "$APP"
   if strings -a "$APP/OhThree" | grep -nE "freshStart|sameAsBefore|photoFails|cameraRefused|DEMO_PHOTO"; then echo "LEFTOVER test shortcut"; FAILED=1; else echo "No test shortcuts inside"; fi
-  if grep -iE "storekit$|umbrella|neon\.jpg|xctest" "$RESULTS/release-files.txt"; then echo "LEFTOVER test file"; FAILED=1; else echo "No test files inside"; fi
+  if grep -iE "storekit$|lifeguard|neon\.jpg|xctest" "$RESULTS/release-files.txt"; then echo "LEFTOVER test file"; FAILED=1; else echo "No test files inside"; fi
 fi
 exit $FAILED

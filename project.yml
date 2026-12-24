@@ -57,4 +57,4 @@ schemes:
     test:
       targets: [OhThreeTests, OhThreeUITests]
       environmentVariables:
-        DEMO_PHOTO: $(SRCROOT)/Tests/Samples/umbrella.jpg,$(SRCROOT)/Tests/Samples/pool.jpg,$(SRCROOT)/Tests/Samples/sunrise.jpg,$(SRCROOT)/Tests/Samples/resort.jpg
+        DEMO_PHOTO: $(SRCROOT)/Tests/Samples/lifeguard.jpg,$(SRCROOT)/Tests/Samples/pool.jpg,$(SRCROOT)/Tests/Samples/coaster.jpg,$(SRCROOT)/Tests/Samples/resort.jpg
