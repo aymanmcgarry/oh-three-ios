@@ -6,7 +6,7 @@ import UIKit
 /// Runs the phone's camera: the live picture, photos and clips.
 /// Everything that touches the capture session happens on `queue`.
 @Observable
-final class CameraController: NSObject {
+final class CameraController: NSObject, @unchecked Sendable {
     enum State: Equatable { case idle, running, refused, failed(String) }
 
     enum CameraError: LocalizedError {

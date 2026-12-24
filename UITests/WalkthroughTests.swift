@@ -89,7 +89,8 @@ final class WalkthroughTests: XCTestCase {
         button.tap()
         answerSystemQuestion()
         XCTAssertTrue(app.buttons["Stop"].waitForExistence(timeout: 10) || button.label == "Stop")
-        sleep(3)
+        let moving = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES 'Recording, ([2-9]|1[0-9]) seconds'")).firstMatch
+        XCTAssertTrue(moving.waitForExistence(timeout: 12), "the counter should move")
         keep("10-recording")
         button.tap()
         XCTAssertTrue(app.buttons["Next clip"].waitForExistence(timeout: 10))
@@ -110,7 +111,8 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(first.waitForExistence(timeout: 15))
         sleep(1)
         keep("15-photo-picker")
-        first.tap()
+        // The picker belongs to iOS, so it only takes taps by position.
+        first.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         let save = app.buttons["Save a copy"]
         XCTAssertTrue(save.waitForExistence(timeout: 15))
         sleep(3)

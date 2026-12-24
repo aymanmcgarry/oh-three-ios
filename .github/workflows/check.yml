@@ -11,6 +11,9 @@ on:
       only:
         description: "Tests to run, separated by spaces, like OhThreeUITests/WalkthroughTests/testClip. Empty runs all"
         default: ""
+      device:
+        description: "Kind of iPhone, like iPhone SE (3rd generation). Empty uses a recent one"
+        default: ""
 concurrency: { group: check, cancel-in-progress: true }
 permissions: { contents: write } # only to save the results on their own branch
 jobs:
@@ -22,8 +25,10 @@ jobs:
       - name: Make the project
         run: brew install xcodegen --quiet && xcodegen generate
       - name: Pick an iPhone
+        env: { DEVICE: "${{ inputs.device }}" }
         run: |
           xcodebuild -version
+          if [ -n "$DEVICE" ]; then echo "SIM=$(xcrun simctl create test "$DEVICE")" >> "$GITHUB_ENV"; exit; fi
           echo "SIM=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for r in sorted(d) if 'iOS' in r for x in d[r] if x['name'] in ('iPhone 16','iPhone 17')][-1])")" >> "$GITHUB_ENV"
       - name: Build
         run: |
