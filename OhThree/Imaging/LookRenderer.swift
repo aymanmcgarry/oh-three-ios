@@ -39,14 +39,14 @@ final class LookRenderer: @unchecked Sendable {
         if recipe.flashFalloff { image = flashFalloff(image) }
         image = tone(image, recipe)
         if recipe.bloom > 0 { image = bloom(image, amount: recipe.bloom) }
-        image = noise(image, recipe, frame: frame)
         if recipe.tape { image = tape(image) }
 
+        // Sharpen before adding grain. The other way round, the grain gets sharpened too and the picture turns muddy.
         let sharpen = CIFilter.unsharpMask()
         sharpen.inputImage = image.clampedToExtent()
         sharpen.radius = 1.2
         sharpen.intensity = Float(recipe.sharpness)
-        return (sharpen.outputImage ?? image).cropped(to: area)
+        return noise((sharpen.outputImage ?? image).cropped(to: area), recipe, frame: frame).cropped(to: area)
     }
 
     /// The finished photo: look, heavy JPEG, back up to size, date stamp.
@@ -76,14 +76,14 @@ final class LookRenderer: @unchecked Sendable {
         let gradient = CIFilter.radialGradient()
         gradient.center = CGPoint(x: area.midX, y: area.minY + area.height * 0.52)
         gradient.radius0 = Float(width * 0.05)
-        gradient.radius1 = Float(width * 0.9)
+        gradient.radius1 = Float(width * 0.95)
         gradient.color0 = CIColor(red: 1, green: 1, blue: 1, colorSpace: Self.colorSpace)!
-        gradient.color1 = CIColor(red: 0.21, green: 0.21, blue: 0.21, colorSpace: Self.colorSpace)!
+        gradient.color1 = CIColor(red: 0.38, green: 0.38, blue: 0.38, colorSpace: Self.colorSpace)!
         guard let light = gradient.outputImage?.cropped(to: area) else { return image }
         let lit = CIFilter.multiplyCompositing()
         lit.inputImage = light
         lit.backgroundImage = image
-        return (lit.outputImage ?? image).colorMatrix(scale: (1.42, 1.42, 1.42)).cropped(to: area)
+        return (lit.outputImage ?? image).colorMatrix(scale: (1.32, 1.32, 1.32)).cropped(to: area)
     }
 
     /// Saturation, contrast and black point in one go.
@@ -144,7 +144,7 @@ final class LookRenderer: @unchecked Sendable {
             a.applyingFilter("CIMaximumCompositing", parameters: [kCIInputBackgroundImageKey: b])
         }
         let fringed = lighter(lighter(channel((1, 0, 0), 3), channel((0, 1, 0), 0)), channel((0, 0, 1), -3))
-        let gray = CIColor(red: 0.86, green: 0.86, blue: 0.86, colorSpace: Self.colorSpace)!
+        let gray = CIColor(red: 0.9, green: 0.9, blue: 0.9, colorSpace: Self.colorSpace)!
         let line = CIImage(color: gray).cropped(to: CGRect(x: 0, y: 0, width: 1, height: 1))
         let white = CIImage(color: .white).cropped(to: CGRect(x: 0, y: 0, width: 1, height: 3))
         let lines = line.composited(over: white)

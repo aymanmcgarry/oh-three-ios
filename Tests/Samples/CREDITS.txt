@@ -1,3 +1,6 @@
 Used only by the tests. They are not in the app.
-car.jpg: "Untitled" by pravin.premkumar, CC BY 2.0, https://www.flickr.com/photos/pravin8/6983973560 (cropped)
+umbrella.jpg: "shade" by Nimish Gogri, CC BY 2.0, https://www.flickr.com/photos/gogri/3943043463 (cropped)
+sunrise.jpg: "Tequila Sunrise" by uka0310, CC BY 2.0, https://www.flickr.com/photos/uka0310/8757924346 (cropped)
+pool.jpg: "Coast Grill & Pool" by Ken Bosma, CC BY 2.0, https://www.flickr.com/photos/kretyen/389493758/ (cropped)
+resort.jpg: "Pueblo Bonito Sunset Resort" by Beyond Neon, CC BY 2.0, https://www.flickr.com/photos/kungfuji/9543722914 (cropped)
 neon.jpg: "Koon Nam Wah Bridal" by Michael Elleray, CC BY 2.0, https://www.flickr.com/photos/mike_elleray/6816412983 (cropped)

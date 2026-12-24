@@ -20,7 +20,7 @@ final class PictureTests: XCTestCase {
 
     /// Every camera makes a full-size photo, and the pictures are attached to the test report to look at.
     func testEveryCameraMakesAPhoto() throws {
-        for name in ["car", "neon"] {
+        for name in ["umbrella", "neon"] {
             let picture = LookRenderer.croppedToCameraShape(try sample(name))
             for look in CameraLook.all {
                 let data = try XCTUnwrap(LookRenderer.shared.photo(from: picture, look: look, stamp: "'03 12 24", frame: 1), look.name)
@@ -51,7 +51,7 @@ final class PictureTests: XCTestCase {
     }
 
     func testMonoHasNoColor() throws {
-        let color = average(LookRenderer.shared.apply(CameraLook.look(.mono).recipe, to: try sample("car")))
+        let color = average(LookRenderer.shared.apply(CameraLook.look(.mono).recipe, to: try sample("umbrella")))
         XCTAssertLessThan(color.max()! - color.min()!, 3)
     }
 
@@ -62,7 +62,7 @@ final class PictureTests: XCTestCase {
     }
 
     func testLiveFrameIsQuick() throws {
-        let picture = LookRenderer.croppedToCameraShape(try sample("car"))
+        let picture = LookRenderer.croppedToCameraShape(try sample("umbrella"))
         measure {
             let image = LookRenderer.shared.apply(CameraLook.look(.flash).recipe, to: picture, maxEdge: 900)
             _ = LookRenderer.shared.context.createCGImage(image, from: image.extent)

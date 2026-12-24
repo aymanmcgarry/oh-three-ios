@@ -49,7 +49,7 @@ final class CameraController: NSObject, @unchecked Sendable {
     @ObservationIgnored private var pendingPhoto: CheckedContinuation<CIImage, Error>?
 
     /// Live picture size. Enough for a phone screen and quick to work on.
-    private static let liveEdge = 900.0
+    private static let liveEdge = 1080.0
 
     override init() {
         super.init()
@@ -168,8 +168,9 @@ final class CameraController: NSObject, @unchecked Sendable {
     /// Takes a plain photo, trimmed to 3:4. The look is added afterwards.
     func takePhoto(flash: FlashMode, silent: Bool) async throws -> CIImage {
         #if targetEnvironment(simulator)
-        guard let demoPicture else { throw CameraError.notReady }
-        return demoPicture
+        guard let picture = demoPicture else { throw CameraError.notReady }
+        demoIndex += 1
+        return picture
         #else
         return try await withCheckedThrowingContinuation { done in
             queue.async {
@@ -289,17 +290,19 @@ final class CameraController: NSObject, @unchecked Sendable {
 
     #if targetEnvironment(simulator)
     /// The iPhone simulator has no camera, so it shows a still picture instead.
-    /// Set DEMO_PHOTO to a file on the Mac to choose it. None of this is in the real app.
+    /// Set DEMO_PHOTO to one or more files on the Mac, split by commas. Each photo moves on to the next. None of this is in the real app.
     @ObservationIgnored private var demoTimer: Timer?
-    @ObservationIgnored private lazy var demoPicture: CIImage? = {
-        if let path = ProcessInfo.processInfo.environment["DEMO_PHOTO"], let picture = CIImage(contentsOf: URL(filePath: path)) {
-            return LookRenderer.croppedToCameraShape(picture)
-        }
+    @ObservationIgnored private var demoIndex = 0
+    private var demoPicture: CIImage? { demoPictures.isEmpty ? nil : demoPictures[demoIndex % demoPictures.count] }
+    @ObservationIgnored private lazy var demoPictures: [CIImage] = {
+        let paths = (ProcessInfo.processInfo.environment["DEMO_PHOTO"] ?? "").split(separator: ",")
+        let chosen = paths.compactMap { CIImage(contentsOf: URL(filePath: String($0))) }.map(LookRenderer.croppedToCameraShape)
+        if !chosen.isEmpty { return chosen }
         let area = CGRect(x: 0, y: 0, width: 900, height: 1200)
         return CIFilter(name: "CILinearGradient", parameters: [
             "inputPoint0": CIVector(x: 0, y: 0), "inputPoint1": CIVector(x: 900, y: 1200),
             "inputColor0": CIColor(red: 0.95, green: 0.35, blue: 0.2), "inputColor1": CIColor(red: 0.2, green: 0.4, blue: 0.95),
-        ])?.outputImage?.cropped(to: area)
+        ])?.outputImage.map { [$0.cropped(to: area)] } ?? []
     }()
 
     @MainActor
