@@ -32,6 +32,16 @@ final class StoreTests: AppCase {
         sleep(1)
     }
 
+    /// Takes a photo, which also moves the pretend camera on to the next picture.
+    private func shoot(isFirst: Bool = false, keepAs name: String? = nil) {
+        button.tap()
+        XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 25))
+        if isFirst { answerSystemQuestion() }
+        sleep(3)
+        if let name { keep(name) }
+        leave()
+    }
+
     private func take(_ language: String) {
         // One bright picture for each screen, in this order.
         let samples = (ProcessInfo.processInfo.environment["DEMO_PHOTO"] ?? "").split(separator: ",").map(String.init)
@@ -49,21 +59,10 @@ final class StoreTests: AppCase {
         sleep(1)
 
         setYear(5.0 / 11, keepAs: "store-\(language)-1-year")
+        shoot(isFirst: true)
         setYear(0)
-        button.tap()
-        XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 25))
-        answerSystemQuestion()
-        sleep(3)
-        keep("store-\(language)-4-date")
-        leave()
-
+        shoot(keepAs: "store-\(language)-4-date")
         setYear(5.0 / 11)
-        goTo("Summer 01")
-        keep("store-\(language)-2-cameras")
-        button.tap()
-        XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 25))
-        sleep(3)
-        leave()
 
         goTo("Cool Blue")
         app.buttons["mode"].tap()
@@ -75,6 +74,12 @@ final class StoreTests: AppCase {
         XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 25))
         sleep(2)
         leave()
+        app.buttons["mode"].tap()
+        shoot()
+
+        goTo("Summer 01")
+        keep("store-\(language)-2-cameras")
+        shoot()
 
         app.buttons["album"].tap()
         XCTAssertTrue(app.buttons["oldPhoto"].waitForExistence(timeout: 5))
