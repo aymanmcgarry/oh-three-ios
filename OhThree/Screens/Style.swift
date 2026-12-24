@@ -74,18 +74,14 @@ struct SheetTitle: View {
     }
 }
 
-/// The date in the corner of the live picture. Matches the one printed on photos.
+/// The date in the corner of the live picture, drawn by the same code that prints it on photos.
 struct StampText: View {
     let text: String
     let width: CGFloat
+    @Environment(\.displayScale) private var scale
     var body: some View {
-        let size = width * 0.072
-        Text(text)
-            .font(.custom(StampArt.fontName, fixedSize: size))
-            .kerning(size * 0.036)
-            .foregroundStyle(Color(uiColor: StampArt.color))
-            .shadow(color: Color(uiColor: StampArt.glow), radius: size * 0.2)
-            .padding(.trailing, size * 0.6).padding(.bottom, size * 0.45)
+        Image(uiImage: StampArt.picture(text, size: CGSize(width: width, height: width / 3), scale: scale, point: width * StampArt.share))
+            .allowsHitTesting(false)
             .accessibilityLabel("Date stamp \(text)")
     }
 }

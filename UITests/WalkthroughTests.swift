@@ -5,8 +5,14 @@ import XCTest
 final class WalkthroughTests: XCTestCase {
     private var app: XCUIApplication!
 
-    override func setUp() {
+    private var store: SKTestSession!
+
+    override func setUpWithError() throws {
         continueAfterFailure = false
+        store = try SKTestSession(configurationFileNamed: "OhThree")
+        store.resetToDefaultState()
+        store.clearTransactions()
+        store.disableDialogs = true
         app = XCUIApplication()
         app.launchArguments = ["-freshStart"]
         app.launchEnvironment["DEMO_PHOTO"] = ProcessInfo.processInfo.environment["DEMO_PHOTO"] ?? ""
@@ -67,6 +73,7 @@ final class WalkthroughTests: XCTestCase {
         }
         button.tap()
         XCTAssertTrue(app.buttons["Keep my 3 free cameras"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["buyYearly"].waitForExistence(timeout: 10))
         sleep(2)
         keep("08-paid-screen")
         app.buttons["Keep my 3 free cameras"].tap()
@@ -115,7 +122,9 @@ final class WalkthroughTests: XCTestCase {
         first.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         let save = app.buttons["Save a copy"]
         XCTAssertTrue(save.waitForExistence(timeout: 15))
-        sleep(3)
+        let comparison = app.descendants(matching: .any)["Your photo, before and after"].firstMatch
+        XCTAssertTrue(comparison.waitForExistence(timeout: 20))
+        sleep(1)
         keep("16-give-it-a-look")
         save.tap()
         XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 15))
@@ -124,11 +133,7 @@ final class WalkthroughTests: XCTestCase {
         keep("17-copy-saved")
     }
 
-    func testPaying() throws {
-        let store = try SKTestSession(configurationFileNamed: "OhThree")
-        store.resetToDefaultState()
-        store.clearTransactions()
-        store.disableDialogs = true
+    func testPaying() {
         app.launch()
         app.buttons["Start shooting"].tap()
         XCTAssertTrue(app.buttons["Options"].waitForExistence(timeout: 5))
