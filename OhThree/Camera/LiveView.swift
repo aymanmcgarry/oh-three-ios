@@ -17,7 +17,7 @@ struct LiveView: UIViewRepresentable {
         (view.layer as? CAMetalLayer)?.colorspace = LookRenderer.colorSpace
         view.delegate = context.coordinator
         view.isAccessibilityElement = true
-        view.accessibilityLabel = "Live picture"
+        view.accessibilityLabel = String(localized: "Live picture")
         camera.onFrame = { [weak view, painter = context.coordinator] frame in
             painter.frame = frame
             view?.draw()

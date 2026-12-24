@@ -28,6 +28,8 @@ for file in sorted((root / "OhThree").rglob("*.swift")):
         if re.search(r"URLSession|NWConnection|WKWebView", code): wrong.append(f"{where} talks to the internet, but the app promises not to")
         if re.search(r"\b(TODO|FIXME|lorem|placeholder)\b", line, re.I): wrong.append(f"{where} unfinished: {bare[:60]}")
         if re.search(r'"[^"]*\b(paid once|one payment|lifetime|yearly|a year|free trial)\b[^"]*"', code, re.I): wrong.append(f"{where} describes a plan we don't sell")
+        # Text kept in a plain String is invisible to translators unless it goes through String(localized:).
+        if re.search(r'(message|problem|restoreAnswer|accessibilityLabel) = "[A-Z]|\.failed\("|return "[A-Z]|(let|var) (title|detail|words): String|_ words: String', code): wrong.append(f"{where} words that can't be translated: {bare[:60]}")
         used |= {name for name, pattern in REASONS.items() if re.search(pattern, code)}
 
 looks = (root / "OhThree/Core/CameraLook.swift").read_text()

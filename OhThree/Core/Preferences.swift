@@ -4,7 +4,7 @@ import Observation
 enum FlashMode: String, CaseIterable {
     case auto, on, off
     var label: String {
-        switch self { case .auto: "Auto"; case .on: "On"; case .off: "Off" }
+        switch self { case .auto: String(localized: "Auto"); case .on: String(localized: "On"); case .off: String(localized: "Off") }
     }
     var next: FlashMode {
         switch self { case .auto: .on; case .on: .off; case .off: .auto }
@@ -13,7 +13,7 @@ enum FlashMode: String, CaseIterable {
 
 enum SelfTimer: Int, CaseIterable {
     case off = 0, three = 3, ten = 10
-    var label: String { self == .off ? "Off" : "\(rawValue) seconds" }
+    var label: String { self == .off ? String(localized: "Off") : String(localized: "\(rawValue) seconds") }
     var next: SelfTimer {
         switch self { case .off: .three; case .three: .ten; case .ten: .off }
     }
@@ -31,6 +31,7 @@ final class Preferences {
     var stampYear: Int { didSet { defaults.set(stampYear, forKey: "stampYear") } }
     var keepPlainCopy: Bool { didSet { defaults.set(keepPlainCopy, forKey: "keepPlainCopy") } }
     var sounds: Bool { didSet { defaults.set(sounds, forKey: "sounds") } }
+    private(set) var picturesTaken: Int { didSet { defaults.set(picturesTaken, forKey: "picturesTaken") } }
     var hasStarted: Bool { didSet { defaults.set(hasStarted, forKey: "hasStarted") } }
 
     init(defaults: UserDefaults = .standard) {
@@ -42,7 +43,15 @@ final class Preferences {
         stampYear = defaults.object(forKey: "stampYear") as? Int ?? DateStamp.defaultYear
         keepPlainCopy = defaults.bool(forKey: "keepPlainCopy")
         sounds = defaults.object(forKey: "sounds") as? Bool ?? true
+        picturesTaken = defaults.integer(forKey: "picturesTaken")
         hasStarted = defaults.bool(forKey: "hasStarted")
+    }
+
+    /// Counts a finished picture. True on the few that are a good moment for Apple's own rating question:
+    /// late enough that the person knows the app, and rare enough not to nag.
+    func countPicture() -> Bool {
+        picturesTaken += 1
+        return [10, 60, 200].contains(picturesTaken)
     }
 
     /// Today's stamp, or nil when the stamp is switched off.

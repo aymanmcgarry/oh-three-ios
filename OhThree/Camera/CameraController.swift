@@ -13,9 +13,9 @@ final class CameraController: NSObject, @unchecked Sendable {
         case notReady, noPicture, clipFailed
         var errorDescription: String? {
             switch self {
-            case .notReady: "The camera isn’t ready yet. Try again in a moment."
-            case .noPicture: "That photo didn’t come out. It didn’t count as a free try."
-            case .clipFailed: "That clip couldn’t be saved. It didn’t count as a free try."
+            case .notReady: String(localized: "The camera isn’t ready yet. Try again in a moment.")
+            case .noPicture: String(localized: "That photo didn’t come out. It didn’t count as a free try.")
+            case .clipFailed: String(localized: "That clip couldn’t be saved. It didn’t count as a free try.")
             }
         }
     }
@@ -81,7 +81,7 @@ final class CameraController: NSObject, @unchecked Sendable {
         }
         switch result {
         case .success: state = .running
-        case .failure: state = .failed("The camera couldn’t start. Close other camera apps and try again.")
+        case .failure: state = .failed(String(localized: "The camera couldn’t start. Close other camera apps and try again."))
         }
         #endif
     }
@@ -287,7 +287,7 @@ final class CameraController: NSObject, @unchecked Sendable {
     }
 
     @objc private func sessionFailed() {
-        DispatchQueue.main.async { self.state = .failed("The camera stopped. Tap to start it again.") }
+        DispatchQueue.main.async { self.state = .failed(String(localized: "The camera stopped. Tap to start it again.")) }
     }
 
     @objc private func sessionInterrupted() {

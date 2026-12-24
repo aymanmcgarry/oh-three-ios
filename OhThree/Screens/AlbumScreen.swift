@@ -66,7 +66,7 @@ struct ItemScreen: View {
 
 /// Opens Apple's own photo picker, which needs no permission, then the look screen.
 struct OldPhotoButton: View {
-    let title: String
+    let title: LocalizedStringKey
     let style: WideButton
     let saved: () -> Void
     @State private var picked: PhotosPickerItem?

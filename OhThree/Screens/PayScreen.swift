@@ -30,7 +30,7 @@ struct PayScreen: View {
         .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) { Button("OK", role: .cancel) {} }
     }
 
-    private var lead: String {
+    private var lead: LocalizedStringKey {
         switch reason {
         case .triesUsed(let id): "You’ve used your 3 free tries with \(CameraLook.look(id).name)."
         case .asked: "Add \(calendar.shelf.filter { !$0.isFree }.count) cameras to your 3 free ones."
@@ -83,7 +83,7 @@ struct PayScreen: View {
                 .frame(width: 66, height: 54).background(look.back, in: .rect(cornerRadius: 12))
             VStack(alignment: .leading, spacing: 1) {
                 Text("1 new camera every month").font(.host(16, .bold))
-                Text(calendar.newThisMonth == look ? "New now: \(look.name)" : "Next: \(look.name), \(CameraCalendar.month(of: look)?.name ?? "") 1").font(.host(15, .medium))
+                Text(calendar.newThisMonth == look ? "New now: \(look.name)" : "Next: \(look.name), \(CameraCalendar.month(of: look)?.nameOfFirstDay ?? "")").font(.host(15, .medium))
             }
             Spacer(minLength: 0)
         }
@@ -103,10 +103,8 @@ struct PayScreen: View {
 
     private func price(_ product: Product) -> some View {
         Button { buy(product) } label: {
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(product.displayPrice).font(.host(28, .heavy)).tracking(-0.6)
-                Text("a month").font(.host(18))
-            }
+            // One sentence, so a translation can put the price where its language wants it.
+            Text("\(Text(product.displayPrice).font(.host(28, .heavy)).tracking(-0.6)) a month").font(.host(18))
         }
         .buttonStyle(WideButton(back: .payInk, front: .white))
         .accessibilityLabel("Start the monthly plan, \(product.displayPrice) a month")
@@ -124,9 +122,8 @@ struct PayScreen: View {
         .padding(.horizontal, 24).padding(.bottom, 16)
     }
 
-    private var backWords: String {
-        if case .triesUsed(let id) = reason { return "Back to \(CameraLook.look(id).name)" }
-        return "Done"
+    private var backWords: LocalizedStringKey {
+        if case .triesUsed(let id) = reason { "Back to \(CameraLook.look(id).name)" } else { "Done" }
     }
 
     private func buy(_ product: Product) {
@@ -134,7 +131,7 @@ struct PayScreen: View {
         Task {
             switch await shop.buy(product) {
             case .bought: withAnimation { isBought = true }
-            case .waiting: message = "Waiting for approval. The cameras unlock by themselves as soon as it’s approved."
+            case .waiting: message = String(localized: "Waiting for approval. The cameras unlock by themselves as soon as it’s approved.")
             case .failed(let words): message = words
             case .cancelled: break
             }
@@ -145,7 +142,7 @@ struct PayScreen: View {
     private func restore() {
         isBusy = true
         Task {
-            if await shop.restore() { withAnimation { isBought = true } } else { message = "No running plan was found for this Apple Account." }
+            if await shop.restore() { withAnimation { isBought = true } } else { message = String(localized: "No running plan was found for this Apple Account.") }
             isBusy = false
         }
     }

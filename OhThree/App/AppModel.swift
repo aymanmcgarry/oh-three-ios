@@ -35,6 +35,7 @@ final class AppModel {
     var problem: String?
     private(set) var countdown: Int?
     private(set) var isTaking = false
+    private var isRatingMoment = false
     /// Goes up when a try is used, so the counters on screen refresh.
     private var triesVersion = 0
     @ObservationIgnored private var countdownTask: Task<Void, Never>?
@@ -113,17 +114,17 @@ final class AppModel {
 
     /// The small line under the camera's name.
     func status(for look: CameraLook) -> String {
-        if camera.isRecording { return "Recording" }
+        if camera.isRecording { return String(localized: "Recording") }
         switch access(to: look) {
-        case .unlimited: return look.isFree ? "Free" : isNew(look) ? "New this month" : "In your plan"
-        case .tries(let left): return isNew(look) ? "New. \(Self.triesLeft(left))" : Self.triesLeft(left)
+        case .unlimited: return look.isFree ? String(localized: "Free") : isNew(look) ? String(localized: "New this month") : String(localized: "In your plan")
+        case .tries(let left): return isNew(look) ? String(localized: "New. \(Self.triesLeft(left))") : Self.triesLeft(left)
         }
     }
 
     private func isNew(_ look: CameraLook) -> Bool { calendar.newThisMonth == look }
 
     nonisolated static func triesLeft(_ left: Int) -> String {
-        left == 0 ? "No free tries left" : left == 1 ? "1 free try left" : "\(left) free tries left"
+        left == 0 ? String(localized: "No free tries left") : left == 1 ? String(localized: "1 free try left") : String(localized: "\(left) free tries left")
     }
 
     // MARK: The button
@@ -193,7 +194,7 @@ final class AppModel {
         tries.use(look, paid: purchases.isPaid)
         triesVersion += 1
         guard case .tries(let left) = access(to: look) else { return nil }
-        return "That was free try \(FreeTries.perCamera - left) of \(FreeTries.perCamera)."
+        return String(localized: "That was free try \(FreeTries.perCamera - left) of \(FreeTries.perCamera).")
     }
 
     // MARK: Clips
@@ -237,7 +238,17 @@ final class AppModel {
     // MARK: After the picture
 
     private func finish(_ item: Album.Item, look: CameraLook, note: String?) {
+        isRatingMoment = prefs.countPicture()
         finished = Finished(item: item, look: look, note: note, saving: .working)
+    }
+
+    /// True once for a picture that is a good moment to ask for a rating. Never while tests are running.
+    func takeRatingMoment() -> Bool {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains(where: { $0 == "-freshStart" || $0 == "-sameAsBefore" }) { return false }
+        #endif
+        defer { isRatingMoment = false }
+        return isRatingMoment
     }
 
     private func settle(_ outcome: PhotoLibrary.Outcome, for id: String?) {
@@ -249,7 +260,7 @@ final class AppModel {
         do {
             try album.delete(item)
             if finished?.item == item { finished = nil }
-        } catch { problem = "That couldn’t be deleted. Try again." }
+        } catch { problem = String(localized: "That couldn’t be deleted. Try again.") }
     }
 
     /// "Keep my 3 free cameras": straight back to shooting with something that works.
@@ -258,10 +269,10 @@ final class AppModel {
         payReason = nil
     }
 
-    private static let fullPhone = "Your iPhone is almost full. Free up some space and try again."
+    private static let fullPhone = String(localized: "Your iPhone is almost full. Free up some space and try again.")
 
     private static func words(for error: Error) -> String {
         if (error as NSError).code == NSFileWriteOutOfSpaceError { return fullPhone }
-        return (error as? CameraController.CameraError)?.errorDescription ?? "That didn’t work. Try again. It did not use a free try."
+        return (error as? CameraController.CameraError)?.errorDescription ?? String(localized: "That didn’t work. Try again. It did not use a free try.")
     }
 }

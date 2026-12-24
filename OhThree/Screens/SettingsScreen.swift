@@ -58,21 +58,23 @@ struct SettingsScreen: View {
         }
     }
 
-    private var planWords: String {
-        func day(_ date: Date?) -> String { date.map { " \($0.formatted(date: .abbreviated, time: .omitted))" } ?? "" }
-        switch model.purchases.plan {
-        case .none: return "3 cameras, with photos and video"
-        case .renews(let date): return date == nil ? "Every camera, renews monthly" : "Every camera. Renews" + day(date)
-        case .ends(let date): return date == nil ? "Every camera. Cancelled" : "Every camera until" + day(date) + ". It won’t renew"
-        case .paymentProblem(let stillOpen):
-            return "Apple couldn’t take your last payment. " + (stillOpen ? "Your cameras are still open for now" : "Update it under Manage or cancel plan")
+    private var planWords: LocalizedStringKey {
+        func day(_ date: Date) -> String { date.formatted(date: .abbreviated, time: .omitted) }
+        return switch model.purchases.plan {
+        case .none: "3 cameras, with photos and video"
+        case .renews(let date?): "Every camera. Renews \(day(date))"
+        case .renews(nil): "Every camera, renews monthly"
+        case .ends(let date?): "Every camera until \(day(date)). It won’t renew"
+        case .ends(nil): "Every camera. Cancelled"
+        case .paymentProblem(stillOpen: true): "Apple couldn’t take your last payment. Your cameras are still open for now"
+        case .paymentProblem(stillOpen: false): "Apple couldn’t take your last payment. Update it under Manage or cancel plan"
         }
     }
 
     private func restore() {
         isRestoring = true
         Task {
-            restoreAnswer = await model.purchases.restore() ? "Your plan is running, and every camera is open." : "No running plan was found for this Apple Account."
+            restoreAnswer = await model.purchases.restore() ? String(localized: "Your plan is running, and every camera is open.") : String(localized: "No running plan was found for this Apple Account.")
             isRestoring = false
         }
     }
@@ -80,7 +82,7 @@ struct SettingsScreen: View {
 
 struct PrivacyScreen: View {
     @Environment(\.dismiss) private var dismiss
-    private let points = [
+    private let points: [(LocalizedStringKey, LocalizedStringKey)] = [
         ("Your photos stay on your phone.", "The app has no server. It cannot send your photos, videos or location anywhere."),
         ("No account, no ads, no tracking.", "The app collects nothing about you, and there are no other companies’ tools inside it."),
         ("What it asks for, and why.", "The camera, to take pictures. The microphone, only when you start a video. Adding to Photos, so your pictures are saved there. It cannot look at the photos you already have. You choose old ones yourself, one at a time."),
@@ -93,10 +95,10 @@ struct PrivacyScreen: View {
             SheetTitle(title: "Privacy", close: { dismiss() }).padding(.top, 12)
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    ForEach(points, id: \.0) { point in
+                    ForEach(points.indices, id: \.self) { index in
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(point.0).font(.host(18, .bold)).foregroundStyle(Color.ink)
-                            Text(point.1).font(.host(16, .medium)).foregroundStyle(Color.quietInk)
+                            Text(points[index].0).font(.host(18, .bold)).foregroundStyle(Color.ink)
+                            Text(points[index].1).font(.host(16, .medium)).foregroundStyle(Color.quietInk)
                         }
                     }
                     Link("Read this on our website", destination: AppInfo.privacyURL)

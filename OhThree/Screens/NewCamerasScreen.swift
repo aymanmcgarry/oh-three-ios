@@ -35,7 +35,7 @@ struct NewCamerasScreen: View {
         .preferredColorScheme(.light)
     }
 
-    private func title(_ words: String) -> some View {
+    private func title(_ words: LocalizedStringKey) -> some View {
         Text(words).font(.host(20, .bold)).foregroundStyle(Color.ink).padding(.top, 12).padding(.bottom, 10).accessibilityAddTraits(.isHeader)
     }
 
@@ -70,7 +70,7 @@ struct NewCamerasScreen: View {
 
 private extension CameraLook {
     /// One line on what its pictures look like.
-    var about: String {
+    var about: LocalizedStringKey {
         switch id {
         case .handheld: "Four shades of green, in big square dots"
         case .rose: "Soft, pink and glowing"

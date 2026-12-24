@@ -106,6 +106,13 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(DateStamp.text(for: day, year: 1998, calendar: calendar), "'98 12 24")
     }
 
+    func testRatingQuestionIsRare() {
+        let defaults = UserDefaults(suiteName: "rating")!
+        defaults.removePersistentDomain(forName: "rating")
+        let asked = (1...300).filter { _ in Preferences(defaults: defaults).countPicture() }
+        XCTAssertEqual(asked, [10, 60, 200], "never on first use, and three times at most")
+    }
+
     func testChoicesAreRemembered() {
         let first = Preferences(defaults: defaults)
         XCTAssertEqual(first.look, .pocket)

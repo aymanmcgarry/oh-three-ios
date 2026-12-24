@@ -18,9 +18,18 @@ struct Month: Hashable, Comparable, Sendable {
         return Month(count / 12, count % 12 + 1)
     }
 
-    /// "March". The app is in English, so this is too.
-    var name: String {
-        ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][month - 1]
+    /// "March", in the language the app is shown in.
+    var name: String { firstDay.formatted(Self.style.month(.wide)) }
+    /// "March 1", or "1 March" where people write it that way.
+    var nameOfFirstDay: String { firstDay.formatted(Self.style.month(.wide).day()) }
+
+    private static var style: Date.FormatStyle {
+        Date.FormatStyle(calendar: Calendar(identifier: .gregorian), timeZone: TimeZone(secondsFromGMT: 0)!)
+    }
+    private var firstDay: Date {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        return calendar.date(from: DateComponents(year: year, month: month, day: 1, hour: 12))!
     }
 
     static func < (a: Month, b: Month) -> Bool { (a.year, a.month) < (b.year, b.month) }

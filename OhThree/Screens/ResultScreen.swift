@@ -1,17 +1,19 @@
+import StoreKit
 import SwiftUI
 
 struct ResultScreen: View {
     let finished: AppModel.Finished
     @Environment(AppModel.self) private var model
+    @Environment(\.requestReview) private var requestReview
     private var look: CameraLook { finished.look }
 
     private var savedLine: String {
         let base = switch finished.saving {
-        case .working: "Saving"
-        case .saved: "Saved to Photos"
-        case .albumOnly: "Kept in this app’s album"
+        case .working: String(localized: "Saving")
+        case .saved: String(localized: "Saved to Photos")
+        case .albumOnly: String(localized: "Kept in this app’s album")
         }
-        return finished.note.map { finished.saving == .working ? $0 : "\(base). \($0)" } ?? base
+        return finished.note.map { finished.saving == .working ? $0 : String(localized: "\(base). \($0)", comment: "Saved to Photos. That was free try 1 of 3.") } ?? base
     }
 
     var body: some View {
@@ -42,6 +44,12 @@ struct ResultScreen: View {
         .foregroundStyle(look.front)
         .padding(.horizontal, 24).padding(.top, 16).padding(.bottom, 16)
         .background(look.back.ignoresSafeArea())
+        // Apple's own question, and Apple decides whether it really shows.
+        .task(id: finished.saving) {
+            guard finished.saving == .saved, model.takeRatingMoment() else { return }
+            try? await Task.sleep(for: .seconds(1))
+            if !Task.isCancelled { requestReview() }
+        }
     }
 
     private func side(_ symbol: String) -> some View {

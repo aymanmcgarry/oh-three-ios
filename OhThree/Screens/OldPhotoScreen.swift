@@ -62,7 +62,7 @@ struct OldPhotoScreen: View {
         }
     }
 
-    private func tag(_ words: String) -> some View {
+    private func tag(_ words: LocalizedStringKey) -> some View {
         Text(words).font(.host(15, .bold)).foregroundStyle(Color.ink).padding(.horizontal, 14).frame(height: 34).background(.white, in: .capsule)
     }
 

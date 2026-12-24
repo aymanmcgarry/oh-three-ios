@@ -95,12 +95,12 @@ final class Purchases {
                 await refresh()
                 return .bought
             case .success(.unverified):
-                return .failed("Apple couldn’t confirm this purchase. The cameras are not open yet. Try Restore in a minute.")
+                return .failed(String(localized: "Apple couldn’t confirm this purchase. The cameras are not open yet. Try Restore in a minute."))
             case .userCancelled: return .cancelled
             case .pending: return .waiting
             @unknown default: return .cancelled
             }
-        } catch { return .failed("The purchase didn’t go through. Try again in a moment.") }
+        } catch { return .failed(String(localized: "The purchase didn’t go through. Try again in a moment.")) }
     }
 
     /// Returns true when a running plan was found.

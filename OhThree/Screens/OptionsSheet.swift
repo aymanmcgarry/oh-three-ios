@@ -74,8 +74,8 @@ struct Chevron: View {
 
 struct OptionRow<Control: View>: View {
     var symbol: String?
-    let title: String
-    var detail: String?
+    let title: LocalizedStringKey
+    var detail: LocalizedStringKey?
     @ViewBuilder let control: () -> Control
     @Environment(\.dynamicTypeSize) private var textSize
 

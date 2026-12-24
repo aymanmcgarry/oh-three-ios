@@ -59,7 +59,7 @@ struct RoundIcon: View {
 }
 
 struct SheetTitle: View {
-    let title: String
+    let title: LocalizedStringKey
     let close: () -> Void
     var dark = false
     var body: some View {
