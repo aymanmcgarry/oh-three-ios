@@ -49,7 +49,14 @@ final class CameraController: NSObject, @unchecked Sendable {
     @ObservationIgnored private var pendingPhoto: CheckedContinuation<CIImage, Error>?
 
     /// Live picture size. Enough for a phone screen and quick to work on.
-    private static let liveEdge = 1080.0
+    /// In Low Power Mode, or on a hot phone, it works on fewer dots. Videos never drop below their finished size.
+    static func liveEdge(easy: Bool, filming: Bool) -> Double { !easy ? 1080 : filming ? 960 : 720 }
+
+    static func shouldGoEasy(lowPower: Bool, heat: ProcessInfo.ThermalState) -> Bool {
+        lowPower || heat == .serious || heat == .critical
+    }
+
+    @ObservationIgnored private var isGoingEasy = false
 
     override init() {
         super.init()
@@ -267,7 +274,12 @@ final class CameraController: NSObject, @unchecked Sendable {
 
     private func handle(_ picture: CIImage, at time: CMTime) {
         frameCount &+= 1
-        let looked = LookRenderer.shared.apply(recipe, to: LookRenderer.croppedToCameraShape(picture), frame: frameCount, maxEdge: Self.liveEdge)
+        if frameCount % 30 == 1 {
+            isGoingEasy = Self.shouldGoEasy(lowPower: ProcessInfo.processInfo.isLowPowerModeEnabled, heat: ProcessInfo.processInfo.thermalState)
+        }
+        // Half the frames are enough for looking. A video gets them all.
+        if isGoingEasy, recorder == nil, frameCount % 2 == 0 { return }
+        let looked = LookRenderer.shared.apply(recipe, to: LookRenderer.croppedToCameraShape(picture), frame: frameCount, maxEdge: Self.liveEdge(easy: isGoingEasy, filming: recorder != nil))
 
         if let recorder {
             recorder.add(looked, at: time)
@@ -275,6 +287,10 @@ final class CameraController: NSObject, @unchecked Sendable {
             if Int(seconds * 4) != Int(clipSeconds * 4) { DispatchQueue.main.async { self.clipSeconds = seconds } }
             // There is no time limit. A nearly full phone ends the clip while there is still room to save it.
             if recorder.hasFailed || (frameCount % 60 == 0 && Self.isNearlyFull) { finishClip() }
+            #if targetEnvironment(simulator)
+            if seconds > 3, ProcessInfo.processInfo.arguments.contains("-phoneFills") { finishClip() }
+            if seconds > 3, ProcessInfo.processInfo.arguments.contains("-callComesIn") { sessionInterrupted() }
+            #endif
         }
 
         // Skip a frame rather than fall behind.

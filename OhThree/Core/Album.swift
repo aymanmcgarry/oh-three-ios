@@ -1,3 +1,4 @@
+import AVFoundation
 import Foundation
 import Observation
 
@@ -7,11 +8,14 @@ final class Album {
     struct Item: Identifiable, Hashable, Sendable {
         let url: URL
         var id: String { url.lastPathComponent }
-        var isVideo: Bool { url.pathExtension == "mp4" }
+        var isVideo: Bool { url.pathExtension == "mov" }
     }
 
     private(set) var items: [Item] = []
     @ObservationIgnored private let folder: URL
+
+    /// Videos are written here while they are being filmed.
+    static let unfinished = URL.applicationSupportDirectory.appending(path: "Unfinished", directoryHint: .isDirectory)
 
     init(folder: URL? = nil) {
         self.folder = folder ?? URL.documentsDirectory.appending(path: "Album", directoryHint: .isDirectory)
@@ -23,7 +27,7 @@ final class Album {
 
     func reload() {
         let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
-        items = files.filter { ["jpg", "mp4"].contains($0.pathExtension) }
+        items = files.filter { ["jpg", "mov"].contains($0.pathExtension) }
             .sorted { $0.lastPathComponent > $1.lastPathComponent }
             .map(Item.init)
     }
@@ -38,7 +42,7 @@ final class Album {
 
     @discardableResult
     func add(videoAt source: URL) throws -> Item {
-        let item = Item(url: newURL("mp4"))
+        let item = Item(url: newURL("mov"))
         try FileManager.default.moveItem(at: source, to: item.url)
         items.insert(item, at: 0)
         return item
@@ -47,6 +51,23 @@ final class Album {
     func delete(_ item: Item) throws {
         try FileManager.default.removeItem(at: item.url)
         items.removeAll { $0 == item }
+    }
+
+    func deleteAll() throws {
+        for item in items { try delete(item) }
+    }
+
+    /// Moves videos that were never finished, because the app or the phone stopped, into the album.
+    @MainActor
+    func rescueClips(from place: URL = Album.unfinished) async {
+        for file in (try? FileManager.default.contentsOfDirectory(at: place, includingPropertiesForKeys: nil)) ?? [] {
+            let clip = AVURLAsset(url: file)
+            if (try? await clip.load(.isPlayable)) == true, let length = try? await clip.load(.duration), length.seconds > 0.5 {
+                _ = try? add(videoAt: file)
+            } else {
+                try? FileManager.default.removeItem(at: file)
+            }
+        }
     }
 
     /// Names sort by time, newest last, so the folder needs no database.

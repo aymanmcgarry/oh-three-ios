@@ -56,14 +56,18 @@ final class AppModel {
             if wanted.contains("-freshStart") {
                 defaults.removePersistentDomain(forName: "tests")
                 try? FileManager.default.removeItem(at: place)
+                try? FileManager.default.removeItem(at: Album.unfinished)
             }
             folder = place
         }
         #endif
+        SavedData.update(defaults)
         prefs = Preferences(defaults: defaults)
         tries = FreeTries(defaults: defaults)
         album = Album(folder: folder)
         camera.use(look)
+        // A video that was cut off when the app stopped goes into the album.
+        Task { [album] in await album.rescueClips() }
         camera.onClipEnd = { [weak self] result in Task { @MainActor in self?.clipEnded(result) } }
     }
 
@@ -130,10 +134,12 @@ final class AppModel {
 
     private func count(from seconds: Int) async -> Bool {
         guard seconds > 0 else { return true }
+        let start = ContinuousClock.now
         for left in stride(from: seconds, to: 0, by: -1) {
             countdown = left
             if prefs.sounds { Sounds.playBeep() }
-            try? await Task.sleep(for: .seconds(1))
+            // Follows the clock, so a slow phone doesn't stretch the wait.
+            try? await Task.sleep(until: start + .seconds(seconds - left + 1), clock: .continuous)
             if Task.isCancelled { countdown = nil; return false }
         }
         countdown = nil
@@ -257,6 +263,13 @@ final class AppModel {
         do {
             try album.delete(item)
             if finished?.item == item { finished = nil }
+        } catch { problem = String(localized: "That couldn’t be deleted. Try again.") }
+    }
+
+    func deleteAll() {
+        do {
+            finished = nil
+            try album.deleteAll()
         } catch { problem = String(localized: "That couldn’t be deleted. Try again.") }
     }
 

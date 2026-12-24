@@ -5,10 +5,12 @@ struct AlbumScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var open: Album.Item?
+    @State private var asksToDeleteAll = false
 
     var body: some View {
         VStack(spacing: 0) {
             SheetTitle(title: "Album", close: { dismiss() }, dark: true)
+                .overlay(alignment: .trailing) { if !model.album.items.isEmpty { more.padding(.trailing, 76) } }
             if model.album.items.isEmpty {
                 VStack(spacing: 8) {
                     Text("Nothing here yet").font(.host(24, .heavy))
@@ -38,6 +40,18 @@ struct AlbumScreen: View {
         .foregroundStyle(.white)
         .background(Color(hex: 0x0B0B0E).ignoresSafeArea())
         .fullScreenCover(item: $open) { item in ItemScreen(item: item) }
+        .confirmationDialog("Delete everything in this album?", isPresented: $asksToDeleteAll, titleVisibility: .visible) {
+            Button("Delete all", role: .destructive) { model.deleteAll() }
+        } message: { Text("This can’t be undone. Copies in your Photos app stay.") }
+    }
+
+    /// Everything here belongs to the person, so all of it can leave at once. Free, with or without a plan.
+    private var more: some View {
+        Menu {
+            ShareLink(items: model.album.items.map(\.url)) { Label("Share all", systemImage: "square.and.arrow.up") }
+            Button("Delete all", systemImage: "trash", role: .destructive) { asksToDeleteAll = true }
+        } label: { RoundIcon(symbol: "ellipsis", back: .white.opacity(0.17)) }
+            .accessibilityLabel("More")
     }
 }
 

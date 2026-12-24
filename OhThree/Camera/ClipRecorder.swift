@@ -4,7 +4,7 @@ import CoreImage
 /// Writes one clip to a file, frame by frame, with the look and date stamp already on it.
 /// Used from the camera queue only.
 final class ClipRecorder {
-    private let url = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).mp4")
+    let url = Album.unfinished.appending(path: "\(UUID().uuidString).mov")
     private let stamp: String?
     private let turn: CGFloat
     private let withSound: Bool
@@ -71,7 +71,10 @@ final class ClipRecorder {
         func even(_ value: CGFloat) -> Int { Int((value * scale / 2).rounded()) * 2 }
         let width = even(frame.extent.width), height = even(frame.extent.height)
         do {
-            let writer = try AVAssetWriter(outputURL: url, fileType: .mp4)
+            try FileManager.default.createDirectory(at: Album.unfinished, withIntermediateDirectories: true)
+            let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
+            // Every few seconds the file becomes playable up to there, so a crash costs seconds and not the video.
+            writer.movieFragmentInterval = CMTime(seconds: 3, preferredTimescale: 600)
             let video = AVAssetWriterInput(mediaType: .video, outputSettings: [
                 AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: width, AVVideoHeightKey: height,
                 AVVideoColorPropertiesKey: [

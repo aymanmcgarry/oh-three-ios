@@ -553,29 +553,6 @@
         }
       }
     },
-    "Contact us": {
-      "extractionState": "manual",
-      "localizations": {
-        "es-MX": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Contáctanos"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Fale conosco"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "お問い合わせ"
-          }
-        }
-      }
-    },
     "Date stamp": {
       "extractionState": "manual",
       "localizations": {
@@ -641,6 +618,52 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "削除"
+          }
+        }
+      }
+    },
+    "Delete all": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Eliminar todo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apagar tudo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "すべて削除"
+          }
+        }
+      }
+    },
+    "Delete everything in this album?": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Eliminar todo lo de este álbum?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apagar tudo deste álbum?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このアルバムの中身をすべて削除しますか？"
           }
         }
       }
@@ -1128,6 +1151,29 @@
         }
       }
     },
+    "More": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Más"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mais"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "その他"
+          }
+        }
+      }
+    },
     "New, in your plan": {
       "extractionState": "manual",
       "localizations": {
@@ -1588,6 +1634,29 @@
         }
       }
     },
+    "Questions, problems, ideas": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Preguntas, problemas, ideas"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dúvidas, problemas, ideias"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "質問、不具合、アイデア"
+          }
+        }
+      }
+    },
     "Read this on our website": {
       "extractionState": "manual",
       "localizations": {
@@ -1864,6 +1933,29 @@
         }
       }
     },
+    "Send feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Enviar comentarios"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Enviar feedback"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "フィードバックを送る"
+          }
+        }
+      }
+    },
     "Settings": {
       "extractionState": "manual",
       "localizations": {
@@ -1906,6 +1998,29 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "共有"
+          }
+        }
+      }
+    },
+    "Share all": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compartir todo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compartilhar tudo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "すべて共有"
           }
         }
       }
@@ -2688,6 +2803,29 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "アカウントもサインアウトもありません。写真はこのiPhoneの中に残ります。"
+          }
+        }
+      }
+    },
+    "This can’t be undone. Copies in your Photos app stay.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esto no se puede deshacer. Las copias en tu app Fotos se quedan."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Isso não pode ser desfeito. As cópias no app Fotos ficam."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この操作は取り消せません。「写真」Appにあるコピーは残ります。"
           }
         }
       }

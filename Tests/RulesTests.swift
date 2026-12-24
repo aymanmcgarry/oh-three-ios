@@ -80,6 +80,44 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(asked, [10, 60, 200], "never on first use, and three times at most")
     }
 
+    /// Every update has to open what this first version saved. Never change this list, only add newer ones beside it.
+    func testOpensDataSavedByVersion1() {
+        let saved: [String: Any] = ["savedDataVersion": 1, "look": "beach", "flash": "off", "timer": 10, "stampOn": false, "stampYear": 1999, "keepPlainCopy": true,
+                                    "sounds": false, "picturesTaken": 42, "hasSeenPrices": true, "hasStarted": true, "tries.beach": 2]
+        for (key, value) in saved { defaults.set(value, forKey: key) }
+        SavedData.update(defaults)
+        let prefs = Preferences(defaults: defaults)
+        XCTAssertEqual(prefs.look, .beach)
+        XCTAssertEqual(prefs.flash, .off)
+        XCTAssertEqual(prefs.timer, .ten)
+        XCTAssertFalse(prefs.stampOn)
+        XCTAssertEqual(prefs.stampYear, 1999)
+        XCTAssertTrue(prefs.keepPlainCopy)
+        XCTAssertFalse(prefs.sounds)
+        XCTAssertEqual(prefs.picturesTaken, 42)
+        XCTAssertTrue(prefs.hasSeenPrices)
+        XCTAssertTrue(prefs.hasStarted)
+        XCTAssertEqual(FreeTries(defaults: defaults).access(to: .look(.beach), paid: false), .tries(left: 1))
+        XCTAssertEqual(SavedData.version(defaults), SavedData.current)
+    }
+
+    func testSavedDataHasAVersion() {
+        SavedData.update(defaults)
+        XCTAssertEqual(SavedData.version(defaults), SavedData.current)
+        defaults.set(99, forKey: "savedDataVersion")
+        SavedData.update(defaults)
+        XCTAssertEqual(SavedData.version(defaults), 99, "data from a newer app is left alone")
+    }
+
+    func testGoesEasyOnATiredPhone() {
+        XCTAssertFalse(CameraController.shouldGoEasy(lowPower: false, heat: .nominal))
+        XCTAssertFalse(CameraController.shouldGoEasy(lowPower: false, heat: .fair))
+        XCTAssertTrue(CameraController.shouldGoEasy(lowPower: true, heat: .nominal))
+        XCTAssertTrue(CameraController.shouldGoEasy(lowPower: false, heat: .serious))
+        XCTAssertLessThan(CameraController.liveEdge(easy: true, filming: false), CameraController.liveEdge(easy: false, filming: false))
+        XCTAssertGreaterThanOrEqual(CameraController.liveEdge(easy: true, filming: true) * 3 / 4, 720, "a video keeps its full size")
+    }
+
     /// The price page comes up by itself once ever, and never together with the rating question.
     func testPricePageIsRememberedForGood() {
         XCTAssertFalse(Preferences(defaults: defaults).hasSeenPrices)

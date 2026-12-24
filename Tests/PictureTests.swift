@@ -107,6 +107,30 @@ final class PictureTests: XCTestCase {
         XCTAssertEqual(size, CGSize(width: 720, height: 960))
     }
 
+    /// The app dies in the middle of a video. What was filmed until then is in the album at the next opening.
+    func testAClipCutOffByACrashIsRescued() async throws {
+        let picture = LookRenderer.shared.apply(CameraLook.look(.pocket).recipe, to: LookRenderer.croppedToCameraShape(try sample("neon")))
+        let recorder = ClipRecorder(stamp: nil, turn: 0, withSound: false)
+        for i in 0..<100 {
+            recorder.add(picture, at: CMTime(value: CMTimeValue(i), timescale: 10))
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        try await Task.sleep(for: .seconds(1))
+        let place = FileManager.default.temporaryDirectory.appending(path: "crash-\(UUID().uuidString)")
+        let left = place.appending(path: "left"), albumFolder = place.appending(path: "album")
+        try FileManager.default.createDirectory(at: left, withIntermediateDirectories: true)
+        try FileManager.default.copyItem(at: recorder.url, to: left.appending(path: "clip.mov"))
+        try Data("not a video".utf8).write(to: left.appending(path: "broken.mov"))
+        recorder.finish { _ in }
+
+        let album = Album(folder: albumFolder)
+        await album.rescueClips(from: left)
+        XCTAssertEqual(album.items.count, 1, "the video is kept and the broken file is not")
+        let length = try await AVURLAsset(url: XCTUnwrap(album.items.first).url).load(.duration).seconds
+        XCTAssertGreaterThan(length, 5, "at most a few seconds are missing")
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: left.path), [])
+    }
+
     func testAFailedClipSaysSo() async {
         let recorder = ClipRecorder(stamp: nil, turn: 0, withSound: false)
         do {

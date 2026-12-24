@@ -35,7 +35,7 @@ struct SettingsScreen: View {
                     Button { showsPrivacy = true } label: { OptionRow(title: "Privacy") { Chevron() } }.accessibilityIdentifier("privacy")
                     Link(destination: AppInfo.termsURL) { OptionRow(title: "Terms") { Chevron() } }
                     Link(destination: AppInfo.helpURL) { OptionRow(title: "Help") { Chevron() } }
-                    Link(destination: AppInfo.contactURL) { OptionRow(title: "Contact us") { Chevron() } }
+                    Link(destination: AppInfo.feedbackURL) { OptionRow(title: "Send feedback", detail: "Questions, problems, ideas") { Chevron() } }
                     Text("There is no account and nothing to sign out of. Your photos stay on this phone.")
                         .font(.host(15, .medium)).foregroundStyle(Color.quietInk)
                         .frame(maxWidth: .infinity, alignment: .leading).padding(.top, 20)

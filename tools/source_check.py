@@ -47,7 +47,7 @@ for key, entry in catalog.items():
 known = {shape(key) for key in catalog}
 used_words = set()
 LITERAL = re.compile(r'"((?:[^"\\]|\\\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)|\\.)*)"')
-CALLS = re.compile(r"\b(Text|Button|Toggle|Picker|Link|SheetTitle|OptionRow|OldPhotoButton|String\(localized|tag|small|alert|accessibilityLabel|accessibilityValue)\b|LocalizedStringKey|case \.|^\s+\(\"|: \"")
+CALLS = re.compile(r"\b(Text|Label|Button|Toggle|Picker|Link|SheetTitle|OptionRow|OldPhotoButton|String\(localized|tag|small|alert|accessibilityLabel|accessibilityValue)\b|LocalizedStringKey|case \.|^\s+\(\"|: \"")
 for file in sorted((root / "OhThree/Screens").glob("*.swift")) + [root / "OhThree/App/AppModel.swift", root / "OhThree/Camera/CameraController.swift", root / "OhThree/Core/Preferences.swift", root / "OhThree/Store/Purchases.swift", root / "OhThree/Camera/LiveView.swift"]:
     for number, line in enumerate(file.read_text().splitlines(), 1):
         code = re.sub(r"(^|\s)//.*", "", line)

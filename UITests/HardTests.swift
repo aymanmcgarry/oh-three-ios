@@ -176,6 +176,67 @@ final class HardTests: AppCase {
         XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == 'Photo'")).count, 4)
     }
 
+    /// A new person has a finished photo within two minutes, questions from the iPhone included.
+    func testFirstPictureTakesUnderTwoMinutes() {
+        app.launch()
+        let began = Date.now
+        app.buttons["Start shooting"].tap()
+        XCTAssertTrue(button.waitForExistence(timeout: 20))
+        button.tap()
+        answerSystemQuestion()
+        XCTAssertTrue(text("Saved to Photos").waitForExistence(timeout: 60))
+        let seconds = Date.now.timeIntervalSince(began)
+        print("AUDIT first picture | \(Int(seconds)) seconds from the first tap")
+        XCTAssertLessThan(seconds, 120)
+    }
+
+    /// A phone call, or a phone that fills up, ends the video and keeps it.
+    func testCallAndFullPhoneKeepTheVideo() {
+        for shortcut in ["-callComesIn", "-phoneFills"] {
+            app.launchArguments = ["-freshStart", shortcut]
+            openCamera()
+            app.buttons["Switch to video"].tap()
+            button.tap()
+            answerSystemQuestion()
+            XCTAssertTrue(app.buttons["Next clip"].waitForExistence(timeout: 40), "\(shortcut) ends the video by itself")
+            answerSystemQuestion()
+            goOn("Next clip")
+            app.buttons["Album"].tap()
+            XCTAssertTrue(app.buttons["Video"].waitForExistence(timeout: 5), "\(shortcut) keeps the video")
+            app.terminate()
+        }
+    }
+
+    /// Everything in the album can be shared at once and deleted at once, without paying.
+    func testShareAndDeleteEverything() {
+        openCamera()
+        for shot in 1...2 {
+            button.tap()
+            if shot == 1 { answerSystemQuestion() }
+            XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
+            goOn()
+        }
+        app.buttons["Album"].tap()
+        XCTAssertTrue(app.buttons["More"].waitForExistence(timeout: 5))
+        app.buttons["More"].tap()
+        XCTAssertTrue(app.buttons["Share all"].waitForExistence(timeout: 5))
+        sleep(1)
+        keep("62-album-menu")
+        app.buttons["Share all"].tap()
+        sleep(3)
+        keep("63-share-all")
+        let close = app.buttons["Close"].firstMatch
+        if close.exists, close.isHittable { close.tap() } else { app.swipeDown(velocity: .fast) }
+        sleep(2)
+        app.buttons["More"].tap()
+        XCTAssertTrue(app.buttons["Delete all"].waitForExistence(timeout: 5))
+        app.buttons["Delete all"].tap()
+        sleep(1)
+        let sure = app.buttons.matching(NSPredicate(format: "label == 'Delete all'"))
+        sure.element(boundBy: sure.count - 1).tap()
+        XCTAssertTrue(app.staticTexts["Nothing here yet"].waitForExistence(timeout: 5))
+    }
+
     /// The price page comes up by itself once: after the first picture, never again, not even after a restart.
     func testPricePageComesUpOnce() {
         openCamera()
@@ -283,7 +344,7 @@ final class HardTests: AppCase {
         XCTAssertFalse(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Date stamp '")).firstMatch.exists)
 
         openSettings()
-        for row in ["Terms", "Help", "Contact us"] {
+        for row in ["Terms", "Help", "Send feedback"] {
             XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", row)).firstMatch.exists, row)
         }
         app.buttons["Restore purchase"].tap()

@@ -23,6 +23,9 @@ The simulator has no camera, so it shows the picture named in `DEMO_PHOTO`.
 ## Languages
 The words are in `OhThree/Resources/*.xcstrings`: English, Spanish (Mexico), Portuguese (Brazil) and Japanese. A script in `project.yml` leaves the last three out of the released app until `RELEASE_ALL_LANGUAGES` is YES. A fluent reader has to check the payment words first. `tools/source_check.py` fails when a word on screen is missing in any language.
 
+## Saved data
+`OhThree/Core/SavedData.swift` holds the version number (1 now). When an update keeps something differently, raise it, add a step, and keep `testOpensDataSavedByVersion1` as it is. What happens when something interrupts the app is in `docs/interruptions.md`.
+
 ## Before the App Store
 - Apple developer account, signing team, and the final bundle ID (`app.ohthree.camera` for now)
 - The product: `ohthree.all.monthly`, renews monthly, in a subscription group of its own, with the billing grace period turned on
