@@ -52,4 +52,10 @@ final class LanguageTests: AppCase {
     func testMexico() throws { try walk("es-MX", start: "Empezar", settings: "Configuración") }
     func testBrazil() throws { try walk("pt-BR", start: "Começar", settings: "Ajustes") }
     func testJapan() throws { try walk("ja-JP", start: "撮影を始める", settings: "設定") }
+    func testGermany() throws { try walk("de-DE", start: "Loslegen", settings: "Einstellungen") }
+    func testFrance() throws { try walk("fr-FR", start: "Commencer", settings: "Réglages") }
+    func testSpain() throws { try walk("es-ES", start: "Empezar", settings: "Ajustes") }
+    func testItaly() throws { try walk("it-IT", start: "Inizia", settings: "Impostazioni") }
+    func testKorea() throws { try walk("ko-KR", start: "촬영 시작", settings: "설정") }
+    func testTaiwan() throws { try walk("zh-Hant-TW", start: "開始拍照", settings: "設定") }
 }

@@ -33,7 +33,7 @@ for file in sorted((root / "OhThree").rglob("*.swift")):
         used |= {name for name, pattern in REASONS.items() if re.search(pattern, code)}
 
 # Every word on screen is in the catalog, in every language, with the same blanks to fill in.
-LANGUAGES = ("es-MX", "pt-BR", "ja")
+LANGUAGES = ("es-MX", "pt-BR", "ja", "de", "fr", "es", "it", "ko", "zh-Hant")
 catalog = {}
 for name in ("Localizable", "InfoPlist"):
     catalog |= json.loads((root / f"OhThree/Resources/{name}.xcstrings").read_text())["strings"]
@@ -62,6 +62,8 @@ for lost in sorted(known - used_words):
 # App Store Connect takes 30 characters for a plan's name and 45 for its description.
 for group in json.loads((root / "OhThree.storekit").read_text())["subscriptionGroups"]:
     for plan in group["subscriptions"]:
+        locales = {words["locale"] for words in plan["localizations"]}
+        if len(locales) != 1 + len(LANGUAGES): wrong.append(f"the plan has words in {len(locales)} languages, the app in {1 + len(LANGUAGES)}")
         for words in plan["localizations"]:
             if len(words["displayName"]) > 30 or len(words["description"]) > 45: wrong.append(f"the plan's words are too long in {words['locale']}")
 

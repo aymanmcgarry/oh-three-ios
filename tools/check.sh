@@ -36,6 +36,8 @@ if [ "${RELEASE:-}" = yes ]; then
   if strings -a "$APP/OhThree" | grep -nE "freshStart|sameAsBefore|photoFails|cameraRefused|DEMO_PHOTO|phoneFills|callComesIn"; then echo "LEFTOVER test shortcut"; FAILED=1; else echo "No test shortcuts inside"; fi
   if grep -iE "storekit$|lifeguard|neon\.jpg|xctest" "$RESULTS/release-files.txt"; then echo "LEFTOVER test file"; FAILED=1; else echo "No test files inside"; fi
   LANGUAGES=$(cd "$APP" && ls -d *.lproj 2>/dev/null | tr '\n' ' '); echo "Languages inside: $LANGUAGES"
-  if echo "$LANGUAGES" | grep -qE "es|pt|ja" && ! grep -q "RELEASE_ALL_LANGUAGES: YES" project.yml; then echo "LEFTOVER language that is not released yet"; FAILED=1; fi
+  EXPECTED=$(for code in en $(sed -n 's/^ *RELEASED_LANGUAGES: "\(.*\)"$/\1/p' project.yml); do echo "$code.lproj"; done | sort | tr '\n' ' ')
+  FOUND=$(echo "$LANGUAGES" | tr ' ' '\n' | grep -vE '^(Base\.lproj)?$' | sort | tr '\n' ' ')
+  if [ "$FOUND" != "$EXPECTED" ]; then echo "WRONG languages: should be $EXPECTED"; FAILED=1; fi
 fi
 exit $FAILED

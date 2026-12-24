@@ -27,6 +27,42 @@
             "state": "needs_review",
             "value": "2000年代はじめ風の写真やビデオを撮るためにカメラを使います。たとえば、仕上がりを画面で見ながらボタンを押すと、写真がiPhoneに保存されます。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oh Three nutzt die Kamera, um Fotos und Videos im Stil der frühen 2000er aufzunehmen. Zum Beispiel siehst du den Look live, drückst den Auslöser, und das Foto wird auf deinem Telefon gesichert."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oh Three utilise l’appareil photo pour prendre des photos et des vidéos dans le style du début des années 2000. Par exemple, vous voyez l’effet en direct, vous appuyez sur le bouton et la photo est enregistrée sur votre téléphone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oh Three usa la cámara para hacer fotos y vídeos con el estilo de principios de los 2000. Por ejemplo, ves el efecto en directo, pulsas el botón y la foto se guarda en tu teléfono."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oh Three usa la fotocamera per fare foto e video con lo stile dei primi anni 2000. Per esempio, vedi l’effetto dal vivo, premi il pulsante e la foto viene salvata sul tuo telefono."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2000년대 초반 느낌의 사진과 비디오를 찍기 위해 카메라를 사용합니다. 예를 들어 화면에서 효과를 바로 보면서 버튼을 누르면 사진이 iPhone에 저장됩니다."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oh Three 使用相機來拍攝 2000 年代初期風格的照片和影片。例如，你可以即時看到效果，按下按鈕後，照片就會存到你的手機。"
+          }
         }
       }
     },
@@ -56,6 +92,42 @@
             "state": "needs_review",
             "value": "ビデオの録画中に音を録音します。たとえば、パーティーの音楽や話し声です。許可しない場合、ビデオは音なしになります。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oh Three nimmt beim Filmen den Ton auf. Zum Beispiel die Musik und die Stimmen auf einer Party. Wenn du ablehnst, bleiben deine Videos stumm."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oh Three enregistre le son pendant que vous filmez. Par exemple, la musique et les voix d’une fête. Si vous refusez, vos vidéos seront muettes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oh Three graba el sonido mientras haces un vídeo. Por ejemplo, la música y las voces de una fiesta. Si dices que no, tus vídeos no tendrán sonido."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oh Three registra l’audio mentre giri un video. Per esempio, la musica e le voci di una festa. Se non lo permetti, i tuoi video saranno muti."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "비디오를 찍는 동안 소리를 녹음합니다. 예를 들어 파티의 음악과 목소리가 녹음됩니다. 허용하지 않으면 비디오에 소리가 없습니다."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oh Three 會在你錄影時收錄聲音。例如派對上的音樂和說話聲。如果不允許，影片就不會有聲音。"
+          }
         }
       }
     },
@@ -84,6 +156,42 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "撮った写真とビデオをライブラリに追加します。たとえば、撮ったばかりの写真が「写真」に表示され、すぐに共有できます。ほかの写真を見ることはできません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oh Three fügt deine aufgenommenen Fotos und Videos deiner Mediathek hinzu. Zum Beispiel erscheint ein neues Foto gleich in „Fotos“ und lässt sich teilen. Deine anderen Fotos kann die App nicht sehen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oh Three ajoute à votre photothèque les photos et vidéos que vous prenez. Par exemple, une photo que vous venez de prendre apparaît dans Photos, prête à partager. L’app ne peut pas voir vos autres photos."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oh Three añade a tu fototeca las fotos y los vídeos que haces. Por ejemplo, una foto recién hecha aparece en Fotos, lista para compartir. La app no puede ver tus otras fotos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oh Three aggiunge alla tua libreria le foto e i video che fai. Per esempio, una foto appena scattata appare in Foto, pronta da condividere. L’app non può vedere le altre tue foto."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "찍은 사진과 비디오를 보관함에 추가합니다. 예를 들어 방금 찍은 사진이 사진 앱에 나타나 바로 공유할 수 있습니다. 다른 사진은 볼 수 없습니다."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oh Three 會把你拍的照片和影片加入圖庫。例如，剛拍好的照片會出現在「照片」中，可以馬上分享。這個 App 看不到你的其他照片。"
           }
         }
       }

@@ -40,6 +40,36 @@
               "description": "すべてのカメラと、毎月1台の新しいカメラ",
               "displayName": "すべてのカメラ",
               "locale": "ja"
+            },
+            {
+              "description": "Alle Kameras, und jeden Monat eine neue",
+              "displayName": "Alle Kameras",
+              "locale": "de"
+            },
+            {
+              "description": "Tous les appareils, et un nouveau par mois",
+              "displayName": "Tous les appareils photo",
+              "locale": "fr"
+            },
+            {
+              "description": "Todas las cámaras y una nueva cada mes",
+              "displayName": "Todas las cámaras",
+              "locale": "es_ES"
+            },
+            {
+              "description": "Tutte le fotocamere, e una nuova al mese",
+              "displayName": "Tutte le fotocamere",
+              "locale": "it"
+            },
+            {
+              "description": "모든 카메라, 그리고 매월 새 카메라 1대",
+              "displayName": "모든 카메라",
+              "locale": "ko"
+            },
+            {
+              "description": "全部相機，每月再加一台新相機",
+              "displayName": "全部相機",
+              "locale": "zh_Hant"
             }
           ],
           "productID": "ohthree.all.monthly",

@@ -139,10 +139,14 @@ struct PayScreen: View {
     private func price(_ product: Product) -> some View {
         Button { buy(product) } label: {
             // One sentence, so a translation can put the price where its language wants it.
-            Text("\(Text(product.displayPrice).font(.host(28, .heavy)).tracking(-0.6)) a month").font(.host(18))
+            VStack(spacing: 0) {
+                Text("Subscribe").font(.host(16, .bold))
+                Text("\(Text(product.displayPrice).font(.host(28, .heavy)).tracking(-0.6)) a month").font(.host(18))
+            }
+            .padding(.vertical, 8)
         }
         .buttonStyle(WideButton(back: .payInk, front: .white))
-        .accessibilityLabel("Start the monthly plan, \(product.displayPrice) a month")
+        .accessibilityLabel("Subscribe, \(product.displayPrice) a month")
         .accessibilityIdentifier("buy")
     }
 
