@@ -29,7 +29,8 @@ class AppCase: XCTestCase {
     /// Presses Continue on the app's own explanation first, then answers iPhone's question.
     func answerSystemQuestion(yes: Bool = true) {
         let explanation = app.buttons["goAhead"]
-        if explanation.waitForExistence(timeout: 5) { explanation.tap() }
+        // It comes after both pictures of a pair are made, which takes a slow Mac a while.
+        if explanation.waitForExistence(timeout: 15) { explanation.tap() }
         let home = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let no = home.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Don'")).firstMatch
         guard no.waitForExistence(timeout: 10) else { return }

@@ -6,13 +6,17 @@ struct RootView: View {
     var body: some View {
         @Bindable var model = model
         ZStack {
-            if !model.prefs.hasStarted {
-                WelcomeScreen()
-            } else if model.camera.state == .refused {
-                CameraOffScreen()
-            } else {
-                CameraScreen()
+            Group {
+                if !model.prefs.hasStarted {
+                    WelcomeScreen()
+                } else if model.camera.state == .refused {
+                    CameraOffScreen()
+                } else {
+                    CameraScreen()
+                }
             }
+            // The finished picture covers all of it, so VoiceOver shouldn't read what is behind.
+            .accessibilityHidden(model.finished != nil)
             if let finished = model.finished {
                 ResultScreen(finished: finished).transition(.move(edge: .bottom))
             }

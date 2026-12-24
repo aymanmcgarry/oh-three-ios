@@ -38,7 +38,7 @@ final class RulesTests: XCTestCase {
 
     func testEveryPaidCameraGivesExactlyThreeTriesOfItsOwn() {
         let tries = FreeTries(defaults: defaults), paid = CameraLook.all.filter { !$0.isFree }
-        XCTAssertEqual(paid.count, 13)
+        XCTAssertEqual(paid.count, CameraLook.all.count - 3, "three cameras are free")
         for look in paid {
             for left in [3, 2, 1] {
                 XCTAssertEqual(tries.access(to: look, paid: false), .tries(left: left), look.name)

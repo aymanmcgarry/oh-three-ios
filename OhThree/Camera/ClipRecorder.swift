@@ -54,15 +54,45 @@ final class ClipRecorder {
         audio.append(sound)
     }
 
-    func finish(_ done: @escaping (Result<URL, Error>) -> Void) {
+    /// How long iPhone gets to close the file. It takes well under a second, unless its video service has stopped.
+    private static let patience = Duration.seconds(15)
+
+    /// Used on its queue only. Passes on the first answer and drops later ones.
+    private final class Answer: @unchecked Sendable {
+        private let queue: DispatchQueue
+        private var tell: ((Result<URL, Error>) -> Void)?
+
+        init(on queue: DispatchQueue, _ tell: @escaping (Result<URL, Error>) -> Void) {
+            self.queue = queue
+            self.tell = tell
+        }
+
+        func give(_ result: Result<URL, Error>) {
+            queue.async {
+                self.tell?(result)
+                self.tell = nil
+            }
+        }
+    }
+
+    /// Calls back once, on `queue`. When iPhone never finishes the file, the part that is already playable is kept.
+    func finish(on queue: DispatchQueue = .main, _ done: @escaping (Result<URL, Error>) -> Void) {
+        let answer = Answer(on: queue, done)
         guard let writer, writer.status == .writing, last != nil else {
-            done(.failure(writer?.error ?? CameraController.CameraError.clipFailed))
+            answer.give(.failure(writer?.error ?? CameraController.CameraError.clipFailed))
             return
         }
         video?.markAsFinished()
         audio?.markAsFinished()
-        writer.finishWriting { [url] in
-            done(writer.status == .completed ? .success(url) : .failure(writer.error ?? CameraController.CameraError.clipFailed))
+        let url = url
+        // Stops waiting as soon as the file is closed, because by then it may have been moved into the album.
+        let clock = Task {
+            guard (try? await Task.sleep(for: Self.patience)) != nil else { return }
+            answer.give(await Album.isPlayable(url) ? .success(url) : .failure(CameraController.CameraError.clipFailed))
+        }
+        writer.finishWriting {
+            clock.cancel()
+            answer.give(writer.status == .completed ? .success(url) : .failure(writer.error ?? CameraController.CameraError.clipFailed))
         }
     }
 

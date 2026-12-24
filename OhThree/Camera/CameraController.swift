@@ -51,6 +51,7 @@ final class CameraController: NSObject, @unchecked Sendable {
     @ObservationIgnored private var recipe = CameraLook.all[0].recipe
     @ObservationIgnored private var frameCount = 0
     @ObservationIgnored private var recorder: ClipRecorder?
+    @ObservationIgnored private var isFinishingClip = false
     @ObservationIgnored private var isDrawing = false
     @ObservationIgnored private var pendingPhoto: CheckedContinuation<CIImage, Error>?
 
@@ -321,13 +322,16 @@ final class CameraController: NSObject, @unchecked Sendable {
     }
 
     private func finishClip() {
+        guard !isFinishingClip else { return }
         guard let recorder else {
             DispatchQueue.main.async { self.isRecording = false }
             return
         }
         self.recorder = nil
+        isFinishingClip = true
         removeMicrophone()
-        recorder.finish { result in
+        recorder.finish(on: queue) { result in
+            self.isFinishingClip = false
             DispatchQueue.main.async {
                 self.isRecording = false
                 self.onClipEnd?(result)
@@ -390,6 +394,8 @@ final class CameraController: NSObject, @unchecked Sendable {
     }
 
     @objc private func sessionFailed() {
+        // Keeps what was filmed until now.
+        queue.async { if self.recorder != nil { self.finishClip() } }
         DispatchQueue.main.async { self.state = .failed(String(localized: "The camera stopped. Tap to start it again.")) }
     }
 

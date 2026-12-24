@@ -57,12 +57,17 @@ final class Album {
         for item in items { try delete(item) }
     }
 
+    static func isPlayable(_ file: URL) async -> Bool {
+        let clip = AVURLAsset(url: file)
+        guard (try? await clip.load(.isPlayable)) == true, let length = try? await clip.load(.duration) else { return false }
+        return length.seconds > 0.5
+    }
+
     /// Moves videos that were never finished, because the app or the phone stopped, into the album.
     @MainActor
     func rescueClips(from place: URL = Album.unfinished) async {
         for file in (try? FileManager.default.contentsOfDirectory(at: place, includingPropertiesForKeys: nil)) ?? [] {
-            let clip = AVURLAsset(url: file)
-            if (try? await clip.load(.isPlayable)) == true, let length = try? await clip.load(.duration), length.seconds > 0.5 {
+            if await Self.isPlayable(file) {
                 _ = try? add(videoAt: file)
             } else {
                 try? FileManager.default.removeItem(at: file)

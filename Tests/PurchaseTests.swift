@@ -37,7 +37,7 @@ final class PurchaseTests: XCTestCase {
     func testPriceComesFromApple() async throws {
         let shop = await openShop()
         XCTAssertEqual(shop.shelf, .ready)
-        XCTAssertEqual(shop.product?.price, 4.99)
+        XCTAssertEqual(shop.product?.price, Decimal(string: "4.99"))
         XCTAssertEqual(shop.product?.type, .autoRenewable)
         let period = try XCTUnwrap(shop.product?.subscription?.subscriptionPeriod)
         XCTAssertEqual(period.unit, .month)
@@ -149,6 +149,8 @@ final class PurchaseTests: XCTestCase {
         guard case .failed = await shop.buy(product) else { return XCTFail("should have failed") }
         XCTAssertFalse(shop.isPaid)
         try await store.setSimulatedError(nil, forAPI: .purchase)
+        store.resetToDefaultState()
+        store.disableDialogs = true
         // The test store takes a moment to forget the error.
         var again = await shop.buy(product)
         for _ in 0..<20 where again != .bought { try await Task.sleep(for: .milliseconds(250)); again = await shop.buy(product) }
