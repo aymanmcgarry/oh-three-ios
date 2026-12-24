@@ -1,0 +1,854 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild build-for-testing -project OhThree.xcodeproj -scheme OhThree -destination id=06AAB959-2B6C-4DF0-98E2-359877513300 -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:06AAB959-2B6C-4DF0-98E2-359877513300, OS:26.2, name:iPhone 16 }
+{ platform:iOS Simulator, arch:x86_64, id:06AAB959-2B6C-4DF0-98E2-359877513300, OS:26.2, name:iPhone 16 }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'OhThreeUITests' in project 'OhThree'
+        ➜ Explicit dependency on target 'OhThree' in project 'OhThree'
+    Target 'OhThreeTests' in project 'OhThree'
+        ➜ Explicit dependency on target 'OhThree' in project 'OhThree'
+    Target 'OhThree' in project 'OhThree' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: d780f1c49f6197accb1758f812e8014f
+Build description path: /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/XCBuildData/d780f1c49f6197accb1758f812e8014f.xcbuilddata
+ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk /Users/runner/work/oh-three-ios/oh-three-ios/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
+    cd /Users/runner/work/oh-three-ios/oh-three-ios/OhThree.xcodeproj
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -o /Users/runner/work/oh-three-ios/oh-three-ios/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products
+    cd /Users/runner/work/oh-three-ios/oh-three-ios/OhThree.xcodeproj
+    builtin-create-build-directory /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products
+
+CreateBuildDirectory /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex
+    cd /Users/runner/work/oh-three-ios/oh-three-ios/OhThree.xcodeproj
+    builtin-create-build-directory /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/oh-three-ios/oh-three-ios/OhThree.xcodeproj
+    builtin-create-build-directory /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/oh-three-ios/oh-three-ios/OhThree.xcodeproj
+    builtin-create-build-directory /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree-d0003744b5f474b6b89f7fc5f0ac44fa-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/oh-three-ios/oh-three-ios/OhThree.xcodeproj
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree-d0003744b5f474b6b89f7fc5f0ac44fa-VFS-iphonesimulator/all-product-headers.yaml
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests.hmap (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests.hmap
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-project-headers.hmap (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/empty-OhThreeTests.plist (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/empty-OhThreeTests.plist
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-own-target-headers.hmap (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/empty-OhThreeUITests.plist (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/empty-OhThreeUITests.plist
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests.hmap (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests.hmap
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/ProductTypeInfoPlistAdditions.plist (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests.DependencyStaticMetadataFileList (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests.DependencyMetadataFileList (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-own-target-headers.hmap (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-project-headers.hmap (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-generated-files.hmap (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-all-target-headers.hmap (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-all-non-framework-target-headers.hmap (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests_const_extract_protocols.json (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.SwiftFileList (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.SwiftConstValuesFileList (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.LinkFileList (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests-OutputFileMap.json (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests.DependencyStaticMetadataFileList (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests.DependencyMetadataFileList (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-generated-files.hmap (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-all-target-headers.hmap (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-all-non-framework-target-headers.hmap (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests_const_extract_protocols.json (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.SwiftConstValuesFileList (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.SwiftFileList (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.LinkFileList (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests-OutputFileMap.json (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree.hmap (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree.hmap
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree.DependencyStaticMetadataFileList (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree.DependencyMetadataFileList (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-project-headers.hmap (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-own-target-headers.hmap (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-generated-files.hmap (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-all-target-headers.hmap (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-all-non-framework-target-headers.hmap (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-DebugDylibPath-normal-arm64.txt (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-DebugDylibInstallName-normal-arm64.txt (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree_const_extract_protocols.json (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.SwiftFileList (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.SwiftConstValuesFileList (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.LinkFileList (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree-OutputFileMap.json (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    write-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree-OutputFileMap.json
+
+MkDir /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /bin/mkdir -p /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest
+
+MkDir /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /bin/mkdir -p /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest
+
+MkDir /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /bin/mkdir -p /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns
+
+MkDir /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /bin/mkdir -p /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks
+
+MkDir /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /bin/mkdir -p /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app
+
+Ld /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/__preview.dylib normal (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -install_name @rpath/OhThree.debug.dylib -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree_dependency_info.dat -o /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/__preview.dylib
+
+MkDir /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/assetcatalog_output/unthinned (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /bin/mkdir -p /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/assetcatalog_output/thinned (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /bin/mkdir -p /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/assetcatalog_output/thinned
+
+CpResource /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/beep.wav /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Resources/Sounds/beep.wav (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Resources/Sounds/beep.wav /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app
+
+GenerateAssetSymbols /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Resources/Assets.xcassets (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Resources/Assets.xcassets --compile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphonesimulator --bundle-identifier app.ohthree.camera --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CpResource /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/VT323-Regular.ttf /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Resources/Fonts/VT323-Regular.ttf (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Resources/Fonts/VT323-Regular.ttf /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app
+
+CpResource /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PrivacyInfo.xcprivacy /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Resources/PrivacyInfo.xcprivacy (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Resources/PrivacyInfo.xcprivacy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app
+
+CpResource /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/HostGrotesk-SemiBold.ttf /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Resources/Fonts/HostGrotesk-SemiBold.ttf (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Resources/Fonts/HostGrotesk-SemiBold.ttf /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app
+
+CpResource /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/HostGrotesk-Medium.ttf /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Resources/Fonts/HostGrotesk-Medium.ttf (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Resources/Fonts/HostGrotesk-Medium.ttf /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app
+
+CpResource /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/HostGrotesk-ExtraBold.ttf /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Resources/Fonts/HostGrotesk-ExtraBold.ttf (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Resources/Fonts/HostGrotesk-ExtraBold.ttf /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app
+
+CpResource /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/HostGrotesk-Bold.ttf /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Resources/Fonts/HostGrotesk-Bold.ttf (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Resources/Fonts/HostGrotesk-Bold.ttf /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks/libXCTestBundleInject.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks/XCUnit.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks/XCTestSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks/XCTestCore.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks/XCTest.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks/Testing.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks
+
+CompileAssetCatalogVariant thinned /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Resources/Assets.xcassets (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Resources/Assets.xcassets --compile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --filter-for-thinning-device-configuration iPhone17,3 --filter-for-device-os-version 26.2 --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver OhThree normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OhThree -Onone -enforce-exclusivity\=checked @/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/oh-three-ios/oh-three-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/oh-three-ios/oh-three-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-generated-files.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-own-target-headers.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-project-headers.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree-Swift.h -working-directory /Users/runner/work/oh-three-ios/oh-three-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ OhThree (in target 'OhThree' from project 'OhThree')
+EmitSwiftModule normal arm64 (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 Compiling\ Sounds.swift,\ StampArt.swift,\ Style.swift,\ Thumbnail.swift,\ WelcomeScreen.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Camera/Sounds.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Imaging/StampArt.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/Style.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/Thumbnail.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/WelcomeScreen.swift /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'OhThree' from project 'OhThree')
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Camera/Sounds.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Imaging/StampArt.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/Style.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/Thumbnail.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/WelcomeScreen.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 Compiling\ Album.swift,\ AlbumScreen.swift,\ AppInfo.swift,\ AppModel.swift,\ CameraController.swift,\ CameraLook.swift,\ CameraOffScreen.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Core/Album.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/AlbumScreen.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/App/AppInfo.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/App/AppModel.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Camera/CameraController.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Core/CameraLook.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/CameraOffScreen.swift (in target 'OhThree' from project 'OhThree')
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Core/Album.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/AlbumScreen.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/App/AppInfo.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/App/AppModel.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Camera/CameraController.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Core/CameraLook.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/CameraOffScreen.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 Compiling\ LiveView.swift,\ LookRenderer.swift,\ OhThreeApp.swift,\ OldPhotoScreen.swift,\ OptionsSheet.swift,\ PayScreen.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Camera/LiveView.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Imaging/LookRenderer.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/App/OhThreeApp.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/OldPhotoScreen.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/OptionsSheet.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/PayScreen.swift (in target 'OhThree' from project 'OhThree')
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Camera/LiveView.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Imaging/LookRenderer.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/App/OhThreeApp.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/OldPhotoScreen.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/OptionsSheet.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/PayScreen.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 Compiling\ CameraPicker.swift,\ CameraScreen.swift,\ ClipRecorder.swift,\ DateStamp.swift,\ FreeTries.swift,\ ItemView.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/CameraPicker.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/CameraScreen.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Camera/ClipRecorder.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Core/DateStamp.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Core/FreeTries.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/ItemView.swift (in target 'OhThree' from project 'OhThree')
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/CameraPicker.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/CameraScreen.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Camera/ClipRecorder.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Core/DateStamp.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Core/FreeTries.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/ItemView.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+LinkAssetCatalog /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Resources/Assets.xcassets (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-linkAssetCatalog --thinned /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app --plist-output /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/AppIcon60x60@2x.png (in target 'OhThree' from project 'OhThree')
+note: Emplaced /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/AppIcon76x76@2x~ipad.png (in target 'OhThree' from project 'OhThree')
+note: Emplaced /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Assets.car (in target 'OhThree' from project 'OhThree')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for OhThree (in target 'OhThree' from project 'OhThree')
+
+SwiftDriver\ Compilation\ Requirements OhThree normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OhThree -Onone -enforce-exclusivity\=checked @/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/oh-three-ios/oh-three-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/oh-three-ios/oh-three-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-generated-files.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-own-target-headers.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-project-headers.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree-Swift.h -working-directory /Users/runner/work/oh-three-ios/oh-three-ios -experimental-emit-module-separately -disable-cmo
+
+ProcessInfoPlistFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Info.plist /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Info.plist (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-infoPlistUtility /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/assetcatalog_generated_info.plist -o /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Info.plist
+
+SwiftMergeGeneratedHeaders /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/DerivedSources/OhThree-Swift.h /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree-Swift.h (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree-Swift.h -o /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/DerivedSources/OhThree-Swift.h
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.swiftmodule (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.swiftmodule /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.swiftdoc (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.swiftdoc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.abi.json (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.abi.json /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.swiftsourceinfo (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.swiftsourceinfo /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal arm64 Compiling\ PhotoLibrary.swift,\ Preferences.swift,\ Purchases.swift,\ ResultScreen.swift,\ RootView.swift,\ SettingsScreen.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Camera/PhotoLibrary.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Core/Preferences.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Store/Purchases.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/ResultScreen.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/RootView.swift /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/SettingsScreen.swift (in target 'OhThree' from project 'OhThree')
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Camera/PhotoLibrary.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Core/Preferences.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Store/Purchases.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/ResultScreen.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/RootView.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/OhThree/Screens/SettingsScreen.swift (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling CameraPicker.swift, CameraScreen.swift, ClipRecorder.swift, DateStamp.swift, FreeTries.swift, ItemView.swift (in target 'OhThree' from project 'OhThree')
+
+SwiftDriver OhThreeUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OhThreeUITests -Onone -enforce-exclusivity\=checked @/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/oh-three-ios/oh-three-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/oh-three-ios/oh-three-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-generated-files.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-project-headers.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests-Swift.h -working-directory /Users/runner/work/oh-three-ios/oh-three-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver OhThreeTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OhThreeTests -Onone -enforce-exclusivity\=checked @/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/oh-three-ios/oh-three-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/oh-three-ios/oh-three-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-generated-files.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-own-target-headers.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-project-headers.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests-Swift.h -working-directory /Users/runner/work/oh-three-ios/oh-three-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ OhThreeUITests (in target 'OhThreeUITests' from project 'OhThree')
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/UITests/WalkthroughTests.swift (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+<module-includes>:1:9: note: in file included from <module-includes>:1:
+#import "Headers/StoreKitTest.h"
+        ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks/StoreKitTest.framework/Headers/StoreKitTest.h:14:9: note: in file included from /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks/StoreKitTest.framework/Headers/StoreKitTest.h:14:
+#import <StoreKitTest/SKTestTransaction.h>
+        ^
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ OhThreeTests (in target 'OhThreeTests' from project 'OhThree')
+
+EmitSwiftModule normal arm64 (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling Album.swift, AlbumScreen.swift, AppInfo.swift, AppModel.swift, CameraController.swift, CameraLook.swift, CameraOffScreen.swift (in target 'OhThree' from project 'OhThree')
+
+SwiftCompile normal arm64 Compiling\ WalkthroughTests.swift /Users/runner/work/oh-three-ios/oh-three-ios/UITests/WalkthroughTests.swift (in target 'OhThreeUITests' from project 'OhThree')
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/UITests/WalkthroughTests.swift (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling Sounds.swift, StampArt.swift, Style.swift, Thumbnail.swift, WelcomeScreen.swift, GeneratedAssetSymbols.swift (in target 'OhThree' from project 'OhThree')
+
+SwiftCompile normal arm64 Compiling\ RulesTests.swift /Users/runner/work/oh-three-ios/oh-three-ios/Tests/RulesTests.swift (in target 'OhThreeTests' from project 'OhThree')
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/Tests/RulesTests.swift (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling LiveView.swift, LookRenderer.swift, OhThreeApp.swift, OldPhotoScreen.swift, OptionsSheet.swift, PayScreen.swift (in target 'OhThree' from project 'OhThree')
+
+SwiftCompile normal arm64 Compiling\ PictureTests.swift /Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift (in target 'OhThreeTests' from project 'OhThree')
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling PhotoLibrary.swift, Preferences.swift, Purchases.swift, ResultScreen.swift, RootView.swift, SettingsScreen.swift (in target 'OhThree' from project 'OhThree')
+
+SwiftCompile normal arm64 Compiling\ PurchaseTests.swift /Users/runner/work/oh-three-ios/oh-three-ios/Tests/PurchaseTests.swift (in target 'OhThreeTests' from project 'OhThree')
+
+SwiftCompile normal arm64 /Users/runner/work/oh-three-ios/oh-three-ios/Tests/PurchaseTests.swift (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for OhThreeTests (in target 'OhThreeTests' from project 'OhThree')
+
+SwiftDriver\ Compilation\ Requirements OhThreeTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OhThreeTests -Onone -enforce-exclusivity\=checked @/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/oh-three-ios/oh-three-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/oh-three-ios/oh-three-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-generated-files.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-own-target-headers.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-project-headers.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests-Swift.h -working-directory /Users/runner/work/oh-three-ios/oh-three-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for OhThreeUITests (in target 'OhThreeUITests' from project 'OhThree')
+
+SwiftDriver\ Compilation OhThree normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OhThree -Onone -enforce-exclusivity\=checked @/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/oh-three-ios/oh-three-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/oh-three-ios/oh-three-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-generated-files.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-own-target-headers.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-project-headers.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree-Swift.h -working-directory /Users/runner/work/oh-three-ios/oh-three-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver\ Compilation\ Requirements OhThreeUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OhThreeUITests -Onone -enforce-exclusivity\=checked @/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/oh-three-ios/oh-three-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/oh-three-ios/oh-three-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-generated-files.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-project-headers.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests-Swift.h -working-directory /Users/runner/work/oh-three-ios/oh-three-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/DerivedSources/OhThreeTests-Swift.h /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests-Swift.h (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests-Swift.h -o /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/DerivedSources/OhThreeTests-Swift.h
+
+SwiftMergeGeneratedHeaders /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/DerivedSources/OhThreeUITests-Swift.h /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests-Swift.h (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests-Swift.h -o /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/DerivedSources/OhThreeUITests-Swift.h
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.swiftmodule (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.swiftmodule /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.swiftdoc (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.swiftdoc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.abi.json (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.abi.json /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.swiftsourceinfo (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.swiftsourceinfo /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.swiftmodule (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.swiftmodule /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.swiftdoc (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.swiftdoc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeTests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.abi.json (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.abi.json /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeTests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.swiftsourceinfo (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.swiftsourceinfo /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+Ld /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/OhThree.debug.dylib normal (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.LinkFileList -install_name @rpath/OhThree.debug.dylib -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/OhThree.debug.dylib
+
+SwiftDriverJobDiscovery normal arm64 Compiling PurchaseTests.swift (in target 'OhThreeTests' from project 'OhThree')
+
+SwiftDriverJobDiscovery normal arm64 Compiling WalkthroughTests.swift (in target 'OhThreeUITests' from project 'OhThree')
+
+SwiftDriver\ Compilation OhThreeUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OhThreeUITests -Onone -enforce-exclusivity\=checked @/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/oh-three-ios/oh-three-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/oh-three-ios/oh-three-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-generated-files.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests-project-headers.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests-Swift.h -working-directory /Users/runner/work/oh-three-ios/oh-three-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling RulesTests.swift (in target 'OhThreeTests' from project 'OhThree')
+
+SwiftDriverJobDiscovery normal arm64 Compiling PictureTests.swift (in target 'OhThreeTests' from project 'OhThree')
+
+SwiftDriver\ Compilation OhThreeTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OhThreeTests -Onone -enforce-exclusivity\=checked @/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/oh-three-ios/oh-three-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/oh-three-ios/oh-three-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-generated-files.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-own-target-headers.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests-project-headers.hmap -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests-Swift.h -working-directory /Users/runner/work/oh-three-ios/oh-three-ios -experimental-emit-module-separately -disable-cmo
+
+ConstructStubExecutorLinkFileList /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-ExecutorLinkFileList-normal-arm64.txt (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    construct-stub-executor-link-file-list /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/OhThree.debug.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'OhThree' from project 'OhThree')
+
+Ld /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/OhThree normal (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/OhThree.debug.dylib -o /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/OhThree
+
+CopySwiftLibs /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/OhThree.debug.dylib --scan-folder /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks --scan-folder /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns --scan-folder /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/SystemExtensions --scan-folder /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name OhThree --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 17.0 --bundle-identifier app.ohthree.camera --output /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/OhThree --dependency-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree_dependency_info.dat --stringsdata-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.SwiftFileList --metadata-file-list /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/Objects-normal/arm64/OhThree.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-24 08:37:53.213 appintentsmetadataprocessor[9996:31876] Starting appintentsmetadataprocessor export
+2026-12-24 08:37:53.215 appintentsmetadataprocessor[9996:31876] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Info.plist --temp-dir-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/ssu --bundle-id app.ohthree.camera --product-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app --extracted-metadata-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/Metadata.appintents --metadata-file-list /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThree.build/OhThree.DependencyMetadataFileList --archive-ssu-assets
+2026-12-24 08:37:53.240 appintentsnltrainingprocessor[10022:31927] Parsing options for appintentsnltrainingprocessor
+2026-12-24 08:37:53.241 appintentsnltrainingprocessor[10022:31927] No AppShortcuts found - Skipping.
+
+Ld /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest/OhThreeTests normal (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.LinkFileList -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -bundle_loader /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/OhThree -Xlinker -object_path_lto -Xlinker /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.swiftmodule -framework XCTest -lXCTestSwiftSupport /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/OhThree.debug.dylib -o /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest/OhThreeTests
+
+CpResource /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest/umbrella.jpg /Users/runner/work/oh-three-ios/oh-three-ios/Tests/Samples/umbrella.jpg (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/oh-three-ios/oh-three-ios/Tests/Samples/umbrella.jpg /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest
+
+ProcessInfoPlistFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest/Info.plist /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/empty-OhThreeTests.plist (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-infoPlistUtility /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/empty-OhThreeTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest/Info.plist
+
+CpResource /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest/sunrise.jpg /Users/runner/work/oh-three-ios/oh-three-ios/Tests/Samples/sunrise.jpg (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/oh-three-ios/oh-three-ios/Tests/Samples/sunrise.jpg /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest
+
+CpResource /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest/resort.jpg /Users/runner/work/oh-three-ios/oh-three-ios/Tests/Samples/resort.jpg (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/oh-three-ios/oh-three-ios/Tests/Samples/resort.jpg /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest
+
+CpResource /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest/pool.jpg /Users/runner/work/oh-three-ios/oh-three-ios/Tests/Samples/pool.jpg (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/oh-three-ios/oh-three-ios/Tests/Samples/pool.jpg /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest
+
+CpResource /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest/neon.jpg /Users/runner/work/oh-three-ios/oh-three-ios/Tests/Samples/neon.jpg (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/oh-three-ios/oh-three-ios/Tests/Samples/neon.jpg /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest
+
+CpResource /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest/OhThree.storekit /Users/runner/work/oh-three-ios/oh-three-ios/OhThree.storekit (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/oh-three-ios/oh-three-ios/OhThree.storekit /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest
+
+CpResource /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest/CREDITS.txt /Users/runner/work/oh-three-ios/oh-three-ios/Tests/Samples/CREDITS.txt (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/oh-three-ios/oh-three-ios/Tests/Samples/CREDITS.txt /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest
+
+CopySwiftLibs /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest/OhThreeTests --scan-folder /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest/Frameworks --scan-folder /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest/PlugIns --scan-folder /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest/SystemExtensions --scan-folder /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name OhThreeTests --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 17.0 --bundle-identifier app.ohthree.OhThreeTests --output /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest/OhThreeTests --dependency-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests_dependency_info.dat --stringsdata-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.SwiftFileList --metadata-file-list /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/Objects-normal/arm64/OhThreeTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-24 08:37:53.468 appintentsmetadataprocessor[10062:32022] Starting appintentsmetadataprocessor export
+2026-12-24 08:37:53.470 appintentsmetadataprocessor[10062:32022] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest/Info.plist --temp-dir-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/ssu --bundle-id app.ohthree.OhThreeTests --product-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest --extracted-metadata-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeTests.build/OhThreeTests.DependencyMetadataFileList --archive-ssu-assets
+2026-12-24 08:37:53.483 appintentsnltrainingprocessor[10063:32023] Parsing options for appintentsnltrainingprocessor
+2026-12-24 08:37:53.484 appintentsnltrainingprocessor[10063:32023] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest
+
+Touch /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest (in target 'OhThreeTests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /usr/bin/touch -c /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app/PlugIns/OhThreeTests.xctest
+
+RegisterExecutionPolicyException /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app
+
+Validate /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-validationUtility /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app (in target 'OhThree' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /usr/bin/touch -c /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app
+
+CpResource /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest/OhThree.storekit /Users/runner/work/oh-three-ios/oh-three-ios/OhThree.storekit (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/oh-three-ios/oh-three-ios/OhThree.storekit /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest
+
+ProcessInfoPlistFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest/Info.plist /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/empty-OhThreeUITests.plist (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-infoPlistUtility /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/empty-OhThreeUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest/Info.plist
+
+Ld /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest/OhThreeUITests normal (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.LinkFileList -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.swiftmodule -framework XCTest -lXCTestSwiftSupport -o /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest/OhThreeUITests
+
+ExtractAppIntentsMetadata (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name OhThreeUITests --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 17.0 --bundle-identifier app.ohthree.OhThreeUITests --output /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest/OhThreeUITests --dependency-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests_dependency_info.dat --stringsdata-file /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.SwiftFileList --metadata-file-list /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/Objects-normal/arm64/OhThreeUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-24 08:37:53.623 appintentsmetadataprocessor[10069:32038] Starting appintentsmetadataprocessor export
+2026-12-24 08:37:53.625 appintentsmetadataprocessor[10069:32038] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest/OhThreeUITests --scan-folder /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest/Frameworks --scan-folder /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest/PlugIns --scan-folder /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest/Info.plist --temp-dir-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/ssu --bundle-id app.ohthree.OhThreeUITests --product-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest --extracted-metadata-path /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Intermediates.noindex/OhThree.build/Debug-iphonesimulator/OhThreeUITests.build/OhThreeUITests.DependencyMetadataFileList --archive-ssu-assets
+2026-12-24 08:37:53.645 appintentsnltrainingprocessor[10070:32039] Parsing options for appintentsnltrainingprocessor
+2026-12-24 08:37:53.645 appintentsnltrainingprocessor[10070:32039] No AppShortcuts found - Skipping.
+
+MkDir /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /bin/mkdir -p /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app
+
+CopyAndPreserveArchs /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/OhThreeUITests-Runner (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/OhThreeUITests-Runner -extract arm64
+
+CopyPlistFile /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/Info.plist /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME OhThreeUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER app.ohthree.OhThreeUITests.xctrunner --macro-expansion TESTPRODUCTNAME OhThreeUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER app.ohthree.OhThreeUITests --copy-value UIDeviceFamily /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest/Info.plist --outdir /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app -- /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PkgInfo /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/Frameworks
+
+RegisterExecutionPolicyException /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest
+
+Touch /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest (in target 'OhThreeUITests' from project 'OhThree')
+    cd /Users/runner/work/oh-three-ios/oh-three-ios
+    /usr/bin/touch -c /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThreeUITests-Runner.app/PlugIns/OhThreeUITests.xctest
+
+** TEST BUILD SUCCEEDED **
+
