@@ -72,7 +72,7 @@ private struct Pair: View {
 
     var body: some View {
         GeometryReader { space in
-            let width = min(space.size.width * 0.62, space.size.height * 0.51 * 3 / 4)
+            let width = min(space.size.width * 0.62, space.size.height * 0.49 * 3 / 4) // The second one stays clear of the date on the first.
             let beside = space.size.width - width - 12
             ZStack {
                 name("The pose", width: beside, side: .leading).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
