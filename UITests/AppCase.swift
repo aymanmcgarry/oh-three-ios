@@ -34,8 +34,9 @@ class AppCase: XCTestCase {
         let no = home.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Don'")).firstMatch
         guard no.waitForExistence(timeout: 10) else { return }
         if !yes { no.tap(); return }
-        for title in ["Allow", "OK", "Allow While Using App", "Allow Full Access"] where home.buttons[title].exists {
-            home.buttons[title].tap()
+        for title in ["Allow", "OK", "Allow While Using App", "Allow Full Access"] where home.buttons[title].firstMatch.exists {
+            // iOS 27 lists the same button twice.
+            home.buttons[title].firstMatch.tap()
             return
         }
     }

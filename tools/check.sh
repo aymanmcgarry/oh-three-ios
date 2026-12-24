@@ -12,9 +12,11 @@ while IFS='|' read -r name device ios tests; do
   [ -z "$name" ] && continue
   runtime=$(xcrun simctl list runtimes -j | python3 -c "
 import json, sys
-want = sys.argv[1]
+want, device = sys.argv[1:]
 found = [r for r in json.load(sys.stdin)['runtimes'] if r['isAvailable'] and r['platform'] == 'iOS' and r['version'].startswith(want)]
-print(found[-1]['identifier'] if found else '')" "$ios")
+# Some versions of iOS are made for one phone only, so take one that knows this device.
+fits = [r for r in found if any(d['name'] == device for d in r.get('supportedDeviceTypes', []))]
+print((fits or found)[-1]['identifier'] if found else '')" "$ios" "$device")
   id=$(xcrun simctl create "check-$name" "$device" "$runtime") || { echo "NO DEVICE: $name ($device, iOS $ios)"; FAILED=1; continue; }
   echo "=== $name: $device, $runtime"
   pick=(); for t in $tests; do pick+=("-only-testing:$t"); done
