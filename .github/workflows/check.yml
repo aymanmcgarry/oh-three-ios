@@ -1,4 +1,4 @@
-# Started by hand only. Mac minutes are free up to a monthly limit shared by all the apps.
+# Started by hand only. All our apps share five Macs, so save up changes and check them together.
 name: Check
 on:
   workflow_dispatch:
@@ -12,9 +12,9 @@ on:
         description: "Tests to run, separated by spaces, like OhThreeUITests/WalkthroughTests/testClip. Empty runs all"
         default: ""
       device:
-        description: "Kind of iPhone, like iPhone SE (3rd generation). Empty uses a recent one"
+        description: "Kind of device, like iPhone 16e or iPad (A16). Empty uses an iPhone 17"
         default: ""
-concurrency: { group: check, cancel-in-progress: true }
+concurrency: { group: "check ${{ inputs.device }}", cancel-in-progress: true }
 permissions: { contents: write } # only to save the results on their own branch
 jobs:
   check:
@@ -24,12 +24,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Make the project
         run: brew install xcodegen --quiet && xcodegen generate
-      - name: Pick an iPhone
+      - name: Pick the Xcode Apple accepts, and a device
         env: { DEVICE: "${{ inputs.device }}" }
         run: |
-          xcodebuild -version
-          if [ -n "$DEVICE" ]; then echo "SIM=$(xcrun simctl create test "$DEVICE")" >> "$GITHUB_ENV"; exit; fi
-          echo "SIM=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for r in sorted(d) if 'iOS' in r for x in d[r] if x['name'] in ('iPhone 16','iPhone 17')][-1])")" >> "$GITHUB_ENV"
+          sudo xcode-select -s /Applications/Xcode_26.2.app && xcodebuild -version
+          echo "SIM=$(xcrun simctl create test "${DEVICE:-iPhone 17}" com.apple.CoreSimulator.SimRuntime.iOS-26-2)" >> "$GITHUB_ENV"
       - name: Build
         run: |
           set -o pipefail
@@ -46,9 +45,10 @@ jobs:
         run: xcrun xcresulttool export attachments --path out.xcresult --output-path pictures || true
       - name: Save logs and screenshots on the check-results branch
         if: always()
+        env: { BRANCH: "check-results${{ startsWith(inputs.device, 'iPad') && '-ipad' || '' }}" }
         run: |
           mkdir -p "$RUNNER_TEMP/r" && cp -r pictures "$RUNNER_TEMP/r/" 2>/dev/null || true
           cp ./*.log "$RUNNER_TEMP/r/" 2>/dev/null || true
-          cd "$RUNNER_TEMP/r" && git init -q -b check-results && git add -A
+          cd "$RUNNER_TEMP/r" && git init -q -b "$BRANCH" && git add -A
           git -c user.name=check -c user.email=check@users.noreply.github.com commit -qm "Results of ${{ github.sha }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" check-results
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$BRANCH"
