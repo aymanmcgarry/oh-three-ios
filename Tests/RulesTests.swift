@@ -143,6 +143,18 @@ final class RulesTests: XCTestCase {
         XCTAssertGreaterThan(ratio(.init(0x4C5266), .init(0xFFFFFF)), 4.5, "settings")
     }
 
+    func testZoomAndLightStayInRange() {
+        let camera = CameraController()
+        camera.setZoom(2.5); XCTAssertEqual(camera.zoom, 2.5)
+        camera.setZoom(90); XCTAssertEqual(camera.zoom, 4)
+        camera.setZoom(0.1); XCTAssertEqual(camera.zoom, 1)
+        camera.setBrightness(9); XCTAssertEqual(camera.brightness, 2)
+        camera.setBrightness(-9); XCTAssertEqual(camera.brightness, -2)
+        camera.aim(at: CGPoint(x: 0.5, y: 0.5)); XCTAssertEqual(camera.brightness, 0, "a new spot starts fresh")
+        camera.setZoom(3); camera.setBrightness(1); camera.turnAround()
+        XCTAssertEqual(camera.zoom, 1); XCTAssertEqual(camera.brightness, 0)
+    }
+
     func testChoicesAreRemembered() {
         let first = Preferences(defaults: defaults)
         XCTAssertEqual(first.look, .pocket)

@@ -21,11 +21,10 @@ struct OptionsSheet: View {
                     OptionRow(symbol: "calendar", title: "Date stamp", detail: "Printed on the photo") {
                         Toggle("Date stamp", isOn: $prefs.stampOn).labelsHidden()
                     }
-                    OptionRow(symbol: "calendar.badge.clock", title: "Stamp year", detail: "Today’s day and month") {
-                        Picker("Stamp year", selection: $prefs.stampYear) {
+                    OptionRow(symbol: "calendar.badge.clock", title: "Year", detail: "Older years look rougher") {
+                        Picker("Year", selection: Binding(get: { prefs.stampYear }, set: model.chooseYear)) {
                             ForEach(DateStamp.years, id: \.self) { Text(String($0)) }
                         }
-                        .disabled(!prefs.stampOn)
                     }
                     if prefs.stampOn {
                         Text(DateStamp.text(for: .now, year: prefs.stampYear))

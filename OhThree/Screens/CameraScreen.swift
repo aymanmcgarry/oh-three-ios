@@ -4,9 +4,12 @@ struct CameraScreen: View {
     @Environment(AppModel.self) private var model
     @State private var showsOptions = false
     @State private var showsAlbum = false
+    @State private var showsYears = false
+    @State private var hasSeenYears = false
 
     private var look: CameraLook { model.look }
     private var isVideo: Bool { model.mode == .video }
+    private var isBusy: Bool { model.camera.isRecording || model.isTaking || model.countdown != nil }
 
     var body: some View {
         GeometryReader { space in
@@ -28,6 +31,7 @@ struct CameraScreen: View {
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .statusBarHidden()
         // Without this, the iPhone locks itself in the middle of a long clip.
+        .onChange(of: isBusy) { if $1 { showsYears = false } }
         .onChange(of: model.camera.isRecording) { UIApplication.shared.isIdleTimerDisabled = $1 }
         .sheet(isPresented: $showsOptions) { OptionsSheet() }
         .fullScreenCover(isPresented: $showsAlbum) { AlbumScreen() }
@@ -36,7 +40,10 @@ struct CameraScreen: View {
     private func picture(width: CGFloat, height: CGFloat, top: CGFloat) -> some View {
         ZStack {
             Color.black
-            LiveView(camera: model.camera)
+            LivePicture(camera: model.camera) {
+                defer { showsYears = false }
+                return showsYears
+            }
             if case .failed(let words) = model.camera.state {
                 Button { Task { await model.camera.start() } } label: {
                     Text(words).font(.host(17)).foregroundStyle(.white).multilineTextAlignment(.center).padding(32)
@@ -49,13 +56,33 @@ struct CameraScreen: View {
             }
             Color.white.opacity(model.isTaking ? 0.72 : 0).allowsHitTesting(false)
         }
-        .overlay(alignment: .bottomTrailing) {
-            if let stamp = model.prefs.stampText { StampText(text: stamp, width: width) }
-        }
+        .overlay(alignment: .bottomTrailing) { date(width: width) }
         .overlay(alignment: .top) { topRow.padding(.horizontal, 14).padding(.top, max(top, 14)) }
         .frame(width: width, height: height)
         .clipped()
         .frame(maxWidth: .infinity)
+    }
+
+    /// Tap the date, slide to another year, and watch the picture age.
+    @ViewBuilder private func date(width: CGFloat) -> some View {
+        VStack(alignment: .trailing, spacing: 0) {
+            if let stamp = model.prefs.stampText {
+                if !hasSeenYears, !isBusy, model.prefs.picturesTaken < 2 {
+                    Text("Tap the date to change the year").font(.host(15, .bold)).foregroundStyle(Color.ink)
+                        .multilineTextAlignment(.center).padding(.horizontal, 14).padding(.vertical, 8)
+                        .background(.white, in: .rect(cornerRadius: 18))
+                        .padding(.horizontal, 14).allowsHitTesting(false)
+                }
+                Button { showsYears.toggle(); hasSeenYears = true } label: { StampText(text: stamp, width: width).contentShape(.rect) }
+                    .buttonStyle(.plain)
+                    .allowsHitTesting(!isBusy)
+                    .accessibilityHint("Changes the year")
+            }
+            if showsYears, !isBusy {
+                YearDial(year: Binding(get: { model.prefs.stampYear }, set: model.chooseYear))
+                    .padding(.horizontal, 14).padding(.bottom, 14)
+            }
+        }
     }
 
     @ViewBuilder private var topRow: some View {

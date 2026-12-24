@@ -59,10 +59,11 @@ final class LookRenderer: @unchecked Sendable {
     }
 
     /// The finished photo: look, heavy JPEG, back up to size, date stamp.
-    func photo(from source: CIImage, look: CameraLook, stamp: String?, frame: Int = .random(in: 0..<997)) -> Data? {
-        let small = apply(look.recipe, to: source, frame: frame)
+    func photo(from source: CIImage, look: CameraLook, year: Int = DateStamp.defaultYear, stamp: String?, frame: Int = .random(in: 0..<997)) -> Data? {
+        let recipe = look.recipe.taken(in: year)
+        let small = apply(recipe, to: source, frame: frame)
         guard let cg = context.createCGImage(small, from: small.extent, format: .RGBA8, colorSpace: Self.colorSpace),
-              let crushed = UIImage(cgImage: cg).jpegData(compressionQuality: look.recipe.jpegQuality),
+              let crushed = UIImage(cgImage: cg).jpegData(compressionQuality: recipe.jpegQuality),
               let rough = UIImage(data: crushed) else { return nil }
 
         let scale = Self.savedLongEdge / max(rough.size.width, rough.size.height)

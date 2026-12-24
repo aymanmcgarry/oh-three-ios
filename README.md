@@ -29,7 +29,7 @@ The words are in `OhThree/Resources/*.xcstrings`: English and nine more. Custome
 ## Before the App Store
 - Apple developer account, signing team, and the final bundle ID (`app.ohthree.camera` for now)
 - The product: `ohthree.all.monthly`, renews monthly, in a subscription group of its own, with the billing grace period turned on
-- Tests on a real iPhone and iPad: flash, focus, selfie camera, holding it sideways, sound, speed
+- Tests on a real iPhone and iPad: flash, tap to focus and brighten (on both cameras, zoomed in too), zoom, selfie camera, holding it sideways, sound, speed
 - Trademark check on the name
 
 Fonts (Host Grotesk ExtraBold has tighter line spacing than the original): Host Grotesk and VT323, both SIL Open Font License (`docs/licenses`). The 3D cameras and icon were made for this app.

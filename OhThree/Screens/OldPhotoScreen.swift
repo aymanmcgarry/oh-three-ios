@@ -67,7 +67,7 @@ struct OldPhotoScreen: View {
     }
 
     private func draw() async {
-        let recipe = look.recipe, picture = picture, needsBefore = before == nil
+        let recipe = look.recipe.taken(in: model.prefs.stampYear), picture = picture, needsBefore = before == nil
         let made = await Task.detached(priority: .userInitiated) { () -> (UIImage?, UIImage?) in
             let renderer = LookRenderer.shared
             func image(_ ci: CIImage) -> UIImage? {

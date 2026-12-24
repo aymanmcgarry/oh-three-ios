@@ -70,7 +70,7 @@ final class AppModel {
         prefs = Preferences(defaults: defaults)
         tries = FreeTries(defaults: defaults)
         album = Album(folder: folder)
-        camera.use(look)
+        camera.use(look, year: prefs.stampYear)
         // A video that was cut off when the app stopped goes into the album.
         Task { [album] in await album.rescueClips() }
         camera.onClipEnd = { [weak self] result in Task { @MainActor in self?.clipEnded(result) } }
@@ -113,7 +113,13 @@ final class AppModel {
     func choose(_ id: CameraLook.ID) {
         guard !camera.isRecording else { return }
         prefs.look = id
-        camera.use(CameraLook.look(id))
+        camera.use(CameraLook.look(id), year: prefs.stampYear)
+    }
+
+    func chooseYear(_ year: Int) {
+        guard !camera.isRecording else { return }
+        prefs.stampYear = year
+        camera.use(look, year: year)
     }
 
     func access(to look: CameraLook) -> FreeTries.Access {
@@ -178,11 +184,11 @@ final class AppModel {
     private func takePhoto() async {
         isTaking = true
         defer { isTaking = false }
-        let look = look, stamp = prefs.stampText, plainWanted = prefs.keepPlainCopy
+        let look = look, stamp = prefs.stampText, year = prefs.stampYear, plainWanted = prefs.keepPlainCopy
         do {
             let plain = try await camera.takePhoto(flash: prefs.flash, silent: !prefs.sounds)
             let data = await Task.detached(priority: .userInitiated) {
-                LookRenderer.shared.photo(from: plain, look: look, stamp: stamp)
+                LookRenderer.shared.photo(from: plain, look: look, year: year, stamp: stamp)
             }.value
             guard let data else { throw CameraController.CameraError.noPicture }
             finish(try album.add(photo: data), look: look, note: useTry(look))
@@ -238,8 +244,9 @@ final class AppModel {
     func saveCopy(of picture: CIImage, look: CameraLook) async -> Bool {
         if !look.isFree { await purchases.refreshIfNeeded() }
         guard access(to: look).isAllowed else { return false }
+        let year = prefs.stampYear
         let data = await Task.detached(priority: .userInitiated) {
-            LookRenderer.shared.photo(from: picture, look: look, stamp: nil)
+            LookRenderer.shared.photo(from: picture, look: look, year: year, stamp: nil)
         }.value
         do {
             guard let data else { throw CameraController.CameraError.noPicture }

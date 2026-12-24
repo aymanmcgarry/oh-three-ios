@@ -393,6 +393,57 @@ final class HardTests: AppCase {
         XCTAssertTrue(button.waitForExistence(timeout: 5))
     }
 
+    /// The one thing no other camera app we compared does: tap the date, slide to a year, and the picture ages with it.
+    func testYearOnTheDate() {
+        openCamera()
+        XCTAssertTrue(text("Tap the date").exists)
+        let date = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Date stamp '")).firstMatch
+        XCTAssertTrue(date.label.hasPrefix("Date stamp '03"), date.label)
+        date.tap()
+        let years = app.sliders["year"]
+        XCTAssertTrue(years.waitForExistence(timeout: 5))
+        XCTAssertFalse(text("Tap the date").exists)
+        for (place, year) in [(1.0, "09"), (0.0, "98")] {
+            years.adjust(toNormalizedSliderPosition: place)
+            sleep(1)
+            XCTAssertTrue(date.label.hasPrefix("Date stamp '\(year)"), date.label)
+            keep("45-year-\(year)")
+        }
+        // A tap on the picture puts the years away.
+        app.descendants(matching: .any)["Live picture"].firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4)).tap()
+        XCTAssertTrue(years.waitForNonExistence(timeout: 5))
+        button.tap()
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
+        answerSystemQuestion()
+        sleep(1)
+        keep("46-photo-from-1998")
+        goOn()
+        // The year is still there next time.
+        app.terminate()
+        app.launchArguments = ["-sameAsBefore"]
+        app.launch()
+        XCTAssertTrue(date.waitForExistence(timeout: 10))
+        XCTAssertTrue(date.label.hasPrefix("Date stamp '98"), date.label)
+    }
+
+    func testZoomFocusAndLight() {
+        openCamera()
+        let picture = app.descendants(matching: .any)["Live picture"].firstMatch
+        XCTAssertTrue(picture.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["zoom"].exists)
+        picture.pinch(withScale: 2, velocity: 1)
+        XCTAssertTrue(app.buttons["zoom"].waitForExistence(timeout: 5))
+        keep("47-zoomed-in")
+        app.buttons["zoom"].tap()
+        XCTAssertTrue(app.buttons["zoom"].waitForNonExistence(timeout: 5))
+        let middle = picture.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        middle.tap()
+        keep("48-focus")
+        middle.press(forDuration: 0.1, thenDragTo: picture.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)))
+        keep("49-brighter")
+        XCTAssertTrue(button.isEnabled)
+    }
+
     /// The date and the price still read correctly on phones set up another way.
     func testOtherRegions() {
         for place in ["de_DE", "th_TH@calendar=buddhist", "ar_SA"] {

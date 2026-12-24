@@ -38,6 +38,37 @@ final class PictureTests: XCTestCase {
         }
     }
 
+    /// 2003 is the look as it was approved. Going back takes away detail, going forward adds it, and the light stays about the same.
+    func testThePictureAgesWithTheYear() throws {
+        let picture = LookRenderer.croppedToCameraShape(try sample("lifeguard"))
+        for look in CameraLook.all {
+            XCTAssertEqual(look.recipe.taken(in: 2003), look.recipe, look.name)
+            let row = DateStamp.years.map { look.recipe.taken(in: $0) }
+            for (older, newer) in zip(row, row.dropFirst()) {
+                XCTAssertLessThan(older.longEdge, newer.longEdge, look.name)
+                XCTAssertLessThanOrEqual(older.jpegQuality, newer.jpegQuality, look.name)
+                XCTAssertGreaterThanOrEqual(older.grain, newer.grain, look.name)
+                XCTAssertGreaterThanOrEqual(older.colorNoise, newer.colorNoise, look.name)
+            }
+        }
+        XCTAssertEqual(CameraLook.look(.handheld).recipe.taken(in: 1998).grain, 0, "a clean camera stays clean")
+        XCTAssertEqual(CameraLook.look(.mono).recipe.taken(in: 1998).colorNoise, 0, "black and white stays without color")
+        XCTAssertEqual(CameraLook.all[0].recipe.taken(in: 1900), CameraLook.all[0].recipe.taken(in: 1998))
+
+        let now = average(LookRenderer.shared.apply(CameraLook.all[0].recipe, to: picture))
+        for year in [1998, 2000, 2003, 2006, 2009] {
+            let data = try XCTUnwrap(LookRenderer.shared.photo(from: picture, look: CameraLook.all[0], year: year, stamp: DateStamp.text(for: .now, year: year), frame: 1))
+            let photo = try XCTUnwrap(UIImage(data: data))
+            XCTAssertEqual(max(photo.size.width, photo.size.height), 2048, "\(year)")
+            let color = average(LookRenderer.shared.apply(CameraLook.all[0].recipe.taken(in: year), to: picture))
+            for i in 0..<3 { XCTAssertEqual(color[i], now[i], accuracy: 16, "\(year)") }
+            let shot = XCTAttachment(data: data, uniformTypeIdentifier: "public.jpeg")
+            shot.name = "year-\(year).jpg"
+            shot.lifetime = .keepAlways
+            add(shot)
+        }
+    }
+
     func testGrainDoesNotShiftBrightness() {
         let gray = CIImage(color: CIColor(red: 0.5, green: 0.5, blue: 0.5, colorSpace: LookRenderer.colorSpace)!)
             .cropped(to: CGRect(x: 0, y: 0, width: 600, height: 800))

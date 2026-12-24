@@ -25,6 +25,12 @@ final class CameraController: NSObject, @unchecked Sendable {
     private(set) var isRecording = false
     private(set) var clipSeconds = 0.0
     private(set) var hasFlash = true
+    /// 1 is no zoom.
+    private(set) var zoom = 1.0
+    /// Steps of light added by hand. 0 leaves it to the phone.
+    private(set) var brightness = 0.0
+    static let zoomRange = 1.0...4.0
+    static let brightnessRange = -2.0...2.0
 
     /// Gets every live frame, already in the chosen look. Called on the main thread.
     @ObservationIgnored var onFrame: ((CIImage) -> Void)?
@@ -63,10 +69,12 @@ final class CameraController: NSObject, @unchecked Sendable {
         let center = NotificationCenter.default
         center.addObserver(self, selector: #selector(sessionFailed), name: AVCaptureSession.runtimeErrorNotification, object: session)
         center.addObserver(self, selector: #selector(sessionInterrupted), name: AVCaptureSession.wasInterruptedNotification, object: session)
+        center.addObserver(self, selector: #selector(sceneChanged), name: AVCaptureDevice.subjectAreaDidChangeNotification, object: nil)
     }
 
-    func use(_ look: CameraLook) {
-        queue.async { self.recipe = look.recipe }
+    func use(_ look: CameraLook, year: Int) {
+        let recipe = look.recipe.taken(in: year)
+        queue.async { self.recipe = recipe }
     }
 
     // MARK: Start and stop
@@ -158,6 +166,8 @@ final class CameraController: NSObject, @unchecked Sendable {
 
     func turnAround() {
         guard !isRecording else { return }
+        zoom = 1
+        brightness = 0
         let side: AVCaptureDevice.Position = position == .back ? .front : .back
         #if targetEnvironment(simulator)
         position = side
@@ -172,6 +182,65 @@ final class CameraController: NSObject, @unchecked Sendable {
         #endif
     }
 
+    // MARK: Zoom, focus and light
+
+    func setZoom(_ wanted: Double) {
+        zoom = min(max(wanted, Self.zoomRange.lowerBound), Self.zoomRange.upperBound)
+        let factor = CGFloat(zoom)
+        change { $0.videoZoomFactor = min(max(factor, $0.minAvailableVideoZoomFactor), $0.maxAvailableVideoZoomFactor) }
+    }
+
+    /// Focuses and measures the light at a spot on the upright picture, with both sides running from 0 to 1.
+    func aim(at spot: CGPoint) {
+        brightness = 0
+        let isMirror = position == .front
+        // The phone counts from the sensor, which lies on its side.
+        let point = CGPoint(x: spot.y, y: isMirror ? spot.x : 1 - spot.x)
+        change { device in
+            if device.isFocusPointOfInterestSupported, device.isFocusModeSupported(.autoFocus) {
+                device.focusPointOfInterest = point
+                device.focusMode = .autoFocus
+            }
+            if device.isExposurePointOfInterestSupported, device.isExposureModeSupported(.continuousAutoExposure) {
+                device.exposurePointOfInterest = point
+                device.exposureMode = .continuousAutoExposure
+            }
+            device.setExposureTargetBias(0)
+            // Tells us when the phone is pointed at something else.
+            device.isSubjectAreaChangeMonitoringEnabled = true
+        }
+    }
+
+    func setBrightness(_ wanted: Double) {
+        brightness = min(max(wanted, Self.brightnessRange.lowerBound), Self.brightnessRange.upperBound)
+        let light = Float(brightness)
+        change { $0.setExposureTargetBias(min(max(light, $0.minExposureTargetBias), $0.maxExposureTargetBias)) }
+    }
+
+    /// Pointed at something else: the phone goes back to looking after focus and light by itself.
+    @objc private func sceneChanged() {
+        DispatchQueue.main.async { self.brightness = 0 }
+        change { device in
+            let middle = CGPoint(x: 0.5, y: 0.5)
+            if device.isFocusPointOfInterestSupported, device.isFocusModeSupported(.continuousAutoFocus) {
+                device.focusPointOfInterest = middle
+                device.focusMode = .continuousAutoFocus
+            }
+            if device.isExposurePointOfInterestSupported { device.exposurePointOfInterest = middle }
+            if device.isExposureModeSupported(.continuousAutoExposure) { device.exposureMode = .continuousAutoExposure }
+            device.setExposureTargetBias(0)
+            device.isSubjectAreaChangeMonitoringEnabled = false
+        }
+    }
+
+    private func change(_ settings: @escaping (AVCaptureDevice) -> Void) {
+        queue.async {
+            guard let device = self.cameraInput?.device, (try? device.lockForConfiguration()) != nil else { return }
+            settings(device)
+            device.unlockForConfiguration()
+        }
+    }
+
     // MARK: Photo
 
     /// Takes a plain photo, trimmed to 3:4. The look is added afterwards.
@@ -180,7 +249,7 @@ final class CameraController: NSObject, @unchecked Sendable {
         if ProcessInfo.processInfo.arguments.contains("-photoFails") { throw CameraError.noPicture }
         guard let picture = demoPicture else { throw CameraError.notReady }
         demoIndex += 1
-        return picture
+        return zoomed(picture)
         #else
         return try await withCheckedThrowingContinuation { done in
             queue.async {
@@ -331,6 +400,13 @@ final class CameraController: NSObject, @unchecked Sendable {
         ])?.outputImage.map { [$0.cropped(to: area)] } ?? []
     }()
 
+    /// Zoom and light, which a real camera does by itself.
+    private func zoomed(_ picture: CIImage) -> CIImage {
+        let whole = picture.extent, width = whole.width / CGFloat(zoom), height = whole.height / CGFloat(zoom)
+        return picture.applyingFilter("CIExposureAdjust", parameters: [kCIInputEVKey: brightness])
+            .cropped(to: CGRect(x: whole.midX - width / 2, y: whole.midY - height / 2, width: width, height: height))
+    }
+
     @MainActor
     private func startDemo() {
         if ProcessInfo.processInfo.arguments.contains("-cameraRefused") { state = .refused; return }
@@ -338,7 +414,7 @@ final class CameraController: NSObject, @unchecked Sendable {
         demoTimer?.invalidate()
         let began = Date.now
         demoTimer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
-            guard let self, let picture = self.demoPicture else { return }
+            guard let self, let picture = self.demoPicture.map(self.zoomed) else { return }
             let time = CMTime(seconds: Date.now.timeIntervalSince(began) + 1, preferredTimescale: 600)
             self.queue.async { self.handle(picture, at: time) }
         }

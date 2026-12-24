@@ -75,13 +75,13 @@ struct SheetTitle: View {
 }
 
 /// The date in the corner of the live picture, drawn by the same code that prints it on photos.
+/// Only as big as the date itself, so the rest of the picture stays free for a finger.
 struct StampText: View {
     let text: String
     let width: CGFloat
     @Environment(\.displayScale) private var scale
     var body: some View {
-        Image(uiImage: StampArt.picture(text, size: CGSize(width: width, height: width / 3), scale: scale, point: width * StampArt.share))
-            .allowsHitTesting(false)
+        Image(uiImage: StampArt.picture(text, size: CGSize(width: width * 0.46, height: max(48, width * 0.15)), scale: scale, point: width * StampArt.share))
             .accessibilityLabel("Date stamp \(text)")
     }
 }
