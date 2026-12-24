@@ -47,7 +47,7 @@ struct PayScreen: View {
 
     private var offer: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Take home the full set").font(.host(46, .heavy)).tracking(-1.6).lineSpacing(-4)
+            Text("Take home the full set").font(.host(46, .heavy)).tracking(-1.6)
                 .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
             group
             VStack(alignment: .leading, spacing: 4) {

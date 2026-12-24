@@ -27,4 +27,4 @@ The simulator has no camera, so it shows the picture named in `DEMO_PHOTO`.
 - Tests on a real iPhone: flash, focus, selfie camera, holding it sideways, sound, speed
 - Trademark check on the name
 
-Fonts: Host Grotesk and VT323, both SIL Open Font License (`docs/licenses`). The 3D cameras and icon were made for this app.
+Fonts (Host Grotesk ExtraBold has tighter line spacing than the original): Host Grotesk and VT323, both SIL Open Font License (`docs/licenses`). The 3D cameras and icon were made for this app.

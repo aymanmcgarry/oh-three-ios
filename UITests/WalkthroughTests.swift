@@ -1,3 +1,4 @@
+import StoreKitTest
 import XCTest
 
 /// Walks through the app like a person and keeps a picture of every stage.
@@ -95,6 +96,54 @@ final class WalkthroughTests: XCTestCase {
         answerSystemQuestion()
         sleep(1)
         keep("11-clip")
+    }
+
+    func testOldPhoto() {
+        app.launch()
+        app.buttons["Start shooting"].tap()
+        XCTAssertTrue(app.buttons["Album"].waitForExistence(timeout: 5))
+        app.buttons["Album"].tap()
+        XCTAssertTrue(app.buttons["Use a photo you already have"].waitForExistence(timeout: 5))
+        keep("14-empty-album")
+        app.buttons["Use a photo you already have"].tap()
+        let first = app.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo'")).firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout: 15))
+        sleep(1)
+        keep("15-photo-picker")
+        first.tap()
+        let save = app.buttons["Save a copy"]
+        XCTAssertTrue(save.waitForExistence(timeout: 15))
+        sleep(3)
+        keep("16-give-it-a-look")
+        save.tap()
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 15))
+        answerSystemQuestion()
+        sleep(1)
+        keep("17-copy-saved")
+    }
+
+    func testPaying() throws {
+        let store = try SKTestSession(configurationFileNamed: "OhThree")
+        store.resetToDefaultState()
+        store.clearTransactions()
+        store.disableDialogs = true
+        app.launch()
+        app.buttons["Start shooting"].tap()
+        XCTAssertTrue(app.buttons["Options"].waitForExistence(timeout: 5))
+        app.buttons["Options"].tap()
+        app.buttons.matching(NSPredicate(format: "label CONTAINS 'Settings'")).firstMatch.tap()
+        app.buttons["See all ten cameras"].tap()
+        XCTAssertTrue(app.buttons["buyYearly"].waitForExistence(timeout: 10))
+        sleep(1)
+        keep("18-paid-from-settings")
+        app.buttons["buyYearly"].tap()
+        XCTAssertTrue(app.staticTexts["All ten are yours"].waitForExistence(timeout: 15))
+        sleep(1)
+        keep("19-thank-you")
+        app.buttons["Done"].firstMatch.tap()
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Yearly'")).firstMatch.waitForExistence(timeout: 5))
+        keep("20-settings-paid")
+        store.clearTransactions()
     }
 
     func testCameraRefused() {

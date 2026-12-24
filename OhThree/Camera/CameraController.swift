@@ -64,6 +64,7 @@ final class CameraController: NSObject {
 
     // MARK: Start and stop
 
+    @MainActor
     func start() async {
         #if targetEnvironment(simulator)
         startDemo()
@@ -301,6 +302,7 @@ final class CameraController: NSObject {
         ])?.outputImage?.cropped(to: area)
     }()
 
+    @MainActor
     private func startDemo() {
         if ProcessInfo.processInfo.arguments.contains("-cameraRefused") { state = .refused; return }
         state = .running

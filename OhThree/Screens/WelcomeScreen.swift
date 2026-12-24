@@ -8,7 +8,7 @@ struct WelcomeScreen: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("It’s 2003 again.")
-                .font(.host(62, .heavy)).tracking(-2.2).lineSpacing(-8)
+                .font(.host(62, .heavy)).tracking(-2.2)
                 .minimumScaleFactor(0.7)
                 .accessibilityAddTraits(.isHeader)
             Text("Ten digital cameras from the early 2000s, inside your iPhone. Three are free for good.")

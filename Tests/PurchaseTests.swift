@@ -13,6 +13,15 @@ final class PurchaseTests: XCTestCase {
         return store
     }
 
+    /// The test store takes a moment to pass changes on.
+    private func waitUntilFree(_ shop: Purchases) async {
+        for _ in 0..<40 {
+            await shop.refresh()
+            if shop.plan == nil { return }
+            try? await Task.sleep(for: .milliseconds(250))
+        }
+    }
+
     func testBothPricesLoad() async throws {
         _ = try session()
         let shop = Purchases()
@@ -31,7 +40,7 @@ final class PurchaseTests: XCTestCase {
         XCTAssertEqual(result, .bought)
         XCTAssertEqual(shop.plan, .yearly)
         try store.expireSubscription(productIdentifier: Purchases.yearlyID)
-        await shop.refresh()
+        await waitUntilFree(shop)
         XCTAssertNil(shop.plan)
     }
 
@@ -44,7 +53,7 @@ final class PurchaseTests: XCTestCase {
         XCTAssertEqual(shop.plan, .once)
         let bought = try XCTUnwrap(store.allTransactions().first)
         try store.refundTransaction(identifier: bought.identifier)
-        await shop.refresh()
+        await waitUntilFree(shop)
         XCTAssertNil(shop.plan)
     }
 }

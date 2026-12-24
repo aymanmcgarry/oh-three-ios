@@ -8,6 +8,9 @@ on:
         type: choice
         options: [build, test]
         default: test
+      only:
+        description: "Tests to run, separated by spaces, like OhThreeUITests/WalkthroughTests/testClip. Empty runs all"
+        default: ""
 concurrency: { group: check, cancel-in-progress: true }
 permissions: { contents: write } # only to save the results on their own branch
 jobs:
@@ -28,9 +31,11 @@ jobs:
           xcodebuild build-for-testing -project OhThree.xcodeproj -scheme OhThree -destination "id=$SIM" -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|warning: .*OhThree|\*\*" || (grep -E "error" build.log | head -60; exit 1)
       - name: Test
         if: inputs.what == 'test'
+        env: { WANTED: "${{ inputs.only }}" }
         run: |
           set -o pipefail
-          xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination "id=$SIM" -derivedDataPath build -resultBundlePath out.xcresult 2>&1 | tee test.log | grep -E "error:|Test Case|\*\*|measured"
+          ONLY=(); for t in $WANTED; do ONLY+=("-only-testing:$t"); done
+          xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination "id=$SIM" -derivedDataPath build ${ONLY[@]+"${ONLY[@]}"} -resultBundlePath out.xcresult 2>&1 | tee test.log | grep -E "error:|Test Case|\*\*|measured"
       - name: Take out the pictures
         if: always() && inputs.what == 'test'
         run: xcrun xcresulttool export attachments --path out.xcresult --output-path pictures || true

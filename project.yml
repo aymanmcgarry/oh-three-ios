@@ -47,7 +47,7 @@ targets:
   OhThreeUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [UITests]
+    sources: [UITests, { path: OhThree.storekit, buildPhase: resources }]
     dependencies: [{ target: OhThree }]
     settings: { base: { GENERATE_INFOPLIST_FILE: YES } }
 schemes:
