@@ -16,7 +16,7 @@ struct CameraScreen: View {
             let width = height * 3 / 4
             VStack(spacing: 0) {
                 picture(width: width, height: height, top: space.safeAreaInsets.top)
-                CameraPicker(selected: look, row: model.calendar.shelf, status: model.status(for: look), isLocked: model.camera.isRecording || model.isTaking, choose: model.choose)
+                CameraPicker(selected: look, row: CameraLook.all, status: model.status(for: look), isLocked: model.camera.isRecording || model.isTaking, choose: model.choose)
                     .padding(.top, 4)
                 controls.padding(.top, 10).padding(.bottom, max(space.safeAreaInsets.bottom, 14))
             }

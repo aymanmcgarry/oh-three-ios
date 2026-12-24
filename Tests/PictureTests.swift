@@ -63,11 +63,15 @@ final class PictureTests: XCTestCase {
         XCTAssertGreaterThan(shades.values.min()!, w * h / 100, "every shade is used")
     }
 
-    func testSepiaIsWarmAndScopeIsGreen() throws {
-        let sepia = average(LookRenderer.shared.apply(CameraLook.look(.sepia).recipe, to: try sample("lifeguard")))
-        XCTAssertGreaterThan(sepia[0], sepia[1] + 5); XCTAssertGreaterThan(sepia[1], sepia[2] + 5)
-        let scope = average(LookRenderer.shared.apply(CameraLook.look(.scope).recipe, to: try sample("lifeguard")))
-        XCTAssertGreaterThan(scope[1], max(scope[0], scope[2]) + 20)
+    /// A camera that prints in two inks leans toward its light ink, like a brown or a green print.
+    func testInkedCamerasTakeTheirInkColor() throws {
+        for look in CameraLook.all {
+            guard let ink = look.recipe.inks?.light else { continue }
+            let seen = average(LookRenderer.shared.apply(look.recipe, to: LookRenderer.croppedToCameraShape(try sample("lifeguard"))))
+            let wanted = [ink.red, ink.green, ink.blue]
+            XCTAssertEqual(seen.indices.max { seen[$0] < seen[$1] }, wanted.indices.max { wanted[$0] < wanted[$1] }, look.name)
+            XCTAssertGreaterThan(seen.max()! - seen.min()!, 15, look.name)
+        }
     }
 
     func testMonoHasNoColor() throws {

@@ -22,8 +22,7 @@ extension CameraLook {
     var front: Color { Color(ink) }
     /// Small round buttons that sit on the backdrop.
     var tint: Color { usesLightInk ? .white.opacity(0.2) : .black.opacity(0.14) }
-    /// Tall cameras are drawn a little smaller, so the row looks even.
-    var artScale: CGFloat { [.flip, .web, .keychain].contains(id) ? 0.83 : 1 }
+    var artScale: CGFloat { isTall ? 0.83 : 1 }
     var art: Image { Image("camera-\(id.rawValue)") }
 }
 

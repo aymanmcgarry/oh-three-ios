@@ -75,7 +75,7 @@ final class HardTests: AppCase {
         app.buttons["Next photo"].tap()
         app.buttons["Self timer"].tap()
         app.terminate()
-        app.launchArguments = ["-sameAsBefore", "-today", "2027-02-10"]
+        app.launchArguments = ["-sameAsBefore"]
         app.launch()
         XCTAssertTrue(button.waitForExistence(timeout: 10), "opens on the camera, with no welcome")
         XCTAssertFalse(app.buttons["Start shooting"].exists)
@@ -176,12 +176,11 @@ final class HardTests: AppCase {
         XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == 'Photo'")).count, 4)
     }
 
-    /// This month's camera is one swipe to the left of the first one, with its own 3 tries.
-    func testThisMonthsCamera() {
+    /// The newest camera is one swipe to the left of the first one, with its own 3 tries.
+    func testNewestCamera() {
         openCamera()
         picker.swipeRight()
         sleep(1)
-        XCTAssertTrue(pickerSays.contains("Rose 05"), pickerSays)
         XCTAssertTrue(pickerSays.contains("New. 3 free tries left"), pickerSays)
         keep("60-new-camera")
         button.tap()
@@ -190,16 +189,6 @@ final class HardTests: AppCase {
         app.buttons["Next photo"].tap()
         sleep(1)
         XCTAssertTrue(pickerSays.contains("2 free tries left"), pickerSays)
-        picker.swipeRight()
-        sleep(1)
-        XCTAssertTrue(pickerSays.contains("Handheld 98"), pickerSays)
-        keep("61-handheld")
-        openSettings()
-        text("New cameras").tap()
-        XCTAssertTrue(app.staticTexts["New this month"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["Coming"].exists)
-        sleep(1)
-        keep("62-new-cameras")
     }
 
     /// A parent says yes later, while the paid screen is still open.
@@ -289,7 +278,7 @@ final class HardTests: AppCase {
     /// The date and the price still read correctly on phones set up another way.
     func testOtherRegions() {
         for place in ["de_DE", "th_TH@calendar=buddhist", "ar_SA"] {
-            app.launchArguments = ["-freshStart", "-today", "2027-02-10", "-AppleLocale", place]
+            app.launchArguments = ["-freshStart", "-AppleLocale", place]
             openCamera()
             XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", "Date stamp '03 [0-1][0-9] [0-3][0-9]")).firstMatch.exists, place)
             app.buttons["Options"].tap()
@@ -323,11 +312,6 @@ final class LargeTextTests: AppCase {
         keep("44-large-paid-screen")
         for name in ["buy", "Not now", "Restore", "Privacy"] { XCTAssertTrue(app.buttons[name].isHittable, name) }
         app.buttons["Not now"].tap()
-        text("New cameras").tap()
-        sleep(1)
-        keep("46-large-new-cameras")
-        app.buttons["Close"].firstMatch.tap()
-        sleep(1)
         app.buttons["Privacy"].tap()
         sleep(1)
         keep("45-large-privacy")
@@ -367,10 +351,6 @@ final class AccessibilityTests: AppCase {
         try check("settings")
         app.buttons["Privacy"].tap()
         try check("privacy")
-        app.buttons["Close"].firstMatch.tap()
-        sleep(1)
-        text("New cameras").tap()
-        try check("new cameras")
         app.buttons["Close"].firstMatch.tap()
         sleep(1)
         app.buttons["See all cameras"].tap()

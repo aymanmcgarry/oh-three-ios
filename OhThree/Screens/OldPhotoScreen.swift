@@ -19,7 +19,7 @@ struct OldPhotoScreen: View {
     var body: some View {
         VStack(spacing: 0) {
             comparison.frame(maxHeight: .infinity)
-            CameraPicker(selected: look, row: model.calendar.shelf, status: model.status(for: look), isLocked: isSaving) { lookID = $0 }
+            CameraPicker(selected: look, row: CameraLook.all, status: model.status(for: look), isLocked: isSaving) { lookID = $0 }
                 .frame(height: 210).padding(.top, 8)
             HStack(spacing: 12) {
                 Button("Cancel") { dismiss() }.buttonStyle(WideButton(back: look.tint, front: look.front)).frame(width: 118)

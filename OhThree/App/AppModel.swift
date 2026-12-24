@@ -41,15 +41,7 @@ final class AppModel {
     @ObservationIgnored private var countdownTask: Task<Void, Never>?
     @ObservationIgnored private var clipLook: CameraLook = CameraLook.all[0]
 
-    /// A camera that isn't out yet, for example after the phone's date was moved back, falls back to the first one.
-    var look: CameraLook {
-        let wanted = CameraLook.look(prefs.look)
-        return calendar.isOut(wanted) ? wanted : CameraLook.look(.pocket)
-    }
-
-    /// Which cameras are out today.
-    var calendar: CameraCalendar { CameraCalendar(today: today) }
-    private var today = AppModel.now
+    var look: CameraLook { CameraLook.look(prefs.look) }
 
     init() {
         var defaults = UserDefaults.standard
@@ -73,17 +65,6 @@ final class AppModel {
         camera.onClipEnd = { [weak self] result in Task { @MainActor in self?.clipEnded(result) } }
     }
 
-    /// The real date. Tests can ask for another one.
-    private static var now: Date {
-        #if DEBUG
-        let words = ProcessInfo.processInfo.arguments
-        if let place = words.firstIndex(of: "-today"), words.count > place + 1 {
-            return ISO8601DateFormatter().date(from: words[place + 1] + "T12:00:00Z") ?? .now
-        }
-        #endif
-        return .now
-    }
-
     // MARK: Starting
 
     /// Asks for the camera while the welcome screen is still showing.
@@ -93,7 +74,6 @@ final class AppModel {
     }
 
     func becameActive() {
-        today = Self.now
         Task { await purchases.refresh() }
         guard prefs.hasStarted else { return }
         Task { await camera.start() }
@@ -116,12 +96,12 @@ final class AppModel {
     func status(for look: CameraLook) -> String {
         if camera.isRecording { return String(localized: "Recording") }
         switch access(to: look) {
-        case .unlimited: return look.isFree ? String(localized: "Free") : isNew(look) ? String(localized: "New this month") : String(localized: "In your plan")
+        case .unlimited: return look.isFree ? String(localized: "Free") : isNew(look) ? String(localized: "New, in your plan") : String(localized: "In your plan")
         case .tries(let left): return isNew(look) ? String(localized: "New. \(Self.triesLeft(left))") : Self.triesLeft(left)
         }
     }
 
-    private func isNew(_ look: CameraLook) -> Bool { calendar.newThisMonth == look }
+    private func isNew(_ look: CameraLook) -> Bool { look == .newest }
 
     nonisolated static func triesLeft(_ left: Int) -> String {
         left == 0 ? String(localized: "No free tries left") : left == 1 ? String(localized: "1 free try left") : String(localized: "\(left) free tries left")

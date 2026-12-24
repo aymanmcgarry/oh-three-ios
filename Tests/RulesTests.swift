@@ -9,58 +9,25 @@ final class RulesTests: XCTestCase {
         defaults.removePersistentDomain(forName: "tests")
     }
 
-    func testTenCamerasThreeFree() {
-        XCTAssertEqual(CameraLook.firstTen.count, 10)
-        XCTAssertEqual(CameraLook.monthly.count, 6)
-        XCTAssertEqual(Set(CameraLook.all.map(\.id)).count, CameraLook.ID.allCases.count)
+    func testThreeCamerasAreFree() {
+        XCTAssertGreaterThanOrEqual(CameraLook.all.count, 11)
+        XCTAssertEqual(Set(CameraLook.all.map(\.id)), Set(CameraLook.ID.allCases))
         XCTAssertEqual(CameraLook.all.filter(\.isFree).map(\.name), ["Pocket 03", "Party Flash", "Flip Phone"])
+        XCTAssertFalse(CameraLook.newest.isFree)
     }
 
     func testRowGoesRoundAtBothEnds() {
-        let ten = CameraLook.firstTen, eleven = calendar("2027-01-10").shelf
-        XCTAssertEqual(CameraLook.neighbour(of: .pocket, steps: -1, in: ten).id, .cool)
-        XCTAssertEqual(CameraLook.neighbour(of: .cool, steps: 1, in: ten).id, .pocket)
-        XCTAssertEqual(CameraLook.neighbour(of: .pocket, steps: -2, in: ten).id, .mono)
-        XCTAssertEqual(CameraLook.neighbour(of: .pocket, steps: -1, in: eleven).id, .handheld)
-        XCTAssertEqual(CameraLook.neighbour(of: .splash, steps: 1, in: ten).id, .flash, "a camera that is not out counts as the first one")
-    }
-
-    private func calendar(_ day: String) -> CameraCalendar {
-        CameraCalendar(today: ISO8601DateFormatter().date(from: day + "T12:00:00Z")!)
-    }
-
-    /// One camera on the 1st of every month, never two, never early, and none is ever taken away.
-    func testOneNewCameraEveryMonth() {
-        XCTAssertEqual(CameraLook.monthly.map { CameraCalendar.month(of: $0)!.name }, ["January", "February", "March", "April", "May", "June"])
-        XCTAssertEqual(calendar("2026-12-30").shelf.count, 10)
-        XCTAssertNil(calendar("2026-12-30").newThisMonth)
-        XCTAssertEqual(calendar("2026-12-30").coming.count, 6)
-        for (index, look) in CameraLook.monthly.enumerated() {
-            let day = calendar(String(format: "2027-%02d-15", index + 1))
-            XCTAssertEqual(day.newThisMonth, look)
-            XCTAssertEqual(day.shelf.count, 11 + index)
-            XCTAssertEqual(day.coming.count, 5 - index)
-            XCTAssertTrue(day.isOut(look))
-        }
-        let later = calendar("2028-03-01")
-        XCTAssertEqual(later.shelf.count, 16, "older cameras stay")
-        XCTAssertNil(later.newThisMonth)
-        XCTAssertFalse(CameraLook.monthly.contains(where: \.isFree))
-        XCTAssertEqual(Month(2026, 12).adding(1), Month(2027, 1))
-        XCTAssertEqual(Month(2027, 1).adding(25), Month(2029, 2))
-    }
-
-    /// Midnight on the phone decides, not midnight in London.
-    func testNewCameraArrivesAtLocalMidnight() {
-        let moment = ISO8601DateFormatter().date(from: "2027-02-01T03:00:00Z")!
-        XCTAssertEqual(Month(of: moment, in: TimeZone(identifier: "America/Chicago")!), Month(2027, 1))
-        XCTAssertEqual(Month(of: moment, in: TimeZone(identifier: "Europe/London")!), Month(2027, 2))
+        let row = CameraLook.all
+        XCTAssertEqual(CameraLook.neighbour(of: .pocket, steps: -1, in: row), .newest)
+        XCTAssertEqual(CameraLook.neighbour(of: CameraLook.newest.id, steps: 1, in: row).id, .pocket)
+        XCTAssertEqual(CameraLook.neighbour(of: .pocket, steps: -2, in: row).id, row[row.count - 2].id)
+        XCTAssertEqual(CameraLook.neighbour(of: .flash, steps: 1, in: row).id, .flip)
     }
 
     func testEveryCameraHasItsPicture() {
         for look in CameraLook.all { XCTAssertNotNil(UIImage(named: "camera-\(look.id.rawValue)"), look.name) }
-        XCTAssertEqual(Set(CameraLook.all.map(\.name)).count, 16)
-        XCTAssertEqual(Set(CameraLook.all.map(\.backdrop)).count, 16, "every camera has its own color")
+        XCTAssertEqual(Set(CameraLook.all.map(\.name)).count, CameraLook.all.count)
+        XCTAssertEqual(Set(CameraLook.all.map(\.backdrop)).count, CameraLook.all.count, "every camera has its own color")
     }
 
     func testFreeCamerasNeverRunOut() {
@@ -192,6 +159,7 @@ final class RulesTests: XCTestCase {
         let info = try XCTUnwrap(Bundle.main.infoDictionary)
         let asks = info.keys.filter { $0.hasSuffix("UsageDescription") }
         XCTAssertEqual(Set(asks), ["NSCameraUsageDescription", "NSMicrophoneUsageDescription", "NSPhotoLibraryAddUsageDescription"])
+        for ask in asks { XCTAssertTrue((info[ask] as? String ?? "").contains("For example"), "Apple rejects vague reasons: \(ask)") }
         let url = try XCTUnwrap(Bundle.main.url(forResource: "PrivacyInfo", withExtension: "xcprivacy"))
         let privacy = try XCTUnwrap(NSDictionary(contentsOf: url))
         XCTAssertEqual(privacy["NSPrivacyTracking"] as? Bool, false)

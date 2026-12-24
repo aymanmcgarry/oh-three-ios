@@ -6,7 +6,6 @@ struct SettingsScreen: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showsPay = false
     @State private var showsPrivacy = false
-    @State private var showsNew = false
     @State private var showsPlan = false
     @State private var restoreAnswer: String?
     @State private var isRestoring = false
@@ -26,7 +25,6 @@ struct SettingsScreen: View {
                     if model.purchases.plan != .none {
                         Button { showsPlan = true } label: { OptionRow(title: "Manage or cancel plan") { Chevron() } }
                     }
-                    Button { showsNew = true } label: { OptionRow(title: "New cameras", detail: "What’s new and what’s coming") { Chevron() } }
                     Button { restore() } label: {
                         OptionRow(title: "Restore purchase") { if isRestoring { ProgressView() } else { Chevron() } }
                     }
@@ -50,7 +48,6 @@ struct SettingsScreen: View {
         .preferredColorScheme(.light)
         .fullScreenCover(isPresented: $showsPay) { PayScreen(reason: .asked, close: { showsPay = false }, done: { showsPay = false }) }
         .sheet(isPresented: $showsPrivacy) { PrivacyScreen() }
-        .fullScreenCover(isPresented: $showsNew) { NewCamerasScreen() }
         .manageSubscriptionsSheet(isPresented: $showsPlan)
         .onChange(of: showsPlan) { if !$1 { Task { await model.purchases.refresh() } } }
         .alert(restoreAnswer ?? "", isPresented: Binding(get: { restoreAnswer != nil }, set: { if !$0 { restoreAnswer = nil } })) {

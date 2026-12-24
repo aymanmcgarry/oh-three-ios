@@ -1,0 +1,3 @@
+        .init(id: .rose, name: "Rose 05", isFree: false, backdrop: .init(0xFF9CC2), ink: .init(0x35051A),
+              recipe: .init(red: 1.2, green: 0.9, blue: 1.04, exposure: 1.1, contrast: 0.98, saturation: 0.92, blackPoint: -16, bloom: 0.4,
+                            grain: 1, colorNoise: 1, longEdge: 1400, jpegQuality: 0.74, sharpness: 0.8)),

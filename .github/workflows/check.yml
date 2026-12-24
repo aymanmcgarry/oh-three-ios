@@ -39,7 +39,11 @@ jobs:
                   dict(name="ios26", on="macos-15", xcode=x26, release="", runs=f"iphone17|iPhone 17|26.2|\nse|iPhone SE (3rd generation)|26.2|{looks}\niphone16|iPhone 16|18|{walk}"),
                   dict(name="ios27", on="xcode-27", xcode=x27, release="", runs=f"iphone17|iPhone 17|27.2|\npromax|iPhone 18 Pro Max|27.2|{looks}\nipad|iPad (A16)|27.2|{walk}\nduo|iPhone Duo|27.2|{walk}"),
                   dict(name="soak", on="macos-15", xcode=x26, release="yes", runs="random|iPhone 17|26.2|OhThreeUITests/RandomTappingTests"),
+                  # The cameras for later updates, put into a throwaway copy. Only runs when asked for by name.
+                  dict(name="next", on="macos-15", xcode=x26, release="", runs="next|iPhone 17|26.2|OhThreeTests/PictureTests OhThreeTests/RulesTests"),
               ]
+              if not one:
+                  macs = [m for m in macs if m["name"] != "next"]
               if one:
                   macs = [m for m in macs if m["name"] in one.split(",")]
           print("macs=" + json.dumps(macs))
@@ -53,7 +57,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Make the project
-        run: brew install xcodegen --quiet && xcodegen generate
+        run: |
+          if [ "${{ matrix.mac.name }}" = next ]; then python3 tools/add_camera.py all; fi
+          brew install xcodegen --quiet && xcodegen generate
       - name: Test
         env: { RUNS: "${{ matrix.mac.runs }}", RELEASE: "${{ matrix.mac.release }}", XCODE: "${{ matrix.mac.xcode }}" }
         run: sudo xcode-select -s "$XCODE" && tools/check.sh

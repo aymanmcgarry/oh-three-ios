@@ -11,7 +11,7 @@ struct WelcomeScreen: View {
                 .font(.host(62, .heavy)).tracking(-2.2)
                 .minimumScaleFactor(0.7)
                 .accessibilityAddTraits(.isHeader)
-            Text("Ten digital cameras from the early 2000s, and a new one every month. Three are free for good.")
+            Text("Digital cameras from the early 2000s, and a new one every month. Three are free for good.")
                 .font(.host(18, .medium))
                 .frame(maxWidth: 310, alignment: .leading)
             Spacer()

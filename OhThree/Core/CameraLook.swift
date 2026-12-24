@@ -5,7 +5,7 @@ import Foundation
 struct CameraLook: Identifiable, Hashable, Sendable {
     enum ID: String, CaseIterable, Codable, Sendable {
         case pocket, flash, flip, silver, night, beach, tape, web, mono, cool
-        case handheld, rose, keychain, sepia, scope, splash
+        case handheld
     }
 
     /// 0...1 color, kept free of UIKit so this file can be tested on its own.
@@ -57,6 +57,8 @@ struct CameraLook: Identifiable, Hashable, Sendable {
     let backdrop: RGB
     let ink: RGB
     let recipe: Recipe
+    /// Tall cameras are drawn a little smaller, so the row looks even.
+    var isTall = false
 
     /// True when white text and controls sit on the backdrop.
     var usesLightInk: Bool { ink.red > 0.9 }
@@ -66,9 +68,8 @@ struct CameraLook: Identifiable, Hashable, Sendable {
 }
 
 extension CameraLook {
-    static let all = firstTen + monthly
-
-    static let firstTen: [CameraLook] = [
+    /// Every camera in this version. Each monthly update adds one at the end with `tools/add_camera.py`.
+    static let all: [CameraLook] = [
         .init(id: .pocket, name: "Pocket 03", isFree: true, backdrop: .init(0x0A35EE), ink: .init(0xFFFFFF),
               recipe: .init(red: 0.97, green: 1.0, blue: 1.06, exposure: 1.08, contrast: 1.12, saturation: 1.2, blackPoint: 0,
                             bloom: 0.16, grain: 1.2, colorNoise: 1, longEdge: 1400, jpegQuality: 0.7, sharpness: 0.9)),
@@ -77,7 +78,7 @@ extension CameraLook {
                             grain: 1.6, colorNoise: 1.4, longEdge: 1400, jpegQuality: 0.7, sharpness: 0.9, flashFalloff: true)),
         .init(id: .flip, name: "Flip Phone", isFree: true, backdrop: .init(0xFF5A14), ink: .init(0x2A0A00),
               recipe: .init(red: 1.03, green: 1.03, blue: 0.92, exposure: 1.07, contrast: 1.0, saturation: 0.9, blackPoint: -10,
-                            bloom: 0.35, grain: 1.2, colorNoise: 1, longEdge: 420, jpegQuality: 0.45, sharpness: 1.1)),
+                            bloom: 0.35, grain: 1.2, colorNoise: 1, longEdge: 420, jpegQuality: 0.45, sharpness: 1.1), isTall: true),
         .init(id: .silver, name: "Silver 07", isFree: false, backdrop: .init(0xB9BFCA), ink: .init(0x14161C),
               recipe: .init(red: 1.07, green: 1.0, blue: 0.94, exposure: 1.12, contrast: 1.08, saturation: 1.12, blackPoint: -2,
                             bloom: 0.16, grain: 1.2, colorNoise: 1, longEdge: 1600, jpegQuality: 0.8, sharpness: 0.8)),
@@ -92,36 +93,20 @@ extension CameraLook {
                             grain: 1.6, colorNoise: 2, longEdge: 620, jpegQuality: 0.6, sharpness: 1.0, tape: true)),
         .init(id: .web, name: "Webcam 99", isFree: false, backdrop: .init(0x5A1FF0), ink: .init(0xFFFFFF),
               recipe: .init(red: 0.93, green: 1.05, blue: 1.0, exposure: 1.12, contrast: 1.1, saturation: 0.78, blackPoint: -8,
-                            bloom: 0.25, grain: 1.2, colorNoise: 1.5, longEdge: 300, jpegQuality: 0.38, sharpness: 1.0)),
+                            bloom: 0.25, grain: 1.2, colorNoise: 1.5, longEdge: 300, jpegQuality: 0.38, sharpness: 1.0), isTall: true),
         .init(id: .mono, name: "Mono 02", isFree: false, backdrop: .init(0x17181C), ink: .init(0xFFFFFF),
               recipe: .init(exposure: 1.1, contrast: 1.22, saturation: 0, blackPoint: 0, bloom: 0.2,
                             grain: 3, colorNoise: 0, longEdge: 1300, jpegQuality: 0.72, sharpness: 1.0)),
         .init(id: .cool, name: "Cool Blue", isFree: false, backdrop: .init(0x00B3CF), ink: .init(0x00222A),
               recipe: .init(red: 0.88, green: 0.99, blue: 1.18, exposure: 1.07, contrast: 1.1, saturation: 1.08, blackPoint: -3,
                             bloom: 0.25, grain: 1.4, colorNoise: 1.2, longEdge: 1400, jpegQuality: 0.7, sharpness: 1.0)),
-    ]
-
-    /// One comes out each month, in this order. `CameraCalendar` knows the dates.
-    static let monthly: [CameraLook] = [
         .init(id: .handheld, name: "Handheld 98", isFree: false, backdrop: .init(0xB5C93A), ink: .init(0x1A2005),
               recipe: .init(exposure: 1.06, contrast: 1.25, saturation: 0, longEdge: 176, jpegQuality: 0.9, sharpness: 0.8,
                             inks: .init(dark: .init(0x24330F), light: .init(0xD6E37C)), fourShades: true)),
-        .init(id: .rose, name: "Rose 05", isFree: false, backdrop: .init(0xFF9CC2), ink: .init(0x35051A),
-              recipe: .init(red: 1.2, green: 0.9, blue: 1.04, exposure: 1.1, contrast: 0.98, saturation: 0.92, blackPoint: -16, bloom: 0.4,
-                            grain: 1, colorNoise: 1, longEdge: 1400, jpegQuality: 0.74, sharpness: 0.8)),
-        .init(id: .keychain, name: "Keychain 01", isFree: false, backdrop: .init(0x8E0F86), ink: .init(0xFFFFFF),
-              recipe: .init(red: 1.08, green: 0.98, blue: 1.1, exposure: 1.06, contrast: 1.26, saturation: 1.42, blackPoint: 0, bloom: 0.25,
-                            grain: 1.6, colorNoise: 2, longEdge: 480, jpegQuality: 0.42, sharpness: 1.2, corners: 0.18)),
-        .init(id: .sepia, name: "Sepia 00", isFree: false, backdrop: .init(0x6E4220), ink: .init(0xFFFFFF),
-              recipe: .init(exposure: 1.18, contrast: 1.34, saturation: 0, bloom: 0.25, grain: 2, longEdge: 1200, jpegQuality: 0.72, sharpness: 0.9,
-                            inks: .init(dark: .init(0x210D03), light: .init(0xFFE7BC)))),
-        .init(id: .scope, name: "Scope 02", isFree: false, backdrop: .init(0x0B5D3B), ink: .init(0xFFFFFF),
-              recipe: .init(exposure: 1.18, contrast: 1.4, saturation: 0, bloom: 0.4, grain: 3, longEdge: 800, jpegQuality: 0.6, sharpness: 1.0,
-                            corners: 0.25, inks: .init(dark: .init(0x03180C), light: .init(0xA2FF9C)))),
-        .init(id: .splash, name: "Splash 04", isFree: false, backdrop: .init(0x7CCBFF), ink: .init(0x03203A),
-              recipe: .init(red: 0.86, green: 1.05, blue: 1.1, exposure: 1.13, contrast: 1.04, saturation: 1.25, blackPoint: -6, bloom: 0.3,
-                            grain: 1, colorNoise: 1, longEdge: 1300, jpegQuality: 0.72, sharpness: 0.9)),
     ]
+
+    /// The one this version brought.
+    static let newest = all[all.count - 1]
 
     static func look(_ id: ID) -> CameraLook { all.first { $0.id == id } ?? all[0] }
 

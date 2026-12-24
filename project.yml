@@ -37,9 +37,9 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiredDeviceCapabilities: [arm64]
         UIAppFonts: [HostGrotesk-Medium.ttf, HostGrotesk-SemiBold.ttf, HostGrotesk-Bold.ttf, HostGrotesk-ExtraBold.ttf, VT323-Regular.ttf]
-        NSCameraUsageDescription: Needed to take photos. Photos stay on your phone.
-        NSMicrophoneUsageDescription: This records sound with your videos. If you say no, videos are silent.
-        NSPhotoLibraryAddUsageDescription: This saves the pictures you take. The app cannot see your other photos.
+        NSCameraUsageDescription: "Oh Three uses the camera to take photos and videos with an early 2000s look. For example, you see the look live, press the button, and the photo is saved on your phone."
+        NSMicrophoneUsageDescription: "Oh Three records sound while you film. For example, the music and voices at a party. If you say no, your videos are silent."
+        NSPhotoLibraryAddUsageDescription: "Oh Three adds the photos and videos you take to your library. For example, a photo you just took appears in Photos, ready to share. The app cannot see your other photos."
   OhThreeTests:
     type: bundle.unit-test
     platform: iOS

@@ -1,0 +1,3 @@
+        .init(id: .scope, name: "Scope 02", isFree: false, backdrop: .init(0x0B5D3B), ink: .init(0xFFFFFF),
+              recipe: .init(exposure: 1.18, contrast: 1.4, saturation: 0, bloom: 0.4, grain: 3, longEdge: 800, jpegQuality: 0.6, sharpness: 1.0,
+                            corners: 0.25, inks: .init(dark: .init(0x03180C), light: .init(0xA2FF9C)))),

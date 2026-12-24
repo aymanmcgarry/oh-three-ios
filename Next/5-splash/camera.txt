@@ -1,0 +1,3 @@
+        .init(id: .splash, name: "Splash 04", isFree: false, backdrop: .init(0x7CCBFF), ink: .init(0x03203A),
+              recipe: .init(red: 0.86, green: 1.05, blue: 1.1, exposure: 1.13, contrast: 1.04, saturation: 1.25, blackPoint: -6, bloom: 0.3,
+                            grain: 1, colorNoise: 1, longEdge: 1300, jpegQuality: 0.72, sharpness: 0.9)),

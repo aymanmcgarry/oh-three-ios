@@ -14,7 +14,6 @@ struct PayScreen: View {
     @State private var showsPrivacy = false
 
     private var shop: Purchases { model.purchases }
-    private var calendar: CameraCalendar { model.calendar }
 
     var body: some View {
         ZStack {
@@ -33,7 +32,7 @@ struct PayScreen: View {
     private var lead: LocalizedStringKey {
         switch reason {
         case .triesUsed(let id): "You’ve used your 3 free tries with \(CameraLook.look(id).name)."
-        case .asked: "Add \(calendar.shelf.filter { !$0.isFree }.count) cameras to your 3 free ones."
+        case .asked: "Add \(CameraLook.all.filter { !$0.isFree }.count) cameras to your 3 free ones."
         }
     }
 
@@ -54,10 +53,10 @@ struct PayScreen: View {
             group
             VStack(alignment: .leading, spacing: 6) {
                 Text(lead).font(.host(18, .bold))
-                Text("All \(calendar.shelf.count) cameras, for photos and video.").font(.host(16, .medium))
+                Text("All \(CameraLook.all.count) cameras, for photos and video.").font(.host(16, .medium))
             }
             .fixedSize(horizontal: false, vertical: true)
-            if let look = calendar.newThisMonth ?? calendar.coming.first { nextCamera(look) }
+            newCamera(.newest)
             prices
             Text("Renews every month until you cancel. Cancel any time in iPhone Settings.")
                 .font(.host(14, .medium)).multilineTextAlignment(.center).frame(maxWidth: .infinity)
@@ -76,14 +75,14 @@ struct PayScreen: View {
         .padding(.horizontal, 24).padding(.top, 20)
     }
 
-    /// What the plan adds each month, shown with the real camera and its real date.
-    private func nextCamera(_ look: CameraLook) -> some View {
+    /// What the plan adds each month, shown with the one this version brought.
+    private func newCamera(_ look: CameraLook) -> some View {
         HStack(spacing: 14) {
             look.art.resizable().scaledToFit().frame(width: 62 * look.artScale, height: 62 * look.artScale)
                 .frame(width: 66, height: 54).background(look.back, in: .rect(cornerRadius: 12))
             VStack(alignment: .leading, spacing: 1) {
                 Text("1 new camera every month").font(.host(16, .bold))
-                Text(calendar.newThisMonth == look ? "New now: \(look.name)" : "Next: \(look.name), \(CameraCalendar.month(of: look)?.nameOfFirstDay ?? "")").font(.host(15, .medium))
+                Text("Newest: \(look.name)").font(.host(15, .medium))
             }
             Spacer(minLength: 0)
         }

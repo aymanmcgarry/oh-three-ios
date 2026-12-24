@@ -1,5 +1,5 @@
 """Reads the app's source and fails if something is in there that must not reach customers. Runs anywhere, in a second."""
-import datetime, pathlib, plistlib, re, sys
+import pathlib, plistlib, re, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 wrong = []
@@ -33,15 +33,15 @@ for file in sorted((root / "OhThree").rglob("*.swift")):
         used |= {name for name, pattern in REASONS.items() if re.search(pattern, code)}
 
 looks = (root / "OhThree/Core/CameraLook.swift").read_text()
-monthly = re.findall(r"\.init\(id: \.(\w+)", looks[looks.index("static let monthly"):])
-for name in monthly:
+for name in re.findall(r"\.init\(id: \.(\w+)", looks):
     if not (root / f"OhThree/Resources/Assets.xcassets/camera-{name}.imageset/camera-{name}.png").exists(): wrong.append(f"camera {name} has no picture")
-year, month = map(int, re.search(r"static let first = Month\((\d+), (\d+)\)", (root / "OhThree/Core/CameraCalendar.swift").read_text()).groups())
-today = datetime.date.today()
-ahead = year * 12 + month - 1 + len(monthly) - (today.year * 12 + today.month)
-# The paid screen promises one a month, so the shelf must never run dry.
-if ahead < 2: wrong.append(f"only {ahead} new cameras are left to come out. Add more before anything else")
+ahead = [folder.name.split("-")[1] for folder in (root / "Next").glob("[0-9]*-*")]
+# The paid screen promises a new one every month, so there must always be some ready.
+if len(ahead) < 2: wrong.append(f"only {len(ahead)} new cameras are ready. Make more before anything else")
+# An unreleased camera inside the app would be a hidden feature.
+for name in ahead:
+    if name in looks or (root / f"OhThree/Resources/Assets.xcassets/camera-{name}.imageset").exists(): wrong.append(f"camera {name} is not released yet, but it is inside the app")
 
 if used != declared: wrong.append(f"privacy file says {sorted(declared)}, but the code uses {sorted(used)}")
-print("\n".join(wrong) or f"Source is clean. Links: {len(ALLOWED_LINKS)}. Privacy reasons: {', '.join(sorted(used))}. New cameras still to come: {ahead}.")
+print("\n".join(wrong) or f"Source is clean. Links: {len(ALLOWED_LINKS)}. Privacy reasons: {', '.join(sorted(used))}. New cameras ready for later updates: {len(ahead)}.")
 sys.exit(bool(wrong))
