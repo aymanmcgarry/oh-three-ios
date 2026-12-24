@@ -43,7 +43,7 @@ jobs:
           PY
   test:
     needs: plan
-    strategy: { fail-fast: false, matrix: { mac: "${{ fromJSON(needs.plan.outputs.macs) }}" } }
+    strategy: { fail-fast: false, max-parallel: 1, matrix: { mac: "${{ fromJSON(needs.plan.outputs.macs) }}" } }
     name: "${{ matrix.mac.name }}"
     runs-on: "${{ matrix.mac.on }}"
     timeout-minutes: 75
