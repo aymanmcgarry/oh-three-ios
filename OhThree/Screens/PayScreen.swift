@@ -29,9 +29,8 @@ struct PayScreen: View {
 
     private var lead: String {
         switch reason {
-        case .photosUsed(let id): "You’ve used your 3 free photos with \(CameraLook.look(id).name)."
-        case .clipsUsed: "You’ve used your 3 free clips."
-        case .asked: "All ten cameras, and video with sound."
+        case .triesUsed(let id): "You’ve used your 3 free tries with \(CameraLook.look(id).name)."
+        case .asked: "Add the other 7 cameras to your 3 free ones."
         }
     }
 
@@ -52,14 +51,14 @@ struct PayScreen: View {
             group
             VStack(alignment: .leading, spacing: 4) {
                 Text(lead).font(.host(19, .bold))
-                if reason != .asked { Text("Get all ten cameras, and video with sound.").font(.host(16, .medium)) }
+                Text(reason == .asked ? "Every look, for photos and video." : "Get it and the 6 other cameras, for photos and video.").font(.host(16, .medium))
             }
             .fixedSize(horizontal: false, vertical: true)
             prices
             Button(reason == .asked ? "Not now" : "Keep my 3 free cameras", action: close)
                 .font(.host(17, .bold)).frame(maxWidth: .infinity, minHeight: 44).disabled(isBusy)
             VStack(spacing: 0) {
-                Text("Yearly renews until you cancel in iPhone Settings.").font(.host(13, .medium)).multilineTextAlignment(.center)
+                Text("One payment. It’s not a subscription, so nothing renews.").font(.host(13, .medium)).multilineTextAlignment(.center)
                 HStack(spacing: 24) {
                     Button("Restore", action: restore)
                     Link("Terms", destination: AppInfo.termsURL)
@@ -75,39 +74,30 @@ struct PayScreen: View {
     @ViewBuilder private var prices: some View {
         switch shop.shelf {
         case .ready:
-            if let yearly = shop.yearly, let once = shop.once {
-                HStack(spacing: 10) {
-                    price(yearly, "a year", back: .payInk, front: .white, id: "buyYearly")
-                    price(once, "once", back: .white, front: .payInk, id: "buyOnce")
-                }
-                .disabled(isBusy)
-            }
+            if let product = shop.product { price(product).disabled(isBusy) }
         case .loading: ProgressView().tint(.payInk).frame(maxWidth: .infinity, minHeight: 64)
         case .failed:
-            Button("Prices didn’t load. Try again") { Task { await shop.load() } }.buttonStyle(WideButton(back: .payInk, front: .white))
+            Button("The price didn’t load. Try again") { Task { await shop.load() } }.buttonStyle(WideButton(back: .payInk, front: .white))
         }
     }
 
-    private func price(_ product: Product, _ words: String, back: Color, front: Color, id: String) -> some View {
+    private func price(_ product: Product) -> some View {
         Button { buy(product) } label: {
-            ViewThatFits {
-                HStack(alignment: .firstTextBaseline, spacing: 6) { amount(product); Text(words).font(.host(16)) }
-                VStack(spacing: 0) { amount(product); Text(words).font(.host(15)) }
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text(product.displayPrice).font(.host(22, .heavy)).tracking(-0.4)
+                Text("once").font(.host(17))
             }
         }
-        .buttonStyle(WideButton(back: back, front: front))
-        .accessibilityLabel("Buy, \(product.displayPrice) \(words)")
-        .accessibilityIdentifier(id)
+        .buttonStyle(WideButton(back: .payInk, front: .white))
+        .accessibilityLabel("Buy, \(product.displayPrice) once")
+        .accessibilityIdentifier("buy")
     }
-
-    private func amount(_ product: Product) -> some View { Text(product.displayPrice).font(.host(22, .heavy)).tracking(-0.4).lineLimit(1) }
 
     private var thanks: some View {
         VStack(alignment: .leading, spacing: 14) {
             group
             Text("All ten are yours").font(.host(46, .heavy)).tracking(-1.6).accessibilityAddTraits(.isHeader)
-            Text(shop.plan == .once ? "Thank you. You paid once, so there is nothing to renew."
-                 : "Thank you. If you ever want to cancel, open iPhone Settings, tap your name, then Subscriptions.")
+            Text("Thank you. You paid once, so there is nothing to renew.")
                 .font(.host(17, .medium))
             Button(backWords, action: done).buttonStyle(WideButton(back: .payInk, front: .white)).padding(.top, 8)
         }
@@ -115,8 +105,8 @@ struct PayScreen: View {
     }
 
     private var backWords: String {
-        if case .photosUsed(let id) = reason { return "Back to \(CameraLook.look(id).name)" }
-        return reason == .clipsUsed ? "Back to video" : "Done"
+        if case .triesUsed(let id) = reason { return "Back to \(CameraLook.look(id).name)" }
+        return "Done"
     }
 
     private func buy(_ product: Product) {

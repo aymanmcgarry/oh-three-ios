@@ -80,7 +80,7 @@ struct OldPhotoScreen: View {
     }
 
     private func save() {
-        guard model.photoAccess(look).isAllowed else { payReason = .photosUsed(lookID); return }
+        guard model.access(to: look).isAllowed else { payReason = .triesUsed(lookID); return }
         isSaving = true
         Task {
             if await model.saveCopy(of: picture, look: look) { dismiss(); saved() }

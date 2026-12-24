@@ -1,4 +1,3 @@
-import StoreKit
 import SwiftUI
 
 struct SettingsScreen: View {
@@ -6,17 +5,8 @@ struct SettingsScreen: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showsPay = false
     @State private var showsPrivacy = false
-    @State private var managesPlan = false
     @State private var restoreAnswer: String?
     @State private var isRestoring = false
-
-    private var plan: (title: String, detail: String) {
-        switch model.purchases.plan {
-        case .yearly: ("Yearly", "All ten cameras and video. Tap to change or cancel.")
-        case .once: ("Paid once", "All ten cameras and video, for good")
-        case nil: ("Free", "3 cameras")
-        }
-    }
 
     var body: some View {
         @Bindable var prefs = model.prefs
@@ -24,8 +14,8 @@ struct SettingsScreen: View {
             SheetTitle(title: "Settings", close: { dismiss() })
             ScrollView {
                 VStack(spacing: 0) {
-                    Button { if model.purchases.plan == .yearly { managesPlan = true } } label: {
-                        OptionRow(title: "Your plan", detail: plan.detail) { Text(plan.title).foregroundStyle(Color.brandBlue) }
+                    OptionRow(title: "Your cameras", detail: model.purchases.isPaid ? "All ten, for good" : "3 cameras, with photos and video") {
+                        Text(model.purchases.isPaid ? "Paid once" : "Free").foregroundStyle(Color.brandBlue)
                     }
                     if !model.purchases.isPaid {
                         Button { showsPay = true } label: { OptionRow(title: "See all ten cameras") { Chevron() } }
@@ -54,7 +44,6 @@ struct SettingsScreen: View {
         .preferredColorScheme(.light)
         .fullScreenCover(isPresented: $showsPay) { PayScreen(reason: .asked, close: { showsPay = false }, done: { showsPay = false }) }
         .sheet(isPresented: $showsPrivacy) { PrivacyScreen() }
-        .manageSubscriptionsSheet(isPresented: $managesPlan)
         .alert(restoreAnswer ?? "", isPresented: Binding(get: { restoreAnswer != nil }, set: { if !$0 { restoreAnswer = nil } })) {
             Button("OK", role: .cancel) {}
         }

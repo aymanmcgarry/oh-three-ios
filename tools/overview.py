@@ -12,7 +12,7 @@ def sheet(items, columns, w, h, radius, name):
         mask = Image.new('L', (w, h), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, w, h), radius, fill=255)
         page.paste(picture, (x, y), mask); draw.text((x, y + h + 14), title, fill='#0b1020', font=font)
     page.save(out + name)
-sheet([('screen-' + k, t) for k, t in [('01', 'First open'), ('02', 'Camera ready'), ('03', 'Options'), ('05', 'Photo taken'), ('06', 'Try a paid camera'), ('07', 'Last free photo'),
+sheet([('screen-' + k, t) for k, t in [('01', 'First open'), ('02', 'Camera ready'), ('03', 'Options'), ('05', 'Photo taken'), ('06', 'Try a paid camera'), ('07', 'Last free try'),
     ('08', 'Paid screen'), ('19', 'All ten are yours'), ('09', 'Album'), ('16', 'Old photo, new look'), ('10', 'Shooting a video'), ('13', 'Settings')]], 6, 500, 1087, 56, 'app-screens.png')
 sheet([('look-umbrella-' + k, t) for k, t in [('pocket', 'Pocket 03'), ('flash', 'Party Flash'), ('flip', 'Flip Phone'), ('silver', 'Silver 07'), ('night', 'Night Mode'), ('beach', 'Summer 01'),
     ('tape', 'Tape Cam'), ('web', 'Webcam 99'), ('mono', 'Mono 02'), ('cool', 'Cool Blue')]], 5, 600, 800, 0, 'camera-looks.png')

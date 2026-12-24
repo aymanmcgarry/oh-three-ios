@@ -26,6 +26,8 @@ struct CameraScreen: View {
         .background(look.back.ignoresSafeArea())
         .animation(.easeOut(duration: 0.25), value: look.id)
         .statusBarHidden()
+        // Without this, the iPhone locks itself in the middle of a long clip.
+        .onChange(of: model.camera.isRecording) { UIApplication.shared.isIdleTimerDisabled = $1 }
         .sheet(isPresented: $showsOptions) { OptionsSheet() }
         .fullScreenCover(isPresented: $showsAlbum) { AlbumScreen() }
     }
@@ -59,7 +61,7 @@ struct CameraScreen: View {
         if model.camera.isRecording {
             HStack(spacing: 8) {
                 Circle().fill(.white).frame(width: 10, height: 10)
-                Text("0:\(String(format: "%02d", Int(model.camera.clipSeconds)))").font(.host(17, .bold)).monospacedDigit()
+                Text(Duration.seconds(Int(model.camera.clipSeconds)), format: .time(pattern: .minuteSecond)).font(.host(17, .bold)).monospacedDigit()
             }
             .foregroundStyle(.white).padding(.horizontal, 14).frame(height: 36)
             .background(Color(hex: 0xC81824), in: .capsule)

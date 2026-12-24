@@ -17,43 +17,31 @@ final class PurchaseTests: XCTestCase {
     private func waitUntilFree(_ shop: Purchases) async {
         for _ in 0..<40 {
             await shop.refresh()
-            if shop.plan == nil { return }
+            if !shop.isPaid { return }
             try? await Task.sleep(for: .milliseconds(250))
         }
     }
 
-    func testBothPricesLoad() async throws {
+    func testPriceLoads() async throws {
         _ = try session()
         let shop = Purchases()
         await shop.load()
         XCTAssertEqual(shop.shelf, .ready)
-        XCTAssertEqual(shop.yearly?.price, 6.99)
-        XCTAssertEqual(shop.once?.price, 14.99)
-        XCTAssertNil(shop.plan)
-    }
-
-    func testYearlyUnlocksAndEnds() async throws {
-        let store = try session()
-        let shop = Purchases()
-        await shop.load()
-        let result = await shop.buy(try XCTUnwrap(shop.yearly))
-        XCTAssertEqual(result, .bought)
-        XCTAssertEqual(shop.plan, .yearly)
-        try store.expireSubscription(productIdentifier: Purchases.yearlyID)
-        await waitUntilFree(shop)
-        XCTAssertNil(shop.plan)
+        XCTAssertEqual(shop.product?.price, 14.99)
+        XCTAssertEqual(shop.product?.type, .nonConsumable)
+        XCTAssertFalse(shop.isPaid)
     }
 
     func testPaidOnceIsForGoodUntilRefunded() async throws {
         let store = try session()
         let shop = Purchases()
         await shop.load()
-        let result = await shop.buy(try XCTUnwrap(shop.once))
+        let result = await shop.buy(try XCTUnwrap(shop.product))
         XCTAssertEqual(result, .bought)
-        XCTAssertEqual(shop.plan, .once)
+        XCTAssertTrue(shop.isPaid)
         let bought = try XCTUnwrap(store.allTransactions().first)
         try store.refundTransaction(identifier: bought.identifier)
         await waitUntilFree(shop)
-        XCTAssertNil(shop.plan)
+        XCTAssertFalse(shop.isPaid)
     }
 }

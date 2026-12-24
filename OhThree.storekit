@@ -1,45 +1,30 @@
 {
-  "identifier" : "OH3STORE",
-  "nonRenewingSubscriptions" : [],
-  "products" : [
+  "identifier": "OH3STORE",
+  "nonRenewingSubscriptions": [],
+  "products": [
     {
-      "displayPrice" : "14.99",
-      "familyShareable" : false,
-      "internalID" : "6700000001",
-      "localizations" : [
-        { "description" : "All ten cameras and video, for good", "displayName" : "All ten, paid once", "locale" : "en_US" }
-      ],
-      "productID" : "ohthree.all.once",
-      "referenceName" : "All ten, once",
-      "type" : "NonConsumable"
-    }
-  ],
-  "settings" : { "_locale" : "en_US", "_storefront" : "USA" },
-  "subscriptionGroups" : [
-    {
-      "id" : "21000001",
-      "localizations" : [],
-      "name" : "All ten cameras",
-      "subscriptions" : [
+      "displayPrice": "14.99",
+      "familyShareable": false,
+      "internalID": "6700000001",
+      "localizations": [
         {
-          "adHocOffers" : [],
-          "codeOffers" : [],
-          "displayPrice" : "6.99",
-          "familyShareable" : false,
-          "groupNumber" : 1,
-          "internalID" : "6700000002",
-          "introductoryOffer" : null,
-          "localizations" : [
-            { "description" : "All ten cameras and video", "displayName" : "All ten, yearly", "locale" : "en_US" }
-          ],
-          "productID" : "ohthree.all.yearly",
-          "recurringSubscriptionPeriod" : "P1Y",
-          "referenceName" : "All ten, yearly",
-          "subscriptionGroupID" : "21000001",
-          "type" : "RecurringSubscription"
+          "description": "The 7 other cameras, for good",
+          "displayName": "All ten cameras",
+          "locale": "en_US"
         }
-      ]
+      ],
+      "productID": "ohthree.all.once",
+      "referenceName": "All ten cameras, paid once",
+      "type": "NonConsumable"
     }
   ],
-  "version" : { "major" : 3, "minor" : 0 }
+  "settings": {
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
 }

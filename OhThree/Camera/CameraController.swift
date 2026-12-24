@@ -14,8 +14,8 @@ final class CameraController: NSObject, @unchecked Sendable {
         var errorDescription: String? {
             switch self {
             case .notReady: "The camera isn’t ready yet. Try again in a moment."
-            case .noPicture: "That photo didn’t come out. It did not use a free try."
-            case .clipFailed: "That clip couldn’t be saved. It did not use a free try."
+            case .noPicture: "That photo didn’t come out. It didn’t count as a free try."
+            case .clipFailed: "That clip couldn’t be saved. It didn’t count as a free try."
             }
         }
     }
@@ -28,7 +28,7 @@ final class CameraController: NSObject, @unchecked Sendable {
 
     /// Gets every live frame, already in the chosen look. Called on the main thread.
     @ObservationIgnored var onFrame: ((CIImage) -> Void)?
-    /// Called when a clip reaches its limit or is cut short by a call.
+    /// Called when a clip ends, also when a phone call or a full phone cuts it short.
     @ObservationIgnored var onClipEnd: ((Result<URL, Error>) -> Void)?
 
     @ObservationIgnored private let session = AVCaptureSession()
@@ -201,6 +201,12 @@ final class CameraController: NSObject, @unchecked Sendable {
 
     // MARK: Clip
 
+    static var isNearlyFull: Bool {
+        let folder = URL(filePath: NSHomeDirectory())
+        guard let room = try? folder.resourceValues(forKeys: [.volumeAvailableCapacityKey]).volumeAvailableCapacity else { return false }
+        return room < 500_000_000
+    }
+
     func startClip(stamp: String?, withSound: Bool) {
         guard !isRecording else { return }
         isRecording = true
@@ -266,7 +272,8 @@ final class CameraController: NSObject, @unchecked Sendable {
             recorder.add(looked, at: time)
             let seconds = recorder.seconds
             if Int(seconds * 4) != Int(clipSeconds * 4) { DispatchQueue.main.async { self.clipSeconds = seconds } }
-            if seconds >= FreeTries.clipSeconds { finishClip() }
+            // There is no time limit. A nearly full phone ends the clip while there is still room to save it.
+            if recorder.hasFailed || (frameCount % 60 == 0 && Self.isNearlyFull) { finishClip() }
         }
 
         // Skip a frame rather than fall behind.

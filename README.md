@@ -2,8 +2,8 @@
 
 An iPhone camera that takes photos that look like 2003. SwiftUI, iOS 17 and later, no server, no account, no outside code.
 
-- **Free:** Pocket 03, Party Flash and Flip Phone, with no limit. 3 photos on each of the other seven cameras. 3 clips of up to 15 seconds.
-- **Paid:** all ten cameras and video, $6.99 a year or $14.99 once. Both unlock the same thing.
+- **Free:** Pocket 03, Party Flash and Flip Phone, for photos and for video with sound, with no limit. 3 free tries (a photo or a video) on each of the other seven cameras.
+- **Paid:** the seven other cameras, for photos and video, $14.99 once. No subscription. Video itself is never sold, because Apple doesn't allow charging for what the iPhone already does (guideline 4.10).
 
 ## Where things are
 | Folder | What it holds |
@@ -22,7 +22,7 @@ The simulator has no camera, so it shows the picture named in `DEMO_PHOTO`.
 
 ## Before the App Store
 - Apple developer account, signing team, and the final bundle ID (`app.ohthree.camera` for now)
-- The two products: `ohthree.all.yearly` and `ohthree.all.once`
+- The product: `ohthree.all.once`, one payment
 - A contact address in `AppInfo.swift`, and a web page for the privacy text
 - Tests on a real iPhone: flash, focus, selfie camera, holding it sideways, sound, speed
 - Trademark check on the name

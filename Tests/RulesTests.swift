@@ -23,36 +23,27 @@ final class RulesTests: XCTestCase {
 
     func testFreeCamerasNeverRunOut() {
         let tries = FreeTries(defaults: defaults), look = CameraLook.look(.flash)
-        for _ in 0..<50 { tries.usePhoto(with: look, paid: false) }
-        XCTAssertEqual(tries.photos(with: look, paid: false), .unlimited)
+        for _ in 0..<50 { tries.use(look, paid: false) }
+        XCTAssertEqual(tries.access(to: look, paid: false), .unlimited)
     }
 
-    func testPaidCameraGivesThreePhotosThenStops() {
+    func testPaidCameraGivesThreeTriesThenStops() {
         let tries = FreeTries(defaults: defaults), look = CameraLook.look(.beach)
         for left in [3, 2, 1] {
-            XCTAssertEqual(tries.photos(with: look, paid: false), .tries(left: left))
-            XCTAssertTrue(tries.photos(with: look, paid: false).isAllowed)
-            tries.usePhoto(with: look, paid: false)
+            XCTAssertEqual(tries.access(to: look, paid: false), .tries(left: left))
+            XCTAssertTrue(tries.access(to: look, paid: false).isAllowed)
+            tries.use(look, paid: false)
         }
-        XCTAssertFalse(tries.photos(with: look, paid: false).isAllowed)
+        XCTAssertFalse(tries.access(to: look, paid: false).isAllowed)
         // Each camera has its own count.
-        XCTAssertEqual(tries.photos(with: .look(.mono), paid: false), .tries(left: 3))
+        XCTAssertEqual(tries.access(to: .look(.mono), paid: false), .tries(left: 3))
     }
 
     func testPayingLiftsLimitsAndCostsNoTries() {
         let tries = FreeTries(defaults: defaults), look = CameraLook.look(.night)
-        tries.usePhoto(with: look, paid: true)
-        tries.useVideo(paid: true)
-        XCTAssertEqual(tries.photos(with: look, paid: true), .unlimited)
-        XCTAssertEqual(tries.videos(paid: true), .unlimited)
-        XCTAssertEqual(tries.photos(with: look, paid: false), .tries(left: 3))
-        XCTAssertEqual(tries.videos(paid: false), .tries(left: 3))
-    }
-
-    func testThreeClips() {
-        let tries = FreeTries(defaults: defaults)
-        for _ in 0..<5 { tries.useVideo(paid: false) }
-        XCTAssertEqual(tries.videos(paid: false), .tries(left: 0))
+        tries.use(look, paid: true)
+        XCTAssertEqual(tries.access(to: look, paid: true), .unlimited)
+        XCTAssertEqual(tries.access(to: look, paid: false), .tries(left: 3))
     }
 
     func testStamp() {
@@ -88,8 +79,8 @@ final class RulesTests: XCTestCase {
     }
 
     func testWords() {
-        XCTAssertEqual(AppModel.count(3, "free photo"), "3 free photos left")
-        XCTAssertEqual(AppModel.count(1, "free clip"), "1 free clip left")
-        XCTAssertEqual(AppModel.count(0, "free clip"), "No free clips left")
+        XCTAssertEqual(AppModel.triesLeft(3), "3 free tries left")
+        XCTAssertEqual(AppModel.triesLeft(1), "1 free try left")
+        XCTAssertEqual(AppModel.triesLeft(0), "No free tries left")
     }
 }

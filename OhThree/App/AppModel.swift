@@ -12,14 +12,14 @@ final class AppModel {
         enum Saving: Equatable { case working, saved, albumOnly }
         let item: Album.Item
         let look: CameraLook
-        /// "That was free photo 3 of 3", when a try was used.
+        /// "That was free try 3 of 3", when a try was used.
         let note: String?
         var saving: Saving
         var id: String { item.id }
     }
 
     enum PayReason: Identifiable, Equatable {
-        case photosUsed(CameraLook.ID), clipsUsed, asked
+        case triesUsed(CameraLook.ID), asked
         var id: String { "\(self)" }
     }
 
@@ -81,33 +81,22 @@ final class AppModel {
         camera.use(CameraLook.look(id))
     }
 
-    func photoAccess(_ look: CameraLook) -> FreeTries.Access {
+    func access(to look: CameraLook) -> FreeTries.Access {
         _ = triesVersion
-        return tries.photos(with: look, paid: purchases.isPaid)
-    }
-
-    var clipAccess: FreeTries.Access {
-        _ = triesVersion
-        return tries.videos(paid: purchases.isPaid)
+        return tries.access(to: look, paid: purchases.isPaid)
     }
 
     /// The small line under the camera's name.
     func status(for look: CameraLook) -> String {
-        if camera.isRecording { return "Recording, up to 0:15" }
-        if mode == .video {
-            switch clipAccess {
-            case .unlimited: return "Yours"
-            case .tries(let left): return Self.count(left, "free clip")
-            }
-        }
-        switch photoAccess(look) {
+        if camera.isRecording { return "Recording" }
+        switch access(to: look) {
         case .unlimited: return purchases.isPaid ? "Yours" : "Free"
-        case .tries(let left): return Self.count(left, "free photo")
+        case .tries(let left): return Self.triesLeft(left)
         }
     }
 
-    nonisolated static func count(_ left: Int, _ thing: String) -> String {
-        left == 0 ? "No \(thing)s left" : "\(left) \(thing)\(left == 1 ? "" : "s") left"
+    nonisolated static func triesLeft(_ left: Int) -> String {
+        left == 0 ? "No free tries left" : left == 1 ? "1 free try left" : "\(left) free tries left"
     }
 
     // MARK: The button
@@ -119,8 +108,8 @@ final class AppModel {
         countdownTask = Task {
             defer { countdownTask = nil }
             if purchases.isChecking { await purchases.refresh() }
-            guard mode == .photo ? photoAccess(look).isAllowed : clipAccess.isAllowed else {
-                payReason = mode == .photo ? .photosUsed(look.id) : .clipsUsed
+            guard access(to: look).isAllowed else {
+                payReason = .triesUsed(look.id)
                 return
             }
             guard await count(from: prefs.timer.rawValue) else { return }
@@ -156,7 +145,7 @@ final class AppModel {
                 LookRenderer.shared.photo(from: plain, look: look, stamp: stamp)
             }.value
             guard let data else { throw CameraController.CameraError.noPicture }
-            finish(try album.add(photo: data), look: look, note: usePhoto(look))
+            finish(try album.add(photo: data), look: look, note: useTry(look))
             // The person can already be taking the next photo while this one is saved.
             Task { await saveToPhotos(data, plain: plainWanted ? plain : nil) }
         } catch { problem = Self.words(for: error) }
@@ -173,16 +162,17 @@ final class AppModel {
         if let copy { _ = await PhotoLibrary.add(photo: copy) }
     }
 
-    private func usePhoto(_ look: CameraLook) -> String? {
-        tries.usePhoto(with: look, paid: purchases.isPaid)
+    private func useTry(_ look: CameraLook) -> String? {
+        tries.use(look, paid: purchases.isPaid)
         triesVersion += 1
-        guard case .tries(let left) = photoAccess(look) else { return nil }
-        return "That was free photo \(FreeTries.photosPerCamera - left) of \(FreeTries.photosPerCamera)."
+        guard case .tries(let left) = access(to: look) else { return nil }
+        return "That was free try \(FreeTries.perCamera - left) of \(FreeTries.perCamera)."
     }
 
     // MARK: Clips
 
     private func startClip() async {
+        guard !CameraController.isNearlyFull else { problem = Self.fullPhone; return }
         clipLook = look
         let sound = await CameraController.allowed(.audio)
         guard camera.state == .running else { return }
@@ -192,11 +182,7 @@ final class AppModel {
     private func clipEnded(_ result: Result<URL, Error>) {
         do {
             let item = try album.add(videoAt: result.get())
-            tries.useVideo(paid: purchases.isPaid)
-            triesVersion += 1
-            var note: String?
-            if case .tries(let left) = clipAccess { note = "That was free clip \(FreeTries.videoClips - left) of \(FreeTries.videoClips)." }
-            finish(item, look: clipLook, note: note)
+            finish(item, look: clipLook, note: useTry(clipLook))
             Task { settle(await PhotoLibrary.add(videoAt: item.url), for: item.id) }
         } catch { problem = CameraController.CameraError.clipFailed.errorDescription }
     }
@@ -206,13 +192,13 @@ final class AppModel {
     /// Saves a copy of an old photo with a look on it. Returns false when it needs paying for or failed.
     func saveCopy(of picture: CIImage, look: CameraLook) async -> Bool {
         if purchases.isChecking { await purchases.refresh() }
-        guard photoAccess(look).isAllowed else { return false }
+        guard access(to: look).isAllowed else { return false }
         let data = await Task.detached(priority: .userInitiated) {
             LookRenderer.shared.photo(from: picture, look: look, stamp: nil)
         }.value
         do {
             guard let data else { throw CameraController.CameraError.noPicture }
-            finish(try album.add(photo: data), look: look, note: usePhoto(look))
+            finish(try album.add(photo: data), look: look, note: useTry(look))
             Task { await saveToPhotos(data, plain: nil) }
             return true
         } catch {
@@ -241,15 +227,14 @@ final class AppModel {
 
     /// "Keep my 3 free cameras": straight back to shooting with something that works.
     func keepFreeCameras() {
-        if payReason != .asked {
-            if case .photosUsed = payReason { choose(.pocket) }
-            mode = .photo
-        }
+        if payReason != .asked { choose(.pocket) }
         payReason = nil
     }
 
+    private static let fullPhone = "Your iPhone is almost full. Free up some space and try again."
+
     private static func words(for error: Error) -> String {
-        if (error as NSError).code == NSFileWriteOutOfSpaceError { return "Your iPhone is full. Free up some space and try again." }
+        if (error as NSError).code == NSFileWriteOutOfSpaceError { return fullPhone }
         return (error as? CameraController.CameraError)?.errorDescription ?? "That didn’t work. Try again. It did not use a free try."
     }
 }

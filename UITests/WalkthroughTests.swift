@@ -60,9 +60,9 @@ final class WalkthroughTests: XCTestCase {
         keep("05-photo")
         app.buttons["Next photo"].tap()
 
-        // On to a paid camera: three free photos, then the paid screen.
+        // On to a paid camera: three free tries, then the paid screen.
         for _ in 0..<3 { picker.swipeLeft(); sleep(1) }
-        XCTAssertTrue((picker.value as? String ?? "").contains("3 free photos left"), "\(picker.value ?? "")")
+        XCTAssertTrue((picker.value as? String ?? "").contains("3 free tries left"), "\(picker.value ?? "")")
         keep("06-paid-camera")
         for shot in 1...3 {
             button.tap()
@@ -73,7 +73,7 @@ final class WalkthroughTests: XCTestCase {
         }
         button.tap()
         XCTAssertTrue(app.buttons["Keep my 3 free cameras"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["buyYearly"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
         sleep(2)
         keep("08-paid-screen")
         app.buttons["Keep my 3 free cameras"].tap()
@@ -103,6 +103,8 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(app.buttons["Next clip"].waitForExistence(timeout: 10))
         answerSystemQuestion()
         sleep(1)
+        // Video on a free camera has no limit, so nothing is counted.
+        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'free try'")).firstMatch.exists)
         keep("11-clip")
     }
 
@@ -140,15 +142,15 @@ final class WalkthroughTests: XCTestCase {
         app.buttons["Options"].tap()
         app.buttons.matching(NSPredicate(format: "label CONTAINS 'Settings'")).firstMatch.tap()
         app.buttons["See all ten cameras"].tap()
-        XCTAssertTrue(app.buttons["buyYearly"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
         sleep(1)
         keep("18-paid-from-settings")
-        app.buttons["buyYearly"].tap()
+        app.buttons["buy"].tap()
         XCTAssertTrue(app.staticTexts["All ten are yours"].waitForExistence(timeout: 15))
         sleep(1)
         keep("19-thank-you")
         app.buttons["Done"].firstMatch.tap()
-        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Yearly'")).firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'All ten, for good'")).firstMatch.waitForExistence(timeout: 5))
         keep("20-settings-paid")
         store.clearTransactions()
     }

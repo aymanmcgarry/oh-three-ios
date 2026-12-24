@@ -27,6 +27,8 @@ final class ClipRecorder {
         self.withSound = withSound
     }
 
+    var hasFailed: Bool { failed || writer?.status == .failed }
+
     var seconds: Double {
         guard let began, let last else { return 0 }
         return (last - began).seconds
