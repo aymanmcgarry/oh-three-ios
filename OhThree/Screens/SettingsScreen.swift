@@ -29,9 +29,8 @@ struct SettingsScreen: View {
                     }
                     Button { showsPrivacy = true } label: { OptionRow(title: "Privacy") { Chevron() } }
                     Link(destination: AppInfo.termsURL) { OptionRow(title: "Terms") { Chevron() } }
-                    if let email = AppInfo.supportEmail, let url = URL(string: "mailto:\(email)") {
-                        Link(destination: url) { OptionRow(title: "Contact us") { Chevron() } }
-                    }
+                    Link(destination: AppInfo.helpURL) { OptionRow(title: "Help") { Chevron() } }
+                    Link(destination: AppInfo.contactURL) { OptionRow(title: "Contact us") { Chevron() } }
                     Text("There is no account and nothing to sign out of. Your photos stay on this phone.")
                         .font(.host(15, .medium)).foregroundStyle(Color.quietInk)
                         .frame(maxWidth: .infinity, alignment: .leading).padding(.top, 20)
@@ -79,6 +78,8 @@ struct PrivacyScreen: View {
                             Text(point.1).font(.host(16, .medium)).foregroundStyle(Color.quietInk)
                         }
                     }
+                    Link("Read this on our website", destination: AppInfo.privacyURL)
+                        .font(.host(16, .bold)).foregroundStyle(Color.brandBlue).frame(minHeight: 44)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading).padding(24)
             }

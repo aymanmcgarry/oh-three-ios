@@ -178,6 +178,9 @@ final class HardTests: AppCase {
         XCTAssertFalse(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Date stamp '")).firstMatch.exists)
 
         openSettings()
+        for row in ["Terms", "Help", "Contact us"] {
+            XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", row)).firstMatch.exists, row)
+        }
         app.buttons["Restore purchase"].tap()
         XCTAssertTrue(app.alerts.buttons["OK"].waitForExistence(timeout: 20))
         keep("34-nothing-to-restore")
