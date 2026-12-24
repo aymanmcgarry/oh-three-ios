@@ -168,6 +168,7 @@ final class CameraController: NSObject, @unchecked Sendable {
     /// Takes a plain photo, trimmed to 3:4. The look is added afterwards.
     func takePhoto(flash: FlashMode, silent: Bool) async throws -> CIImage {
         #if targetEnvironment(simulator)
+        if ProcessInfo.processInfo.arguments.contains("-photoFails") { throw CameraError.noPicture }
         guard let picture = demoPicture else { throw CameraError.notReady }
         demoIndex += 1
         return picture
@@ -189,7 +190,7 @@ final class CameraController: NSObject, @unchecked Sendable {
                 let settings = AVCapturePhotoSettings()
                 let wanted: AVCaptureDevice.FlashMode = switch flash { case .auto: .auto; case .on: .on; case .off: .off }
                 if self.photoOutput.supportedFlashModes.contains(wanted) { settings.flashMode = wanted }
-                if #available(iOS 18.0, *), silent, self.photoOutput.isShutterSoundSuppressionSupported {
+                if silent, self.photoOutput.isShutterSoundSuppressionSupported {
                     settings.isShutterSoundSuppressionEnabled = true
                 }
                 self.pendingPhoto = done

@@ -46,10 +46,15 @@ final class AppModel {
         var defaults = UserDefaults.standard
         var folder: URL?
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-freshStart") {
-            defaults = UserDefaults(suiteName: "fresh")!
-            defaults.removePersistentDomain(forName: "fresh")
-            folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        let wanted = ProcessInfo.processInfo.arguments
+        if wanted.contains("-freshStart") || wanted.contains("-sameAsBefore") {
+            defaults = UserDefaults(suiteName: "tests")!
+            let place = FileManager.default.temporaryDirectory.appending(path: "tests")
+            if wanted.contains("-freshStart") {
+                defaults.removePersistentDomain(forName: "tests")
+                try? FileManager.default.removeItem(at: place)
+            }
+            folder = place
         }
         #endif
         prefs = Preferences(defaults: defaults)

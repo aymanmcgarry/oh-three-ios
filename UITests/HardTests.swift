@@ -1,0 +1,378 @@
+import XCTest
+
+/// The awkward moments: refusals, failures, closing halfway, pressing twice.
+final class HardTests: AppCase {
+    func testPhotosRefusedStillKeepsThePicture() {
+        openCamera()
+        button.tap()
+        answerSystemQuestion(yes: false)
+        XCTAssertTrue(text("Kept in this app’s album").waitForExistence(timeout: 10))
+        keep("30-photos-refused")
+        app.buttons["Next photo"].tap()
+        button.tap()
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 10), "and it never asks again")
+    }
+
+    func testMicrophoneRefusedStillFilms() {
+        openCamera()
+        app.buttons["Switch to video"].tap()
+        button.tap()
+        answerSystemQuestion(yes: false)
+        sleep(3)
+        button.tap()
+        XCTAssertTrue(app.buttons["Next clip"].waitForExistence(timeout: 10))
+    }
+
+    func testFailedPhotoCostsNoTry() {
+        app.launchArguments.append("-photoFails")
+        openCamera()
+        goToSummer()
+        button.tap()
+        XCTAssertTrue(app.alerts["Something went wrong"].waitForExistence(timeout: 10))
+        keep("31-photo-failed")
+        app.alerts.buttons["OK"].tap()
+        XCTAssertTrue(pickerSays.contains("3 free tries left"), pickerSays)
+    }
+
+    func testVideoOnAPaidCameraUsesOneTry() {
+        openCamera()
+        goToSummer()
+        app.buttons["Switch to video"].tap()
+        button.tap()
+        answerSystemQuestion()
+        sleep(3)
+        button.tap()
+        XCTAssertTrue(app.buttons["Next clip"].waitForExistence(timeout: 10))
+        answerSystemQuestion()
+        XCTAssertTrue(text("free try 1 of 3").waitForExistence(timeout: 10))
+        keep("32-video-uses-a-try")
+        app.buttons["Next clip"].tap()
+        sleep(1)
+        XCTAssertTrue(pickerSays.contains("2 free tries left"), pickerSays)
+    }
+
+    func testLeavingWhileFilmingKeepsTheClip() {
+        openCamera()
+        app.buttons["Switch to video"].tap()
+        button.tap()
+        answerSystemQuestion()
+        sleep(3)
+        XCUIDevice.shared.press(.home)
+        sleep(3)
+        app.activate()
+        answerSystemQuestion()
+        XCTAssertTrue(app.buttons["Next clip"].waitForExistence(timeout: 10))
+        app.buttons["Next clip"].tap()
+        XCTAssertTrue(app.buttons["Start video"].waitForExistence(timeout: 5), "ready to film again")
+    }
+
+    func testClosingAndReopeningLosesNothing() {
+        openCamera()
+        goToSummer()
+        button.tap()
+        answerSystemQuestion()
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 10))
+        app.buttons["Next photo"].tap()
+        app.buttons["Self timer"].tap()
+        app.terminate()
+        app.launchArguments = ["-sameAsBefore"]
+        app.launch()
+        XCTAssertTrue(button.waitForExistence(timeout: 10), "opens on the camera, with no welcome")
+        XCTAssertFalse(app.buttons["Start shooting"].exists)
+        XCTAssertTrue(pickerSays.contains("Summer 01"), "the last camera is remembered: \(pickerSays)")
+        XCTAssertTrue(pickerSays.contains("2 free tries left"), pickerSays)
+        XCTAssertEqual(app.buttons["Self timer"].value as? String, "3 seconds")
+        app.buttons["Album"].tap()
+        XCTAssertTrue(app.buttons["Photo"].waitForExistence(timeout: 5))
+    }
+
+    func testPressingTwiceTakesOnePhoto() {
+        openCamera()
+        button.doubleTap()
+        answerSystemQuestion()
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 10))
+        app.buttons["Next photo"].tap()
+        sleep(1)
+        XCTAssertFalse(app.buttons["Next photo"].exists)
+        app.buttons["Album"].tap()
+        XCTAssertTrue(app.buttons["Photo"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == 'Photo'")).count, 1)
+    }
+
+    func testTimerCountsDownAndCanBeCancelled() {
+        openCamera()
+        app.buttons["Self timer"].tap()
+        button.tap()
+        XCTAssertTrue(app.buttons["Cancel timer"].waitForExistence(timeout: 3) || button.label == "Cancel timer")
+        button.tap()
+        sleep(4)
+        XCTAssertFalse(app.buttons["Next photo"].exists, "a cancelled timer takes nothing")
+        button.tap()
+        answerSystemQuestion()
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 12))
+    }
+
+    /// After buying, the person is back on the camera they wanted and nothing sells to them again.
+    func testBuyingBringsYouBack() {
+        openCamera()
+        goToSummer()
+        for shot in 1...3 {
+            button.tap()
+            if shot == 1 { answerSystemQuestion() }
+            XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 10))
+            app.buttons["Next photo"].tap()
+            sleep(1)
+        }
+        button.tap()
+        XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["buy"].label.contains("14.99"))
+        for name in ["Restore", "Terms", "Privacy", "Keep my 3 free cameras"] {
+            XCTAssertTrue(app.descendants(matching: .any)[name].firstMatch.exists, name)
+        }
+        app.buttons["buy"].doubleTap()
+        XCTAssertTrue(app.buttons["Back to Summer 01"].waitForExistence(timeout: 15))
+        XCTAssertEqual(store.allTransactions().count, 1, "pressing twice pays once")
+        app.buttons["Back to Summer 01"].tap()
+        sleep(1)
+        XCTAssertTrue(pickerSays.contains("Yours"), pickerSays)
+        button.tap()
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 10))
+        XCTAssertFalse(text("free try").exists)
+        app.buttons["Next photo"].tap()
+        openSettings()
+        XCTAssertFalse(app.buttons["See all ten cameras"].exists)
+    }
+
+    /// A parent says yes later, while the paid screen is still open.
+    func testApprovedLater() throws {
+        store.askToBuyEnabled = true
+        openCamera()
+        openSettings()
+        app.buttons["See all ten cameras"].tap()
+        XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
+        app.buttons["buy"].tap()
+        let waiting = app.alerts.buttons["OK"]
+        XCTAssertTrue(waiting.waitForExistence(timeout: 10))
+        keep("33-waiting-for-approval")
+        waiting.tap()
+        try store.approveAskToBuyTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
+        XCTAssertTrue(app.staticTexts["All ten are yours"].waitForExistence(timeout: 20))
+    }
+
+    /// Every button does something, and every screen has a way back.
+    func testEveryButton() {
+        openCamera()
+        let flash = app.buttons["Flash"], timer = app.buttons["Self timer"]
+        XCTAssertEqual(flash.value as? String, "Auto")
+        for wanted in ["On", "Off", "Auto"] { flash.tap(); XCTAssertEqual(flash.value as? String, wanted) }
+        for wanted in ["3 seconds", "10 seconds", "Off"] { timer.tap(); XCTAssertEqual(timer.value as? String, wanted) }
+        app.buttons["Turn camera around"].tap()
+        app.buttons["Turn camera around"].tap()
+
+        app.buttons["Options"].tap()
+        XCTAssertTrue(app.staticTexts["Options"].waitForExistence(timeout: 5))
+        let stamp = app.switches["Date stamp"].firstMatch
+        stamp.switches.firstMatch.exists ? stamp.switches.firstMatch.tap() : stamp.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["Stamp example"].firstMatch.waitForNonExistence(timeout: 5))
+        app.buttons["Done"].tap()
+        XCTAssertFalse(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Date stamp '")).firstMatch.exists)
+
+        openSettings()
+        app.buttons["Restore purchase"].tap()
+        XCTAssertTrue(app.alerts.buttons["OK"].waitForExistence(timeout: 20))
+        keep("34-nothing-to-restore")
+        app.alerts.buttons["OK"].tap()
+        app.buttons["Privacy"].tap()
+        XCTAssertTrue(text("Your photos stay on your phone").waitForExistence(timeout: 5))
+        sleep(1)
+        keep("35-privacy")
+        app.buttons["Close"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["See all ten cameras"].waitForExistence(timeout: 5))
+        app.buttons["See all ten cameras"].tap()
+        XCTAssertTrue(app.buttons["Not now"].waitForExistence(timeout: 5))
+        app.buttons["Not now"].tap()
+        app.buttons["Close"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 5))
+        app.buttons["Done"].tap()
+
+        button.tap()
+        answerSystemQuestion()
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 10))
+        app.buttons["Share"].tap()
+        sleep(3)
+        keep("36-share")
+        // The share sheet belongs to iOS. Swiping it down closes it.
+        let close = app.buttons["Close"].firstMatch
+        if close.exists { close.tap() } else { app.swipeDown(velocity: .fast) }
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 5))
+        sleep(1)
+        app.buttons["Next photo"].tap()
+
+        app.buttons["Album"].tap()
+        XCTAssertTrue(app.buttons["Photo"].waitForExistence(timeout: 5))
+        app.buttons["Photo"].tap()
+        XCTAssertTrue(app.buttons["Delete"].waitForExistence(timeout: 5))
+        sleep(1)
+        keep("37-album-photo")
+        app.buttons["Delete"].tap()
+        let sure = app.buttons.matching(NSPredicate(format: "label == 'Delete'"))
+        sleep(1)
+        keep("38-delete")
+        sure.element(boundBy: sure.count - 1).tap()
+        XCTAssertTrue(app.staticTexts["Nothing here yet"].waitForExistence(timeout: 5))
+        app.buttons["Close"].tap()
+        XCTAssertTrue(button.waitForExistence(timeout: 5))
+    }
+
+    /// The date and the price still read correctly on phones set up another way.
+    func testOtherRegions() {
+        for place in ["de_DE", "th_TH@calendar=buddhist", "ar_SA"] {
+            app.launchArguments = ["-freshStart", "-AppleLocale", place]
+            openCamera()
+            XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", "Date stamp '03 [0-1][0-9] [0-3][0-9]")).firstMatch.exists, place)
+            app.buttons["Options"].tap()
+            XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS '2003' OR value CONTAINS '2003'")).firstMatch.waitForExistence(timeout: 5), place)
+            app.terminate()
+        }
+    }
+}
+
+/// The largest text an iPhone offers, with bold text and less motion.
+final class LargeTextTests: AppCase {
+    func testLargestText() {
+        app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        app.launch()
+        XCTAssertTrue(app.buttons["Start shooting"].waitForExistence(timeout: 10))
+        keep("40-large-first-open")
+        app.buttons["Start shooting"].tap()
+        XCTAssertTrue(button.waitForExistence(timeout: 10))
+        sleep(1)
+        keep("41-large-camera")
+        app.buttons["Options"].tap()
+        sleep(1)
+        keep("42-large-options")
+        app.buttons["Done"].tap()
+        openSettings()
+        keep("43-large-settings")
+        XCTAssertTrue(app.buttons["See all ten cameras"].isHittable)
+        app.buttons["See all ten cameras"].tap()
+        XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
+        sleep(1)
+        keep("44-large-paid-screen")
+        for name in ["buy", "Not now", "Restore", "Privacy"] { XCTAssertTrue(app.buttons[name].isHittable, name) }
+        app.buttons["Not now"].tap()
+        app.buttons["Privacy"].tap()
+        sleep(1)
+        keep("45-large-privacy")
+    }
+}
+
+/// Apple's own accessibility check on every screen.
+final class AccessibilityTests: AppCase {
+    private var found: [String] = []
+
+    /// Things the check reports that are fine, each with its reason.
+    private func isFine(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
+        false
+    }
+
+    private func check(_ screen: String) throws {
+        sleep(1)
+        try app.performAccessibilityAudit { issue in
+            let line = "AUDIT \(screen) | \(issue.compactDescription) | \(issue.element.map { "\($0.elementType.rawValue) \($0.label) \($0.identifier) \($0.frame)" } ?? "no element")"
+            print(line)
+            if !self.isFine(issue) { self.found.append(line) }
+            return true
+        }
+    }
+
+    func testEveryScreen() throws {
+        app.launch()
+        XCTAssertTrue(app.buttons["Start shooting"].waitForExistence(timeout: 10))
+        try check("first open")
+        app.buttons["Start shooting"].tap()
+        XCTAssertTrue(button.waitForExistence(timeout: 10))
+        try check("camera")
+        app.buttons["Options"].tap()
+        try check("options")
+        app.buttons["Done"].tap()
+        openSettings()
+        try check("settings")
+        app.buttons["Privacy"].tap()
+        try check("privacy")
+        app.buttons["Close"].firstMatch.tap()
+        sleep(1)
+        app.buttons["See all ten cameras"].tap()
+        XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
+        try check("paid screen")
+        app.buttons["Not now"].tap()
+        sleep(1)
+        app.buttons["Close"].firstMatch.tap()
+        sleep(1)
+        app.buttons["Done"].tap()
+        sleep(1)
+        button.tap()
+        answerSystemQuestion()
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 10))
+        try check("photo taken")
+        app.buttons["Next photo"].tap()
+        app.buttons["Album"].tap()
+        try check("album")
+        app.buttons["Photo"].tap()
+        try check("album photo")
+        XCTAssertEqual(found, [], found.joined(separator: "\n"))
+    }
+
+    func testCameraOffScreen() throws {
+        app.launchArguments.append("-cameraRefused")
+        app.launch()
+        app.buttons["Start shooting"].tap()
+        XCTAssertTrue(app.buttons["Open iPhone Settings"].waitForExistence(timeout: 5))
+        try check("camera off")
+        XCTAssertEqual(found, [], found.joined(separator: "\n"))
+    }
+}
+
+/// Five minutes of random tapping, three times. The numbers are fixed, so a crash can be repeated.
+final class RandomTappingTests: AppCase {
+    private struct Dice: RandomNumberGenerator {
+        var state: UInt64
+        mutating func next() -> UInt64 { // splitmix64
+            state &+= 0x9E37_79B9_7F4A_7C15
+            var z = state
+            z = (z ^ (z >> 30)) &* 0xBF58_476D_1CE4_E5B9
+            z = (z ^ (z >> 27)) &* 0x94D0_49BB_1331_11EB
+            return z ^ (z >> 31)
+        }
+    }
+
+    private func tapAround(seed: UInt64) {
+        var dice = Dice(state: seed)
+        app.launch()
+        app.buttons["Start shooting"].tap()
+        let end = Date.now.addingTimeInterval(300)
+        var taps = 0
+        while Date.now < end {
+            if app.state != .runningForeground {
+                XCTAssertNotEqual(app.state, .notRunning, "crashed after \(taps) taps, seed \(seed)")
+                app.activate()
+            }
+            let spot = app.coordinate(withNormalizedOffset: CGVector(dx: .random(in: 0.02...0.98, using: &dice), dy: .random(in: 0.04...0.98, using: &dice)))
+            switch Int.random(in: 0..<10, using: &dice) {
+            case 0: spot.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: .random(in: 0...1, using: &dice), dy: 0.7)))
+            case 1: spot.doubleTap()
+            default: spot.tap()
+            }
+            taps += 1
+        }
+        print("random tapping: \(taps) taps, seed \(seed)")
+        keep("50-after-random-\(seed)")
+        app.activate()
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "isEnabled == true")).firstMatch.exists, "stuck screen")
+        XCTAssertGreaterThan(taps, 60)
+    }
+
+    func testRandomOne() { tapAround(seed: 3) }
+    func testRandomTwo() { tapAround(seed: 12) }
+    func testRandomThree() { tapAround(seed: 24) }
+}

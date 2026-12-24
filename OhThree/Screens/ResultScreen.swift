@@ -38,6 +38,7 @@ struct ResultScreen: View {
                 ShareLink(item: finished.item.url) { side("square.and.arrow.up") }.accessibilityLabel("Share")
             }
         }
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .foregroundStyle(look.front)
         .padding(.horizontal, 24).padding(.top, 16).padding(.bottom, 16)
         .background(look.back.ignoresSafeArea())

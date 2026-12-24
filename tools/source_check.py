@@ -1,0 +1,35 @@
+"""Reads the app's source and fails if something is in there that must not reach customers. Runs anywhere, in a second."""
+import pathlib, plistlib, re, sys
+
+root = pathlib.Path(__file__).resolve().parent.parent
+wrong = []
+ALLOWED_LINKS = {"https://www.apple.com/legal/internet-services/itunes/dev/stdeula/": "Apple's standard terms"}
+SHORTCUTS = ("processInfo.arguments", "processInfo.environment")
+# Apple wants a reason in the privacy file for each of these.
+REASONS = {"UserDefaults": r"\bUserDefaults\b", "DiskSpace": r"volumeAvailableCapacity|systemFreeSize", "FileTimestamp": r"creationDate|modificationDate|contentModificationDate",
+           "SystemBootTime": r"systemUptime|mach_absolute_time", "ActiveKeyboards": r"activeInputModes"}
+declared = {t["NSPrivacyAccessedAPIType"].removeprefix("NSPrivacyAccessedAPICategory")
+            for t in plistlib.loads((root / "OhThree/Resources/PrivacyInfo.xcprivacy").read_bytes())["NSPrivacyAccessedAPITypes"]}
+used = set()
+
+for file in sorted((root / "OhThree").rglob("*.swift")):
+    guards = []
+    for number, line in enumerate(file.read_text().splitlines(), 1):
+        where, bare = f"{file.relative_to(root)}:{number}", line.strip()
+        if bare.startswith("#if"): guards.append(bare); continue
+        if bare.startswith("#else"): guards[-1] = "#else"; continue
+        if bare.startswith("#endif"): guards.pop(); continue
+        in_tests_only = any("DEBUG" in g or "simulator" in g for g in guards)
+        code = re.sub(r"(^|\s)//.*", "", line)
+        if any(s.lower() in code.lower() for s in SHORTCUTS) and not in_tests_only: wrong.append(f"{where} test shortcut in the real app")
+        if re.search(r'[$€£]\s?\d+[.,]\d\d', code): wrong.append(f"{where} a price is typed in instead of coming from Apple")
+        for link in re.findall(r'https?://[^"\s)]+', code):
+            if link not in ALLOWED_LINKS: wrong.append(f"{where} unknown link {link}")
+        if re.search(r"URLSession|NWConnection|WKWebView", code): wrong.append(f"{where} talks to the internet, but the app promises not to")
+        if re.search(r"\b(TODO|FIXME|lorem|placeholder)\b", line, re.I): wrong.append(f"{where} unfinished: {bare[:60]}")
+        if re.search(r'"[^"]*\b(yearly|subscribe|a month|a year)\b[^"]*"', code, re.I): wrong.append(f"{where} talks about a subscription")
+        used |= {name for name, pattern in REASONS.items() if re.search(pattern, code)}
+
+if used != declared: wrong.append(f"privacy file says {sorted(declared)}, but the code uses {sorted(used)}")
+print("\n".join(wrong) or f"Source is clean. Links: {len(ALLOWED_LINKS)}. Privacy reasons: {', '.join(sorted(used))}.")
+sys.exit(bool(wrong))

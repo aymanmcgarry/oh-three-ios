@@ -18,7 +18,6 @@ struct RootView: View {
             }
         }
         .animation(.snappy(duration: 0.3), value: model.finished?.id)
-        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .fullScreenCover(item: $model.payReason) { reason in
             PayScreen(reason: reason, close: model.keepFreeCameras, done: { model.payReason = nil })
         }

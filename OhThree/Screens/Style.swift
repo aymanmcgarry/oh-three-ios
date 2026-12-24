@@ -69,6 +69,7 @@ struct SheetTitle: View {
             Button(action: close) { RoundIcon(symbol: "xmark", back: dark ? .white.opacity(0.17) : Color(hex: 0xECEEF4), front: dark ? .white : .ink) }
                 .accessibilityLabel("Close")
         }
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .foregroundStyle(dark ? .white : Color.ink)
         .padding(.leading, 24).padding(.trailing, 20).padding(.vertical, 8)
     }

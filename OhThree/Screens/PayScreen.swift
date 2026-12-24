@@ -23,6 +23,8 @@ struct PayScreen: View {
         .foregroundStyle(Color.payInk)
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .preferredColorScheme(.light)
+        // Also when a parent approves it later, or a held-up payment goes through.
+        .onChange(of: shop.isPaid) { if $1 { message = nil; withAnimation { isBought = true } } }
         .sheet(isPresented: $showsPrivacy) { PrivacyScreen() }
         .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) { Button("OK", role: .cancel) {} }
     }

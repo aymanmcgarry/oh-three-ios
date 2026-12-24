@@ -27,16 +27,26 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(tries.access(to: look, paid: false), .unlimited)
     }
 
-    func testPaidCameraGivesThreeTriesThenStops() {
-        let tries = FreeTries(defaults: defaults), look = CameraLook.look(.beach)
-        for left in [3, 2, 1] {
-            XCTAssertEqual(tries.access(to: look, paid: false), .tries(left: left))
-            XCTAssertTrue(tries.access(to: look, paid: false).isAllowed)
+    func testEveryPaidCameraGivesExactlyThreeTriesOfItsOwn() {
+        let tries = FreeTries(defaults: defaults), paid = CameraLook.all.filter { !$0.isFree }
+        XCTAssertEqual(paid.count, 7)
+        for look in paid {
+            for left in [3, 2, 1] {
+                XCTAssertEqual(tries.access(to: look, paid: false), .tries(left: left), look.name)
+                tries.use(look, paid: false)
+            }
+            XCTAssertFalse(tries.access(to: look, paid: false).isAllowed, look.name)
             tries.use(look, paid: false)
+            XCTAssertEqual(tries.access(to: look, paid: false), .tries(left: 0), look.name)
+            XCTAssertEqual(tries.access(to: look, paid: true), .unlimited, look.name)
         }
-        XCTAssertFalse(tries.access(to: look, paid: false).isAllowed)
-        // Each camera has its own count.
-        XCTAssertEqual(tries.access(to: .look(.mono), paid: false), .tries(left: 3))
+    }
+
+    /// Closing the app must not hand out new tries.
+    func testTriesAreRemembered() {
+        let look = CameraLook.look(.tape)
+        FreeTries(defaults: defaults).use(look, paid: false)
+        XCTAssertEqual(FreeTries(defaults: defaults).access(to: look, paid: false), .tries(left: 2))
     }
 
     func testPayingLiftsLimitsAndCostsNoTries() {
@@ -76,6 +86,67 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(Album(folder: folder).items, [new, old])
         try album.delete(new)
         XCTAssertEqual(Album(folder: folder).items, [old])
+    }
+
+    /// The stamp uses the ordinary calendar and digits wherever the phone is from, and changes at local midnight.
+    func testStampAroundTheWorldAndTheClock() {
+        func stamp(_ iso: String, _ zone: String) -> String {
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.timeZone = TimeZone(identifier: zone)!
+            return DateStamp.text(for: ISO8601DateFormatter().date(from: iso)!, year: 2003, calendar: calendar)
+        }
+        XCTAssertEqual(stamp("2027-01-01T04:59:59Z", "America/New_York"), "'03 12 31")
+        XCTAssertEqual(stamp("2027-01-01T05:00:00Z", "America/New_York"), "'03 01 01")
+        XCTAssertEqual(stamp("2028-02-29T12:00:00Z", "Europe/London"), "'03 02 29")
+        XCTAssertEqual(stamp("2026-12-24T20:00:00Z", "Asia/Tokyo"), "'03 12 25")
+        XCTAssertEqual(DateStamp.years.first, 1998)
+        XCTAssertEqual(DateStamp.years.last, 2009)
+    }
+
+    func testDamagedChoicesFallBack() {
+        for key in ["look", "flash", "timer", "stampYear", "stampOn"] { defaults.set("rubbish", forKey: key) }
+        let prefs = Preferences(defaults: defaults)
+        XCTAssertEqual(prefs.look, .pocket)
+        XCTAssertEqual(prefs.flash, .auto)
+        XCTAssertEqual(prefs.stampYear, 2003)
+        XCTAssertTrue(prefs.stampOn)
+    }
+
+    /// A half-written picture and a stray file must not stop the album from opening.
+    func testDamagedAlbumStillOpens() async throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        let album = Album(folder: folder)
+        let half = try album.add(photo: Data([0xFF, 0xD8, 0xFF, 0xE0]))
+        try Data("x".utf8).write(to: folder.appending(path: "notes.txt"))
+        try FileManager.default.removeItem(at: album.add(photo: Data([1])).url)
+        let reopened = Album(folder: folder)
+        XCTAssertEqual(reopened.items, [half])
+        let picture = await Thumbnails.make(half, edge: 400)
+        XCTAssertNil(picture)
+        try reopened.delete(half)
+        XCTAssertTrue(reopened.items.isEmpty)
+    }
+
+    func testAlbumOfFiveThousandOpensQuickly() throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        let album = Album(folder: folder)
+        for _ in 0..<5000 { try Data([1]).write(to: folder.appending(path: "\(UUID().uuidString).jpg")) }
+        let began = Date.now
+        album.reload()
+        XCTAssertEqual(album.items.count, 5000)
+        XCTAssertLessThan(Date.now.timeIntervalSince(began), 2)
+        try FileManager.default.removeItem(at: folder)
+    }
+
+    /// Everything the app promises to need, and nothing else.
+    func testWhatTheAppAsksFor() throws {
+        let info = try XCTUnwrap(Bundle.main.infoDictionary)
+        let asks = info.keys.filter { $0.hasSuffix("UsageDescription") }
+        XCTAssertEqual(Set(asks), ["NSCameraUsageDescription", "NSMicrophoneUsageDescription", "NSPhotoLibraryAddUsageDescription"])
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "PrivacyInfo", withExtension: "xcprivacy"))
+        let privacy = try XCTUnwrap(NSDictionary(contentsOf: url))
+        XCTAssertEqual(privacy["NSPrivacyTracking"] as? Bool, false)
+        XCTAssertEqual((privacy["NSPrivacyCollectedDataTypes"] as? [Any])?.count, 0)
     }
 
     func testWords() {

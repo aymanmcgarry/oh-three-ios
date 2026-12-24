@@ -1,0 +1,38 @@
+#!/bin/bash
+# Builds once, then runs tests on several pretend devices. Used by .github/workflows/check.yml.
+# Each line in $RUNS is: name | device | iOS version start | tests to run (empty = all but the random tapping)
+set -uo pipefail
+RESULTS="${RESULTS:-results}"; mkdir -p "$RESULTS"; FAILED=0
+xcodebuild -version
+xcodebuild build-for-testing -project OhThree.xcodeproj -scheme OhThree -destination "generic/platform=iOS Simulator" \
+  -derivedDataPath build CODE_SIGNING_ALLOWED=NO > "$RESULTS/build.log" 2>&1 || { grep -E "error:" "$RESULTS/build.log" | sort -u | head -40; exit 1; }
+grep -E "warning: " "$RESULTS/build.log" | grep "/OhThree/OhThree" | sort -u || true
+
+while IFS='|' read -r name device ios tests; do
+  [ -z "$name" ] && continue
+  runtime=$(xcrun simctl list runtimes -j | python3 -c "
+import json, sys
+want = sys.argv[1]
+found = [r for r in json.load(sys.stdin)['runtimes'] if r['isAvailable'] and r['platform'] == 'iOS' and r['version'].startswith(want)]
+print(found[-1]['identifier'] if found else '')" "$ios")
+  id=$(xcrun simctl create "check-$name" "$device" "$runtime") || { echo "NO DEVICE: $name ($device, iOS $ios)"; FAILED=1; continue; }
+  echo "=== $name: $device, $runtime"
+  pick=(); for t in $tests; do pick+=("-only-testing:$t"); done
+  [ -z "$tests" ] && pick=("-skip-testing:OhThreeUITests/RandomTappingTests")
+  xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination "id=$id" -derivedDataPath build \
+    -parallel-testing-enabled NO -resultBundlePath "out-$name.xcresult" > "$RESULTS/$name.log" 2>&1 "${pick[@]}" || FAILED=1
+  grep -E "Test Case.*(passed|failed)|error:|^AUDIT|^memory|^random|\*\* " "$RESULTS/$name.log" | cut -c1-400
+  xcrun xcresulttool export attachments --path "out-$name.xcresult" --output-path "$RESULTS/$name" > /dev/null || true
+  xcrun simctl shutdown "$id" || true; xcrun simctl delete "$id" || true
+done <<< "$RUNS"
+
+if [ "${RELEASE:-}" = yes ]; then
+  echo "=== The app as customers get it"
+  xcodebuild build -project OhThree.xcodeproj -scheme OhThree -configuration Release -destination "generic/platform=iOS" \
+    -derivedDataPath release CODE_SIGNING_ALLOWED=NO > "$RESULTS/release.log" 2>&1 || { grep "error:" "$RESULTS/release.log" | sort -u; exit 1; }
+  APP=release/Build/Products/Release-iphoneos/OhThree.app
+  find "$APP" -type f | sort > "$RESULTS/release-files.txt"; du -sh "$APP"
+  if strings -a "$APP/OhThree" | grep -nE "freshStart|sameAsBefore|photoFails|cameraRefused|DEMO_PHOTO"; then echo "LEFTOVER test shortcut"; FAILED=1; else echo "No test shortcuts inside"; fi
+  if grep -iE "storekit$|umbrella|neon\.jpg|xctest" "$RESULTS/release-files.txt"; then echo "LEFTOVER test file"; FAILED=1; else echo "No test files inside"; fi
+fi
+exit $FAILED

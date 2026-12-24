@@ -13,6 +13,7 @@ struct CameraOffScreen: View {
                 .buttonStyle(WideButton(back: .white, front: .brandBlue))
             OldPhotoButton(title: "Use a photo I have", style: WideButton(back: .white.opacity(0.2), front: .white), saved: {})
         }
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .foregroundStyle(.white)
         .padding(.horizontal, 24).padding(.bottom, 16)
         .background(Color.brandBlue.ignoresSafeArea())

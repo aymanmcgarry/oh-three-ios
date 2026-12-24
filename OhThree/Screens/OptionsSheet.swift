@@ -10,8 +10,10 @@ struct OptionsSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 0) {
-                    OptionRow(symbol: "bolt.fill", title: "Flash") {
-                        Picker("Flash", selection: $prefs.flash) { ForEach(FlashMode.allCases, id: \.self) { Text($0.label) } }
+                    if model.camera.hasFlash {
+                        OptionRow(symbol: "bolt.fill", title: "Flash") {
+                            Picker("Flash", selection: $prefs.flash) { ForEach(FlashMode.allCases, id: \.self) { Text($0.label) } }
+                        }
                     }
                     OptionRow(symbol: "timer", title: "Self timer") {
                         Picker("Self timer", selection: $prefs.timer) { ForEach(SelfTimer.allCases, id: \.self) { Text($0.label) } }
@@ -55,6 +57,7 @@ struct OptionsSheet: View {
                         .font(.host(16, .bold)).foregroundStyle(.white)
                         .padding(.horizontal, 20).frame(height: 44).background(Color.brandBlue, in: .capsule)
                 }
+                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                 .padding(.horizontal, 24).padding(.vertical, 14).background(.white)
             }
             .toolbar(.hidden)
@@ -74,9 +77,12 @@ struct OptionRow<Control: View>: View {
     let title: String
     var detail: String?
     @ViewBuilder let control: () -> Control
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
-        HStack(spacing: 16) {
+        // Very large text gets the control on its own line.
+        let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 16))
+        layout {
             if let symbol {
                 Image(systemName: symbol).font(.system(size: 19, weight: .medium)).foregroundStyle(Color.brandBlue).frame(width: 26)
             }
@@ -84,10 +90,10 @@ struct OptionRow<Control: View>: View {
                 Text(title).font(.host(17)).foregroundStyle(Color.ink)
                 if let detail { Text(detail).font(.host(14, .medium)).foregroundStyle(Color.quietInk) }
             }
-            Spacer(minLength: 8)
+            if !textSize.isAccessibilitySize { Spacer(minLength: 8) }
             control().font(.host(16, .bold))
         }
-        .frame(minHeight: 62).padding(.vertical, 2)
+        .frame(maxWidth: .infinity, minHeight: 62, alignment: .leading).padding(.vertical, 2)
         .contentShape(.rect)
         .overlay(alignment: .bottom) { Color(hex: 0xDFE2EC).frame(height: 1) }
     }

@@ -29,6 +29,7 @@ struct OldPhotoScreen: View {
             }
             .padding(.horizontal, 24).padding(.vertical, 16)
         }
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .background(look.back.ignoresSafeArea())
         .animation(.easeOut(duration: 0.25), value: lookID)
         .onAppear { lookID = model.prefs.look }

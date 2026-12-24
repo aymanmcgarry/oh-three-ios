@@ -25,6 +25,7 @@ struct CameraScreen: View {
         }
         .background(look.back.ignoresSafeArea())
         .animation(.easeOut(duration: 0.25), value: look.id)
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .statusBarHidden()
         // Without this, the iPhone locks itself in the middle of a long clip.
         .onChange(of: model.camera.isRecording) { UIApplication.shared.isIdleTimerDisabled = $1 }

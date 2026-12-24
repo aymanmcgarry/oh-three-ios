@@ -1,6 +1,6 @@
 # Oh Three (retro digital camera)
 
-An iPhone camera that takes photos that look like 2003. SwiftUI, iOS 17 and later, no server, no account, no outside code.
+An iPhone camera that takes photos that look like 2003. SwiftUI, iOS 18 and later, no server, no account, no outside code.
 
 - **Free:** Pocket 03, Party Flash and Flip Phone, for photos and for video with sound, with no limit. 3 free tries (a photo or a video) on each of the other seven cameras.
 - **Paid:** the seven other cameras, for photos and video, $14.99 once. No subscription. Video itself is never sold, because Apple doesn't allow charging for what the iPhone already does (guideline 4.10).
@@ -16,7 +16,7 @@ An iPhone camera that takes photos that look like 2003. SwiftUI, iOS 17 and late
 | `Tests`, `UITests` | Automatic checks. The second one also takes a screenshot of each stage |
 
 ## Building
-`brew install xcodegen && xcodegen generate`, then open `OhThree.xcodeproj`. Without a Mac, run the **Check** workflow by hand. It uses the free Mac minutes shared by all the apps, so don't run it for small changes. Never turn on paid minutes.
+`brew install xcodegen && xcodegen generate`, then open `OhThree.xcodeproj`. Without a Mac, run the **Check** workflow by hand. It tests on seven pretend devices and saves logs and pictures on the `results-…` branches. Save up changes, because all our apps share five Macs. Never turn on paid minutes.
 
 The simulator has no camera, so it shows the picture named in `DEMO_PHOTO`.
 

@@ -22,6 +22,7 @@ struct WelcomeScreen: View {
             .buttonStyle(WideButton(back: .white, front: .brandBlue))
             .disabled(isStarting)
         }
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .foregroundStyle(.white)
         .padding(.horizontal, 24).padding(.top, 40).padding(.bottom, 16)
         .background { Color.brandBlue.overlay { Image("hero").resizable().scaledToFill() }.clipped().ignoresSafeArea() }

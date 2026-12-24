@@ -82,4 +82,47 @@ final class PictureTests: XCTestCase {
         let size = try await XCTUnwrap(track).load(.naturalSize)
         XCTAssertEqual(size, CGSize(width: 720, height: 960))
     }
+
+    func testAFailedClipSaysSo() async {
+        let recorder = ClipRecorder(stamp: nil, turn: 0, withSound: false)
+        do {
+            _ = try await withCheckedThrowingContinuation { (done: CheckedContinuation<URL, Error>) in recorder.finish { done.resume(with: $0) } }
+            XCTFail("a clip with no pictures in it should fail")
+        } catch {}
+    }
+
+    /// Very wide, very tall and tiny old photos all get a look and keep their shape.
+    func testOddOldPhotos() throws {
+        for (width, height) in [(4000.0, 400.0), (300, 4000), (24, 24), (1, 1)] {
+            let picture = CIImage(color: .init(red: 0.4, green: 0.6, blue: 0.8)).cropped(to: CGRect(x: 0, y: 0, width: width, height: height))
+            let data = try XCTUnwrap(LookRenderer.shared.photo(from: picture, look: .look(.web), stamp: nil), "\(width) x \(height)")
+            let made = try XCTUnwrap(UIImage(data: data)).size
+            XCTAssertEqual(made.width / made.height, width / height, accuracy: width / height * 0.1)
+        }
+    }
+
+    /// Two thousand frames, about a minute of filming. Memory must level off instead of climbing.
+    func testFilmingDoesNotEatMemory() async throws {
+        func used() -> Double {
+            var info = task_vm_info_data_t()
+            var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
+            _ = withUnsafeMutablePointer(to: &info) {
+                $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) { task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &count) }
+            }
+            return Double(info.phys_footprint) / 1_000_000
+        }
+        let picture = LookRenderer.croppedToCameraShape(try sample("umbrella"))
+        let recorder = ClipRecorder(stamp: "'03 12 24", turn: 0, withSound: false)
+        var early = 0.0
+        for i in 0..<2000 {
+            autoreleasepool {
+                recorder.add(LookRenderer.shared.apply(CameraLook.look(.tape).recipe, to: picture, frame: i, maxEdge: 960), at: CMTime(value: CMTimeValue(i), timescale: 30))
+            }
+            if i == 500 { early = used() }
+        }
+        let late = used()
+        print("memory: \(Int(early)) MB, then \(Int(late)) MB")
+        XCTAssertLessThan(late - early, 60)
+        _ = try await withCheckedThrowingContinuation { done in recorder.finish { done.resume(with: $0) } }
+    }
 }

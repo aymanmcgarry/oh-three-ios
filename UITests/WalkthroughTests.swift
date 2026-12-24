@@ -1,38 +1,7 @@
-import StoreKitTest
 import XCTest
 
 /// Walks through the app like a person and keeps a picture of every stage.
-final class WalkthroughTests: XCTestCase {
-    private var app: XCUIApplication!
-
-    private var store: SKTestSession!
-
-    override func setUpWithError() throws {
-        continueAfterFailure = false
-        store = try SKTestSession(configurationFileNamed: "OhThree")
-        store.resetToDefaultState()
-        store.clearTransactions()
-        store.disableDialogs = true
-        app = XCUIApplication()
-        app.launchArguments = ["-freshStart"]
-        app.launchEnvironment["DEMO_PHOTO"] = ProcessInfo.processInfo.environment["DEMO_PHOTO"] ?? ""
-    }
-
-    private func keep(_ name: String) {
-        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        shot.name = "screen-\(name)"
-        shot.lifetime = .keepAlways
-        add(shot)
-    }
-
-    private func answerSystemQuestion() {
-        let home = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        for title in ["Allow", "OK", "Allow While Using App"] where home.buttons[title].waitForExistence(timeout: 2) {
-            home.buttons[title].tap()
-            return
-        }
-    }
-
+final class WalkthroughTests: AppCase {
     func testFromFirstOpenToPaidScreen() {
         app.launch()
         XCTAssertTrue(app.buttons["Start shooting"].waitForExistence(timeout: 10))
