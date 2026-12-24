@@ -20,6 +20,9 @@ An iPhone camera that takes photos that look like 2003. SwiftUI, iOS 18 and late
 
 The simulator has no camera, so it shows the picture named in `DEMO_PHOTO`.
 
+## Languages
+The words are in `OhThree/Resources/*.xcstrings`: English, Spanish (Mexico), Portuguese (Brazil) and Japanese. A script in `project.yml` leaves the last three out of the released app until `RELEASE_ALL_LANGUAGES` is YES. A fluent reader has to check the payment words first. `tools/source_check.py` fails when a word on screen is missing in any language.
+
 ## Before the App Store
 - Apple developer account, signing team, and the final bundle ID (`app.ohthree.camera` for now)
 - The product: `ohthree.all.monthly`, renews monthly, in a subscription group of its own, with the billing grace period turned on
