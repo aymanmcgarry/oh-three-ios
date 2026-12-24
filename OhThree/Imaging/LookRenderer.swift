@@ -106,7 +106,7 @@ final class LookRenderer: @unchecked Sendable {
         let area = image.extent
         let bright = clamped(image.colorMatrix(scale: (3, 3, 3), bias: -175.0 * 3 / 255))
         let glow = bright.clampedToExtent()
-            .applyingGaussianBlur(sigma: max(area.width, area.height) * 4 / 110)
+            .applyingGaussianBlur(sigma: Double(max(area.width, area.height)) * 0.0364)
             .cropped(to: area)
             .colorMatrix(scale: (amount, amount, amount))
         let add = CIFilter.linearDodgeBlendMode()
