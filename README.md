@@ -1,4 +1,4 @@
-# Oh Three
+# Oh Three (retro digital camera)
 
 An iPhone camera that takes photos that look like 2003. SwiftUI, iOS 17 and later, no server, no account, no outside code.
 
