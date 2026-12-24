@@ -59,6 +59,12 @@ for file in sorted((root / "OhThree/Screens").glob("*.swift")) + [root / "OhThre
 for lost in sorted(known - used_words):
     if not lost.startswith("NS"): wrong.append(f"in the translations, but not in the app: {lost[:60]}")
 
+# App Store Connect takes 30 characters for a plan's name and 45 for its description.
+for group in json.loads((root / "OhThree.storekit").read_text())["subscriptionGroups"]:
+    for plan in group["subscriptions"]:
+        for words in plan["localizations"]:
+            if len(words["displayName"]) > 30 or len(words["description"]) > 45: wrong.append(f"the plan's words are too long in {words['locale']}")
+
 looks = (root / "OhThree/Core/CameraLook.swift").read_text()
 for name in re.findall(r"\.init\(id: \.(\w+)", looks):
     if not (root / f"OhThree/Resources/Assets.xcassets/camera-{name}.imageset/camera-{name}.png").exists(): wrong.append(f"camera {name} has no picture")

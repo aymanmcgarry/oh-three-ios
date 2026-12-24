@@ -25,6 +25,21 @@
               "description": "Every camera, and a new one each month",
               "displayName": "All cameras",
               "locale": "en_US"
+            },
+            {
+              "description": "Todas las cámaras y una nueva cada mes",
+              "displayName": "Todas las cámaras",
+              "locale": "es_MX"
+            },
+            {
+              "description": "Todas as câmeras e uma nova todo mês",
+              "displayName": "Todas as câmeras",
+              "locale": "pt_BR"
+            },
+            {
+              "description": "すべてのカメラと、毎月1台の新しいカメラ",
+              "displayName": "すべてのカメラ",
+              "locale": "ja"
             }
           ],
           "productID": "ohthree.all.monthly",
