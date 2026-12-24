@@ -35,7 +35,7 @@ struct ResultScreen: View {
             .accessibilityElement(children: .combine)
             HStack(spacing: 12) {
                 DeleteButton(item: finished.item, deleted: {}) { side("trash") }
-                Button(finished.item.isVideo ? "Next clip" : "Next photo") { model.finished = nil }
+                Button(finished.item.isVideo ? "Next clip" : "Next photo", action: model.leaveResult)
                     .buttonStyle(WideButton(back: look.usesLightInk ? .white : look.front, front: look.usesLightInk ? look.back : .white))
                 ShareLink(item: finished.item.url) { side("square.and.arrow.up") }.accessibilityLabel("Share")
             }

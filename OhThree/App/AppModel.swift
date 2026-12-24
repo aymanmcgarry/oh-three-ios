@@ -20,6 +20,8 @@ final class AppModel {
 
     enum PayReason: Identifiable, Equatable {
         case triesUsed(CameraLook.ID), asked
+        /// Comes up by itself, once ever, after the first finished picture.
+        case firstPicture
         var id: String { "\(self)" }
     }
 
@@ -115,7 +117,8 @@ final class AppModel {
         guard !isTaking else { return }
         countdownTask = Task {
             defer { countdownTask = nil }
-            await purchases.refreshIfNeeded()
+            // A free camera never waits for the App Store.
+            if !look.isFree { await purchases.refreshIfNeeded() }
             guard access(to: look).isAllowed else {
                 payReason = .triesUsed(look.id)
                 return
@@ -199,7 +202,7 @@ final class AppModel {
 
     /// Saves a copy of an old photo with a look on it. Returns false when it needs paying for or failed.
     func saveCopy(of picture: CIImage, look: CameraLook) async -> Bool {
-        await purchases.refreshIfNeeded()
+        if !look.isFree { await purchases.refreshIfNeeded() }
         guard access(to: look).isAllowed else { return false }
         let data = await Task.detached(priority: .userInitiated) {
             LookRenderer.shared.photo(from: picture, look: look, stamp: nil)
@@ -220,6 +223,20 @@ final class AppModel {
     private func finish(_ item: Album.Item, look: CameraLook, note: String?) {
         isRatingMoment = prefs.countPicture()
         finished = Finished(item: item, look: look, note: note, saving: .working)
+    }
+
+    /// "Next photo": back to the camera. After the first finished picture the price page comes up on the way, once ever.
+    /// Closing it returns to the picture, so nothing is lost and the next press goes on to the camera.
+    func leaveResult() {
+        guard showsPricesNow else { finished = nil; return }
+        payReason = .firstPicture
+    }
+
+    /// Never while a picture is still being saved, because iPhone may be asking about Photos right then,
+    /// and never for a picture that brings up Apple's rating question.
+    private var showsPricesNow: Bool {
+        guard let finished, finished.saving != .working, !prefs.hasSeenPrices, !Preferences.isRatingMoment(prefs.picturesTaken) else { return false }
+        return !purchases.isPaid && !purchases.isChecking && purchases.shelf == .ready
     }
 
     /// True once for a picture that is a good moment to ask for a rating. Never while tests are running.
@@ -243,9 +260,9 @@ final class AppModel {
         } catch { problem = String(localized: "That couldn’t be deleted. Try again.") }
     }
 
-    /// "Keep my 3 free cameras": straight back to shooting with something that works.
+    /// "Keep my 3 free cameras" goes straight back to shooting with something that works. "Not now" changes nothing.
     func keepFreeCameras() {
-        if payReason != .asked { choose(.pocket) }
+        if case .triesUsed = payReason { choose(.pocket) }
         payReason = nil
     }
 

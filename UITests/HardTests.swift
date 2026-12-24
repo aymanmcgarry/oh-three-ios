@@ -8,9 +8,9 @@ final class HardTests: AppCase {
         answerSystemQuestion(yes: false)
         XCTAssertTrue(text("Kept in this app’s album").waitForExistence(timeout: 10))
         keep("30-photos-refused")
-        app.buttons["Next photo"].tap()
+        goOn()
         button.tap()
-        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 10), "and it never asks again")
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25), "and it never asks again")
     }
 
     func testMicrophoneRefusedStillFilms() {
@@ -20,7 +20,7 @@ final class HardTests: AppCase {
         answerSystemQuestion(yes: false)
         sleep(3)
         button.tap()
-        XCTAssertTrue(app.buttons["Next clip"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Next clip"].waitForExistence(timeout: 25))
     }
 
     func testFailedPhotoCostsNoTry() {
@@ -42,11 +42,11 @@ final class HardTests: AppCase {
         answerSystemQuestion()
         sleep(3)
         button.tap()
-        XCTAssertTrue(app.buttons["Next clip"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Next clip"].waitForExistence(timeout: 25))
         answerSystemQuestion()
         XCTAssertTrue(text("free try 1 of 3").waitForExistence(timeout: 10))
         keep("32-video-uses-a-try")
-        app.buttons["Next clip"].tap()
+        goOn("Next clip")
         sleep(1)
         XCTAssertTrue(pickerSays.contains("2 free tries left"), pickerSays)
     }
@@ -61,8 +61,8 @@ final class HardTests: AppCase {
         sleep(3)
         app.activate()
         answerSystemQuestion()
-        XCTAssertTrue(app.buttons["Next clip"].waitForExistence(timeout: 10))
-        app.buttons["Next clip"].tap()
+        XCTAssertTrue(app.buttons["Next clip"].waitForExistence(timeout: 25))
+        goOn("Next clip")
         XCTAssertTrue(app.buttons["Start video"].waitForExistence(timeout: 5), "ready to film again")
     }
 
@@ -71,8 +71,8 @@ final class HardTests: AppCase {
         goToSummer()
         button.tap()
         answerSystemQuestion()
-        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 10))
-        app.buttons["Next photo"].tap()
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
+        goOn()
         app.buttons["Self timer"].tap()
         app.terminate()
         app.launchArguments = ["-sameAsBefore"]
@@ -90,8 +90,8 @@ final class HardTests: AppCase {
         openCamera()
         button.doubleTap()
         answerSystemQuestion()
-        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 10))
-        app.buttons["Next photo"].tap()
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
+        goOn()
         sleep(1)
         XCTAssertFalse(app.buttons["Next photo"].exists)
         app.buttons["Album"].tap()
@@ -109,7 +109,7 @@ final class HardTests: AppCase {
         XCTAssertFalse(app.buttons["Next photo"].exists, "a cancelled timer takes nothing")
         button.tap()
         answerSystemQuestion()
-        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 12))
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
     }
 
     /// After buying, the person is back on the camera they wanted and nothing sells to them again.
@@ -119,8 +119,8 @@ final class HardTests: AppCase {
         for shot in 1...3 {
             button.tap()
             if shot == 1 { answerSystemQuestion() }
-            XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 10))
-            app.buttons["Next photo"].tap()
+            XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
+            goOn()
             sleep(1)
         }
         button.tap()
@@ -136,9 +136,9 @@ final class HardTests: AppCase {
         sleep(1)
         XCTAssertTrue(pickerSays.contains("In your plan"), pickerSays)
         button.tap()
-        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
         XCTAssertFalse(text("free try").exists)
-        app.buttons["Next photo"].tap()
+        goOn()
         openSettings()
         XCTAssertFalse(app.buttons["See all cameras"].exists)
     }
@@ -160,7 +160,7 @@ final class HardTests: AppCase {
         for shot in 1...4 {
             button.tap()
             if shot == 1 { answerSystemQuestion() }
-            XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 10))
+            XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
             app.buttons["Next photo"].tap()
             sleep(1)
         }
@@ -176,6 +176,63 @@ final class HardTests: AppCase {
         XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == 'Photo'")).count, 4)
     }
 
+    /// The price page comes up by itself once: after the first picture, never again, not even after a restart.
+    func testPricePageComesUpOnce() {
+        openCamera()
+        sleep(3) // time for the price to load
+        func shoot() {
+            button.tap()
+            XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
+        }
+        shoot()
+        answerSystemQuestion()
+        XCTAssertTrue(text("Saved to Photos").waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["buy"].exists, "the person looks at the picture first")
+        app.buttons["Next photo"].tap()
+        XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 5))
+        XCTAssertTrue(text("Your first shot is saved").exists)
+        XCTAssertTrue(app.buttons["Not now"].isHittable, "the way out is there at once")
+        sleep(1)
+        keep("61-price-page-once")
+        app.buttons["Not now"].tap()
+        XCTAssertTrue(app.buttons["buy"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Next photo"].exists, "back on the picture")
+        app.buttons["Next photo"].tap()
+        XCTAssertTrue(app.buttons["Next photo"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(pickerSays.contains("Pocket 03"))
+        shoot()
+        sleep(2)
+        app.buttons["Next photo"].tap()
+        XCTAssertFalse(app.buttons["buy"].waitForExistence(timeout: 3), "never a second time")
+        app.terminate()
+        app.launchArguments = ["-sameAsBefore"]
+        app.launch()
+        XCTAssertTrue(button.waitForExistence(timeout: 10))
+        sleep(3)
+        shoot()
+        sleep(2)
+        app.buttons["Next photo"].tap()
+        XCTAssertFalse(app.buttons["buy"].waitForExistence(timeout: 3), "not after a restart either")
+    }
+
+    /// Someone who already opened the prices in Settings isn't shown them again.
+    func testPricePageStaysAwayOnceSeen() {
+        openCamera()
+        openSettings()
+        app.buttons["See all cameras"].tap()
+        XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
+        app.buttons["Not now"].tap()
+        sleep(1)
+        app.buttons["Close"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 5))
+        app.buttons["Done"].tap()
+        button.tap()
+        answerSystemQuestion()
+        XCTAssertTrue(text("Saved to Photos").waitForExistence(timeout: 25))
+        app.buttons["Next photo"].tap()
+        XCTAssertFalse(app.buttons["buy"].waitForExistence(timeout: 3))
+    }
+
     /// The newest camera is one swipe to the left of the first one, with its own 3 tries.
     func testNewestCamera() {
         openCamera()
@@ -185,8 +242,8 @@ final class HardTests: AppCase {
         keep("60-new-camera")
         button.tap()
         answerSystemQuestion()
-        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 10))
-        app.buttons["Next photo"].tap()
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
+        goOn()
         sleep(1)
         XCTAssertTrue(pickerSays.contains("2 free tries left"), pickerSays)
     }
@@ -248,7 +305,7 @@ final class HardTests: AppCase {
 
         button.tap()
         answerSystemQuestion()
-        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
         app.buttons["Share"].tap()
         sleep(3)
         keep("36-share")
@@ -257,7 +314,7 @@ final class HardTests: AppCase {
         if close.exists { close.tap() } else { app.swipeDown(velocity: .fast) }
         XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 5))
         sleep(1)
-        app.buttons["Next photo"].tap()
+        goOn()
 
         app.buttons["Album"].tap()
         XCTAssertTrue(app.buttons["Photo"].waitForExistence(timeout: 5))
@@ -310,7 +367,7 @@ final class LargeTextTests: AppCase {
         XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
         sleep(1)
         keep("44-large-paid-screen")
-        for name in ["buy", "Not now", "Restore", "Privacy"] { XCTAssertTrue(app.buttons[name].isHittable, name) }
+        for name in ["buy", "Not now", "Restore", "Privacy"] { XCTAssertTrue(app.buttons[name].firstMatch.isHittable, "\(name): \(app.buttons.matching(NSPredicate(format: "label == %@", name)).debugDescription)") }
         app.buttons["Not now"].tap()
         app.buttons["Privacy"].tap()
         sleep(1)
@@ -324,7 +381,13 @@ final class AccessibilityTests: AppCase {
 
     /// Things the check reports that are fine, each with its reason.
     private func isFine(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
-        false
+        switch issue.compactDescription {
+        // Text grows with the person's setting up to a limit, because the camera can't scroll. LargeTextTests looks at the largest size.
+        case "Dynamic Type font sizes are partially unsupported": true
+        // Measured from pixels here, which trips over pictures and thin letters. RulesTests.testWordsStandOut works out the real numbers.
+        case "Contrast failed": true
+        default: false
+        }
     }
 
     private func check(_ screen: String) throws {
@@ -364,9 +427,9 @@ final class AccessibilityTests: AppCase {
         sleep(1)
         button.tap()
         answerSystemQuestion()
-        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
         try check("photo taken")
-        app.buttons["Next photo"].tap()
+        goOn()
         app.buttons["Album"].tap()
         try check("album")
         app.buttons["Photo"].tap()

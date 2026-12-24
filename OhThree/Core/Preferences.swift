@@ -32,6 +32,8 @@ final class Preferences {
     var keepPlainCopy: Bool { didSet { defaults.set(keepPlainCopy, forKey: "keepPlainCopy") } }
     var sounds: Bool { didSet { defaults.set(sounds, forKey: "sounds") } }
     private(set) var picturesTaken: Int { didSet { defaults.set(picturesTaken, forKey: "picturesTaken") } }
+    /// True once the price page was open with a price on it, whichever way the person got there.
+    var hasSeenPrices: Bool { didSet { defaults.set(hasSeenPrices, forKey: "hasSeenPrices") } }
     var hasStarted: Bool { didSet { defaults.set(hasStarted, forKey: "hasStarted") } }
 
     init(defaults: UserDefaults = .standard) {
@@ -44,6 +46,7 @@ final class Preferences {
         keepPlainCopy = defaults.bool(forKey: "keepPlainCopy")
         sounds = defaults.object(forKey: "sounds") as? Bool ?? true
         picturesTaken = defaults.integer(forKey: "picturesTaken")
+        hasSeenPrices = defaults.bool(forKey: "hasSeenPrices")
         hasStarted = defaults.bool(forKey: "hasStarted")
     }
 
@@ -51,8 +54,10 @@ final class Preferences {
     /// late enough that the person knows the app, and rare enough not to nag.
     func countPicture() -> Bool {
         picturesTaken += 1
-        return [10, 60, 200].contains(picturesTaken)
+        return Self.isRatingMoment(picturesTaken)
     }
+
+    static func isRatingMoment(_ pictures: Int) -> Bool { [10, 60, 200].contains(pictures) }
 
     /// Today's stamp, or nil when the stamp is switched off.
     var stampText: String? { stampOn ? DateStamp.text(for: .now, year: stampYear) : nil }

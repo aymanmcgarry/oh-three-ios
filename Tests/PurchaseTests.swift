@@ -149,7 +149,9 @@ final class PurchaseTests: XCTestCase {
         guard case .failed = await shop.buy(product) else { return XCTFail("should have failed") }
         XCTAssertFalse(shop.isPaid)
         try await store.setSimulatedError(nil, forAPI: .purchase)
-        let again = await shop.buy(product)
+        // The test store takes a moment to forget the error.
+        var again = await shop.buy(product)
+        for _ in 0..<20 where again != .bought { try await Task.sleep(for: .milliseconds(250)); again = await shop.buy(product) }
         XCTAssertEqual(again, .bought)
         XCTAssertTrue(shop.isPaid)
     }

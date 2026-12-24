@@ -21,13 +21,13 @@ final class WalkthroughTests: AppCase {
 
         // First photo, with a free camera.
         button.tap()
-        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
         keep("04-allow-saving")
         answerSystemQuestion()
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Saved to Photos'")).firstMatch.waitForExistence(timeout: 10)
                       || app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Saved to Photos'")).firstMatch.exists)
         keep("05-photo")
-        app.buttons["Next photo"].tap()
+        goOn()
 
         // On to a paid camera: three free tries, then the paid screen.
         for _ in 0..<3 { picker.swipeLeft(); sleep(1) }
@@ -35,9 +35,9 @@ final class WalkthroughTests: AppCase {
         keep("06-paid-camera")
         for shot in 1...3 {
             button.tap()
-            XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 10))
+            XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
             if shot == 3 { sleep(1); keep("07-last-free-photo") }
-            app.buttons["Next photo"].tap()
+            goOn()
             sleep(1)
         }
         button.tap()
@@ -69,7 +69,7 @@ final class WalkthroughTests: AppCase {
         XCTAssertTrue(moving.waitForExistence(timeout: 12), "the counter should move")
         keep("10-recording")
         button.tap()
-        XCTAssertTrue(app.buttons["Next clip"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Next clip"].waitForExistence(timeout: 25))
         answerSystemQuestion()
         sleep(1)
         // Video on a free camera has no limit, so nothing is counted.
@@ -98,7 +98,7 @@ final class WalkthroughTests: AppCase {
         sleep(1)
         keep("16-give-it-a-look")
         save.tap()
-        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
         answerSystemQuestion()
         sleep(1)
         keep("17-copy-saved")

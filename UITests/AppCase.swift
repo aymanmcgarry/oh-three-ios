@@ -29,12 +29,24 @@ class AppCase: XCTestCase {
     func answerSystemQuestion(yes: Bool = true) {
         let home = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let no = home.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Don'")).firstMatch
-        guard no.waitForExistence(timeout: 5) else { return }
+        guard no.waitForExistence(timeout: 10) else { return }
         if !yes { no.tap(); return }
         for title in ["Allow", "OK", "Allow While Using App", "Allow Full Access"] where home.buttons[title].exists {
             home.buttons[title].tap()
             return
         }
+    }
+
+    /// Leaves the finished picture. The price page comes up on the way once, after the first picture, so close it if it's there.
+    func goOn(_ title: String = "Next photo") {
+        app.buttons[title].tap()
+        guard app.buttons["Not now"].waitForExistence(timeout: 3) else { return }
+        sleep(1)
+        app.buttons["Not now"].tap()
+        XCTAssertTrue(app.buttons[title].waitForExistence(timeout: 5), "closing goes back to the picture")
+        sleep(1)
+        app.buttons[title].tap()
+        sleep(1)
     }
 
     var picker: XCUIElement { app.descendants(matching: .any)["cameraPicker"].firstMatch }

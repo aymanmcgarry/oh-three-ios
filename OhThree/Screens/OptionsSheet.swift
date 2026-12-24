@@ -84,11 +84,11 @@ struct OptionRow<Control: View>: View {
         let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 16))
         layout {
             if let symbol {
-                Image(systemName: symbol).font(.system(size: 19, weight: .medium)).foregroundStyle(Color.brandBlue).frame(width: 26)
+                Image(systemName: symbol).font(.system(size: 19, weight: .medium)).foregroundStyle(Color.brandBlue).frame(width: 26).accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.host(17)).foregroundStyle(Color.ink)
-                if let detail { Text(detail).font(.host(14, .medium)).foregroundStyle(Color.quietInk) }
+                if let detail { Text(detail).font(.host(14, .medium)).foregroundStyle(Color.quietInk).fixedSize(horizontal: false, vertical: true) }
             }
             if !textSize.isAccessibilitySize { Spacer(minLength: 8) }
             control().font(.host(16, .bold))

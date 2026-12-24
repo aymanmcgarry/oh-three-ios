@@ -80,6 +80,31 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(asked, [10, 60, 200], "never on first use, and three times at most")
     }
 
+    /// The price page comes up by itself once ever, and never together with the rating question.
+    func testPricePageIsRememberedForGood() {
+        XCTAssertFalse(Preferences(defaults: defaults).hasSeenPrices)
+        Preferences(defaults: defaults).hasSeenPrices = true
+        XCTAssertTrue(Preferences(defaults: defaults).hasSeenPrices, "still true after closing the app")
+        XCTAssertFalse(Preferences.isRatingMoment(1))
+    }
+
+    /// Words can be read on every background: at least 4.5 to 1, the usual rule for small text.
+    func testWordsStandOut() {
+        func light(_ c: CameraLook.RGB) -> Double {
+            func line(_ v: Double) -> Double { v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4) }
+            return 0.2126 * line(c.red) + 0.7152 * line(c.green) + 0.0722 * line(c.blue)
+        }
+        func ratio(_ a: CameraLook.RGB, _ b: CameraLook.RGB) -> Double {
+            let pair = [light(a), light(b)].sorted()
+            return (pair[1] + 0.05) / (pair[0] + 0.05)
+        }
+        for look in CameraLook.all { XCTAssertGreaterThan(ratio(look.ink, look.backdrop), 4.5, look.name) }
+        XCTAssertGreaterThan(ratio(.init(0x240700), .init(0xE23C0B)), 3, "the price page's big headline, which needs 3 to 1")
+        for orange: UInt32 in [0xF04A18, 0xF5521F] { XCTAssertGreaterThan(ratio(.init(0x240700), .init(orange)), 4.5, "price page") }
+        XCTAssertGreaterThan(ratio(.init(0xFFFFFF), .init(0x0A35EE)), 4.5, "first open")
+        XCTAssertGreaterThan(ratio(.init(0x4C5266), .init(0xFFFFFF)), 4.5, "settings")
+    }
+
     func testChoicesAreRemembered() {
         let first = Preferences(defaults: defaults)
         XCTAssertEqual(first.look, .pocket)

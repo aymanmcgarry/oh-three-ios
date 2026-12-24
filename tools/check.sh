@@ -23,6 +23,7 @@ print(found[-1]['identifier'] if found else '')" "$ios")
     -parallel-testing-enabled NO -resultBundlePath "out-$name.xcresult" > "$RESULTS/$name.log" 2>&1 "${pick[@]}" || FAILED=1
   grep -E "Test Case.*(passed|failed)|error:|^AUDIT|^memory|^random|\*\* " "$RESULTS/$name.log" | cut -c1-400
   xcrun xcresulttool export attachments --path "out-$name.xcresult" --output-path "$RESULTS/$name" > /dev/null || true
+  find "$RESULTS/$name" -name '*.mp4' -delete # screen recordings are too big to keep
   xcrun simctl shutdown "$id" || true; xcrun simctl delete "$id" || true
 done <<< "$RUNS"
 

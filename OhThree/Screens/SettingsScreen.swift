@@ -84,7 +84,7 @@ struct PrivacyScreen: View {
         ("No account, no ads, no tracking.", "The app collects nothing about you, and there are no other companies’ tools inside it."),
         ("What it asks for, and why.", "The camera, to take pictures. The microphone, only when you start a video. Adding to Photos, so your pictures are saved there. It cannot look at the photos you already have. You choose old ones yourself, one at a time."),
         ("Payments go through Apple.", "The app learns only whether your plan is running. It never sees your name or card."),
-        ("Deleting.", "Deleting the app removes its album and settings. Copies in your Photos app stay."),
+        ("Deleting the app.", "This removes its album and settings. Copies in your Photos app stay."),
     ]
 
     var body: some View {

@@ -1,13 +1,14 @@
 import StoreKit
 import SwiftUI
 
-/// The only screen that asks for money. It turns into the thank-you when something is bought.
+/// The only screen that asks for money. It comes up by itself once ever, after the first picture. It turns into the thank-you when something is bought.
 struct PayScreen: View {
     let reason: AppModel.PayReason
     let close: () -> Void
     let done: () -> Void
 
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var textSize
     @State private var isBusy = false
     @State private var isBought = false
     @State private var message: String?
@@ -18,13 +19,14 @@ struct PayScreen: View {
     var body: some View {
         ZStack {
             LinearGradient(colors: [Color(hex: 0xE23C0B), .payOrange, Color(hex: 0xF5521F)], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
-            if isBought { thanks } else { offer }
+            if isBought { thanks.dynamicTypeSize(...DynamicTypeSize.xLarge) } else { offer }
         }
         .foregroundStyle(Color.payInk)
-        .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .preferredColorScheme(.light)
         // Also when a parent approves it later, or a held-up payment goes through.
         .onChange(of: shop.isPaid) { if $1 { message = nil; withAnimation { isBought = true } } }
+        // Counts as seen only when there was a price to see.
+        .onChange(of: shop.shelf, initial: true) { if $1 == .ready { model.prefs.hasSeenPrices = true } }
         .sheet(isPresented: $showsPrivacy) { PrivacyScreen() }
         .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) { Button("OK", role: .cancel) {} }
     }
@@ -33,6 +35,7 @@ struct PayScreen: View {
         switch reason {
         case .triesUsed(let id): "You’ve used your 3 free tries with \(CameraLook.look(id).name)."
         case .asked: "Add \(CameraLook.all.filter { !$0.isFree }.count) cameras to your 3 free ones."
+        case .firstPicture: "Your first shot is saved. Make the next one look completely different."
         }
     }
 
@@ -46,33 +49,65 @@ struct PayScreen: View {
             .accessibilityHidden(true)
     }
 
+    /// With the largest text sizes the picture makes way, the words scroll, and the buttons stay in sight.
     private var offer: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Shoot with\nthe full set").font(.host(42, .heavy)).tracking(-1.5)
-                .fixedSize(horizontal: false, vertical: true).accessibilityLabel("Shoot with the full set").accessibilityAddTraits(.isHeader)
-            group
-            VStack(alignment: .leading, spacing: 6) {
-                Text(lead).font(.host(18, .bold))
-                Text("All \(CameraLook.all.count) cameras, for photos and video.").font(.host(16, .medium))
+            if textSize.isAccessibilitySize {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 12) { title(size: 30); words; newCamera(.newest) }.frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+            } else {
+                title(size: 42)
+                group
+                words
+                newCamera(.newest)
             }
-            .fixedSize(horizontal: false, vertical: true)
-            newCamera(.newest)
+            buttons
+        }
+        .dynamicTypeSize(...(textSize.isAccessibilitySize ? DynamicTypeSize.accessibility1 : .xLarge))
+        .padding(.horizontal, 24).padding(.top, 20)
+    }
+
+    private func title(size: CGFloat) -> some View {
+        Text("Shoot with\nthe full set").font(.host(size, .heavy)).tracking(-1.5)
+            .fixedSize(horizontal: false, vertical: true).accessibilityLabel("Shoot with the full set").accessibilityAddTraits(.isHeader)
+    }
+
+    private var words: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(lead).font(.host(18, .bold))
+            Text("All \(CameraLook.all.count) cameras, for photos and video.").font(.host(16, .medium))
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var buttons: some View {
+        VStack(spacing: 12) {
             prices
             Text("Renews every month until you cancel. Cancel any time in iPhone Settings.")
-                .font(.host(14, .medium)).multilineTextAlignment(.center).frame(maxWidth: .infinity)
+                .font(.host(14)).multilineTextAlignment(.center).frame(maxWidth: .infinity)
                 .fixedSize(horizontal: false, vertical: true)
             VStack(spacing: 0) {
-                Button(reason == .asked ? "Not now" : "Keep my 3 free cameras", action: close)
-                    .font(.host(17, .bold)).frame(maxWidth: .infinity, minHeight: 44).disabled(isBusy)
-                HStack(spacing: 24) {
-                    Button("Restore", action: restore)
-                    Link("Terms", destination: AppInfo.termsURL)
-                    Button("Privacy") { showsPrivacy = true }
+                Button(action: close) {
+                    Text(closeWords).font(.host(17, .bold)).frame(maxWidth: .infinity, minHeight: 44).contentShape(.rect)
                 }
-                .font(.host(14)).frame(minHeight: 40)
+                .disabled(isBusy)
+                HStack(spacing: 8) {
+                    Button(action: restore) { small("Restore") }
+                    Link(destination: AppInfo.termsURL) { small("Terms") }
+                    Button { showsPrivacy = true } label: { small("Privacy") }
+                }
             }
         }
-        .padding(.horizontal, 24).padding(.top, 20)
+    }
+
+    private var closeWords: LocalizedStringKey {
+        if case .triesUsed = reason { "Keep my 3 free cameras" } else { "Not now" }
+    }
+
+    private func small(_ words: LocalizedStringKey) -> some View {
+        Text(words).font(.host(14)).padding(.horizontal, 8).frame(minWidth: 44, minHeight: 44).contentShape(.rect)
     }
 
     /// What the plan adds each month, shown with the one this version brought.

@@ -46,18 +46,28 @@ final class Purchases {
     deinit { updates.forEach { $0.cancel() } }
 
     func load() async {
-        await refresh()
         shelf = .loading
-        do {
-            product = try await Product.products(for: [Self.productID]).first
-            shelf = product != nil ? .ready : .failed
-        } catch { shelf = .failed }
-        await refresh()
+        Task { await refresh() }
+        product = await answer(within: .seconds(20)) { try? await Product.products(for: [Self.productID]).first } ?? nil
+        shelf = product != nil ? .ready : .failed
+        await answer(within: .seconds(5)) { await self.refresh() }
     }
 
     /// Asks again only when the last answer may be out of date, such as a plan that ran out while the app was open.
+    /// The App Store can be slow to answer, and nobody should miss a photo because of that, so this waits two seconds at most.
     func refreshIfNeeded() async {
-        if isChecking || (isPaid && (paidUntil ?? .distantFuture) <= .now) { await refresh() }
+        if isChecking || (isPaid && (paidUntil ?? .distantFuture) <= .now) { await answer(within: .seconds(2)) { await self.refresh() } }
+    }
+
+    /// The answer, or nil when it takes too long. The work carries on, so a late answer still counts.
+    @discardableResult
+    private func answer<T: Sendable>(within limit: Duration, _ work: @escaping @MainActor @Sendable () async -> T) async -> T? {
+        let (answers, line) = AsyncStream.makeStream(of: T?.self)
+        Task { line.yield(await work()); line.finish() }
+        let clock = Task { try? await Task.sleep(for: limit); line.yield(nil); line.finish() }
+        defer { clock.cancel() }
+        for await first in answers { return first }
+        return nil
     }
 
     func refresh() async {
