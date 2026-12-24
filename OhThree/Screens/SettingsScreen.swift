@@ -20,7 +20,7 @@ struct SettingsScreen: View {
                         Text(model.purchases.isPaid ? "Monthly plan" : "Free").foregroundStyle(Color.brandBlue)
                     }
                     if !model.purchases.isPaid {
-                        Button { showsPay = true } label: { OptionRow(title: "See all cameras") { Chevron() } }
+                        Button { showsPay = true } label: { OptionRow(title: "See all cameras") { Chevron() } }.accessibilityIdentifier("seeAll")
                     }
                     if model.purchases.plan != .none {
                         Button { showsPlan = true } label: { OptionRow(title: "Manage or cancel plan") { Chevron() } }
@@ -32,7 +32,7 @@ struct SettingsScreen: View {
                     OptionRow(title: "Camera sounds", detail: "Some countries always play the shutter sound") {
                         Toggle("Camera sounds", isOn: $prefs.sounds).labelsHidden().tint(.brandBlue)
                     }
-                    Button { showsPrivacy = true } label: { OptionRow(title: "Privacy") { Chevron() } }
+                    Button { showsPrivacy = true } label: { OptionRow(title: "Privacy") { Chevron() } }.accessibilityIdentifier("privacy")
                     Link(destination: AppInfo.termsURL) { OptionRow(title: "Terms") { Chevron() } }
                     Link(destination: AppInfo.helpURL) { OptionRow(title: "Help") { Chevron() } }
                     Link(destination: AppInfo.contactURL) { OptionRow(title: "Contact us") { Chevron() } }

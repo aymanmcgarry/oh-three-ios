@@ -44,6 +44,7 @@ struct OptionsSheet: View {
                         OptionRow(symbol: "gearshape", title: "Settings", detail: "Your cameras, privacy, help") { Chevron() }
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("settings")
                 }
                 .padding(.horizontal, 24)
             }
@@ -56,6 +57,7 @@ struct OptionsSheet: View {
                     Button("Done") { dismiss() }
                         .font(.host(16, .bold)).foregroundStyle(.white)
                         .padding(.horizontal, 20).frame(height: 44).background(Color.brandBlue, in: .capsule)
+                        .accessibilityIdentifier("done")
                 }
                 .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                 .padding(.horizontal, 24).padding(.vertical, 14).background(.white)

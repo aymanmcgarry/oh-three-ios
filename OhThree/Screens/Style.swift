@@ -66,7 +66,7 @@ struct SheetTitle: View {
             Text(title).font(.host(32, .heavy)).tracking(-1).accessibilityAddTraits(.isHeader)
             Spacer()
             Button(action: close) { RoundIcon(symbol: "xmark", back: dark ? .white.opacity(0.17) : Color(hex: 0xECEEF4), front: dark ? .white : .ink) }
-                .accessibilityLabel("Close")
+                .accessibilityLabel("Close").accessibilityIdentifier("close")
         }
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .foregroundStyle(dark ? .white : Color.ink)

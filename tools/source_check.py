@@ -1,5 +1,5 @@
 """Reads the app's source and fails if something is in there that must not reach customers. Runs anywhere, in a second."""
-import pathlib, plistlib, re, sys
+import json, pathlib, plistlib, re, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 wrong = []
@@ -32,6 +32,33 @@ for file in sorted((root / "OhThree").rglob("*.swift")):
         if re.search(r'(message|problem|restoreAnswer|accessibilityLabel) = "[A-Z]|\.failed\("|return "[A-Z]|(let|var) (title|detail|words): String|_ words: String', code): wrong.append(f"{where} words that can't be translated: {bare[:60]}")
         used |= {name for name, pattern in REASONS.items() if re.search(pattern, code)}
 
+# Every word on screen is in the catalog, in every language, with the same blanks to fill in.
+LANGUAGES = ("es-MX", "pt-BR", "ja")
+catalog = {}
+for name in ("Localizable", "InfoPlist"):
+    catalog |= json.loads((root / f"OhThree/Resources/{name}.xcstrings").read_text())["strings"]
+def blanks(text): return sorted(re.sub(r"\d\$", "", b) for b in re.findall(r"%(?:\d\$)?(?:@|lld)", text))
+def shape(text): return re.sub(r"%(?:@|lld)", "%", text)
+for key, entry in catalog.items():
+    source = "" if key.startswith("NS") else key
+    for language in LANGUAGES:
+        words = entry.get("localizations", {}).get(language, {}).get("stringUnit", {}).get("value", "")
+        if not words or blanks(words) != blanks(source): wrong.append(f"{language} is missing or has the wrong blanks: {key[:60]}")
+known = {shape(key) for key in catalog}
+used_words = set()
+LITERAL = re.compile(r'"((?:[^"\\]|\\\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)|\\.)*)"')
+CALLS = re.compile(r"\b(Text|Button|Toggle|Picker|Link|SheetTitle|OptionRow|OldPhotoButton|String\(localized|tag|small|alert|accessibilityLabel|accessibilityValue)\b|LocalizedStringKey|case \.|^\s+\(\"|: \"")
+for file in sorted((root / "OhThree/Screens").glob("*.swift")) + [root / "OhThree/App/AppModel.swift", root / "OhThree/Camera/CameraController.swift", root / "OhThree/Core/Preferences.swift", root / "OhThree/Store/Purchases.swift", root / "OhThree/Camera/LiveView.swift"]:
+    for number, line in enumerate(file.read_text().splitlines(), 1):
+        code = re.sub(r"(^|\s)//.*", "", line)
+        code = re.sub(r'comment: "[^"]*"|accessibilityIdentifier\("[^"]*"\)|Image\("[^"]*"\)|systemName: |symbol: |forKey: "[^"]*"', "", code)
+        for text in LITERAL.findall(code):
+            plain = re.sub(r"\\\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)", "%", text).replace("\\n", "\n")
+            if plain in known: used_words.add(plain)
+            elif CALLS.search(code) and (" " in plain or plain[:1].isupper()) and not re.search(r"^[-,(]|DEMO|^CI|HostGrotesk|isPresented", plain): wrong.append(f"{file.name}:{number} not in the translations: {plain[:60]}")
+for lost in sorted(known - used_words):
+    if not lost.startswith("NS"): wrong.append(f"in the translations, but not in the app: {lost[:60]}")
+
 looks = (root / "OhThree/Core/CameraLook.swift").read_text()
 for name in re.findall(r"\.init\(id: \.(\w+)", looks):
     if not (root / f"OhThree/Resources/Assets.xcassets/camera-{name}.imageset/camera-{name}.png").exists(): wrong.append(f"camera {name} has no picture")
@@ -43,5 +70,5 @@ for name in ahead:
     if name in looks or (root / f"OhThree/Resources/Assets.xcassets/camera-{name}.imageset").exists(): wrong.append(f"camera {name} is not released yet, but it is inside the app")
 
 if used != declared: wrong.append(f"privacy file says {sorted(declared)}, but the code uses {sorted(used)}")
-print("\n".join(wrong) or f"Source is clean. Links: {len(ALLOWED_LINKS)}. Privacy reasons: {', '.join(sorted(used))}. New cameras ready for later updates: {len(ahead)}.")
+print("\n".join(wrong) or f"Source is clean. Links: {len(ALLOWED_LINKS)}. Privacy reasons: {', '.join(sorted(used))}. New cameras ready for later updates: {len(ahead)}. Words in {1 + len(LANGUAGES)} languages: {len(catalog)}.")
 sys.exit(bool(wrong))

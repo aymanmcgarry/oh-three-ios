@@ -11,6 +11,9 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     TARGETED_DEVICE_FAMILY: "1"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
+    # Spanish (Mexico), Portuguese (Brazil) and Japanese are in the string catalogs, but customers don't get them yet.
+    # YES puts them in the released app. A fluent reader has to check the payment words first.
+    RELEASE_ALL_LANGUAGES: NO
     SWIFT_EMIT_LOC_STRINGS: YES
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
 targets:
@@ -19,8 +22,16 @@ targets:
     platform: iOS
     sources:
       - OhThree
+    postBuildScripts:
+      - name: Leave out languages that are not released yet
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ "$CONFIGURATION" = Release ] && [ "$RELEASE_ALL_LANGUAGES" != YES ]; then
+            find "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH" -maxdepth 1 -name '*.lproj' ! -name en.lproj ! -name Base.lproj -exec rm -rf {} +
+          fi
     settings:
       base:
+        ENABLE_USER_SCRIPT_SANDBOXING: NO # the script above removes folders
         PRODUCT_BUNDLE_IDENTIFIER: app.ohthree.camera
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO

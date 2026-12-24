@@ -35,5 +35,7 @@ if [ "${RELEASE:-}" = yes ]; then
   find "$APP" -type f | sort > "$RESULTS/release-files.txt"; du -sh "$APP"
   if strings -a "$APP/OhThree" | grep -nE "freshStart|sameAsBefore|photoFails|cameraRefused|DEMO_PHOTO"; then echo "LEFTOVER test shortcut"; FAILED=1; else echo "No test shortcuts inside"; fi
   if grep -iE "storekit$|lifeguard|neon\.jpg|xctest" "$RESULTS/release-files.txt"; then echo "LEFTOVER test file"; FAILED=1; else echo "No test files inside"; fi
+  LANGUAGES=$(cd "$APP" && ls -d *.lproj 2>/dev/null | tr '\n' ' '); echo "Languages inside: $LANGUAGES"
+  if echo "$LANGUAGES" | grep -qE "es|pt|ja" && ! grep -q "RELEASE_ALL_LANGUAGES: YES" project.yml; then echo "LEFTOVER language that is not released yet"; FAILED=1; fi
 fi
 exit $FAILED

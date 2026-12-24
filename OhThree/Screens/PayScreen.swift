@@ -93,6 +93,7 @@ struct PayScreen: View {
                     Text(closeWords).font(.host(17, .bold)).frame(maxWidth: .infinity, minHeight: 44).contentShape(.rect)
                 }
                 .disabled(isBusy)
+                .accessibilityIdentifier("closePrices")
                 HStack(spacing: 8) {
                     Button(action: restore) { small("Restore") }
                     Link(destination: AppInfo.termsURL) { small("Terms") }

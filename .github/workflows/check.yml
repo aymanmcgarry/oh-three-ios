@@ -28,7 +28,7 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
           walk = "OhThreeUITests/WalkthroughTests"
-          looks = f"{walk} OhThreeUITests/LargeTextTests OhThreeUITests/AccessibilityTests"
+          looks = f"{walk} OhThreeUITests/LargeTextTests OhThreeUITests/AccessibilityTests OhThreeUITests/LanguageTests"
           x26, x27 = "/Applications/Xcode_26.2.app", "/Applications/Xcode_27.2.app"
           one = os.environ["ONE"]
           if "|" in one:

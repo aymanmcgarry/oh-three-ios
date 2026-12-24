@@ -86,7 +86,7 @@ struct CameraScreen: View {
                 }
                 .accessibilityLabel("Self timer").accessibilityValue(model.prefs.timer.label)
                 Button { showsOptions = true } label: { RoundIcon(symbol: "slider.horizontal.3") }
-                    .accessibilityLabel("Options")
+                    .accessibilityLabel("Options").accessibilityIdentifier("options")
                 Spacer()
                 Button { model.camera.turnAround() } label: { RoundIcon(symbol: "arrow.triangle.2.circlepath") }
                     .accessibilityLabel("Turn camera around")
@@ -108,6 +108,7 @@ struct CameraScreen: View {
                 .frame(width: 52, height: 52).background(look.tint).clipShape(.rect(cornerRadius: 12))
             }
             .accessibilityLabel("Album")
+            .accessibilityIdentifier("album")
             .opacity(model.camera.isRecording ? 0 : 1)
             Spacer()
             mainButton

@@ -1,0 +1,93 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oh Three uses the camera to take photos and videos with an early 2000s look. For example, you see the look live, press the button, and the photo is saved on your phone."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oh Three usa la cámara para tomar fotos y videos con el estilo de principios de los 2000. Por ejemplo, ves el efecto en vivo, presionas el botón y la foto se guarda en tu teléfono."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O Oh Three usa a câmera para tirar fotos e gravar vídeos com o visual do começo dos anos 2000. Por exemplo, você vê o efeito ao vivo, aperta o botão e a foto é salva no seu telefone."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2000年代はじめ風の写真やビデオを撮るためにカメラを使います。たとえば、仕上がりを画面で見ながらボタンを押すと、写真がiPhoneに保存されます。"
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oh Three records sound while you film. For example, the music and voices at a party. If you say no, your videos are silent."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oh Three graba el sonido mientras filmas. Por ejemplo, la música y las voces en una fiesta. Si dices que no, tus videos no tendrán sonido."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O Oh Three grava o som enquanto você filma. Por exemplo, a música e as vozes de uma festa. Se você não permitir, seus vídeos ficam sem som."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ビデオの録画中に音を録音します。たとえば、パーティーの音楽や話し声です。許可しない場合、ビデオは音なしになります。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oh Three adds the photos and videos you take to your library. For example, a photo you just took appears in Photos, ready to share. The app cannot see your other photos."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oh Three agrega a tu fototeca las fotos y los videos que tomas. Por ejemplo, una foto recién tomada aparece en Fotos, lista para compartir. La app no puede ver tus otras fotos."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O Oh Three adiciona à sua fototeca as fotos e os vídeos que você faz. Por exemplo, uma foto que você acabou de tirar aparece no Fotos, pronta para compartilhar. O app não pode ver suas outras fotos."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "撮った写真とビデオをライブラリに追加します。たとえば、撮ったばかりの写真が「写真」に表示され、すぐに共有できます。ほかの写真を見ることはできません。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

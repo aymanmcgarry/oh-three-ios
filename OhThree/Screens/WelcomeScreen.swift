@@ -21,6 +21,7 @@ struct WelcomeScreen: View {
             }
             .buttonStyle(WideButton(back: .white, front: .brandBlue))
             .disabled(isStarting)
+            .accessibilityIdentifier("start")
         }
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .foregroundStyle(.white)
