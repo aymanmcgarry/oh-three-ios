@@ -106,7 +106,7 @@ final class AppModel {
         }
     }
 
-    static func count(_ left: Int, _ thing: String) -> String {
+    nonisolated static func count(_ left: Int, _ thing: String) -> String {
         left == 0 ? "No \(thing)s left" : "\(left) \(thing)\(left == 1 ? "" : "s") left"
     }
 
