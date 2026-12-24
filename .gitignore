@@ -1,0 +1,5 @@
+*.xcodeproj
+OhThree/Info.plist
+DerivedData/
+build/
+.DS_Store

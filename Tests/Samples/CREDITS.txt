@@ -1,0 +1,3 @@
+Used only by the tests. They are not in the app.
+car.jpg: "Untitled" by pravin.premkumar, CC BY 2.0, https://www.flickr.com/photos/pravin8/6983973560 (cropped)
+neon.jpg: "Koon Nam Wah Bridal" by Michael Elleray, CC BY 2.0, https://www.flickr.com/photos/mike_elleray/6816412983 (cropped)

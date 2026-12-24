@@ -1,0 +1,30 @@
+# Oh Three
+
+An iPhone camera that takes photos that look like 2003. SwiftUI, iOS 17 and later, no server, no account, no outside code.
+
+- **Free:** Pocket 03, Party Flash and Flip Phone, with no limit. 3 photos on each of the other seven cameras. 3 clips of up to 15 seconds.
+- **Paid:** all ten cameras and video, $6.99 a year or $14.99 once. Both unlock the same thing.
+
+## Where things are
+| Folder | What it holds |
+|---|---|
+| `OhThree/Core` | The ten recipes, free tries, date stamp, choices, album. Plain rules, no screens |
+| `OhThree/Imaging` | Turns a picture into one from a chosen camera |
+| `OhThree/Camera` | Live picture, photos, clips, saving to Photos |
+| `OhThree/Store` | Apple purchases (StoreKit 2) |
+| `OhThree/Screens` | Everything you see |
+| `Tests`, `UITests` | Automatic checks. The second one also takes a screenshot of each stage |
+
+## Building
+`brew install xcodegen && xcodegen generate`, then open `OhThree.xcodeproj`. Without a Mac, run the **Check** workflow by hand. It uses the free Mac minutes shared by all the apps, so don't run it for small changes. Never turn on paid minutes.
+
+The simulator has no camera, so it shows the picture named in `DEMO_PHOTO`.
+
+## Before the App Store
+- Apple developer account, signing team, and the final bundle ID (`app.ohthree.camera` for now)
+- The two products: `ohthree.all.yearly` and `ohthree.all.once`
+- A contact address in `AppInfo.swift`, and a web page for the privacy text
+- Tests on a real iPhone: flash, focus, selfie camera, holding it sideways, sound, speed
+- Trademark check on the name
+
+Fonts: Host Grotesk and VT323, both SIL Open Font License (`docs/licenses`). The 3D cameras and icon were made for this app.

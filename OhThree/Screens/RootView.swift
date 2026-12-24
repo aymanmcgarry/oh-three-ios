@@ -1,0 +1,29 @@
+import SwiftUI
+
+struct RootView: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var model = model
+        ZStack {
+            if !model.prefs.hasStarted {
+                WelcomeScreen()
+            } else if model.camera.state == .refused {
+                CameraOffScreen()
+            } else {
+                CameraScreen()
+            }
+            if let finished = model.finished {
+                ResultScreen(finished: finished).transition(.move(edge: .bottom))
+            }
+        }
+        .animation(.snappy(duration: 0.3), value: model.finished?.id)
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+        .fullScreenCover(item: $model.payReason) { reason in
+            PayScreen(reason: reason, close: model.keepFreeCameras, done: { model.payReason = nil })
+        }
+        .alert("Something went wrong", isPresented: Binding(get: { model.problem != nil }, set: { if !$0 { model.problem = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: { Text(model.problem ?? "") }
+    }
+}

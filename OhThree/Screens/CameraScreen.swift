@@ -1,0 +1,139 @@
+import SwiftUI
+
+struct CameraScreen: View {
+    @Environment(AppModel.self) private var model
+    @State private var showsOptions = false
+    @State private var showsAlbum = false
+
+    private var look: CameraLook { model.look }
+    private var isVideo: Bool { model.mode == .video }
+
+    var body: some View {
+        GeometryReader { space in
+            let whole = space.size.height + space.safeAreaInsets.top + space.safeAreaInsets.bottom
+            // Always the true 3:4 picture. On short phones it gets narrower instead of being trimmed.
+            let height = min(space.size.width * 4 / 3, whole - 300)
+            let width = height * 3 / 4
+            VStack(spacing: 0) {
+                picture(width: width, height: height, top: space.safeAreaInsets.top)
+                CameraPicker(selected: look, status: model.status(for: look), isLocked: model.camera.isRecording || model.isTaking, choose: model.choose)
+                    .padding(.top, 4)
+                controls.padding(.top, 10).padding(.bottom, max(space.safeAreaInsets.bottom, 14))
+            }
+            .frame(width: space.size.width, height: whole)
+            .ignoresSafeArea()
+        }
+        .background(look.back.ignoresSafeArea())
+        .animation(.easeOut(duration: 0.25), value: look.id)
+        .statusBarHidden()
+        .sheet(isPresented: $showsOptions) { OptionsSheet() }
+        .fullScreenCover(isPresented: $showsAlbum) { AlbumScreen() }
+    }
+
+    private func picture(width: CGFloat, height: CGFloat, top: CGFloat) -> some View {
+        ZStack {
+            Color.black
+            LiveView(camera: model.camera)
+            if case .failed(let words) = model.camera.state {
+                Button { Task { await model.camera.start() } } label: {
+                    Text(words).font(.host(17)).foregroundStyle(.white).multilineTextAlignment(.center).padding(32)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity).background(.black.opacity(0.7))
+                }
+            }
+            if let left = model.countdown {
+                Text("\(left)").font(.host(140, .heavy)).foregroundStyle(.white).shadow(radius: 12)
+                    .contentTransition(.numericText(countsDown: true))
+            }
+            Color.white.opacity(model.isTaking ? 0.72 : 0).allowsHitTesting(false)
+        }
+        .overlay(alignment: .bottomTrailing) {
+            if let stamp = model.prefs.stampText { StampText(text: stamp, width: width) }
+        }
+        .overlay(alignment: .top) { topRow.padding(.horizontal, 14).padding(.top, max(top, 14)) }
+        .frame(width: width, height: height)
+        .clipped()
+        .frame(maxWidth: .infinity)
+    }
+
+    @ViewBuilder private var topRow: some View {
+        if model.camera.isRecording {
+            HStack(spacing: 8) {
+                Circle().fill(.white).frame(width: 10, height: 10)
+                Text("0:\(String(format: "%02d", Int(model.camera.clipSeconds)))").font(.host(17, .bold)).monospacedDigit()
+            }
+            .foregroundStyle(.white).padding(.horizontal, 14).frame(height: 36)
+            .background(Color(hex: 0xC81824), in: .capsule)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityLabel("Recording, \(Int(model.camera.clipSeconds)) seconds")
+        } else {
+            HStack(spacing: 8) {
+                if !isVideo, model.camera.hasFlash {
+                    Button { model.prefs.flash = model.prefs.flash.next } label: {
+                        RoundIcon(symbol: model.prefs.flash == .off ? "bolt.slash.fill" : model.prefs.flash == .auto ? "bolt.badge.automatic.fill" : "bolt.fill")
+                    }
+                    .accessibilityLabel("Flash").accessibilityValue(model.prefs.flash.label)
+                }
+                Button { model.prefs.timer = model.prefs.timer.next } label: {
+                    if model.prefs.timer == .off {
+                        RoundIcon(symbol: "timer")
+                    } else {
+                        Text("\(model.prefs.timer.rawValue)s").font(.host(16, .bold)).foregroundStyle(.black)
+                            .frame(width: 44, height: 44).background(.white, in: .circle)
+                    }
+                }
+                .accessibilityLabel("Self timer").accessibilityValue(model.prefs.timer.label)
+                Button { showsOptions = true } label: { RoundIcon(symbol: "slider.horizontal.3") }
+                    .accessibilityLabel("Options")
+                Spacer()
+                Button { model.camera.turnAround() } label: { RoundIcon(symbol: "arrow.triangle.2.circlepath") }
+                    .accessibilityLabel("Turn camera around")
+            }
+            .disabled(model.countdown != nil || model.isTaking)
+        }
+    }
+
+    private var controls: some View {
+        HStack {
+            Button { showsAlbum = true } label: {
+                Group {
+                    if let newest = model.album.newest {
+                        Thumbnail(item: newest)
+                    } else {
+                        Image(systemName: "photo").font(.system(size: 22, weight: .medium)).foregroundStyle(look.front)
+                    }
+                }
+                .frame(width: 52, height: 52).background(look.tint).clipShape(.rect(cornerRadius: 12))
+            }
+            .accessibilityLabel("Album")
+            .opacity(model.camera.isRecording ? 0 : 1)
+            Spacer()
+            mainButton
+            Spacer()
+            Button { model.mode = isVideo ? .photo : .video } label: {
+                RoundIcon(symbol: isVideo ? "camera" : "video", size: 52, back: look.tint, front: look.front)
+            }
+            .accessibilityLabel(isVideo ? "Switch to photos" : "Switch to video")
+            .opacity(model.camera.isRecording ? 0 : 1)
+        }
+        .padding(.horizontal, 30)
+        .disabled(model.isTaking)
+    }
+
+    private var mainButton: some View {
+        Button(action: model.pressButton) {
+            ZStack {
+                Circle().strokeBorder(look.front, lineWidth: 4)
+                Circle().fill(isVideo ? Color(hex: 0xE3222E) : .white).padding(8)
+                if model.camera.isRecording {
+                    RoundedRectangle(cornerRadius: 6).fill(.white).frame(width: 26, height: 26)
+                }
+            }
+            .frame(width: 80, height: 80)
+        }
+        .buttonStyle(.plain)
+        .disabled(model.camera.state != .running)
+        .accessibilityLabel(model.camera.isRecording ? "Stop" : model.countdown != nil ? "Cancel timer" : isVideo ? "Start video" : "Take photo")
+        .accessibilityIdentifier("mainButton")
+        .sensoryFeedback(.impact, trigger: model.isTaking) { _, now in now }
+    }
+}

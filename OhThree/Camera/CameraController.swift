@@ -1,0 +1,343 @@
+import AVFoundation
+import CoreImage
+import Observation
+import UIKit
+
+/// Runs the phone's camera: the live picture, photos and clips.
+/// Everything that touches the capture session happens on `queue`.
+@Observable
+final class CameraController: NSObject {
+    enum State: Equatable { case idle, running, refused, failed(String) }
+
+    enum CameraError: LocalizedError {
+        case notReady, noPicture, clipFailed
+        var errorDescription: String? {
+            switch self {
+            case .notReady: "The camera isn’t ready yet. Try again in a moment."
+            case .noPicture: "That photo didn’t come out. It did not use a free try."
+            case .clipFailed: "That clip couldn’t be saved. It did not use a free try."
+            }
+        }
+    }
+
+    private(set) var state: State = .idle
+    private(set) var position: AVCaptureDevice.Position = .back
+    private(set) var isRecording = false
+    private(set) var clipSeconds = 0.0
+    private(set) var hasFlash = true
+
+    /// Gets every live frame, already in the chosen look. Called on the main thread.
+    @ObservationIgnored var onFrame: ((CIImage) -> Void)?
+    /// Called when a clip reaches its limit or is cut short by a call.
+    @ObservationIgnored var onClipEnd: ((Result<URL, Error>) -> Void)?
+
+    @ObservationIgnored private let session = AVCaptureSession()
+    @ObservationIgnored private let queue = DispatchQueue(label: "camera")
+    @ObservationIgnored private let photoOutput = AVCapturePhotoOutput()
+    @ObservationIgnored private let videoOutput = AVCaptureVideoDataOutput()
+    @ObservationIgnored private let audioOutput = AVCaptureAudioDataOutput()
+    @ObservationIgnored private var cameraInput: AVCaptureDeviceInput?
+    @ObservationIgnored private var audioInput: AVCaptureDeviceInput?
+    @ObservationIgnored private var rotation: AVCaptureDevice.RotationCoordinator?
+    @ObservationIgnored private var isBuilt = false
+
+    // Used on `queue` only.
+    @ObservationIgnored private var recipe = CameraLook.all[0].recipe
+    @ObservationIgnored private var frameCount = 0
+    @ObservationIgnored private var recorder: ClipRecorder?
+    @ObservationIgnored private var isDrawing = false
+    @ObservationIgnored private var pendingPhoto: CheckedContinuation<CIImage, Error>?
+
+    /// Live picture size. Enough for a phone screen and quick to work on.
+    private static let liveEdge = 900.0
+
+    override init() {
+        super.init()
+        let center = NotificationCenter.default
+        center.addObserver(self, selector: #selector(sessionFailed), name: AVCaptureSession.runtimeErrorNotification, object: session)
+        center.addObserver(self, selector: #selector(sessionInterrupted), name: AVCaptureSession.wasInterruptedNotification, object: session)
+    }
+
+    func use(_ look: CameraLook) {
+        queue.async { self.recipe = look.recipe }
+    }
+
+    // MARK: Start and stop
+
+    func start() async {
+        #if targetEnvironment(simulator)
+        startDemo()
+        #else
+        guard await Self.allowed(.video) else { state = .refused; return }
+        let result: Result<Void, Error> = await withCheckedContinuation { done in
+            queue.async {
+                do {
+                    if !self.isBuilt { try self.build() }
+                    if !self.session.isRunning { self.session.startRunning() }
+                    done.resume(returning: .success(()))
+                } catch { done.resume(returning: .failure(error)) }
+            }
+        }
+        switch result {
+        case .success: state = .running
+        case .failure: state = .failed("The camera couldn’t start. Close other camera apps and try again.")
+        }
+        #endif
+    }
+
+    func stop() {
+        endClip()
+        #if targetEnvironment(simulator)
+        demoTimer?.invalidate()
+        demoTimer = nil
+        #endif
+        queue.async { if self.session.isRunning { self.session.stopRunning() } }
+        if state == .running { state = .idle }
+    }
+
+    static func allowed(_ media: AVMediaType) async -> Bool {
+        switch AVCaptureDevice.authorizationStatus(for: media) {
+        case .authorized: true
+        case .notDetermined: await AVCaptureDevice.requestAccess(for: media)
+        default: false
+        }
+    }
+
+    private func build() throws {
+        session.beginConfiguration()
+        defer { session.commitConfiguration() }
+        session.sessionPreset = .photo
+        session.automaticallyConfiguresApplicationAudioSession = true
+        try addCamera(.back)
+
+        guard session.canAddOutput(photoOutput), session.canAddOutput(videoOutput) else { throw CameraError.notReady }
+        session.addOutput(photoOutput)
+        photoOutput.maxPhotoQualityPrioritization = .balanced
+        videoOutput.alwaysDiscardsLateVideoFrames = true
+        videoOutput.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA]
+        videoOutput.setSampleBufferDelegate(self, queue: queue)
+        session.addOutput(videoOutput)
+        aimOutputs()
+        isBuilt = true
+    }
+
+    private func addCamera(_ side: AVCaptureDevice.Position) throws {
+        guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: side) else { throw CameraError.notReady }
+        let input = try AVCaptureDeviceInput(device: device)
+        if let cameraInput { session.removeInput(cameraInput) }
+        guard session.canAddInput(input) else {
+            if let cameraInput { session.addInput(cameraInput) }
+            throw CameraError.notReady
+        }
+        session.addInput(input)
+        cameraInput = input
+        rotation = AVCaptureDevice.RotationCoordinator(device: device, previewLayer: nil)
+        let flash = device.hasFlash
+        DispatchQueue.main.async { self.hasFlash = flash }
+    }
+
+    /// The live picture is always upright, and the selfie camera acts like a mirror.
+    private func aimOutputs() {
+        guard let live = videoOutput.connection(with: .video) else { return }
+        if live.isVideoRotationAngleSupported(90) { live.videoRotationAngle = 90 }
+        if live.isVideoMirroringSupported {
+            live.automaticallyAdjustsVideoMirroring = false
+            live.isVideoMirrored = cameraInput?.device.position == .front
+        }
+    }
+
+    func turnAround() {
+        guard !isRecording else { return }
+        let side: AVCaptureDevice.Position = position == .back ? .front : .back
+        #if targetEnvironment(simulator)
+        position = side
+        #else
+        queue.async {
+            self.session.beginConfiguration()
+            let worked = (try? self.addCamera(side)) != nil
+            self.aimOutputs()
+            self.session.commitConfiguration()
+            if worked { DispatchQueue.main.async { self.position = side } }
+        }
+        #endif
+    }
+
+    // MARK: Photo
+
+    /// Takes a plain photo, trimmed to 3:4. The look is added afterwards.
+    func takePhoto(flash: FlashMode, silent: Bool) async throws -> CIImage {
+        #if targetEnvironment(simulator)
+        guard let demoPicture else { throw CameraError.notReady }
+        return demoPicture
+        #else
+        return try await withCheckedThrowingContinuation { done in
+            queue.async {
+                guard self.session.isRunning, self.pendingPhoto == nil,
+                      let connection = self.photoOutput.connection(with: .video) else {
+                    done.resume(throwing: CameraError.notReady)
+                    return
+                }
+                if let angle = self.rotation?.videoRotationAngleForHorizonLevelCapture, connection.isVideoRotationAngleSupported(angle) {
+                    connection.videoRotationAngle = angle
+                }
+                if connection.isVideoMirroringSupported {
+                    connection.automaticallyAdjustsVideoMirroring = false
+                    connection.isVideoMirrored = self.cameraInput?.device.position == .front
+                }
+                let settings = AVCapturePhotoSettings()
+                let wanted: AVCaptureDevice.FlashMode = switch flash { case .auto: .auto; case .on: .on; case .off: .off }
+                if self.photoOutput.supportedFlashModes.contains(wanted) { settings.flashMode = wanted }
+                if #available(iOS 18.0, *), silent, self.photoOutput.isShutterSoundSuppressionSupported {
+                    settings.isShutterSoundSuppressionEnabled = true
+                }
+                self.pendingPhoto = done
+                self.photoOutput.capturePhoto(with: settings, delegate: self)
+            }
+        }
+        #endif
+    }
+
+    // MARK: Clip
+
+    func startClip(stamp: String?, withSound: Bool) {
+        guard !isRecording else { return }
+        isRecording = true
+        clipSeconds = 0
+        queue.async {
+            if withSound { self.addMicrophone() }
+            // The selfie camera's frames are mirrored, which reverses the way they turn.
+            let mirrored = self.cameraInput?.device.position == .front
+            let turn = ((self.rotation?.videoRotationAngleForHorizonLevelCapture ?? 90) - 90) * (mirrored ? -1 : 1)
+            self.recorder = ClipRecorder(stamp: stamp, turn: turn, withSound: withSound && self.audioInput != nil)
+        }
+    }
+
+    func endClip() {
+        guard isRecording else { return }
+        queue.async { self.finishClip() }
+    }
+
+    private func finishClip() {
+        guard let recorder else {
+            DispatchQueue.main.async { self.isRecording = false }
+            return
+        }
+        self.recorder = nil
+        removeMicrophone()
+        recorder.finish { result in
+            DispatchQueue.main.async {
+                self.isRecording = false
+                self.onClipEnd?(result)
+            }
+        }
+    }
+
+    private func addMicrophone() {
+        guard audioInput == nil, let mic = AVCaptureDevice.default(for: .audio),
+              let input = try? AVCaptureDeviceInput(device: mic) else { return }
+        session.beginConfiguration()
+        defer { session.commitConfiguration() }
+        guard session.canAddInput(input), session.canAddOutput(audioOutput) else { return }
+        session.addInput(input)
+        session.addOutput(audioOutput)
+        audioOutput.setSampleBufferDelegate(self, queue: queue)
+        audioInput = input
+    }
+
+    /// Taken out after every clip, so the orange microphone dot only shows while recording.
+    private func removeMicrophone() {
+        guard let input = audioInput else { return }
+        session.beginConfiguration()
+        session.removeOutput(audioOutput)
+        session.removeInput(input)
+        session.commitConfiguration()
+        audioInput = nil
+    }
+
+    // MARK: Frames
+
+    private func handle(_ picture: CIImage, at time: CMTime) {
+        frameCount &+= 1
+        let looked = LookRenderer.shared.apply(recipe, to: LookRenderer.croppedToCameraShape(picture), frame: frameCount, maxEdge: Self.liveEdge)
+
+        if let recorder {
+            recorder.add(looked, at: time)
+            let seconds = recorder.seconds
+            if Int(seconds * 4) != Int(clipSeconds * 4) { DispatchQueue.main.async { self.clipSeconds = seconds } }
+            if seconds >= FreeTries.clipSeconds { finishClip() }
+        }
+
+        // Skip a frame rather than fall behind.
+        guard !isDrawing else { return }
+        isDrawing = true
+        DispatchQueue.main.async {
+            self.onFrame?(looked)
+            self.queue.async { self.isDrawing = false }
+        }
+    }
+
+    @objc private func sessionFailed() {
+        DispatchQueue.main.async { self.state = .failed("The camera stopped. Tap to start it again.") }
+    }
+
+    @objc private func sessionInterrupted() {
+        queue.async { self.finishClip() }
+    }
+
+    // MARK: Simulator
+
+    #if targetEnvironment(simulator)
+    /// The iPhone simulator has no camera, so it shows a still picture instead.
+    /// Set DEMO_PHOTO to a file on the Mac to choose it. None of this is in the real app.
+    @ObservationIgnored private var demoTimer: Timer?
+    @ObservationIgnored private lazy var demoPicture: CIImage? = {
+        if let path = ProcessInfo.processInfo.environment["DEMO_PHOTO"], let picture = CIImage(contentsOf: URL(filePath: path)) {
+            return LookRenderer.croppedToCameraShape(picture)
+        }
+        let area = CGRect(x: 0, y: 0, width: 900, height: 1200)
+        return CIFilter(name: "CILinearGradient", parameters: [
+            "inputPoint0": CIVector(x: 0, y: 0), "inputPoint1": CIVector(x: 900, y: 1200),
+            "inputColor0": CIColor(red: 0.95, green: 0.35, blue: 0.2), "inputColor1": CIColor(red: 0.2, green: 0.4, blue: 0.95),
+        ])?.outputImage?.cropped(to: area)
+    }()
+
+    private func startDemo() {
+        if ProcessInfo.processInfo.arguments.contains("-cameraRefused") { state = .refused; return }
+        state = .running
+        demoTimer?.invalidate()
+        let began = Date.now
+        demoTimer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
+            guard let self, let picture = self.demoPicture else { return }
+            let time = CMTime(seconds: Date.now.timeIntervalSince(began) + 1, preferredTimescale: 600)
+            self.queue.async { self.handle(picture, at: time) }
+        }
+    }
+    #endif
+}
+
+extension CameraController: AVCaptureVideoDataOutputSampleBufferDelegate, AVCaptureAudioDataOutputSampleBufferDelegate {
+    func captureOutput(_ output: AVCaptureOutput, didOutput buffer: CMSampleBuffer, from connection: AVCaptureConnection) {
+        if output === audioOutput {
+            recorder?.add(sound: buffer)
+        } else if let pixels = CMSampleBufferGetImageBuffer(buffer) {
+            handle(CIImage(cvPixelBuffer: pixels), at: CMSampleBufferGetPresentationTimeStamp(buffer))
+        }
+    }
+}
+
+extension CameraController: AVCapturePhotoCaptureDelegate {
+    func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {
+        let picture = error == nil ? photo.fileDataRepresentation().flatMap {
+            CIImage(data: $0, options: [.applyOrientationProperty: true])
+        } : nil
+        queue.async {
+            let waiting = self.pendingPhoto
+            self.pendingPhoto = nil
+            if let picture {
+                waiting?.resume(returning: LookRenderer.croppedToCameraShape(picture))
+            } else {
+                waiting?.resume(throwing: error ?? CameraError.noPicture)
+            }
+        }
+    }
+}

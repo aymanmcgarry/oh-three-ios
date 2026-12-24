@@ -1,0 +1,94 @@
+import SwiftUI
+
+struct OptionsSheet: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State private var showsSettings = false
+
+    var body: some View {
+        @Bindable var prefs = model.prefs
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 0) {
+                    OptionRow(symbol: "bolt.fill", title: "Flash") {
+                        Picker("Flash", selection: $prefs.flash) { ForEach(FlashMode.allCases, id: \.self) { Text($0.label) } }
+                    }
+                    OptionRow(symbol: "timer", title: "Self timer") {
+                        Picker("Self timer", selection: $prefs.timer) { ForEach(SelfTimer.allCases, id: \.self) { Text($0.label) } }
+                    }
+                    OptionRow(symbol: "calendar", title: "Date stamp", detail: "Printed on the photo") {
+                        Toggle("Date stamp", isOn: $prefs.stampOn).labelsHidden()
+                    }
+                    OptionRow(symbol: "calendar.badge.clock", title: "Stamp year", detail: "Today’s day and month") {
+                        Picker("Stamp year", selection: $prefs.stampYear) {
+                            ForEach(DateStamp.years, id: \.self) { Text(String($0)) }
+                        }
+                        .disabled(!prefs.stampOn)
+                    }
+                    if prefs.stampOn {
+                        Text(DateStamp.text(for: .now, year: prefs.stampYear))
+                            .font(.custom(StampArt.fontName, fixedSize: 44)).kerning(2)
+                            .foregroundStyle(Color(uiColor: StampArt.color))
+                            .shadow(color: Color(uiColor: StampArt.glow), radius: 8)
+                            .frame(maxWidth: .infinity, minHeight: 96)
+                            .background(.black, in: .rect(cornerRadius: 14))
+                            .padding(.vertical, 14)
+                            .accessibilityLabel("Stamp example")
+                    }
+                    OptionRow(symbol: "photo.on.rectangle", title: "Keep a plain copy too", detail: "Saved to Photos next to the finished one") {
+                        Toggle("Keep a plain copy too", isOn: $prefs.keepPlainCopy).labelsHidden()
+                    }
+                    Button { showsSettings = true } label: {
+                        OptionRow(symbol: "gearshape", title: "Settings", detail: "Plan, privacy, help") { Chevron() }
+                    }
+                    .buttonStyle(.plain)
+                }
+                .padding(.horizontal, 24)
+            }
+            .tint(.brandBlue)
+            .background(.white)
+            .safeAreaInset(edge: .top) {
+                HStack {
+                    Text("Options").font(.host(28, .heavy)).tracking(-0.8).foregroundStyle(Color.ink).accessibilityAddTraits(.isHeader)
+                    Spacer()
+                    Button("Done") { dismiss() }
+                        .font(.host(16, .bold)).foregroundStyle(.white)
+                        .padding(.horizontal, 20).frame(height: 44).background(Color.brandBlue, in: .capsule)
+                }
+                .padding(.horizontal, 24).padding(.vertical, 14).background(.white)
+            }
+            .toolbar(.hidden)
+        }
+        .preferredColorScheme(.light)
+        .presentationCornerRadius(28)
+        .fullScreenCover(isPresented: $showsSettings) { SettingsScreen() }
+    }
+}
+
+struct Chevron: View {
+    var body: some View { Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundStyle(Color.quietInk) }
+}
+
+struct OptionRow<Control: View>: View {
+    var symbol: String?
+    let title: String
+    var detail: String?
+    @ViewBuilder let control: () -> Control
+
+    var body: some View {
+        HStack(spacing: 16) {
+            if let symbol {
+                Image(systemName: symbol).font(.system(size: 19, weight: .medium)).foregroundStyle(Color.brandBlue).frame(width: 26)
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.host(17)).foregroundStyle(Color.ink)
+                if let detail { Text(detail).font(.host(14, .medium)).foregroundStyle(Color.quietInk) }
+            }
+            Spacer(minLength: 8)
+            control().font(.host(16, .bold))
+        }
+        .frame(minHeight: 62).padding(.vertical, 2)
+        .contentShape(.rect)
+        .overlay(alignment: .bottom) { Color(hex: 0xDFE2EC).frame(height: 1) }
+    }
+}
