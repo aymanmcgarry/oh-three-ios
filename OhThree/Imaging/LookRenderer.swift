@@ -16,12 +16,15 @@ final class LookRenderer: @unchecked Sendable {
 
     private let grainTile: CIImage
     private let colorTile: CIImage
+    private let dotTile: CIImage
+    private static let dotSize = 6.0
     /// Spread of the noise tiles, in points of 255.
     private static let tileSpread = 32.0
 
     init() {
         grainTile = Self.noiseTile(size: 512, color: false, seed: 3)
         colorTile = Self.noiseTile(size: 256, color: true, seed: 7)
+        dotTile = Self.dotTile()
     }
 
     // MARK: The look
@@ -40,13 +43,19 @@ final class LookRenderer: @unchecked Sendable {
         image = tone(image, recipe)
         if recipe.bloom > 0 { image = bloom(image, amount: recipe.bloom) }
         if recipe.tape { image = tape(image) }
+        if recipe.corners > 0 { image = darkerCorners(image, by: recipe.corners) }
 
         // Sharpen before adding grain. The other way round, the grain gets sharpened too and the picture turns muddy.
         let sharpen = CIFilter.unsharpMask()
         sharpen.inputImage = image.clampedToExtent()
         sharpen.radius = 1.2
         sharpen.intensity = Float(recipe.sharpness)
-        return noise((sharpen.outputImage ?? image).cropped(to: area), recipe, frame: frame).cropped(to: area)
+        image = noise((sharpen.outputImage ?? image).cropped(to: area), recipe, frame: frame).cropped(to: area)
+        if recipe.fourShades { image = fourShades(image) }
+        if let inks = recipe.inks { image = printed(image, in: inks) }
+        // Made bigger here, with hard edges, so the dots stay square on screen, in photos and in clips.
+        guard recipe.fourShades else { return image }
+        return image.samplingNearest().transformed(by: .init(scaleX: Self.dotSize, y: Self.dotSize))
     }
 
     /// The finished photo: look, heavy JPEG, back up to size, date stamp.
@@ -84,6 +93,46 @@ final class LookRenderer: @unchecked Sendable {
         lit.inputImage = light
         lit.backgroundImage = image
         return (lit.outputImage ?? image).colorMatrix(scale: (1.32, 1.32, 1.32)).cropped(to: area)
+    }
+
+    private func darkerCorners(_ image: CIImage, by amount: Double) -> CIImage {
+        let area = image.extent, edge = 1 - amount
+        let gradient = CIFilter.radialGradient()
+        gradient.center = CGPoint(x: area.midX, y: area.midY)
+        gradient.radius0 = Float(area.width * 0.4)
+        gradient.radius1 = Float(hypot(area.width, area.height) / 2)
+        gradient.color0 = CIColor(red: 1, green: 1, blue: 1, colorSpace: Self.colorSpace)!
+        gradient.color1 = CIColor(red: edge, green: edge, blue: edge, colorSpace: Self.colorSpace)!
+        guard let light = gradient.outputImage?.cropped(to: area) else { return image }
+        return light.applyingFilter("CIMultiplyCompositing", parameters: [kCIInputBackgroundImageKey: image]).cropped(to: area)
+    }
+
+    /// Black, two grays and white. The dot pattern decides which way the in-between shades fall.
+    private func fourShades(_ image: CIImage) -> CIImage {
+        let area = image.extent
+        let dots = dotTile.samplingNearest()
+            .applyingFilter("CIAffineTile", parameters: ["inputTransform": NSValue(cgAffineTransform: .identity)]).cropped(to: area)
+        let rough = dots.applyingFilter("CILinearLightBlendMode", parameters: [kCIInputBackgroundImageKey: image]).cropped(to: area)
+        let steps = [0.25, 0.5, 0.75].map { level in
+            rough.applyingFilter("CIColorThreshold", parameters: ["inputThreshold": level]).colorMatrix(scale: (1.0 / 3, 1.0 / 3, 1.0 / 3))
+        }
+        return steps.dropFirst().reduce(steps[0]) {
+            $1.applyingFilter("CILinearDodgeBlendMode", parameters: [kCIInputBackgroundImageKey: $0])
+        }.cropped(to: area)
+    }
+
+    /// Black turns into the dark ink, white into the light one. The picture is already gray here.
+    private func printed(_ image: CIImage, in inks: CameraLook.Inks) -> CIImage {
+        func row(_ dark: Double, _ light: Double) -> CIVector {
+            CIVector(x: (light - dark) * 0.30, y: (light - dark) * 0.59, z: (light - dark) * 0.11, w: 0)
+        }
+        let matrix = CIFilter.colorMatrix()
+        matrix.inputImage = image
+        matrix.rVector = row(inks.dark.red, inks.light.red)
+        matrix.gVector = row(inks.dark.green, inks.light.green)
+        matrix.bVector = row(inks.dark.blue, inks.light.blue)
+        matrix.biasVector = CIVector(x: inks.dark.red, y: inks.dark.green, z: inks.dark.blue, w: 0)
+        return clamped(matrix.outputImage ?? image)
     }
 
     /// Saturation, contrast and black point in one go.
@@ -193,6 +242,16 @@ final class LookRenderer: @unchecked Sendable {
         }
         return CIImage(bitmapData: Data(bytes), bytesPerRow: size * 4, size: CGSize(width: size, height: size),
                        format: .RGBA8, colorSpace: colorSpace)
+    }
+
+    /// The 4 x 4 pattern old screens and printers used. Linear light adds twice the distance from middle gray.
+    private static func dotTile() -> CIImage {
+        let order: [Double] = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
+        let bytes = order.flatMap { place -> [UInt8] in
+            let shade = UInt8((127.5 + ((place + 0.5) / 16 - 0.5) * 0.25 / 2 * 255).rounded())
+            return [shade, shade, shade, 255]
+        }
+        return CIImage(bitmapData: Data(bytes), bytesPerRow: 16, size: CGSize(width: 4, height: 4), format: .RGBA8, colorSpace: colorSpace)
     }
 
     private struct SplitMix {

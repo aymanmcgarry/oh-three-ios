@@ -3,6 +3,7 @@ import SwiftUI
 /// The row of cameras. Swipe, or tap the one peeking in at the side.
 struct CameraPicker: View {
     let selected: CameraLook
+    let row: [CameraLook]
     let status: String
     var isLocked = false
     let choose: (CameraLook.ID) -> Void
@@ -17,7 +18,7 @@ struct CameraPicker: View {
             let step = space.size.width * 0.58
             ZStack(alignment: .top) {
                 ForEach(-2...2, id: \.self) { place in
-                    let look = CameraLook.neighbour(of: selected.id, steps: place)
+                    let look = CameraLook.neighbour(of: selected.id, steps: place, in: row)
                     let offset = CGFloat(place) * step + drag
                     let away = min(1, abs(offset) / step)
                     let side = big * look.artScale * (1 - 0.28 * away)
@@ -51,7 +52,7 @@ struct CameraPicker: View {
         .accessibilityIdentifier("cameraPicker")
         .accessibilityAdjustableAction { way in
             guard !isLocked else { return }
-            choose(CameraLook.neighbour(of: selected.id, steps: way == .increment ? 1 : -1).id)
+            choose(CameraLook.neighbour(of: selected.id, steps: way == .increment ? 1 : -1, in: row).id)
         }
         .sensoryFeedback(.selection, trigger: selected.id)
     }
@@ -60,7 +61,7 @@ struct CameraPicker: View {
     private func move(_ places: Int, _ step: CGFloat) {
         guard !isLocked else { return }
         let start = drag + CGFloat(places) * step
-        choose(CameraLook.neighbour(of: selected.id, steps: places).id)
+        choose(CameraLook.neighbour(of: selected.id, steps: places, in: row).id)
         drag = reduceMotion ? 0 : start
         withAnimation(.snappy(duration: 0.3)) { drag = 0 }
     }

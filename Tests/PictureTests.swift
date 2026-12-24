@@ -50,6 +50,26 @@ final class PictureTests: XCTestCase {
         }
     }
 
+    /// The handheld draws with exactly four shades, in square dots.
+    func testHandheldHasFourShades() throws {
+        let image = LookRenderer.shared.apply(CameraLook.look(.handheld).recipe, to: LookRenderer.croppedToCameraShape(try sample("lifeguard")))
+        let w = Int(image.extent.width), h = Int(image.extent.height)
+        XCTAssertGreaterThan(h, 900)
+        var pixels = [UInt8](repeating: 0, count: w * h * 4)
+        LookRenderer.shared.context.render(image, toBitmap: &pixels, rowBytes: w * 4, bounds: image.extent, format: .RGBA8, colorSpace: LookRenderer.colorSpace)
+        var shades: [UInt32: Int] = [:]
+        for i in stride(from: 0, to: pixels.count, by: 4) { shades[UInt32(pixels[i]) << 16 | UInt32(pixels[i + 1]) << 8 | UInt32(pixels[i + 2]), default: 0] += 1 }
+        XCTAssertEqual(shades.count, 4, "\(shades)")
+        XCTAssertGreaterThan(shades.values.min()!, w * h / 100, "every shade is used")
+    }
+
+    func testSepiaIsWarmAndScopeIsGreen() throws {
+        let sepia = average(LookRenderer.shared.apply(CameraLook.look(.sepia).recipe, to: try sample("lifeguard")))
+        XCTAssertGreaterThan(sepia[0], sepia[1] + 5); XCTAssertGreaterThan(sepia[1], sepia[2] + 5)
+        let scope = average(LookRenderer.shared.apply(CameraLook.look(.scope).recipe, to: try sample("lifeguard")))
+        XCTAssertGreaterThan(scope[1], max(scope[0], scope[2]) + 20)
+    }
+
     func testMonoHasNoColor() throws {
         let color = average(LookRenderer.shared.apply(CameraLook.look(.mono).recipe, to: try sample("lifeguard")))
         XCTAssertLessThan(color.max()! - color.min()!, 3)

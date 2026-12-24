@@ -1,28 +1,41 @@
 {
   "identifier": "OH3STORE",
   "nonRenewingSubscriptions": [],
-  "products": [
-    {
-      "displayPrice": "14.99",
-      "familyShareable": false,
-      "internalID": "6700000001",
-      "localizations": [
-        {
-          "description": "The 7 other cameras, for good",
-          "displayName": "All ten cameras",
-          "locale": "en_US"
-        }
-      ],
-      "productID": "ohthree.all.once",
-      "referenceName": "All ten cameras, paid once",
-      "type": "NonConsumable"
-    }
-  ],
+  "products": [],
   "settings": {
     "_locale": "en_US",
     "_storefront": "USA"
   },
-  "subscriptionGroups": [],
+  "subscriptionGroups": [
+    {
+      "id": "21700001",
+      "localizations": [],
+      "name": "All cameras",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "4.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6700000002",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Every camera, and a new one each month",
+              "displayName": "All cameras",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "ohthree.all.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "All cameras, monthly",
+          "subscriptionGroupID": "21700001",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
   "version": {
     "major": 3,
     "minor": 0

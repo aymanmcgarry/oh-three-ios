@@ -75,7 +75,7 @@ final class HardTests: AppCase {
         app.buttons["Next photo"].tap()
         app.buttons["Self timer"].tap()
         app.terminate()
-        app.launchArguments = ["-sameAsBefore"]
+        app.launchArguments = ["-sameAsBefore", "-today", "2027-02-10"]
         app.launch()
         XCTAssertTrue(button.waitForExistence(timeout: 10), "opens on the camera, with no welcome")
         XCTAssertFalse(app.buttons["Start shooting"].exists)
@@ -125,7 +125,7 @@ final class HardTests: AppCase {
         }
         button.tap()
         XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.buttons["buy"].label.contains("14.99"))
+        XCTAssertTrue(app.buttons["buy"].label.contains("4.99 a month"))
         for name in ["Restore", "Terms", "Privacy", "Keep my 3 free cameras"] {
             XCTAssertTrue(app.descendants(matching: .any)[name].firstMatch.exists, name)
         }
@@ -134,13 +134,72 @@ final class HardTests: AppCase {
         XCTAssertEqual(store.allTransactions().count, 1, "pressing twice pays once")
         app.buttons["Back to Summer 01"].tap()
         sleep(1)
-        XCTAssertTrue(pickerSays.contains("Yours"), pickerSays)
+        XCTAssertTrue(pickerSays.contains("In your plan"), pickerSays)
         button.tap()
         XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 10))
         XCTAssertFalse(text("free try").exists)
         app.buttons["Next photo"].tap()
         openSettings()
-        XCTAssertFalse(app.buttons["See all ten cameras"].exists)
+        XCTAssertFalse(app.buttons["See all cameras"].exists)
+    }
+
+    /// When the plan ends, the paid cameras lock, the free ones work, and every picture is still there.
+    func testPlanEndingTakesNothingAway() throws {
+        openCamera()
+        openSettings()
+        app.buttons["See all cameras"].tap()
+        XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
+        app.buttons["buy"].tap()
+        XCTAssertTrue(app.staticTexts["The full set is open"].waitForExistence(timeout: 15))
+        app.buttons["Done"].firstMatch.tap()
+        XCTAssertTrue(text("Manage or cancel plan").waitForExistence(timeout: 5))
+        app.buttons["Close"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 5))
+        app.buttons["Done"].tap()
+        goToSummer()
+        for shot in 1...4 {
+            button.tap()
+            if shot == 1 { answerSystemQuestion() }
+            XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 10))
+            app.buttons["Next photo"].tap()
+            sleep(1)
+        }
+        try store.expireSubscription(productIdentifier: "ohthree.all.monthly")
+        XCUIDevice.shared.press(.home)
+        sleep(2)
+        app.activate()
+        XCTAssertTrue(button.waitForExistence(timeout: 10))
+        for _ in 0..<20 where !pickerSays.contains("3 free tries left") { sleep(1) }
+        XCTAssertTrue(pickerSays.contains("3 free tries left"), pickerSays)
+        app.buttons["Album"].tap()
+        XCTAssertTrue(app.buttons["Photo"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == 'Photo'")).count, 4)
+    }
+
+    /// This month's camera is one swipe to the left of the first one, with its own 3 tries.
+    func testThisMonthsCamera() {
+        openCamera()
+        picker.swipeRight()
+        sleep(1)
+        XCTAssertTrue(pickerSays.contains("Rose 05"), pickerSays)
+        XCTAssertTrue(pickerSays.contains("New. 3 free tries left"), pickerSays)
+        keep("60-new-camera")
+        button.tap()
+        answerSystemQuestion()
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 10))
+        app.buttons["Next photo"].tap()
+        sleep(1)
+        XCTAssertTrue(pickerSays.contains("2 free tries left"), pickerSays)
+        picker.swipeRight()
+        sleep(1)
+        XCTAssertTrue(pickerSays.contains("Handheld 98"), pickerSays)
+        keep("61-handheld")
+        openSettings()
+        text("New cameras").tap()
+        XCTAssertTrue(app.staticTexts["New this month"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Coming"].exists)
+        sleep(1)
+        keep("62-new-cameras")
     }
 
     /// A parent says yes later, while the paid screen is still open.
@@ -148,7 +207,7 @@ final class HardTests: AppCase {
         store.askToBuyEnabled = true
         openCamera()
         openSettings()
-        app.buttons["See all ten cameras"].tap()
+        app.buttons["See all cameras"].tap()
         XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
         app.buttons["buy"].tap()
         let waiting = app.alerts.buttons["OK"]
@@ -156,7 +215,7 @@ final class HardTests: AppCase {
         keep("33-waiting-for-approval")
         waiting.tap()
         try store.approveAskToBuyTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
-        XCTAssertTrue(app.staticTexts["All ten are yours"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.staticTexts["The full set is open"].waitForExistence(timeout: 20))
     }
 
     /// Every button does something, and every screen has a way back.
@@ -190,8 +249,8 @@ final class HardTests: AppCase {
         sleep(1)
         keep("35-privacy")
         app.buttons["Close"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["See all ten cameras"].waitForExistence(timeout: 5))
-        app.buttons["See all ten cameras"].tap()
+        XCTAssertTrue(app.buttons["See all cameras"].waitForExistence(timeout: 5))
+        app.buttons["See all cameras"].tap()
         XCTAssertTrue(app.buttons["Not now"].waitForExistence(timeout: 5))
         app.buttons["Not now"].tap()
         app.buttons["Close"].firstMatch.tap()
@@ -230,7 +289,7 @@ final class HardTests: AppCase {
     /// The date and the price still read correctly on phones set up another way.
     func testOtherRegions() {
         for place in ["de_DE", "th_TH@calendar=buddhist", "ar_SA"] {
-            app.launchArguments = ["-freshStart", "-AppleLocale", place]
+            app.launchArguments = ["-freshStart", "-today", "2027-02-10", "-AppleLocale", place]
             openCamera()
             XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", "Date stamp '03 [0-1][0-9] [0-3][0-9]")).firstMatch.exists, place)
             app.buttons["Options"].tap()
@@ -257,13 +316,18 @@ final class LargeTextTests: AppCase {
         app.buttons["Done"].tap()
         openSettings()
         keep("43-large-settings")
-        XCTAssertTrue(app.buttons["See all ten cameras"].isHittable)
-        app.buttons["See all ten cameras"].tap()
+        XCTAssertTrue(app.buttons["See all cameras"].isHittable)
+        app.buttons["See all cameras"].tap()
         XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
         sleep(1)
         keep("44-large-paid-screen")
         for name in ["buy", "Not now", "Restore", "Privacy"] { XCTAssertTrue(app.buttons[name].isHittable, name) }
         app.buttons["Not now"].tap()
+        text("New cameras").tap()
+        sleep(1)
+        keep("46-large-new-cameras")
+        app.buttons["Close"].firstMatch.tap()
+        sleep(1)
         app.buttons["Privacy"].tap()
         sleep(1)
         keep("45-large-privacy")
@@ -305,7 +369,11 @@ final class AccessibilityTests: AppCase {
         try check("privacy")
         app.buttons["Close"].firstMatch.tap()
         sleep(1)
-        app.buttons["See all ten cameras"].tap()
+        text("New cameras").tap()
+        try check("new cameras")
+        app.buttons["Close"].firstMatch.tap()
+        sleep(1)
+        app.buttons["See all cameras"].tap()
         XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
         try check("paid screen")
         app.buttons["Not now"].tap()

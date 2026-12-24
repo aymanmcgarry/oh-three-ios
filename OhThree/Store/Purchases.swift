@@ -1,33 +1,49 @@
 import Observation
 import StoreKit
 
-/// One payment, once, for the seven paid cameras. No subscription. Apple handles the rest.
+/// One plan, paid monthly, that opens every camera. Apple keeps the record and handles the money.
 @MainActor
 @Observable
 final class Purchases {
     enum Shelf { case loading, ready, failed }
     enum Outcome: Equatable { case bought, cancelled, waiting, failed(String) }
 
-    nonisolated static let productID = "ohthree.all.once"
-
-    private(set) var isPaid = false
-    private(set) var product: Product?
-    private(set) var shelf: Shelf = .loading
-    /// True until Apple has told us once what this person owns.
-    private(set) var isChecking = true
-
-    @ObservationIgnored private var updates: Task<Void, Never>?
-
-    init() {
-        updates = Task { [weak self] in
-            for await result in Transaction.updates {
-                if case .verified(let transaction) = result { await transaction.finish() }
-                await self?.refresh()
-            }
-        }
+    /// Where the plan stands, for the line in Settings.
+    enum Plan: Equatable {
+        case none
+        case renews(Date?)
+        /// Cancelled, but paid for until this day.
+        case ends(Date?)
+        /// Apple couldn't take the money. During Apple's grace period the cameras stay open.
+        case paymentProblem(stillOpen: Bool)
     }
 
-    deinit { updates?.cancel() }
+    nonisolated static let productID = "ohthree.all.monthly"
+
+    private(set) var isPaid = false
+    private(set) var plan: Plan = .none
+    private(set) var product: Product?
+    private(set) var shelf: Shelf = .loading
+    /// True until Apple has told us once what this person has.
+    private(set) var isChecking = true
+    @ObservationIgnored private var paidUntil: Date?
+    @ObservationIgnored private var updates: [Task<Void, Never>] = []
+
+    init() {
+        updates = [
+            Task { [weak self] in
+                for await result in Transaction.updates {
+                    if case .verified(let transaction) = result { await transaction.finish() }
+                    await self?.refresh()
+                }
+            },
+            Task { [weak self] in
+                for await _ in Product.SubscriptionInfo.Status.updates { await self?.refresh() }
+            },
+        ]
+    }
+
+    deinit { updates.forEach { $0.cancel() } }
 
     func load() async {
         await refresh()
@@ -36,16 +52,39 @@ final class Purchases {
             product = try await Product.products(for: [Self.productID]).first
             shelf = product != nil ? .ready : .failed
         } catch { shelf = .failed }
+        await refresh()
+    }
+
+    /// Asks again only when the last answer may be out of date, such as a plan that ran out while the app was open.
+    func refreshIfNeeded() async {
+        if isChecking || (isPaid && (paidUntil ?? .distantFuture) <= .now) { await refresh() }
     }
 
     func refresh() async {
-        var found = false
+        var found: Transaction?
+        // Apple leaves out plans that have run out or were refunded, and keeps ones in the grace period.
         for await result in Transaction.currentEntitlements {
-            guard case .verified(let transaction) = result, transaction.revocationDate == nil else { continue }
-            if transaction.productID == Self.productID { found = true }
+            guard case .verified(let transaction) = result, transaction.productID == Self.productID, transaction.revocationDate == nil else { continue }
+            found = transaction
         }
-        isPaid = found
+        let plan = await currentPlan(found)
+        isPaid = found != nil
+        paidUntil = found?.expirationDate
+        self.plan = plan
         isChecking = false
+    }
+
+    private func currentPlan(_ transaction: Transaction?) async -> Plan {
+        let statuses = (try? await product?.subscription?.status) ?? []
+        let status = statuses.first { (try? $0.transaction.payloadValue.productID) == Self.productID }
+        switch status?.state {
+        case .inGracePeriod?: return .paymentProblem(stillOpen: true)
+        case .inBillingRetryPeriod?: return .paymentProblem(stillOpen: transaction != nil)
+        default: break
+        }
+        guard let transaction else { return .none }
+        if let status, case .verified(let renewal) = status.renewalInfo, !renewal.willAutoRenew { return .ends(transaction.expirationDate) }
+        return .renews(transaction.expirationDate)
     }
 
     func buy(_ product: Product) async -> Outcome {
@@ -56,7 +95,7 @@ final class Purchases {
                 await refresh()
                 return .bought
             case .success(.unverified):
-                return .failed("Apple couldn’t confirm this purchase. You have not been given the cameras yet. Try Restore in a minute.")
+                return .failed("Apple couldn’t confirm this purchase. The cameras are not open yet. Try Restore in a minute.")
             case .userCancelled: return .cancelled
             case .pending: return .waiting
             @unknown default: return .cancelled
@@ -64,7 +103,7 @@ final class Purchases {
         } catch { return .failed("The purchase didn’t go through. Try again in a moment.") }
     }
 
-    /// Returns true when something was found.
+    /// Returns true when a running plan was found.
     func restore() async -> Bool {
         try? await AppStore.sync()
         await refresh()

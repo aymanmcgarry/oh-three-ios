@@ -15,7 +15,8 @@ class AppCase: XCTestCase {
         app = XCUIApplication()
         app.resetAuthorizationStatus(for: .photos)
         app.resetAuthorizationStatus(for: .microphone)
-        app.launchArguments = ["-freshStart"]
+        // A fixed month, so the same cameras are out whenever this runs.
+        app.launchArguments = ["-freshStart", "-today", "2027-02-10"]
         app.launchEnvironment["DEMO_PHOTO"] = ProcessInfo.processInfo.environment["DEMO_PHOTO"] ?? ""
     }
 

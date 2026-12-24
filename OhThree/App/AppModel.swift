@@ -40,7 +40,15 @@ final class AppModel {
     @ObservationIgnored private var countdownTask: Task<Void, Never>?
     @ObservationIgnored private var clipLook: CameraLook = CameraLook.all[0]
 
-    var look: CameraLook { CameraLook.look(prefs.look) }
+    /// A camera that isn't out yet, for example after the phone's date was moved back, falls back to the first one.
+    var look: CameraLook {
+        let wanted = CameraLook.look(prefs.look)
+        return calendar.isOut(wanted) ? wanted : CameraLook.look(.pocket)
+    }
+
+    /// Which cameras are out today.
+    var calendar: CameraCalendar { CameraCalendar(today: today) }
+    private var today = AppModel.now
 
     init() {
         var defaults = UserDefaults.standard
@@ -60,8 +68,19 @@ final class AppModel {
         prefs = Preferences(defaults: defaults)
         tries = FreeTries(defaults: defaults)
         album = Album(folder: folder)
-        camera.use(CameraLook.look(prefs.look))
+        camera.use(look)
         camera.onClipEnd = { [weak self] result in Task { @MainActor in self?.clipEnded(result) } }
+    }
+
+    /// The real date. Tests can ask for another one.
+    private static var now: Date {
+        #if DEBUG
+        let words = ProcessInfo.processInfo.arguments
+        if let place = words.firstIndex(of: "-today"), words.count > place + 1 {
+            return ISO8601DateFormatter().date(from: words[place + 1] + "T12:00:00Z") ?? .now
+        }
+        #endif
+        return .now
     }
 
     // MARK: Starting
@@ -73,6 +92,7 @@ final class AppModel {
     }
 
     func becameActive() {
+        today = Self.now
         Task { await purchases.refresh() }
         guard prefs.hasStarted else { return }
         Task { await camera.start() }
@@ -95,10 +115,12 @@ final class AppModel {
     func status(for look: CameraLook) -> String {
         if camera.isRecording { return "Recording" }
         switch access(to: look) {
-        case .unlimited: return purchases.isPaid ? "Yours" : "Free"
-        case .tries(let left): return Self.triesLeft(left)
+        case .unlimited: return look.isFree ? "Free" : isNew(look) ? "New this month" : "In your plan"
+        case .tries(let left): return isNew(look) ? "New. \(Self.triesLeft(left))" : Self.triesLeft(left)
         }
     }
+
+    private func isNew(_ look: CameraLook) -> Bool { calendar.newThisMonth == look }
 
     nonisolated static func triesLeft(_ left: Int) -> String {
         left == 0 ? "No free tries left" : left == 1 ? "1 free try left" : "\(left) free tries left"
@@ -112,7 +134,7 @@ final class AppModel {
         guard !isTaking else { return }
         countdownTask = Task {
             defer { countdownTask = nil }
-            if purchases.isChecking { await purchases.refresh() }
+            await purchases.refreshIfNeeded()
             guard access(to: look).isAllowed else {
                 payReason = .triesUsed(look.id)
                 return
@@ -196,7 +218,7 @@ final class AppModel {
 
     /// Saves a copy of an old photo with a look on it. Returns false when it needs paying for or failed.
     func saveCopy(of picture: CIImage, look: CameraLook) async -> Bool {
-        if purchases.isChecking { await purchases.refresh() }
+        await purchases.refreshIfNeeded()
         guard access(to: look).isAllowed else { return false }
         let data = await Task.detached(priority: .userInitiated) {
             LookRenderer.shared.photo(from: picture, look: look, stamp: nil)

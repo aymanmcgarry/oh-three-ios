@@ -19,7 +19,7 @@ struct OldPhotoScreen: View {
     var body: some View {
         VStack(spacing: 0) {
             comparison.frame(maxHeight: .infinity)
-            CameraPicker(selected: look, status: model.status(for: look), isLocked: isSaving) { lookID = $0 }
+            CameraPicker(selected: look, row: model.calendar.shelf, status: model.status(for: look), isLocked: isSaving) { lookID = $0 }
                 .frame(height: 210).padding(.top, 8)
             HStack(spacing: 12) {
                 Button("Cancel") { dismiss() }.buttonStyle(WideButton(back: look.tint, front: look.front)).frame(width: 118)
@@ -32,7 +32,7 @@ struct OldPhotoScreen: View {
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .background(look.back.ignoresSafeArea())
         .animation(.easeOut(duration: 0.25), value: lookID)
-        .onAppear { lookID = model.prefs.look }
+        .onAppear { lookID = model.look.id }
         .task(id: lookID) { await draw() }
         .fullScreenCover(item: $payReason) { reason in
             PayScreen(reason: reason, close: { lookID = .pocket; payReason = nil }, done: { payReason = nil })
@@ -81,10 +81,10 @@ struct OldPhotoScreen: View {
     }
 
     private func save() {
-        guard model.access(to: look).isAllowed else { payReason = .triesUsed(lookID); return }
         isSaving = true
         Task {
-            if await model.saveCopy(of: picture, look: look) { dismiss(); saved() }
+            await model.purchases.refreshIfNeeded()
+            if !model.access(to: look).isAllowed { payReason = .triesUsed(lookID) } else if await model.saveCopy(of: picture, look: look) { dismiss(); saved() }
             isSaving = false
         }
     }

@@ -14,6 +14,7 @@ struct PayScreen: View {
     @State private var showsPrivacy = false
 
     private var shop: Purchases { model.purchases }
+    private var calendar: CameraCalendar { model.calendar }
 
     var body: some View {
         ZStack {
@@ -32,7 +33,7 @@ struct PayScreen: View {
     private var lead: String {
         switch reason {
         case .triesUsed(let id): "You’ve used your 3 free tries with \(CameraLook.look(id).name)."
-        case .asked: "Add the other 7 cameras to your 3 free ones."
+        case .asked: "Add \(calendar.shelf.filter { !$0.isFree }.count) cameras to your 3 free ones."
         }
     }
 
@@ -48,29 +49,46 @@ struct PayScreen: View {
 
     private var offer: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Take home the full set").font(.host(46, .heavy)).tracking(-1.6)
+            Text("Shoot with the full set").font(.host(42, .heavy)).tracking(-1.5)
                 .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
             group
-            VStack(alignment: .leading, spacing: 4) {
-                Text(lead).font(.host(19, .bold))
-                Text(reason == .asked ? "Every look, for photos and video." : "Get all 7 paid cameras, for photos and video.").font(.host(16, .medium))
+            VStack(alignment: .leading, spacing: 6) {
+                Text(lead).font(.host(18, .bold))
+                Text("All \(calendar.shelf.count) cameras, for photos and video.").font(.host(16, .medium))
             }
             .fixedSize(horizontal: false, vertical: true)
+            if let look = calendar.newThisMonth ?? calendar.coming.first { nextCamera(look) }
             prices
-            Button(reason == .asked ? "Not now" : "Keep my 3 free cameras", action: close)
-                .font(.host(17, .bold)).frame(maxWidth: .infinity, minHeight: 44).disabled(isBusy)
+            Text("Renews every month until you cancel. Cancel any time in iPhone Settings.")
+                .font(.host(14, .medium)).multilineTextAlignment(.center).frame(maxWidth: .infinity)
+                .fixedSize(horizontal: false, vertical: true)
             VStack(spacing: 0) {
-                Text("One payment. It’s not a subscription, so nothing renews.").font(.host(13, .medium)).multilineTextAlignment(.center)
+                Button(reason == .asked ? "Not now" : "Keep my 3 free cameras", action: close)
+                    .font(.host(17, .bold)).frame(maxWidth: .infinity, minHeight: 44).disabled(isBusy)
                 HStack(spacing: 24) {
                     Button("Restore", action: restore)
                     Link("Terms", destination: AppInfo.termsURL)
                     Button("Privacy") { showsPrivacy = true }
                 }
-                .font(.host(13)).frame(minHeight: 40)
+                .font(.host(14)).frame(minHeight: 40)
             }
-            .frame(maxWidth: .infinity)
         }
         .padding(.horizontal, 24).padding(.top, 20)
+    }
+
+    /// What the plan adds each month, shown with the real camera and its real date.
+    private func nextCamera(_ look: CameraLook) -> some View {
+        HStack(spacing: 14) {
+            look.art.resizable().scaledToFit().frame(width: 62 * look.artScale, height: 62 * look.artScale)
+                .frame(width: 66, height: 54).background(look.back, in: .rect(cornerRadius: 12))
+            VStack(alignment: .leading, spacing: 1) {
+                Text("1 new camera every month").font(.host(16, .bold))
+                Text(calendar.newThisMonth == look ? "New now: \(look.name)" : "Next: \(look.name), \(CameraCalendar.month(of: look)?.name ?? "") 1").font(.host(15, .medium))
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(8).background(.white.opacity(0.24), in: .rect(cornerRadius: 18))
+        .accessibilityElement(children: .combine)
     }
 
     @ViewBuilder private var prices: some View {
@@ -86,20 +104,20 @@ struct PayScreen: View {
     private func price(_ product: Product) -> some View {
         Button { buy(product) } label: {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(product.displayPrice).font(.host(22, .heavy)).tracking(-0.4)
-                Text("once").font(.host(17))
+                Text(product.displayPrice).font(.host(28, .heavy)).tracking(-0.6)
+                Text("a month").font(.host(18))
             }
         }
         .buttonStyle(WideButton(back: .payInk, front: .white))
-        .accessibilityLabel("Buy, \(product.displayPrice) once")
+        .accessibilityLabel("Start the monthly plan, \(product.displayPrice) a month")
         .accessibilityIdentifier("buy")
     }
 
     private var thanks: some View {
         VStack(alignment: .leading, spacing: 14) {
             group
-            Text("All ten are yours").font(.host(46, .heavy)).tracking(-1.6).accessibilityAddTraits(.isHeader)
-            Text("Thank you. You paid once, so there is nothing to renew.")
+            Text("The full set is open").font(.host(46, .heavy)).tracking(-1.6).accessibilityAddTraits(.isHeader)
+            Text("Thank you. Your plan renews every month until you cancel, in this app’s Settings or in iPhone Settings.")
                 .font(.host(17, .medium))
             Button(backWords, action: done).buttonStyle(WideButton(back: .payInk, front: .white)).padding(.top, 8)
         }
@@ -127,7 +145,7 @@ struct PayScreen: View {
     private func restore() {
         isBusy = true
         Task {
-            if await shop.restore() { withAnimation { isBought = true } } else { message = "No purchase was found for this Apple Account." }
+            if await shop.restore() { withAnimation { isBought = true } } else { message = "No running plan was found for this Apple Account." }
             isBusy = false
         }
     }

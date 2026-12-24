@@ -37,21 +37,102 @@ final class PurchaseTests: XCTestCase {
     func testPriceComesFromApple() async throws {
         let shop = await openShop()
         XCTAssertEqual(shop.shelf, .ready)
-        XCTAssertEqual(shop.product?.price, 14.99)
-        XCTAssertEqual(shop.product?.type, .nonConsumable, "Paid once, never a subscription")
+        XCTAssertEqual(shop.product?.price, 4.99)
+        XCTAssertEqual(shop.product?.type, .autoRenewable)
+        let period = try XCTUnwrap(shop.product?.subscription?.subscriptionPeriod)
+        XCTAssertEqual(period.unit, .month)
+        XCTAssertEqual(period.value, 1, "the paid screen says a month")
+        XCTAssertNil(shop.product?.subscription?.introductoryOffer, "no trial is promised, so there must not be one")
+        XCTAssertEqual(shop.plan, .none)
         XCTAssertFalse(shop.isPaid)
         XCTAssertFalse(shop.isChecking)
     }
 
-    func testPaidOnceIsForGoodUntilRefunded() async throws {
+    func testRefundClosesTheCameras() async throws {
         let shop = await openShop()
         let result = await shop.buy(try XCTUnwrap(shop.product))
         XCTAssertEqual(result, .bought)
         XCTAssertTrue(shop.isPaid)
+        guard case .renews(let day?) = shop.plan else { return XCTFail("\(shop.plan)") }
+        XCTAssertGreaterThan(day, .now)
         let bought = try XCTUnwrap(store.allTransactions().first)
         try store.refundTransaction(identifier: bought.identifier)
         await wait(shop, untilPaid: false)
         XCTAssertFalse(shop.isPaid)
+    }
+
+    /// Cancelled, but the month is paid for.
+    func testCancelledPlanStaysOpenUntilItsLastDay() async throws {
+        let shop = await openShop()
+        _ = await shop.buy(try XCTUnwrap(shop.product))
+        try store.disableAutoRenewForTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
+        for _ in 0..<40 {
+            await shop.refresh()
+            if case .ends = shop.plan { break }
+            try? await Task.sleep(for: .milliseconds(250))
+        }
+        guard case .ends(let day?) = shop.plan else { return XCTFail("\(shop.plan)") }
+        XCTAssertGreaterThan(day, .now)
+        XCTAssertTrue(shop.isPaid)
+        try store.expireSubscription(productIdentifier: Purchases.productID)
+        await wait(shop, untilPaid: false)
+        XCTAssertFalse(shop.isPaid)
+        XCTAssertEqual(shop.plan, .none)
+    }
+
+    func testRenewalKeepsTheCamerasOpen() async throws {
+        let shop = await openShop()
+        _ = await shop.buy(try XCTUnwrap(shop.product))
+        try store.forceRenewalOfSubscription(productIdentifier: Purchases.productID)
+        try await Task.sleep(for: .seconds(2))
+        await shop.refresh()
+        XCTAssertTrue(shop.isPaid)
+        XCTAssertGreaterThan(store.allTransactions().count, 1)
+    }
+
+    /// The card is refused and there is no grace period: the free cameras stay, and Settings says why.
+    func testRefusedCardClosesTheCamerasAndSaysWhy() async throws {
+        let shop = await openShop()
+        _ = await shop.buy(try XCTUnwrap(shop.product))
+        store.billingGracePeriodIsEnabled = false
+        store.shouldEnterBillingRetryOnRenewal = true
+        try store.forceRenewalOfSubscription(productIdentifier: Purchases.productID)
+        await wait(shop, untilPaid: false)
+        XCTAssertFalse(shop.isPaid)
+        XCTAssertEqual(shop.plan, .paymentProblem(stillOpen: false))
+        // Paying the bill opens them again by itself.
+        store.shouldEnterBillingRetryOnRenewal = false
+        try store.resolveIssueForTransaction(identifier: XCTUnwrap(store.allTransactions().last).identifier)
+        await wait(shop, untilPaid: true)
+        XCTAssertTrue(shop.isPaid)
+    }
+
+    func testGracePeriodKeepsTheCamerasOpen() async throws {
+        let shop = await openShop()
+        _ = await shop.buy(try XCTUnwrap(shop.product))
+        store.billingGracePeriodIsEnabled = true
+        store.shouldEnterBillingRetryOnRenewal = true
+        try store.forceRenewalOfSubscription(productIdentifier: Purchases.productID)
+        for _ in 0..<40 {
+            await shop.refresh()
+            if case .paymentProblem = shop.plan { break }
+            try? await Task.sleep(for: .milliseconds(250))
+        }
+        XCTAssertEqual(shop.plan, .paymentProblem(stillOpen: true))
+        XCTAssertTrue(shop.isPaid)
+    }
+
+    /// Someone whose plan ran out can start again.
+    func testComingBack() async throws {
+        let shop = await openShop(), product = try XCTUnwrap(shop.product)
+        _ = await shop.buy(product)
+        try store.expireSubscription(productIdentifier: Purchases.productID)
+        await wait(shop, untilPaid: false)
+        let foundNothing = await shop.restore()
+        XCTAssertFalse(foundNothing)
+        let again = await shop.buy(product)
+        XCTAssertEqual(again, .bought)
+        XCTAssertTrue(shop.isPaid)
     }
 
     func testCancelChangesNothing() async throws {

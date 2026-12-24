@@ -1,10 +1,11 @@
 import Foundation
 
-/// One of the ten cameras. All the numbers that make its picture live here, so a look can be
+/// One of the cameras. All the numbers that make its picture live here, so a look can be
 /// tuned without touching the code that draws it.
 struct CameraLook: Identifiable, Hashable, Sendable {
     enum ID: String, CaseIterable, Codable, Sendable {
         case pocket, flash, flip, silver, night, beach, tape, web, mono, cool
+        case handheld, rose, keychain, sepia, scope, splash
     }
 
     /// 0...1 color, kept free of UIKit so this file can be tested on its own.
@@ -15,6 +16,10 @@ struct CameraLook: Identifiable, Hashable, Sendable {
             green = Double((hex >> 8) & 0xFF) / 255
             blue = Double(hex & 0xFF) / 255
         }
+    }
+
+    struct Inks: Hashable, Sendable {
+        var dark, light: RGB
     }
 
     struct Recipe: Hashable, Sendable {
@@ -38,6 +43,12 @@ struct CameraLook: Identifiable, Hashable, Sendable {
         var flashFalloff = false
         /// Color fringes and scan lines.
         var tape = false
+        /// How much darker the corners get, 0...1.
+        var corners = 0.0
+        /// Two inks: what black and white turn into.
+        var inks: Inks?
+        /// Only four shades, in big square dots.
+        var fourShades = false
     }
 
     let id: ID
@@ -55,7 +66,9 @@ struct CameraLook: Identifiable, Hashable, Sendable {
 }
 
 extension CameraLook {
-    static let all: [CameraLook] = [
+    static let all = firstTen + monthly
+
+    static let firstTen: [CameraLook] = [
         .init(id: .pocket, name: "Pocket 03", isFree: true, backdrop: .init(0x0A35EE), ink: .init(0xFFFFFF),
               recipe: .init(red: 0.97, green: 1.0, blue: 1.06, exposure: 1.08, contrast: 1.12, saturation: 1.2, blackPoint: 0,
                             bloom: 0.16, grain: 1.2, colorNoise: 1, longEdge: 1400, jpegQuality: 0.7, sharpness: 0.9)),
@@ -88,12 +101,34 @@ extension CameraLook {
                             bloom: 0.25, grain: 1.4, colorNoise: 1.2, longEdge: 1400, jpegQuality: 0.7, sharpness: 1.0)),
     ]
 
+    /// One comes out each month, in this order. `CameraCalendar` knows the dates.
+    static let monthly: [CameraLook] = [
+        .init(id: .handheld, name: "Handheld 98", isFree: false, backdrop: .init(0xB5C93A), ink: .init(0x1A2005),
+              recipe: .init(exposure: 1.06, contrast: 1.25, saturation: 0, longEdge: 176, jpegQuality: 0.9, sharpness: 0.8,
+                            inks: .init(dark: .init(0x24330F), light: .init(0xD6E37C)), fourShades: true)),
+        .init(id: .rose, name: "Rose 05", isFree: false, backdrop: .init(0xFF9CC2), ink: .init(0x35051A),
+              recipe: .init(red: 1.2, green: 0.9, blue: 1.04, exposure: 1.1, contrast: 0.98, saturation: 0.92, blackPoint: -16, bloom: 0.4,
+                            grain: 1, colorNoise: 1, longEdge: 1400, jpegQuality: 0.74, sharpness: 0.8)),
+        .init(id: .keychain, name: "Keychain 01", isFree: false, backdrop: .init(0x8E0F86), ink: .init(0xFFFFFF),
+              recipe: .init(red: 1.08, green: 0.98, blue: 1.1, exposure: 1.06, contrast: 1.26, saturation: 1.42, blackPoint: 0, bloom: 0.25,
+                            grain: 1.6, colorNoise: 2, longEdge: 480, jpegQuality: 0.42, sharpness: 1.2, corners: 0.18)),
+        .init(id: .sepia, name: "Sepia 00", isFree: false, backdrop: .init(0x6E4220), ink: .init(0xFFFFFF),
+              recipe: .init(exposure: 1.18, contrast: 1.34, saturation: 0, bloom: 0.25, grain: 2, longEdge: 1200, jpegQuality: 0.72, sharpness: 0.9,
+                            inks: .init(dark: .init(0x210D03), light: .init(0xFFE7BC)))),
+        .init(id: .scope, name: "Scope 02", isFree: false, backdrop: .init(0x0B5D3B), ink: .init(0xFFFFFF),
+              recipe: .init(exposure: 1.18, contrast: 1.4, saturation: 0, bloom: 0.4, grain: 3, longEdge: 800, jpegQuality: 0.6, sharpness: 1.0,
+                            corners: 0.25, inks: .init(dark: .init(0x03180C), light: .init(0xA2FF9C)))),
+        .init(id: .splash, name: "Splash 04", isFree: false, backdrop: .init(0x7CCBFF), ink: .init(0x03203A),
+              recipe: .init(red: 0.86, green: 1.05, blue: 1.1, exposure: 1.13, contrast: 1.04, saturation: 1.25, blackPoint: -6, bloom: 0.3,
+                            grain: 1, colorNoise: 1, longEdge: 1300, jpegQuality: 0.72, sharpness: 0.9)),
+    ]
+
     static func look(_ id: ID) -> CameraLook { all.first { $0.id == id } ?? all[0] }
 
     /// The camera `steps` away in the row, going round at the ends.
-    static func neighbour(of id: ID, steps: Int) -> CameraLook {
-        let here = all.firstIndex { $0.id == id } ?? 0
-        let count = all.count
-        return all[((here + steps) % count + count) % count]
+    static func neighbour(of id: ID, steps: Int, in row: [CameraLook]) -> CameraLook {
+        let here = row.firstIndex { $0.id == id } ?? 0
+        let count = row.count
+        return row[((here + steps) % count + count) % count]
     }
 }
