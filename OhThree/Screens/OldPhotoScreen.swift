@@ -52,7 +52,7 @@ struct OldPhotoScreen: View {
                     Image(uiImage: after).resizable()
                     Image(uiImage: before).resizable().mask(alignment: startsRight ? .trailing : .leading) { Rectangle().frame(width: width * split) }
                     Rectangle().fill(.white).frame(width: 4).position(x: width * (startsRight ? 1 - split : split), y: height / 2)
-                    HStack { tag("Before"); Spacer(); tag("After") }.environment(\.layoutDirection, direction).padding(16).frame(maxHeight: .infinity, alignment: .bottom)
+                    HStack { corner("Before"); Spacer(); corner("After") }.environment(\.layoutDirection, direction).padding(16).frame(maxHeight: .infinity, alignment: .bottom)
                 }
                 .frame(width: width, height: height)
                 .contentShape(.rect)
@@ -67,7 +67,8 @@ struct OldPhotoScreen: View {
         }
     }
 
-    private func tag(_ words: LocalizedStringKey) -> some View {
+    /// Not called tag: SwiftUI has a tag(_:) of its own, and for a plain word Swift would pick that one, which puts this whole screen inside itself forever.
+    private func corner(_ words: LocalizedStringKey) -> some View {
         Text(words).font(.host(15, .bold)).foregroundStyle(Color.ink).padding(.horizontal, 14).frame(height: 34).background(.white, in: .capsule)
     }
 

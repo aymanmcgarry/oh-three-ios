@@ -31,6 +31,8 @@ for file in sorted((root / "OhThree").rglob("*.swift")):
         # Text kept in a plain String is invisible to translators unless it goes through String(localized:).
         if re.search(r'(message|problem|restoreAnswer|accessibilityLabel) = "[A-Z]|\.failed\("|return "[A-Z]|(let|var) (title|detail|words): String|_ words: String', code): wrong.append(f"{where} words that can't be translated: {bare[:60]}")
         used |= {name for name, pattern in REASONS.items() if re.search(pattern, code)}
+        # A view helper named like one of SwiftUI's own can call SwiftUI's instead, put the screen inside itself and freeze the app.
+        if re.search(r"func (tag|id|help|badge|bold|font|frame|padding|offset|position|overlay|background|mask|hidden|disabled|tint|opacity|shadow|border|navigationTitle|accessibilityLabel)\(_ ", code): wrong.append(f"{where} has the name of one of SwiftUI's own: {bare[:60]}")
 
 # Every word on screen is in the catalog, in every language, with the same blanks to fill in.
 LANGUAGES = ("es-MX", "pt-BR", "ja", "de", "fr", "es", "it", "ko", "zh-Hant", "ar")
