@@ -117,7 +117,7 @@ final class WalkthroughTests: AppCase {
         XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
         sleep(1)
         keep("18-paid-from-settings")
-        app.buttons["buy"].tap()
+        buy()
         XCTAssertTrue(app.staticTexts["The full set is open"].waitForExistence(timeout: 15))
         sleep(1)
         keep("19-thank-you")

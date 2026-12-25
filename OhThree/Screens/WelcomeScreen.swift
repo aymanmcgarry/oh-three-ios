@@ -9,7 +9,7 @@ struct WelcomeScreen: View {
         VStack(alignment: .leading, spacing: 16) {
             Text("It’s 2003 again.")
                 .font(.host(62, .heavy)).tight(2.2)
-                .minimumScaleFactor(0.7)
+                .lineLimit(2).minimumScaleFactor(0.6) // A third line would push the words onto the camera.
                 .accessibilityAddTraits(.isHeader)
             Text("Digital cameras from the early 2000s, and a new one every month. Three are free for good.")
                 .font(.host(18, .medium))

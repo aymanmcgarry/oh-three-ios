@@ -40,7 +40,10 @@ struct PayScreen: View {
     }
 
     private var group: some View {
-        Color.clear.overlay { Image("group").resizable().scaledToFill() }
+        // A thin strip of cameras looks broken, so without enough room there is no picture.
+        GeometryReader { space in
+            Image("group").resizable().scaledToFill().frame(width: space.size.width, height: space.size.height).opacity(space.size.height < 84 ? 0 : 1)
+        }
             .mask {
                 LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.18), .init(color: .black, location: 0.8), .init(color: .clear, location: 1)],
                                startPoint: .top, endPoint: .bottom)
@@ -96,7 +99,7 @@ struct PayScreen: View {
                 .accessibilityIdentifier("closePrices")
                 // On one line where it fits, below each other where it doesn't.
                 ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 4) { smallButtons }
+                    HStack(spacing: 0) { smallButtons }
                     VStack(spacing: 0) { smallButtons }
                 }
             }

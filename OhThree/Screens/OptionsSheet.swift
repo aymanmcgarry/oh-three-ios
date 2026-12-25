@@ -96,7 +96,8 @@ struct OptionRow<Control: View>: View {
                 if let detail { Text(detail).font(.host(14, .medium)).foregroundStyle(Color.quietInk).fixedSize(horizontal: false, vertical: true) }
             }
             if !textSize.isAccessibilitySize { Spacer(minLength: 8) }
-            control().font(.host(16, .bold))
+            // One line for the answer, and the words beside it make room.
+            control().font(.host(16, .bold)).fixedSize(horizontal: !textSize.isAccessibilitySize, vertical: false)
         }
         .padding(.vertical, 10).frame(maxWidth: .infinity, minHeight: 66, alignment: .leading)
         .contentShape(.rect)

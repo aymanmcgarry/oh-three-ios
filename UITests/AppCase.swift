@@ -42,6 +42,19 @@ class AppCase: XCTestCase {
         }
     }
 
+    /// Presses the price. Some versions of iOS show Apple's own question even in the pretend store, so this answers it.
+    func buy() {
+        app.buttons["buy"].tap()
+        guard !app.staticTexts["The full set is open"].waitForExistence(timeout: 8) else { return }
+        keep("apples-question")
+        for owner in [app!, XCUIApplication(bundleIdentifier: "com.apple.springboard")] {
+            for title in ["Subscribe", "Confirm", "Buy", "OK"] {
+                let yes = owner.buttons.matching(NSPredicate(format: "label == %@ AND identifier != 'buy'", title)).firstMatch
+                if yes.exists && yes.isHittable { yes.tap(); return }
+            }
+        }
+    }
+
     /// Leaves the finished picture. The price page comes up on the way once, after the first picture, so close it if it's there.
     func goOn(_ title: String = "Next photo") {
         app.buttons[title].tap()

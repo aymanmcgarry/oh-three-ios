@@ -3649,7 +3649,7 @@
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "On est de nouveau en 2003."
+            "value": "Retour en 2003."
           }
         },
         "es": {
@@ -10031,7 +10031,7 @@
         "es-MX": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tu primera toma está guardada. Haz que la siguiente se vea totalmente distinta."
+            "value": "Tu primera toma está guardada. Haz que la siguiente sea totalmente distinta."
           }
         },
         "pt-BR": {
@@ -10049,13 +10049,13 @@
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Deine erste Aufnahme ist gesichert. Lass die nächste ganz anders aussehen."
+            "value": "Dein erstes Bild ist gesichert. Das nächste kann ganz anders aussehen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Votre première image est enregistrée. Donnez un tout autre style à la suivante."
+            "value": "Première image enregistrée. Donnez un tout autre style à la suivante."
           }
         },
         "es": {
