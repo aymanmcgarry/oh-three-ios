@@ -37,11 +37,12 @@ if [ "${RELEASE:-}" = yes ]; then
     -derivedDataPath release CODE_SIGNING_ALLOWED=NO > "$RESULTS/release.log" 2>&1 || { grep "error:" "$RESULTS/release.log" | sort -u; exit 1; }
   APP=release/Build/Products/Release-iphoneos/OhThree.app
   find "$APP" -type f | sort > "$RESULTS/release-files.txt"; du -sh "$APP"
-  if strings -a "$APP/OhThree" | grep -nE "freshStart|sameAsBefore|photoFails|cameraRefused|DEMO_PHOTO|phoneFills|callComesIn|secondFails|secondNeverComes"; then echo "LEFTOVER test shortcut"; FAILED=1; else echo "No test shortcuts inside"; fi
+  if strings -a "$APP/OhThree" | grep -nE "freshStart|sameAsBefore|photoFails|cameraRefused|cameraStops|DEMO_PHOTO|phoneFills|callComesIn|secondFails|secondNeverComes"; then echo "LEFTOVER test shortcut"; FAILED=1; else echo "No test shortcuts inside"; fi
   if grep -iE "storekit$|lifeguard|neon\.jpg|xctest" "$RESULTS/release-files.txt"; then echo "LEFTOVER test file"; FAILED=1; else echo "No test files inside"; fi
   LANGUAGES=$(cd "$APP" && ls -d *.lproj 2>/dev/null | tr '\n' ' '); echo "Languages inside: $LANGUAGES"
   EXPECTED=$(for code in en $(sed -n 's/^ *RELEASED_LANGUAGES: "\(.*\)"$/\1/p' project.yml); do echo "$code.lproj"; done | sort | tr '\n' ' ')
   FOUND=$(echo "$LANGUAGES" | tr ' ' '\n' | grep -vE '^(Base\.lproj)?$' | sort | tr '\n' ' ')
+  if ! echo "$EXPECTED" | grep -q "ar.lproj" && grep "Alexandria" "$RESULTS/release-files.txt"; then echo "LEFTOVER Arabic letters"; FAILED=1; fi
   if [ "$FOUND" != "$EXPECTED" ]; then echo "WRONG languages: should be $EXPECTED"; FAILED=1; fi
 fi
 exit $FAILED

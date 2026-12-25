@@ -2,8 +2,10 @@ import XCTest
 
 /// Takes the five screens for the App Store page, in every language. `tools/store_pictures.py` adds the captions.
 final class StoreTests: AppCase {
+    private var readsFromTheRight = false
+
     private func goTo(_ camera: String) {
-        for _ in 0..<12 where !pickerSays.contains(camera) { picker.swipeLeft(); sleep(1) }
+        for _ in 0..<12 where !pickerSays.contains(camera) { readsFromTheRight ? picker.swipeRight() : picker.swipeLeft(); sleep(1) }
         XCTAssertTrue(pickerSays.contains(camera), pickerSays)
     }
 
@@ -43,6 +45,7 @@ final class StoreTests: AppCase {
     }
 
     private func take(_ language: String) {
+        readsFromTheRight = language.hasPrefix("ar")
         // One bright picture for each screen, in this order.
         let samples = (ProcessInfo.processInfo.environment["DEMO_PHOTO"] ?? "").split(separator: ",").map(String.init)
         let order = ["lifeguard", "coaster", "pool", "resort"].compactMap { name in samples.first { $0.contains(name) } }
@@ -106,4 +109,5 @@ final class StoreTests: AppCase {
     func testItaly() { take("it-IT") }
     func testKorea() { take("ko-KR") }
     func testTaiwan() { take("zh-Hant-TW") }
+    func testArabic() { take("ar-SA") }
 }

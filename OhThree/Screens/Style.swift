@@ -1,10 +1,27 @@
+import CoreText
 import SwiftUI
 
 extension Font {
     enum HostWeight: String { case medium = "Medium", semibold = "SemiBold", bold = "Bold", heavy = "ExtraBold" }
     static func host(_ size: CGFloat, _ weight: HostWeight = .semibold) -> Font {
-        .custom("HostGrotesk-\(weight.rawValue)", size: size, relativeTo: .body)
+        .custom("\(Arabic.isOn ? "Alexandria" : "HostGrotesk")-\(weight.rawValue)", size: size, relativeTo: .body)
     }
+}
+
+/// Host Grotesk has no Arabic letters, so Arabic gets a typeface of its own.
+enum Arabic {
+    /// True when the app itself runs in Arabic, and not just the phone. The files are left out until Arabic is released.
+    static let isOn: Bool = {
+        guard Bundle.main.preferredLocalizations.first?.hasPrefix("ar") == true else { return false }
+        let files = (Bundle.main.urls(forResourcesWithExtension: "ttf", subdirectory: nil) ?? []).filter { $0.lastPathComponent.hasPrefix("Alexandria") }
+        for file in files { CTFontManagerRegisterFontsForURL(file as CFURL, .process, nil) }
+        return !files.isEmpty
+    }()
+}
+
+extension Text {
+    /// Pulls large letters closer together. Not in Arabic, where that breaks the joins between them.
+    func tight(_ amount: CGFloat) -> Text { Arabic.isOn ? self : tracking(-amount) }
 }
 
 extension Color {
@@ -63,7 +80,7 @@ struct SheetTitle: View {
     var dark = false
     var body: some View {
         HStack {
-            Text(title).font(.host(32, .heavy)).tracking(-1).accessibilityAddTraits(.isHeader)
+            Text(title).font(.host(32, .heavy)).tight(1).accessibilityAddTraits(.isHeader)
             Spacer()
             Button(action: close) { RoundIcon(symbol: "xmark", back: dark ? .white.opacity(0.17) : Color(hex: 0xECEEF4), front: dark ? .white : .ink) }
                 .accessibilityLabel("Close").accessibilityIdentifier("close")

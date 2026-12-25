@@ -70,6 +70,11 @@
               "description": "全部相機，每月再加一台新相機",
               "displayName": "全部相機",
               "locale": "zh_Hant"
+            },
+            {
+              "description": "كل الكاميرات، وكاميرا جديدة كل شهر",
+              "displayName": "كل الكاميرات",
+              "locale": "ar_SA"
             }
           ],
           "productID": "ohthree.all.monthly",

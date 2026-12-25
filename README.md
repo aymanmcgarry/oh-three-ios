@@ -21,7 +21,9 @@ An iPhone camera that takes photos that look like 2003. SwiftUI, iOS 18 and late
 The simulator has no camera, so it shows the picture named in `DEMO_PHOTO`.
 
 ## Languages
-The words are in `OhThree/Resources/*.xcstrings`: English and nine more. Customers get English plus the ones named in `RELEASED_LANGUAGES` in `project.yml`; a script there leaves the rest out of the released app. First update: Spanish (Mexico), Portuguese (Brazil), Japanese and German. The next: French, Spanish (Spain), Italian, Korean and Chinese (Traditional). A fluent reader has to check the payment words first. `tools/source_check.py` fails when a word on screen is missing in any language.
+The words are in `OhThree/Resources/*.xcstrings`: English and ten more. Customers get English plus the ones named in `RELEASED_LANGUAGES` in `project.yml`; a script there leaves the rest out of the released app. First update: Spanish (Mexico), Portuguese (Brazil), Japanese and German. The next: French, Spanish (Spain), Italian, Korean, Chinese (Traditional) and Arabic. A fluent reader has to check the payment words first. `tools/source_check.py` fails when a word on screen is missing in any language.
+
+Arabic reads from right to left. Screens, menus, the row of cameras and the price page mirror. The camera itself, the date stamp and the photos don't. Its typeface is in `Fonts/Arabic`, loaded only when the app runs in Arabic, and left out of the released app until Arabic is released. `UITests/ArabicTests.swift` opens every screen.
 
 ## Saved data
 `OhThree/Core/SavedData.swift` holds the version number (1 now). When an update keeps something differently, raise it, add a step, and keep `testOpensDataSavedByVersion1` as it is. What happens when something interrupts the app is in `docs/interruptions.md`.
@@ -32,4 +34,4 @@ The words are in `OhThree/Resources/*.xcstrings`: English and nine more. Custome
 - Tests on a real iPhone and iPad: flash, tap to focus and brighten (on both cameras, zoomed in too), zoom, selfie camera, holding it sideways, sound, speed
 - Trademark check on the name
 
-Fonts (Host Grotesk ExtraBold has tighter line spacing than the original): Host Grotesk and VT323, both SIL Open Font License (`docs/licenses`). The 3D cameras and icon were made for this app.
+Fonts (Host Grotesk ExtraBold has tighter line spacing than the original): Host Grotesk, VT323 and, for Arabic, Alexandria (cut down to the letters we use), all SIL Open Font License (`docs/licenses`). The 3D cameras and icon were made for this app.

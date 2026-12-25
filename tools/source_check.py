@@ -33,7 +33,7 @@ for file in sorted((root / "OhThree").rglob("*.swift")):
         used |= {name for name, pattern in REASONS.items() if re.search(pattern, code)}
 
 # Every word on screen is in the catalog, in every language, with the same blanks to fill in.
-LANGUAGES = ("es-MX", "pt-BR", "ja", "de", "fr", "es", "it", "ko", "zh-Hant")
+LANGUAGES = ("es-MX", "pt-BR", "ja", "de", "fr", "es", "it", "ko", "zh-Hant", "ar")
 catalog = {}
 for name in ("Localizable", "InfoPlist"):
     catalog |= json.loads((root / f"OhThree/Resources/{name}.xcstrings").read_text())["strings"]
@@ -42,7 +42,11 @@ def shape(text): return re.sub(r"%(?:@|lld)", "%", text)
 for key, entry in catalog.items():
     source = "" if key.startswith("NS") else key
     for language in LANGUAGES:
-        words = entry.get("localizations", {}).get(language, {}).get("stringUnit", {}).get("value", "")
+        there = entry.get("localizations", {}).get(language, {})
+        forms = {name: form["stringUnit"]["value"] for name, form in there.get("variations", {}).get("plural", {}).items()}
+        words = forms.get("other") or there.get("stringUnit", {}).get("value", "")
+        # Arabic counts in six ways: none, one, two, a few, many, and the rest.
+        if forms and (len(forms) != 6 or not all(forms.values())): wrong.append(f"{language} doesn't have all six counting forms: {key[:60]}")
         if not words or blanks(words) != blanks(source): wrong.append(f"{language} is missing or has the wrong blanks: {key[:60]}")
 known = {shape(key) for key in catalog}
 used_words = set()
@@ -55,7 +59,7 @@ for file in sorted((root / "OhThree/Screens").glob("*.swift")) + [root / "OhThre
         for text in LITERAL.findall(code):
             plain = re.sub(r"\\\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)", "%", text).replace("\\n", "\n")
             if plain in known: used_words.add(plain)
-            elif CALLS.search(code) and (" " in plain or plain[:1].isupper()) and not re.search(r"^[-,(]|DEMO|^CI|HostGrotesk|isPresented", plain): wrong.append(f"{file.name}:{number} not in the translations: {plain[:60]}")
+            elif CALLS.search(code) and (" " in plain or plain[:1].isupper()) and not re.search(r"^[-,(]|DEMO|^CI|HostGrotesk|Alexandria|isPresented", plain): wrong.append(f"{file.name}:{number} not in the translations: {plain[:60]}")
 for lost in sorted(known - used_words):
     if not lost.startswith("NS"): wrong.append(f"in the translations, but not in the app: {lost[:60]}")
 

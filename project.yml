@@ -11,8 +11,8 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     TARGETED_DEVICE_FAMILY: "1"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
-    # Nine more languages are in the string catalogs, but customers only get the ones named here. English is always in.
-    # First update after four good weeks: "es-MX pt-BR ja de". The update after that adds: "fr es it ko zh-Hant".
+    # Ten more languages are in the string catalogs, but customers only get the ones named here. English is always in.
+    # First update after four good weeks: "es-MX pt-BR ja de". The update after that adds: "fr es it ko zh-Hant ar".
     # A fluent reader has to check a language's payment words before it is added.
     RELEASED_LANGUAGES: ""
     SWIFT_EMIT_LOC_STRINGS: YES
@@ -35,6 +35,7 @@ targets:
               *) rm -rf "$folder" ;;
             esac
           done
+          case " $RELEASED_LANGUAGES " in *" ar "*) ;; *) rm -f "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH"/Alexandria-*.ttf ;; esac
     settings:
       base:
         ENABLE_USER_SCRIPT_SANDBOXING: NO # the script above removes folders

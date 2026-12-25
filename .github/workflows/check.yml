@@ -41,13 +41,16 @@ jobs:
                   dict(name="ios27", on="xcode-27", xcode=x27, release="", runs="iphone17|iPhone 17|27.2|"),
                   dict(name="sizes27", on="xcode-27", xcode=x27, release="", runs=f"promax|iPhone 18 Pro Max|27.2|{looks}\nipad|iPad (A16)|27.2|{walk}\nduo|iPhone Duo|27.2|{walk}"),
                   dict(name="soak", on="macos-15", xcode=x26, release="yes", runs="random|iPhone 17|26.2|OhThreeUITests/RandomTappingTests"),
+                  # Every screen in Arabic, on a new, the smallest and the oldest supported iPhone, and an iPad. Only runs when asked for by name.
+                  dict(name="arabic", on="macos-15", xcode=x26, release="", runs="arabic|iPhone 17|26.2|OhThreeUITests/ArabicTests OhThreeTests/ArabicWordsTests"),
+                  dict(name="arabicsizes", on="macos-15", xcode=x26, release="", runs="arabicse|iPhone SE (3rd generation)|26.2|OhThreeUITests/ArabicTests/testEveryScreen OhThreeUITests/ArabicTests/testLargestText\narabic18|iPhone 16|18|OhThreeUITests/ArabicTests/testEveryScreen\narabicipad|iPad (A16)|26.2|OhThreeUITests/ArabicTests/testEveryScreen"),
                   # The screens for the App Store pictures, in every language. Only runs when asked for by name.
                   dict(name="store", on="xcode-27", xcode=x27, release="", runs="store|iPhone 18 Pro Max|27.2|OhThreeUITests/StoreTests"),
                   # The cameras for later updates, put into a throwaway copy. Only runs when asked for by name.
                   dict(name="next", on="macos-15", xcode=x26, release="", runs="next|iPhone 17|26.2|OhThreeTests/PictureTests OhThreeTests/RulesTests"),
               ]
               if not one:
-                  macs = [m for m in macs if m["name"] not in ("next", "store")]
+                  macs = [m for m in macs if m["name"] not in ("next", "store", "arabic", "arabicsizes")]
               if one:
                   macs = [m for m in macs if m["name"] in one.split(",")]
           print("macs=" + json.dumps(macs))

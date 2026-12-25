@@ -19,9 +19,13 @@ enum StampArt {
             shadow.shadowColor = shadowColor
             shadow.shadowBlurRadius = point * blur
             shadow.shadowOffset = .zero
+            // The date is a drawing with one fixed order, also on a phone that reads from right to left.
+            let line = NSMutableParagraphStyle()
+            line.baseWritingDirection = .leftToRight
+            line.alignment = .left
             // The negative outline fills the letters in and makes them a touch bolder.
             return NSAttributedString(string: text, attributes: [
-                .font: font, .foregroundColor: color, .strokeColor: color, .strokeWidth: -3, .shadow: shadow, .kern: point * 0.036,
+                .font: font, .foregroundColor: color, .strokeColor: color, .strokeWidth: -3, .shadow: shadow, .kern: point * 0.036, .paragraphStyle: line,
             ])
         }
         // Dark edge first, so the date can be read on snow, sand and sky. Then the glow.

@@ -70,7 +70,7 @@ struct PayScreen: View {
     }
 
     private func title(size: CGFloat) -> some View {
-        Text("Shoot with\nthe full set").font(.host(size, .heavy)).tracking(-1.5)
+        Text("Shoot with\nthe full set").font(.host(size, .heavy)).tight(1.5)
             .fixedSize(horizontal: false, vertical: true).accessibilityLabel("Shoot with the full set").accessibilityAddTraits(.isHeader)
     }
 
@@ -141,7 +141,7 @@ struct PayScreen: View {
             // One sentence, so a translation can put the price where its language wants it.
             VStack(spacing: 0) {
                 Text("Subscribe").font(.host(16, .bold))
-                Text("\(Text(product.displayPrice).font(.host(28, .heavy)).tracking(-0.6)) a month").font(.host(18))
+                Text("\(Text(product.displayPrice).font(.host(28, .heavy)).tight(0.6)) a month").font(.host(18))
             }
             .padding(.vertical, 8)
         }
@@ -153,7 +153,7 @@ struct PayScreen: View {
     private var thanks: some View {
         VStack(alignment: .leading, spacing: 14) {
             group
-            Text("The full set\nis open").font(.host(46, .heavy)).tracking(-1.6).accessibilityLabel("The full set is open").accessibilityAddTraits(.isHeader)
+            Text("The full set\nis open").font(.host(46, .heavy)).tight(1.6).accessibilityLabel("The full set is open").accessibilityAddTraits(.isHeader)
             Text("Thank you. Your plan renews every month until you cancel, in this app’s Settings or in iPhone Settings.")
                 .font(.host(17, .medium))
             Button(backWords, action: done).buttonStyle(WideButton(back: .payInk, front: .white)).padding(.top, 8)

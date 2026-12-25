@@ -37,6 +37,7 @@ struct OptionsSheet: View {
                             .frame(maxWidth: .infinity, minHeight: 96)
                             .background(.black, in: .rect(cornerRadius: 14))
                             .padding(.vertical, 14)
+                            .environment(\.layoutDirection, .leftToRight)
                             .accessibilityLabel("Stamp example")
                     }
                     OptionRow(symbol: "photo.on.rectangle", title: "Keep a plain copy too", detail: "Saved to Photos next to the finished one") {
@@ -54,7 +55,7 @@ struct OptionsSheet: View {
             .background(.white)
             .safeAreaInset(edge: .top) {
                 HStack {
-                    Text("Options").font(.host(28, .heavy)).tracking(-0.8).foregroundStyle(Color.ink).accessibilityAddTraits(.isHeader)
+                    Text("Options").font(.host(28, .heavy)).tight(0.8).foregroundStyle(Color.ink).accessibilityAddTraits(.isHeader)
                     Spacer()
                     Button("Done") { dismiss() }
                         .font(.host(16, .bold)).foregroundStyle(.white)
@@ -73,7 +74,7 @@ struct OptionsSheet: View {
 }
 
 struct Chevron: View {
-    var body: some View { Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundStyle(Color.quietInk) }
+    var body: some View { Image(systemName: "chevron.forward").font(.system(size: 14, weight: .bold)).foregroundStyle(Color.quietInk) }
 }
 
 struct OptionRow<Control: View>: View {

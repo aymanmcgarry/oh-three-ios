@@ -6,6 +6,8 @@ struct CameraScreen: View {
     @State private var showsAlbum = false
     @State private var showsYears = false
     @State private var hasSeenYears = false
+    /// The camera itself is laid out the same way in every language, like Apple's. Only its words follow this.
+    @Environment(\.layoutDirection) private var direction
 
     private var look: CameraLook { model.look }
     private var isVideo: Bool { model.mode == .video }
@@ -18,10 +20,10 @@ struct CameraScreen: View {
             let height = min(space.size.width * 4 / 3, whole - 300)
             let width = height * 3 / 4
             VStack(spacing: 0) {
-                picture(width: width, height: height, top: space.safeAreaInsets.top)
+                picture(width: width, height: height, top: space.safeAreaInsets.top).environment(\.layoutDirection, .leftToRight)
                 CameraPicker(selected: look, row: CameraLook.all, status: model.status(for: look), isLocked: model.camera.isRecording || model.isTaking, choose: model.choose)
                     .padding(.top, 4)
-                controls.padding(.top, 10).padding(.bottom, max(space.safeAreaInsets.bottom, 14))
+                controls.environment(\.layoutDirection, .leftToRight).padding(.top, 10).padding(.bottom, max(space.safeAreaInsets.bottom, 14))
             }
             .frame(width: space.size.width, height: whole)
             .ignoresSafeArea()
@@ -46,7 +48,7 @@ struct CameraScreen: View {
             }
             if case .failed(let words) = model.camera.state {
                 Button { Task { await model.camera.start() } } label: {
-                    Text(words).font(.host(17)).foregroundStyle(.white).multilineTextAlignment(.center).padding(32)
+                    Text(words).environment(\.layoutDirection, direction).font(.host(17)).foregroundStyle(.white).multilineTextAlignment(.center).padding(32)
                         .frame(maxWidth: .infinity, maxHeight: .infinity).background(.black.opacity(0.7))
                 }
             }
@@ -55,7 +57,7 @@ struct CameraScreen: View {
                     .contentTransition(.numericText(countsDown: true))
             }
             if model.isOneMoreComing {
-                Text("And one more").font(.host(28, .heavy)).foregroundStyle(Color.ink).multilineTextAlignment(.center)
+                Text("And one more").environment(\.layoutDirection, direction).font(.host(28, .heavy)).foregroundStyle(Color.ink).multilineTextAlignment(.center)
                     .padding(.horizontal, 24).padding(.vertical, 14).background(.white, in: .capsule).padding(24)
                     .accessibilityIdentifier("oneMore")
             }
@@ -73,7 +75,7 @@ struct CameraScreen: View {
         VStack(alignment: .trailing, spacing: 0) {
             if let stamp = model.prefs.stampText {
                 if !hasSeenYears, !isBusy, model.prefs.picturesTaken < 2 {
-                    Text("Tap the date to change the year").font(.host(15, .bold)).foregroundStyle(Color.ink)
+                    Text("Tap the date to change the year").environment(\.layoutDirection, direction).font(.host(15, .bold)).foregroundStyle(Color.ink)
                         .multilineTextAlignment(.center).padding(.horizontal, 14).padding(.vertical, 8)
                         .background(.white, in: .rect(cornerRadius: 18))
                         .padding(.horizontal, 14).allowsHitTesting(false)

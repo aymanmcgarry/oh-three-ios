@@ -434,6 +434,7 @@ final class CameraController: NSObject, @unchecked Sendable {
         if ProcessInfo.processInfo.arguments.contains("-cameraRefused") { state = .refused; return }
         state = .running
         demoTimer?.invalidate()
+        if ProcessInfo.processInfo.arguments.contains("-cameraStops") { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { self.sessionFailed() } }
         let began = Date.now
         demoTimer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
             guard let self, let picture = self.demoPicture.map(self.zoomed) else { return }

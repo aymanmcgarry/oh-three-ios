@@ -14,7 +14,11 @@ struct OldPhotoScreen: View {
     @State private var isSaving = false
     @State private var payReason: AppModel.PayReason?
 
+    @Environment(\.layoutDirection) private var direction
+
     private var look: CameraLook { CameraLook.look(lookID) }
+    /// Before comes first, which is on the right in a language that reads that way.
+    private var startsRight: Bool { direction == .rightToLeft }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -46,13 +50,14 @@ struct OldPhotoScreen: View {
                 let width = min(space.size.width, space.size.height * shape), height = width / shape
                 ZStack {
                     Image(uiImage: after).resizable()
-                    Image(uiImage: before).resizable().mask(alignment: .leading) { Rectangle().frame(width: width * split) }
-                    Rectangle().fill(.white).frame(width: 4).position(x: width * split, y: height / 2)
-                    HStack { tag("Before"); Spacer(); tag("After") }.padding(16).frame(maxHeight: .infinity, alignment: .bottom)
+                    Image(uiImage: before).resizable().mask(alignment: startsRight ? .trailing : .leading) { Rectangle().frame(width: width * split) }
+                    Rectangle().fill(.white).frame(width: 4).position(x: width * (startsRight ? 1 - split : split), y: height / 2)
+                    HStack { tag("Before"); Spacer(); tag("After") }.environment(\.layoutDirection, direction).padding(16).frame(maxHeight: .infinity, alignment: .bottom)
                 }
                 .frame(width: width, height: height)
                 .contentShape(.rect)
-                .gesture(DragGesture(minimumDistance: 0).onChanged { split = max(0.02, min(0.98, $0.location.x / width)) })
+                .gesture(DragGesture(minimumDistance: 0).onChanged { split = max(0.02, min(0.98, startsRight ? 1 - $0.location.x / width : $0.location.x / width)) })
+                .environment(\.layoutDirection, .leftToRight)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Your photo, before and after").accessibilityIdentifier("comparison")

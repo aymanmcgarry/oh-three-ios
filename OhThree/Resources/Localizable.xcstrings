@@ -57,6 +57,12 @@
             "state": "needs_review",
             "value": "每月 %@"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "⁨%@⁩ شهريًا"
+          }
         }
       }
     },
@@ -115,6 +121,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "%1$@，%2$@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "⁨%1$@⁩، ⁨%2$@⁩"
           }
         }
       }
@@ -175,6 +187,12 @@
             "state": "needs_review",
             "value": "%1$@。%2$@"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "⁨%1$@⁩. ⁨%2$@⁩"
+          }
         }
       }
     },
@@ -233,6 +251,48 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "還剩 %lld 次免費試用"
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "بقي %lld تجربة مجانية"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "بقيت تجربة مجانية واحدة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "بقيت تجربتان مجانيتان"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "بقيت %lld تجارب مجانية"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "بقيت %lld تجربة مجانية"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "بقيت %lld تجربة مجانية"
+                }
+              }
+            }
           }
         }
       }
@@ -293,6 +353,48 @@
             "state": "needs_review",
             "value": "%lld 秒"
           }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%lld ثانية"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "ثانية واحدة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "ثانيتان"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%lld ثوانٍ"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%lld ثانية"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%lld ثانية"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -351,6 +453,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "%lld 秒"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld ث"
           }
         }
       }
@@ -411,6 +519,12 @@
             "state": "needs_review",
             "value": "還剩 1 次免費試用"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "بقيت تجربة مجانية واحدة"
+          }
         }
       }
     },
@@ -469,6 +583,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "每月 1 台新相機"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "كاميرا جديدة كل شهر"
           }
         }
       }
@@ -529,6 +649,12 @@
             "state": "needs_review",
             "value": "3 台相機，可拍照和錄影"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ثلاث كاميرات للصور والفيديو"
+          }
         }
       }
     },
@@ -587,6 +713,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "擺完姿勢、大家放鬆的那一刻，再拍一張。拍之前燈會先亮。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "صورة ثانية بعد الوضعية مباشرة، حين يسترخي الجميع. يضيء الضوء أولًا."
           }
         }
       }
@@ -647,6 +779,48 @@
             "state": "needs_review",
             "value": "在 3 台免費相機之外，再加 %lld 台。"
           }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "أضف %lld كاميرا إلى كاميراتك الثلاث المجانية."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "أضف كاميرا واحدة إلى كاميراتك الثلاث المجانية."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "أضف كاميرتين إلى كاميراتك الثلاث المجانية."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "أضف %lld كاميرات إلى كاميراتك الثلاث المجانية."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "أضف %lld كاميرا إلى كاميراتك الثلاث المجانية."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "أضف %lld كاميرا إلى كاميراتك الثلاث المجانية."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -705,6 +879,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "之後"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "بعد"
           }
         }
       }
@@ -765,6 +945,12 @@
             "state": "needs_review",
             "value": "相簿"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الألبوم"
+          }
         }
       }
     },
@@ -823,6 +1009,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "全部 %lld 台相機，拍照錄影都能用。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "كل الكاميرات، وعددها %lld، للصور والفيديو."
           }
         }
       }
@@ -883,6 +1075,12 @@
             "state": "needs_review",
             "value": "再來一張"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ولقطة أخرى"
+          }
         }
       }
     },
@@ -941,6 +1139,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Apple 無法確認這筆購買。相機尚未開放。請過一分鐘再試「回復」。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تعذّر على Apple تأكيد عملية الشراء هذه. لم تُفتح الكاميرات بعد. جرّب «استعادة» بعد دقيقة."
           }
         }
       }
@@ -1001,6 +1205,12 @@
             "state": "needs_review",
             "value": "Apple 無法收取上一筆款項。請到「管理或取消方案」更新"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تعذّر على Apple تحصيل دفعتك الأخيرة. حدّث طريقة الدفع من «إدارة الخطة أو إلغاؤها»"
+          }
         }
       }
     },
@@ -1059,6 +1269,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Apple 無法收取上一筆款項。目前你的相機仍可使用"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تعذّر على Apple تحصيل دفعتك الأخيرة. ما زالت كاميراتك متاحة في الوقت الحالي"
           }
         }
       }
@@ -1119,6 +1335,12 @@
             "state": "needs_review",
             "value": "自動"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تلقائي"
+          }
         }
       }
     },
@@ -1177,6 +1399,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "回到 %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "العودة إلى ⁨%@⁩"
           }
         }
       }
@@ -1237,6 +1465,12 @@
             "state": "needs_review",
             "value": "之前"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "قبل"
+          }
         }
       }
     },
@@ -1295,6 +1529,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "調亮"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "زيادة السطوع"
           }
         }
       }
@@ -1355,6 +1595,12 @@
             "state": "needs_review",
             "value": "相機"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الكاميرا"
+          }
         }
       }
     },
@@ -1413,6 +1659,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "相機聲音"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "أصوات الكاميرا"
           }
         }
       }
@@ -1473,6 +1725,12 @@
             "state": "needs_review",
             "value": "取消"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إلغاء"
+          }
         }
       }
     },
@@ -1531,6 +1789,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "取消倒數"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إلغاء المؤقّت"
           }
         }
       }
@@ -1591,6 +1855,12 @@
             "state": "needs_review",
             "value": "更改年份"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "يغيّر السنة"
+          }
         }
       }
     },
@@ -1649,6 +1919,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "關閉"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إغلاق"
           }
         }
       }
@@ -1709,6 +1985,12 @@
             "state": "needs_review",
             "value": "繼續"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "متابعة"
+          }
         }
       }
     },
@@ -1767,6 +2049,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "調暗"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تقليل السطوع"
           }
         }
       }
@@ -1827,6 +2115,12 @@
             "state": "needs_review",
             "value": "日期戳記"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ختم التاريخ"
+          }
         }
       }
     },
@@ -1885,6 +2179,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "日期戳記 %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ختم التاريخ ⁨%@⁩"
           }
         }
       }
@@ -1945,6 +2245,12 @@
             "state": "needs_review",
             "value": "刪除"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "حذف"
+          }
         }
       }
     },
@@ -2003,6 +2309,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "全部刪除"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "حذف الكل"
           }
         }
       }
@@ -2063,6 +2375,12 @@
             "state": "needs_review",
             "value": "兩張都刪除"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "حذف الاثنتين"
+          }
         }
       }
     },
@@ -2121,6 +2439,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "要刪除這個相簿裡的所有內容嗎？"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "هل تريد حذف كل ما في هذا الألبوم؟"
           }
         }
       }
@@ -2181,6 +2505,12 @@
             "state": "needs_review",
             "value": "要從這個相簿刪除嗎？"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "هل تريد الحذف من هذا الألبوم؟"
+          }
         }
       }
     },
@@ -2239,6 +2569,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "刪除下一刻的那張"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "حذف اللقطة بعدها"
           }
         }
       }
@@ -2299,6 +2635,12 @@
             "state": "needs_review",
             "value": "刪除擺好姿勢的那張"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "حذف الوضعية"
+          }
         }
       }
     },
@@ -2357,6 +2699,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "如果刪除 App。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "عند حذف التطبيق."
           }
         }
       }
@@ -2417,6 +2765,12 @@
             "state": "needs_review",
             "value": "2000 年代初期的數位相機，每月再加一台。其中三台永久免費。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "كاميرات رقمية من أوائل الألفية، وكاميرا جديدة كل شهر. ثلاث منها مجانية دائمًا."
+          }
         }
       }
     },
@@ -2475,6 +2829,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "完成"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تم"
           }
         }
       }
@@ -2535,6 +2895,12 @@
             "state": "needs_review",
             "value": "全部相機可用到 %@，不會續訂"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "كل الكاميرات حتى ⁨%@⁩. لن تتجدد الخطة"
+          }
         }
       }
     },
@@ -2593,6 +2959,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "全部相機，每月續訂"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "كل الكاميرات، تجديد شهري"
           }
         }
       }
@@ -2653,6 +3025,12 @@
             "state": "needs_review",
             "value": "全部相機。已取消"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "كل الكاميرات. أُلغي الاشتراك"
+          }
         }
       }
     },
@@ -2711,6 +3089,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "全部相機。%@ 續訂"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "كل الكاميرات. التجديد في ⁨%@⁩"
           }
         }
       }
@@ -2771,6 +3155,12 @@
             "state": "needs_review",
             "value": "閃光燈"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الفلاش"
+          }
         }
       }
     },
@@ -2829,6 +3219,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "免費"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "مجانية"
           }
         }
       }
@@ -2889,6 +3285,12 @@
             "state": "needs_review",
             "value": "取消縮放"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "يلغي التقريب"
+          }
         }
       }
     },
@@ -2947,6 +3349,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "輔助說明"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "المساعدة"
           }
         }
       }
@@ -3007,6 +3415,12 @@
             "state": "needs_review",
             "value": "如果也存到了「照片」App，那份會留在那裡，直到你自己刪除。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إذا كانت محفوظة أيضًا في تطبيق الصور، فستبقى تلك النسخة إلى أن تحذفها من هناك."
+          }
         }
       }
     },
@@ -3065,6 +3479,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "如果照片存放在 iCloud，請檢查網路連線再試一次。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إذا كانت محفوظة في iCloud، فتحقق من الاتصال ثم حاول مرة أخرى."
           }
         }
       }
@@ -3125,6 +3545,12 @@
             "state": "needs_review",
             "value": "已包含在方案中"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ضمن خطتك"
+          }
         }
       }
     },
@@ -3183,6 +3609,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "用來收錄影片的聲音。沒有它，影片就沒有聲音。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "يسجّل الصوت في فيديوهاتك. وبدونه تكون صامتة."
           }
         }
       }
@@ -3243,6 +3675,12 @@
             "state": "needs_review",
             "value": "又回到 2003 年了。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "عدنا إلى 2003."
+          }
         }
       }
     },
@@ -3301,6 +3739,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "同時保留原本的照片"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الاحتفاظ بنسخة بدون تأثير"
           }
         }
       }
@@ -3361,6 +3805,12 @@
             "state": "needs_review",
             "value": "繼續用 3 台免費相機"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الاكتفاء بالكاميرات المجانية الثلاث"
+          }
         }
       }
     },
@@ -3419,6 +3869,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "已存到這個 App 的相簿"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تم الحفظ في ألبوم هذا التطبيق"
           }
         }
       }
@@ -3479,6 +3935,12 @@
             "state": "needs_review",
             "value": "即時畫面"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "المعاينة المباشرة"
+          }
         }
       }
     },
@@ -3537,6 +3999,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "管理或取消方案"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إدارة الخطة أو إلغاؤها"
           }
         }
       }
@@ -3597,6 +4065,12 @@
             "state": "needs_review",
             "value": "每月方案"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "خطة شهرية"
+          }
         }
       }
     },
@@ -3655,6 +4129,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "更多"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "المزيد"
           }
         }
       }
@@ -3715,6 +4195,12 @@
             "state": "needs_review",
             "value": "新相機，已包含在方案中"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "جديدة، ضمن خطتك"
+          }
         }
       }
     },
@@ -3773,6 +4259,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "新相機。%@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "جديدة. ⁨%@⁩"
           }
         }
       }
@@ -3833,6 +4325,12 @@
             "state": "needs_review",
             "value": "最新：%@"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الأحدث: ⁨%@⁩"
+          }
         }
       }
     },
@@ -3891,6 +4389,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "再拍一段"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "فيديو جديد"
           }
         }
       }
@@ -3951,6 +4455,12 @@
             "state": "needs_review",
             "value": "再拍一張"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "صورة جديدة"
+          }
         }
       }
     },
@@ -4009,6 +4519,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "接下來，iPhone 會詢問「照片」權限"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "بعد ذلك، سيسألك iPhone عن الصور"
           }
         }
       }
@@ -4069,6 +4585,12 @@
             "state": "needs_review",
             "value": "接下來，iPhone 會詢問相機權限。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "بعد ذلك، سيسألك iPhone عن الكاميرا."
+          }
         }
       }
     },
@@ -4127,6 +4649,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "接下來，iPhone 會詢問麥克風權限"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "بعد ذلك، سيسألك iPhone عن الميكروفون"
           }
         }
       }
@@ -4187,6 +4715,12 @@
             "state": "needs_review",
             "value": "沒有帳號、沒有廣告、沒有追蹤。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "بلا حساب، بلا إعلانات، بلا تتبّع."
+          }
         }
       }
     },
@@ -4245,6 +4779,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "免費試用已用完"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "انتهت التجارب المجانية"
           }
         }
       }
@@ -4305,6 +4845,12 @@
             "state": "needs_review",
             "value": "這個 Apple 帳號沒有使用中的方案。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لم يُعثر على خطة سارية لحساب Apple هذا."
+          }
         }
       }
     },
@@ -4363,6 +4909,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "現在不要"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ليس الآن"
           }
         }
       }
@@ -4423,6 +4975,12 @@
             "state": "needs_review",
             "value": "這裡還沒有東西"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا يوجد شيء هنا بعد"
+          }
         }
       }
     },
@@ -4481,6 +5039,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "好"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "حسنًا"
           }
         }
       }
@@ -4541,6 +5105,12 @@
             "state": "needs_review",
             "value": "關閉"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إيقاف"
+          }
         }
       }
     },
@@ -4599,6 +5169,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "年份越早，畫質越粗糙"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "كلما كانت السنة أقدم، بدت الصورة أقل نقاءً"
           }
         }
       }
@@ -4659,6 +5235,12 @@
             "state": "needs_review",
             "value": "開啟"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تشغيل"
+          }
         }
       }
     },
@@ -4717,6 +5299,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "打開 iPhone 設定"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "فتح إعدادات iPhone"
           }
         }
       }
@@ -4777,6 +5365,12 @@
             "state": "needs_review",
             "value": "選項"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الخيارات"
+          }
         }
       }
     },
@@ -4835,6 +5429,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "付款由 Apple 處理。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تتم المدفوعات عبر Apple."
           }
         }
       }
@@ -4895,6 +5495,12 @@
             "state": "needs_review",
             "value": "照片"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "صورة"
+          }
         }
       }
     },
@@ -4953,6 +5559,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "你拍的照片和影片會出現在這裡。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ستظهر هنا الصور والفيديوهات التي تلتقطها."
           }
         }
       }
@@ -5013,6 +5625,12 @@
             "state": "needs_review",
             "value": "印在照片上"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "يُطبع على الصورة"
+          }
         }
       }
     },
@@ -5071,6 +5689,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "隱私權"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الخصوصية"
           }
         }
       }
@@ -5131,6 +5755,12 @@
             "state": "needs_review",
             "value": "疑問、問題、點子"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "أسئلة ومشكلات وأفكار"
+          }
         }
       }
     },
@@ -5189,6 +5819,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "到我們的網站閱讀"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "قراءة هذا على موقعنا"
           }
         }
       }
@@ -5249,6 +5885,12 @@
             "state": "needs_review",
             "value": "錄影中"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "جارٍ التسجيل"
+          }
         }
       }
     },
@@ -5307,6 +5949,48 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "錄影中，%lld 秒"
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "جارٍ التسجيل، %lld ثانية"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "جارٍ التسجيل، ثانية واحدة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "جارٍ التسجيل، ثانيتان"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "جارٍ التسجيل، %lld ثوانٍ"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "جارٍ التسجيل، %lld ثانية"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "جارٍ التسجيل، %lld ثانية"
+                }
+              }
+            }
           }
         }
       }
@@ -5367,6 +6051,12 @@
             "state": "needs_review",
             "value": "每月自動續訂，直到你取消為止。隨時可在 iPhone 的「設定」中取消。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "يتجدد كل شهر حتى تلغيه. يمكنك الإلغاء في أي وقت من إعدادات iPhone."
+          }
         }
       }
     },
@@ -5425,6 +6115,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "回復"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "استعادة"
           }
         }
       }
@@ -5485,6 +6181,12 @@
             "state": "needs_review",
             "value": "回復購買項目"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "استعادة المشتريات"
+          }
         }
       }
     },
@@ -5543,6 +6245,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "儲存副本"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "حفظ نسخة"
           }
         }
       }
@@ -5603,6 +6311,12 @@
             "state": "needs_review",
             "value": "已存到「照片」"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تم الحفظ في الصور"
+          }
         }
       }
     },
@@ -5661,6 +6375,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "與完成的照片一起存到「照片」"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تُحفظ في الصور بجانب الصورة النهائية"
           }
         }
       }
@@ -5721,6 +6441,12 @@
             "state": "needs_review",
             "value": "儲存中"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "جارٍ الحفظ"
+          }
         }
       }
     },
@@ -5779,6 +6505,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "查看所有相機"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "عرض كل الكاميرات"
           }
         }
       }
@@ -5839,6 +6571,12 @@
             "state": "needs_review",
             "value": "倒數計時"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "المؤقّت"
+          }
         }
       }
     },
@@ -5897,6 +6635,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "傳送意見"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إرسال ملاحظات"
           }
         }
       }
@@ -5957,6 +6701,12 @@
             "state": "needs_review",
             "value": "設定"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الإعدادات"
+          }
         }
       }
     },
@@ -6015,6 +6765,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "分享"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "مشاركة"
           }
         }
       }
@@ -6075,6 +6831,12 @@
             "state": "needs_review",
             "value": "全部分享"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "مشاركة الكل"
+          }
         }
       }
     },
@@ -6133,6 +6895,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "用全部的\n相機來拍"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "صوّر\nبكل الكاميرات"
           }
         }
       }
@@ -6193,6 +6961,12 @@
             "state": "needs_review",
             "value": "用全部的相機來拍"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "صوّر بكل الكاميرات"
+          }
         }
       }
     },
@@ -6251,6 +7025,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "有些國家或地區一定會有快門聲"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "في بعض البلدان، يصدر صوت الالتقاط دائمًا"
           }
         }
       }
@@ -6311,6 +7091,12 @@
             "state": "needs_review",
             "value": "發生問題"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "حدث خطأ ما"
+          }
         }
       }
     },
@@ -6369,6 +7155,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "戳記範例"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "مثال على الختم"
           }
         }
       }
@@ -6429,6 +7221,12 @@
             "state": "needs_review",
             "value": "開始錄影"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "بدء الفيديو"
+          }
         }
       }
     },
@@ -6487,6 +7285,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "停止"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إيقاف"
           }
         }
       }
@@ -6547,6 +7351,12 @@
             "state": "needs_review",
             "value": "訂閱"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اشتراك"
+          }
         }
       }
     },
@@ -6605,6 +7415,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "訂閱，每月 %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اشتراك، ⁨%@⁩ شهريًا"
           }
         }
       }
@@ -6665,6 +7481,12 @@
             "state": "needs_review",
             "value": "切換到拍照"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "التبديل إلى الصور"
+          }
         }
       }
     },
@@ -6723,6 +7545,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "切換到錄影"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "التبديل إلى الفيديو"
           }
         }
       }
@@ -6783,6 +7611,12 @@
             "state": "needs_review",
             "value": "拍照"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "التقاط صورة"
+          }
         }
       }
     },
@@ -6841,6 +7675,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "點一下日期即可更改年份"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اضغط على التاريخ لتغيير السنة"
           }
         }
       }
@@ -6901,6 +7741,12 @@
             "state": "needs_review",
             "value": "條款"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الشروط"
+          }
         }
       }
     },
@@ -6959,6 +7805,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "謝謝你。方案每月自動續訂，直到你取消為止。你可以在這個 App 的設定或 iPhone 的「設定」中取消。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "شكرًا لك. تتجدد خطتك كل شهر حتى تلغيها من إعدادات هذا التطبيق أو من إعدادات iPhone."
           }
         }
       }
@@ -7019,6 +7871,12 @@
             "state": "needs_review",
             "value": "影片無法儲存。免費試用次數沒有減少。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تعذّر حفظ الفيديو. لم تُحتسب تجربة مجانية."
+          }
         }
       }
     },
@@ -7077,6 +7935,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "無法刪除，請再試一次。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تعذّر الحذف. حاول مرة أخرى."
           }
         }
       }
@@ -7137,6 +8001,12 @@
             "state": "needs_review",
             "value": "沒有成功，請再試一次。免費試用次數沒有減少。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لم ينجح ذلك. حاول مرة أخرى. لم تُحتسب أي تجربة مجانية."
+          }
         }
       }
     },
@@ -7195,6 +8065,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "這樣才能把你拍的內容存到那裡。這個 App 看不到你的其他照片。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "هكذا تُحفظ لقطاتك هناك. لا يمكن للتطبيق رؤية صورك الأخرى."
           }
         }
       }
@@ -7255,6 +8131,12 @@
             "state": "needs_review",
             "value": "無法打開這張照片"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تعذّر فتح هذه الصورة"
+          }
         }
       }
     },
@@ -7313,6 +8195,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "照片沒有拍成。免費試用次數沒有減少。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لم تنجح الصورة. لم تُحتسب تجربة مجانية."
           }
         }
       }
@@ -7373,6 +8261,12 @@
             "state": "needs_review",
             "value": "這是 %2$lld 次免費試用中的第 %1$lld 次。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "كانت هذه التجربة المجانية %1$lld من %2$lld."
+          }
         }
       }
     },
@@ -7431,6 +8325,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "這個 App 不收集你的任何資料，裡面也沒有其他公司的工具。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا يجمع التطبيق أي معلومات عنك، ولا توجد بداخله أدوات من شركات أخرى."
           }
         }
       }
@@ -7491,6 +8391,12 @@
             "state": "needs_review",
             "value": "這個 App 沒有伺服器，無法把你的照片、影片或位置傳到任何地方。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا يوجد خادم لهذا التطبيق. لا يمكنه إرسال صورك أو فيديوهاتك أو موقعك إلى أي مكان."
+          }
         }
       }
     },
@@ -7549,6 +8455,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "這個 App 只知道你的方案是否有效，看不到你的姓名或卡片。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "يعرف التطبيق فقط ما إذا كانت خطتك سارية. ولا يرى اسمك أو بطاقتك أبدًا."
           }
         }
       }
@@ -7609,6 +8521,12 @@
             "state": "needs_review",
             "value": "相機無法啟動。請關閉其他相機 App 再試一次。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تعذّر تشغيل الكاميرا. أغلق تطبيقات الكاميرا الأخرى ثم حاول مرة أخرى."
+          }
         }
       }
     },
@@ -7667,6 +8585,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "相機已關閉"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الكاميرا متوقفة"
           }
         }
       }
@@ -7727,6 +8651,12 @@
             "state": "needs_review",
             "value": "相機還沒準備好，請稍後再試。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الكاميرا غير جاهزة بعد. حاول مرة أخرى بعد لحظات."
+          }
         }
       }
     },
@@ -7785,6 +8715,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "相機停止了。點一下重新啟動。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "توقفت الكاميرا. اضغط لتشغيلها من جديد."
           }
         }
       }
@@ -7845,6 +8781,12 @@
             "state": "needs_review",
             "value": "相機，用來拍照。麥克風，只在你開始錄影時使用。加入「照片」，用來儲存你拍的內容。它看不到你原有的照片。舊照片由你自己一張一張挑選。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الكاميرا، لالتقاط الصور. الميكروفون، فقط عند بدء فيديو. الإضافة إلى الصور، لتُحفظ لقطاتك هناك. لا يمكنه الاطلاع على الصور الموجودة لديك. أنت تختار الصور القديمة بنفسك، واحدة تلو الأخرى."
+          }
         }
       }
     },
@@ -7903,6 +8845,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "全部相機\n都開放了"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "كل الكاميرات\nمتاحة لك"
           }
         }
       }
@@ -7963,6 +8911,12 @@
             "state": "needs_review",
             "value": "全部相機都開放了"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "كل الكاميرات متاحة لك"
+          }
         }
       }
     },
@@ -8021,6 +8975,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "下一刻"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اللقطة بعدها"
           }
         }
       }
@@ -8081,6 +9041,12 @@
             "state": "needs_review",
             "value": "擺好姿勢"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الوضعية"
+          }
         }
       }
     },
@@ -8139,6 +9105,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "價格載入失敗，再試一次"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تعذّر تحميل السعر. إعادة المحاولة"
           }
         }
       }
@@ -8199,6 +9171,12 @@
             "state": "needs_review",
             "value": "購買沒有完成，請稍後再試。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لم تكتمل عملية الشراء. حاول مرة أخرى بعد لحظات."
+          }
         }
       }
     },
@@ -8257,6 +9235,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "沒有帳號，也不需要登出。你的照片都留在這支手機裡。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا يوجد حساب ولا حاجة إلى تسجيل الخروج. صورك تبقى على هذا الهاتف."
           }
         }
       }
@@ -8317,6 +9301,12 @@
             "state": "needs_review",
             "value": "此動作無法還原。「照片」App 裡的副本會保留。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا يمكن التراجع عن ذلك. تبقى النسخ الموجودة في تطبيق الصور."
+          }
         }
       }
     },
@@ -8375,6 +9365,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "它的相簿和設定會一併移除。「照片」App 裡的副本會保留。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "يؤدي ذلك إلى إزالة ألبومه وإعداداته. تبقى النسخ الموجودة في تطبيق الصور."
           }
         }
       }
@@ -8435,6 +9431,12 @@
             "state": "needs_review",
             "value": "切換鏡頭"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تبديل الكاميرا الأمامية والخلفية"
+          }
         }
       }
     },
@@ -8493,6 +9495,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "請到 iPhone 的「設定」開啟，或使用你已有的照片。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "شغّلها من إعدادات iPhone، أو استخدم صورة موجودة لديك."
           }
         }
       }
@@ -8553,6 +9561,12 @@
             "state": "needs_review",
             "value": "使用我的照片"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "استخدام صورة لديّ"
+          }
         }
       }
     },
@@ -8611,6 +9625,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "使用已有的照片"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "استخدام صورة موجودة لديك"
           }
         }
       }
@@ -8671,6 +9691,12 @@
             "state": "needs_review",
             "value": "影片"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "فيديو"
+          }
         }
       }
     },
@@ -8729,6 +9755,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "正在等待核准。核准後，相機會自動開放。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "في انتظار الموافقة. ستُفتح الكاميرات تلقائيًا فور الموافقة."
           }
         }
       }
@@ -8789,6 +9821,12 @@
             "state": "needs_review",
             "value": "它會要求什麼，為什麼。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ما يطلبه التطبيق، ولماذا."
+          }
         }
       }
     },
@@ -8847,6 +9885,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "年份"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "السنة"
           }
         }
       }
@@ -8907,6 +9951,12 @@
             "state": "needs_review",
             "value": "你的相機"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "كاميراتك"
+          }
         }
       }
     },
@@ -8965,6 +10015,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "你的相機、隱私權、輔助說明"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "كاميراتك والخصوصية والمساعدة"
           }
         }
       }
@@ -9025,6 +10081,12 @@
             "state": "needs_review",
             "value": "第一張已經存好了。下一張換個完全不同的感覺吧。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "حُفظت لقطتك الأولى. اجعل التالية مختلفة تمامًا."
+          }
         }
       }
     },
@@ -9083,6 +10145,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "你的 iPhone 快滿了。請清出一些空間再試一次。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "مساحة iPhone شبه ممتلئة. وفّر بعض المساحة ثم حاول مرة أخرى."
           }
         }
       }
@@ -9143,6 +10211,12 @@
             "state": "needs_review",
             "value": "你的照片"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "صورتك"
+          }
         }
       }
     },
@@ -9201,6 +10275,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "你的照片，之前與之後"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "صورتك، قبل وبعد"
           }
         }
       }
@@ -9261,6 +10341,12 @@
             "state": "needs_review",
             "value": "你的照片留在你的手機裡。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "صورك تبقى على هاتفك."
+          }
         }
       }
     },
@@ -9320,6 +10406,12 @@
             "state": "needs_review",
             "value": "方案使用中，全部相機都開放了。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "خطتك سارية، وكل الكاميرات متاحة."
+          }
         }
       }
     },
@@ -9378,6 +10470,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "%@ 的 3 次免費試用已用完。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لقد استخدمت التجارب المجانية الثلاث مع ⁨%@⁩."
           }
         }
       }
