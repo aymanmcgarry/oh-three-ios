@@ -332,6 +332,29 @@ final class HardTests: AppCase {
         XCTAssertTrue(app.staticTexts["The full set is open"].waitForExistence(timeout: 20))
     }
 
+    /// iOS 27 lists the refused purchase as a paid one, so this also opens the app again and looks.
+    func testParentSaysNoKeepsTheCamerasShut() throws {
+        store.askToBuyEnabled = true
+        openCamera()
+        openSettings()
+        app.buttons["See all cameras"].tap()
+        XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
+        app.buttons["buy"].tap()
+        XCTAssertTrue(app.alerts.buttons["OK"].waitForExistence(timeout: 10))
+        app.alerts.buttons["OK"].tap()
+        try store.declineAskToBuyTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
+        XCTAssertFalse(app.staticTexts["The full set is open"].waitForExistence(timeout: 10))
+        app.terminate()
+        app.launchArguments = ["-sameAsBefore"]
+        app.launch()
+        XCTAssertTrue(button.waitForExistence(timeout: 10))
+        openSettings()
+        sleep(3)
+        XCTAssertTrue(text("3 cameras, with photos and video").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["See all cameras"].exists)
+        keep("73-parent-said-no")
+    }
+
     /// Every button does something, and every screen has a way back.
     func testEveryButton() {
         openCamera()

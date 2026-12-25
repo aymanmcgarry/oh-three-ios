@@ -77,16 +77,24 @@ final class Purchases {
             guard case .verified(let transaction) = result, transaction.productID == Self.productID, transaction.revocationDate == nil else { continue }
             found = transaction
         }
-        let plan = await currentPlan(found)
+        let status = await planStatus(of: found)
+        // iOS 27 lists a purchase that a parent refused as if it were paid. Only its state gives it away: 0, while every real state is 1 to 5.
+        if status?.state.rawValue == 0 { found = nil }
+        let plan = currentPlan(found, status)
         isPaid = found != nil
         paidUntil = found?.expirationDate
         self.plan = plan
         isChecking = false
     }
 
-    private func currentPlan(_ transaction: Transaction?) async -> Plan {
-        let statuses = (try? await product?.subscription?.status) ?? []
-        let status = statuses.first { (try? $0.transaction.payloadValue.productID) == Self.productID }
+    /// Works without the price list too. Nil when Apple can't be asked, and then a paid plan stays open.
+    private func planStatus(of transaction: Transaction?) async -> Product.SubscriptionInfo.Status? {
+        guard let group = transaction?.subscriptionGroupID ?? product?.subscription?.subscriptionGroupID else { return nil }
+        let statuses = (try? await Product.SubscriptionInfo.status(for: group)) ?? []
+        return statuses.first { (try? $0.transaction.payloadValue.productID) == Self.productID }
+    }
+
+    private func currentPlan(_ transaction: Transaction?, _ status: Product.SubscriptionInfo.Status?) -> Plan {
         switch status?.state {
         case .inGracePeriod?: return .paymentProblem(stillOpen: true)
         case .inBillingRetryPeriod?: return .paymentProblem(stillOpen: transaction != nil)
