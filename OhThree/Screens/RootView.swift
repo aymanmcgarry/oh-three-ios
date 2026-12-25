@@ -24,6 +24,7 @@ struct RootView: View {
                 HeadsUpCard(next: next, goAhead: model.continueAfterHeadsUp).transition(.opacity)
             }
         }
+        .belowWindowButtons()
         .animation(.snappy(duration: 0.3), value: model.finished?.id)
         .animation(.snappy(duration: 0.2), value: model.headsUp)
         .fullScreenCover(item: $model.payReason) { reason in

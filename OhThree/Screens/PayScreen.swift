@@ -21,6 +21,7 @@ struct PayScreen: View {
             LinearGradient(colors: [Color(hex: 0xE23C0B), .payOrange, Color(hex: 0xF5521F)], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
             if isBought { thanks.dynamicTypeSize(...DynamicTypeSize.xLarge) } else { offer }
         }
+        .belowWindowButtons()
         .foregroundStyle(Color.payInk)
         .preferredColorScheme(.light)
         // Also when a parent approves it later, or a held-up payment goes through.

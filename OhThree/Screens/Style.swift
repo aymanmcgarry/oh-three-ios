@@ -102,3 +102,17 @@ struct StampText: View {
             .accessibilityLabel("Date stamp \(text)")
     }
 }
+
+/// On an iPad this app opens in a window, and iPadOS 26 and later put three window buttons on top of its top left corner.
+enum WindowButtons {
+    @MainActor static let room: CGFloat = {
+        guard #available(iOS 26, *) else { return 0 }
+        // An iPhone app on an iPad is told that it runs on a phone, but the model still says iPad.
+        return UIDevice.current.model.hasPrefix("iPad") ? 34 : 0
+    }()
+}
+
+extension View {
+    /// Starts the screen below the window buttons. Changes nothing on an iPhone.
+    func belowWindowButtons() -> some View { safeAreaPadding(.top, WindowButtons.room) }
+}

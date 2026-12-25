@@ -39,6 +39,7 @@ struct AlbumScreen: View {
                 .padding(.horizontal, 24).padding(.vertical, 16)
         }
         .foregroundStyle(.white)
+        .belowWindowButtons()
         .background(Color(hex: 0x0B0B0E).ignoresSafeArea())
         .fullScreenCover(item: $open) { item in ItemScreen(item: item) }
         .confirmationDialog("Delete everything in this album?", isPresented: $asksToDeleteAll, titleVisibility: .visible) {

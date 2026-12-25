@@ -44,6 +44,7 @@ struct SettingsScreen: View {
                 .padding(.horizontal, 24)
             }
         }
+        .belowWindowButtons()
         .background(.white)
         .preferredColorScheme(.light)
         .fullScreenCover(isPresented: $showsPay) { PayScreen(reason: .asked, close: { showsPay = false }, done: { showsPay = false }) }
