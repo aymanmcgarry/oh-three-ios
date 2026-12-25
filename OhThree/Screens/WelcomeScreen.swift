@@ -28,6 +28,6 @@ struct WelcomeScreen: View {
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .foregroundStyle(.white)
         .padding(.horizontal, 24).padding(.top, 40).padding(.bottom, 16)
-        .background { Color.brandBlue.overlay { Image("hero").resizable().scaledToFill() }.clipped().ignoresSafeArea() }
+        .background { Color.brandBlue.overlay { Image("hero").resizable().scaledToFill().offset(y: ScreenEdges.hasSideClock ? -26 : 0) }.clipped().ignoresSafeArea() }
     }
 }

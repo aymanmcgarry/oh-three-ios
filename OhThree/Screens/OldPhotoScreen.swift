@@ -16,7 +16,7 @@ struct OldPhotoScreen: View {
 
     @Environment(\.layoutDirection) private var direction
 
-    private var edges: UIEdgeInsets { UIApplication.shared.connectedScenes.lazy.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first?.safeAreaInsets ?? .zero }
+    private var edges: UIEdgeInsets { ScreenEdges.now }
     private var look: CameraLook { CameraLook.look(lookID) }
     /// Before comes first, which is on the right in a language that reads that way.
     private var startsRight: Bool { direction == .rightToLeft }

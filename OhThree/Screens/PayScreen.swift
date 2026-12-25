@@ -42,11 +42,21 @@ struct PayScreen: View {
 
     private var group: some View {
         // A thin strip of cameras looks broken, so without enough room there is no picture.
-        GeometryReader { space in
-            Image("group").resizable().scaledToFill().frame(width: space.size.width, height: space.size.height).opacity(space.size.height < 84 ? 0 : 1)
+        // Beside a clock the picture can't reach the right side, so it shows the whole group and all its sides fade out.
+        let fades = ScreenEdges.hasSideClock
+        let side: Color = fades ? .clear : .black
+        let top: CGFloat = fades ? 0.08 : 0.18, bottom: CGFloat = fades ? 0.9 : 0.8
+        return GeometryReader { space in
+            let width = fades ? min(space.size.width, space.size.height * 1.7) : space.size.width
+            Image("group").resizable().scaledToFill().frame(width: width, height: space.size.height)
+                .mask {
+                    LinearGradient(stops: [.init(color: side, location: 0), .init(color: .black, location: 0.12), .init(color: .black, location: 0.88), .init(color: side, location: 1)],
+                                   startPoint: .leading, endPoint: .trailing)
+                }
+                .frame(width: space.size.width).opacity(space.size.height < 84 ? 0 : 1)
         }
             .mask {
-                LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.18), .init(color: .black, location: 0.8), .init(color: .clear, location: 1)],
+                LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: top), .init(color: .black, location: bottom), .init(color: .clear, location: 1)],
                                startPoint: .top, endPoint: .bottom)
             }
             .padding(.horizontal, -24)

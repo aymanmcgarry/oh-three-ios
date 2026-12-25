@@ -103,6 +103,15 @@ struct StampText: View {
     }
 }
 
+/// How much the phone itself takes at each side of the screen, also where a parent view already made room for it.
+enum ScreenEdges {
+    @MainActor static var now: UIEdgeInsets {
+        UIApplication.shared.connectedScenes.lazy.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first?.safeAreaInsets ?? .zero
+    }
+    /// The iPhone Duo's cover screen has its clock at the right side.
+    @MainActor static var hasSideClock: Bool { now.right > 0 }
+}
+
 /// On an iPad this app opens in a window, and iPadOS 26 and later put three window buttons on top of its top left corner.
 enum WindowButtons {
     @MainActor static let room: CGFloat = {
