@@ -12,7 +12,7 @@ final class ArabicTests: AppCase {
     }
 
     private func speakArabic(_ extra: [String], start: String = "-freshStart") {
-        app.launchArguments = [start, "-AppleLanguages", "(\(region.replacingOccurrences(of: "_", with: "-")))", "-AppleLocale", region] + extra
+        app.launchArguments = [start, "-AppleLanguages", "(\(region.prefix(5).replacingOccurrences(of: "_", with: "-")))", "-AppleLocale", region] + extra
     }
 
     // MARK: Looking
@@ -22,7 +22,7 @@ final class ArabicTests: AppCase {
 
     private func look(_ screen: String, words: Bool = true) throws {
         sleep(1)
-        keep("80-\(region)-\(screen)")
+        keep("80-\(region.filter { $0.isLetter || $0.isNumber || $0 == "_" })-\(screen)")
         guard words else { return }
         try app.performAccessibilityAudit(for: [.textClipped]) { issue in
             self.wrong.append("\(screen): cut off: \(issue.element?.label ?? "no element")")
@@ -220,6 +220,37 @@ final class ArabicTests: AppCase {
         goTo("Summer 01")
         XCTAssertTrue(pickerSays.contains("ضمن خطتك"), pickerSays)
         try look("27-paid-camera")
+        finish()
+    }
+
+    /// The Islamic calendar, with both ways Arabic writes numbers. The stamp on the photo stays '03 12 24, as those cameras printed it.
+    func testIslamicCalendarAndBothDigits() throws {
+        for (digits, pattern) in [("arab", "[\u{0660}-\u{0669}]"), ("latn", "[0-9]")] {
+            store.resetToDefaultState()
+            store.clearTransactions()
+            store.disableDialogs = true
+            region = "ar_SA@calendar=islamic-umalqura;numbers=\(digits)"
+            speakArabic([])
+            openCamera()
+            XCTAssertNotNil(app.buttons["date"].label.range(of: "'03 (0[1-9]|1[0-2]) [0-3][0-9]", options: .regularExpression), app.buttons["date"].label)
+            try look("64-camera")
+            shoot(isFirst: true)
+            try look("65-photo")
+            leave()
+            openArabicSettings()
+            app.buttons["seeAll"].tap()
+            XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 20))
+            try look("66-price")
+            app.buttons["buy"].tap()
+            XCTAssertTrue(app.buttons["تم"].firstMatch.waitForExistence(timeout: 20))
+            app.buttons["تم"].firstMatch.tap()
+            let plan = text("التجديد في")
+            XCTAssertTrue(plan.waitForExistence(timeout: 10))
+            XCTAssertNotNil(plan.label.range(of: pattern, options: .regularExpression), plan.label)
+            XCTAssertNil(plan.label.range(of: "202[0-9]|[\u{0660}-\u{0669}]*\u{0662}\u{0660}\u{0662}", options: .regularExpression), "an Islamic year is 144-something: \(plan.label)")
+            try look("67-renewal-date")
+            app.terminate()
+        }
         finish()
     }
 

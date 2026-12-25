@@ -376,11 +376,13 @@ final class HardTests: AppCase {
         answerSystemQuestion()
         XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
         app.buttons["Share"].tap()
-        sleep(3)
+        // The share sheet belongs to iOS and can take a while on a busy Mac. Swiping it down closes it.
+        XCTAssertTrue(text("Copy").waitForExistence(timeout: 30))
+        sleep(1)
         keep("36-share")
-        // The share sheet belongs to iOS. Swiping it down closes it.
         let close = app.buttons["Close"].firstMatch
         if close.exists { close.tap() } else { app.swipeDown(velocity: .fast) }
+        XCTAssertTrue(text("Copy").waitForNonExistence(timeout: 10))
         XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 5))
         sleep(1)
         goOn()
