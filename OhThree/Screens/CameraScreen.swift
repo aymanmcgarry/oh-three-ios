@@ -37,6 +37,7 @@ struct CameraScreen: View {
         .onChange(of: model.camera.isRecording) { UIApplication.shared.isIdleTimerDisabled = $1 }
         .sheet(isPresented: $showsOptions) { OptionsSheet() }
         .fullScreenCover(isPresented: $showsAlbum) { AlbumScreen() }
+        .onChange(of: showsAlbum) { model.camera.cover(.album, $1) }
     }
 
     private func picture(width: CGFloat, height: CGFloat, top: CGFloat) -> some View {

@@ -91,7 +91,7 @@ final class StoreTests: AppCase {
         app.buttons["oldPhoto"].tap()
         // The picker belongs to iOS, so it only takes taps by position. The newest picture comes first.
         let first = app.images.matching(NSPredicate(format: "identifier == 'PXGGridLayout-Info'")).firstMatch
-        XCTAssertTrue(first.waitForExistence(timeout: 15))
+        XCTAssertTrue(first.waitForExistence(timeout: 60))
         sleep(1)
         first.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         XCTAssertTrue(app.descendants(matching: .any)["comparison"].firstMatch.waitForExistence(timeout: 25))

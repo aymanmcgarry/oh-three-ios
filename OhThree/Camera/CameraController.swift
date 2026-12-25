@@ -53,6 +53,7 @@ final class CameraController: NSObject, @unchecked Sendable {
     @ObservationIgnored private var recorder: ClipRecorder?
     @ObservationIgnored private var isFinishingClip = false
     @ObservationIgnored private var isDrawing = false
+    @ObservationIgnored private var isResting = false
     @ObservationIgnored private var pendingPhoto: CheckedContinuation<CIImage, Error>?
 
     /// Live picture size. Enough for a phone screen and quick to work on.
@@ -363,11 +364,24 @@ final class CameraController: NSObject, @unchecked Sendable {
 
     // MARK: Frames
 
+    /// Screens that hide the live picture completely.
+    enum Cover { case finishedPicture, album, settings, prices }
+    /// Used on the main thread only.
+    @ObservationIgnored private var covers: Set<Cover> = []
+
+    /// Nobody sees the live picture behind another screen, so the phone doesn't draw it there. That saves battery and heat.
+    func cover(_ screen: Cover, _ isOpen: Bool) {
+        if isOpen { covers.insert(screen) } else { covers.remove(screen) }
+        let rests = !covers.isEmpty
+        queue.async { self.isResting = rests }
+    }
+
     private func handle(_ picture: CIImage, at time: CMTime) {
         frameCount &+= 1
         if frameCount % 30 == 1 {
             isGoingEasy = Self.shouldGoEasy(lowPower: ProcessInfo.processInfo.isLowPowerModeEnabled, heat: ProcessInfo.processInfo.thermalState)
         }
+        if isResting, recorder == nil { return }
         // Half the frames are enough for looking. A video gets them all.
         if isGoingEasy, recorder == nil, frameCount % 2 == 0 { return }
         let looked = LookRenderer.shared.apply(recipe, to: LookRenderer.croppedToCameraShape(picture), frame: frameCount, maxEdge: Self.liveEdge(easy: isGoingEasy, filming: recorder != nil))

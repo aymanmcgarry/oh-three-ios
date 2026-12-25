@@ -246,4 +246,26 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(AppModel.triesLeft(1), "1 free try left")
         XCTAssertEqual(AppModel.triesLeft(0), "No free tries left")
     }
+
+    /// Behind the album or a finished picture nobody sees the live picture, so it isn't drawn. It must come back right after.
+    @MainActor
+    func testLivePictureRestsWhileHidden() async throws {
+        let camera = CameraController()
+        var frames = 0
+        camera.onFrame = { _ in frames += 1 }
+        await camera.start()
+        for _ in 0..<100 where frames < 2 { try await Task.sleep(for: .milliseconds(100)) }
+        XCTAssertGreaterThan(frames, 1)
+        camera.cover(.album, true)
+        camera.cover(.prices, true)
+        camera.cover(.prices, false)
+        try await Task.sleep(for: .seconds(1))
+        let atRest = frames
+        try await Task.sleep(for: .seconds(1))
+        XCTAssertEqual(frames, atRest)
+        camera.cover(.album, false)
+        for _ in 0..<100 where frames < atRest + 2 { try await Task.sleep(for: .milliseconds(100)) }
+        XCTAssertGreaterThan(frames, atRest + 1)
+        camera.stop()
+    }
 }

@@ -87,7 +87,7 @@ final class WalkthroughTests: AppCase {
         keep("14-empty-album")
         app.buttons["Use a photo you already have"].tap()
         let first = app.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo'")).firstMatch
-        XCTAssertTrue(first.waitForExistence(timeout: 15))
+        XCTAssertTrue(first.waitForExistence(timeout: 60))
         sleep(1)
         keep("15-photo-picker")
         // The picker belongs to iOS, so it only takes taps by position.

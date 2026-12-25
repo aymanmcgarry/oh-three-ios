@@ -70,6 +70,8 @@ struct OptionsSheet: View {
         .preferredColorScheme(.light)
         .presentationCornerRadius(28)
         .fullScreenCover(isPresented: $showsSettings) { SettingsScreen() }
+        .onChange(of: showsSettings) { model.camera.cover(.settings, $1) }
+        .onDisappear { if !showsSettings { model.camera.cover(.settings, false) } }
     }
 }
 
