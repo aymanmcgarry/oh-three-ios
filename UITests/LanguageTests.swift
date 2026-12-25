@@ -9,6 +9,8 @@ final class LanguageTests: AppCase {
             sleep(1)
             keep("70-\(language)-\(screen)")
             try app.performAccessibilityAudit(for: [.textClipped]) { issue in
+                // The cameras on the price page have tiny words printed on them, and the edge of the picture may cut those. The page's own words always come with an element.
+                if issue.element == nil, screen == "6-price" { return true }
                 cut.append("\(language) \(screen): \(issue.element?.label ?? "no element")")
                 return true
             }

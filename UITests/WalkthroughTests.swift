@@ -107,7 +107,7 @@ final class WalkthroughTests: AppCase {
         keep("17-copy-saved")
     }
 
-    func testPaying() {
+    func testPaying() throws {
         app.launch()
         app.buttons["start"].tap()
         XCTAssertTrue(app.buttons["Options"].waitForExistence(timeout: 5))
@@ -117,6 +117,8 @@ final class WalkthroughTests: AppCase {
         XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
         sleep(1)
         keep("18-paid-from-settings")
+        // On an iOS 18 simulator the pretend store never answers from outside the app. There, PurchaseTests buys inside the app.
+        if #unavailable(iOS 26) { throw XCTSkip("bought in PurchaseTests on this version of iOS") }
         buy()
         XCTAssertTrue(app.staticTexts["The full set is open"].waitForExistence(timeout: 15))
         sleep(1)

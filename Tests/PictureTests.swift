@@ -138,6 +138,35 @@ final class PictureTests: XCTestCase {
         XCTAssertEqual(size, CGSize(width: 720, height: 960))
     }
 
+    /// Reads a clip back and looks at the top and the bottom of every frame, so a spoiled stripe can't hide in the file.
+    func testEveryFrameOfAClipIsWhole() async throws {
+        let picture = LookRenderer.shared.apply(CameraLook.look(.pocket).recipe, to: LookRenderer.croppedToCameraShape(try sample("lifeguard")))
+        let recorder = ClipRecorder(stamp: nil, turn: 0, withSound: false)
+        for i in 0..<90 {
+            recorder.add(picture, at: CMTime(value: CMTimeValue(i), timescale: 30))
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        let url = try await withCheckedThrowingContinuation { done in recorder.finish { done.resume(with: $0) } }
+        let asset = AVURLAsset(url: url)
+        let track = try await asset.loadTracks(withMediaType: .video)[0]
+        let reader = try AVAssetReader(asset: asset)
+        let output = AVAssetReaderTrackOutput(track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
+        reader.add(output)
+        XCTAssertTrue(reader.startReading())
+        func ends(_ image: CIImage) -> [Double] {
+            let e = image.extent, part = e.height / 8
+            return average(image.cropped(to: CGRect(x: e.minX, y: e.maxY - part, width: e.width, height: part))).map(Double.init)
+                + average(image.cropped(to: CGRect(x: e.minX, y: e.minY, width: e.width, height: part))).map(Double.init)
+        }
+        let wanted = ends(picture)
+        var count = 0
+        while let sample = output.copyNextSampleBuffer(), let pixels = CMSampleBufferGetImageBuffer(sample) {
+            for (seen, want) in zip(ends(CIImage(cvPixelBuffer: pixels)), wanted) { XCTAssertEqual(seen, want, accuracy: 25, "frame \(count)") }
+            count += 1
+        }
+        XCTAssertGreaterThan(count, 20)
+    }
+
     /// The app dies in the middle of a video. What was filmed until then is in the album at the next opening.
     func testAClipCutOffByACrashIsRescued() async throws {
         let picture = LookRenderer.shared.apply(CameraLook.look(.pocket).recipe, to: LookRenderer.croppedToCameraShape(try sample("neon")))
