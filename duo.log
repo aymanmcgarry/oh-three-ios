@@ -1,0 +1,30 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=DB79361E-A136-45AF-965D-712DBBEB8F61 -derivedDataPath build -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 1200 -resultBundlePath out-duo.xcresult "-only-testing:OhThreeUITests/WalkthroughTests"
+
+Writing result bundle at path:
+	/Users/runner/work/oh-three-ios/oh-three-ios/out-duo.xcresult
+
+2026-12-25 19:44:59.150 xcodebuild[47617:142078] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 19:47:16.138668+0000 OhThreeUITests-Runner[48194:145125] [Default] Running tests...
+objc[48194]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.91016.19.CUACuE/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10af30310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.91016.19.CUACuE/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10afbc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-25 19:48:28.590568+0000 OhThreeUITests-Runner[48194:145125] [Default] Failed to initialize for UI testing: Error Domain=XCTDaemonErrorDomain Code=18 "Timed out waiting for AX loaded notification" UserInfo={NSLocalizedDescription=Timed out waiting for AX loaded notification}
+
+
+*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/work/oh-three-ios/oh-three-ios/out-duo.xcresult
+
+2026-12-25 19:48:29.645 xcodebuild[47617:142078] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 19:48:29.726 xcodebuild[47617:142078] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 19:48:30.055 xcodebuild[47617:142078] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 19:52:35.469 xcodebuild[47617:142078] [MT] IDETestOperationsObserverDebug: 518.453 elapsed -- Testing started completed.
+2026-12-25 19:52:35.470 xcodebuild[47617:142078] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 19:52:35.470 xcodebuild[47617:142078] [MT] IDETestOperationsObserverDebug: 518.453 sec, +518.453 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/out-duo.xcresult
+
+Testing failed:
+	OhThreeUITests-Runner (48194) encountered an error (The test runner failed to initialize for UI testing. (Underlying Error: Timed out waiting for AX loaded notification))
+
+** TEST EXECUTE FAILED **
+
+Testing started

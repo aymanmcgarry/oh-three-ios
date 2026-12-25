@@ -1,0 +1,893 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=D28BB994-2200-462F-BCD4-E13B53B34633 -derivedDataPath build -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 1200 -resultBundlePath out-ipad.xcresult "-only-testing:OhThreeUITests/WalkthroughTests"
+
+Writing result bundle at path:
+	/Users/runner/work/oh-three-ios/oh-three-ios/out-ipad.xcresult
+
+2026-12-25 19:30:59.907220+0000 OhThreeUITests-Runner[36444:107551] [Default] Running tests...
+2026-12-25 19:31:00.068563+0000 OhThreeUITests-Runner[36444:107551] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+objc[36444]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.sA8lW8/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105afc310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.sA8lW8/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x105b50398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-25 19:32:16.186.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-25 19:32:16.187.
+Test Suite 'WalkthroughTests' started at 2026-12-25 19:32:16.187.
+Test Case '-[OhThreeUITests.WalkthroughTests testCameraRefused]' started.
+    t =     1.57s Start Test at 2026-12-25 19:32:17.758
+    t =     2.60s Set Up
+2026-12-25 19:32:19.959557+0000 OhThreeUITests-Runner[36444:107551] [SKTestSession] Error saving configuration file: Error Domain=SKServiceErrorDomain Code=2 "(null)" UserInfo={NSUnderlyingError=0x109bce820 {Error Domain=SKInternalErrorDomain Code=4 "(null)"}}
+2026-12-25 19:32:20.082256+0000 OhThreeUITests-Runner[36444:107551] [SKTestSession] Error clearing overrides: Error Domain=SKServiceErrorDomain Code=2 "(null)" UserInfo={NSUnderlyingError=0x109bceb20 {Error Domain=SKInternalErrorDomain Code=4 "(null)"}}
+2026-12-25 19:32:20.242612+0000 OhThreeUITests-Runner[36444:107551] [SKTestSession] Error deleting all transactions: Error Domain=SKServiceErrorDomain Code=2 "(null)" UserInfo={NSUnderlyingError=0x109bceee0 {Error Domain=SKInternalErrorDomain Code=4 "(null)"}}
+2026-12-25 19:32:20.290003+0000 OhThreeUITests-Runner[36444:107551] [SKTestSession] Error setting value to 1 for identifier 2 for app.ohthree.camera: Error Domain=SKServiceErrorDomain Code=2 "(null)" UserInfo={NSUnderlyingError=0x109bcee20 {Error Domain=SKInternalErrorDomain Code=4 "(null)"}}
+    t =     8.49s Open app.ohthree.camera
+    t =     8.49s     Launch app.ohthree.camera
+2026-12-25 19:36:01.486 xcodebuild[35444:103821] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 19:36:03.081 xcodebuild[35444:103821] [MT] IDELaunchParametersSnapshot: no debugger version
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/WalkthroughTests.swift:134: error: -[OhThreeUITests.WalkthroughTests testCameraRefused] : Failed to launch <XCUIApplicationImpl: 0x1099d1940 app.ohthree.camera at /Users/runner/work/oh-three-ios/oh-three-ios/build/Build/Products/Debug-iphonesimulator/OhThree.app> via Xcode: Timed out while launching application via Xcode.
+    t =   304.14s Tear Down
+Test Case '-[OhThreeUITests.WalkthroughTests testCameraRefused]' failed (304.281 seconds).
+Test Case '-[OhThreeUITests.WalkthroughTests testClip]' started.
+    t =     0.01s Start Test at 2026-12-25 19:37:22.045
+    t =     0.15s Set Up
+    t =    13.35s         Open app.ohthree.camera
+    t =    13.35s             Launch app.ohthree.camera
+    t =    13.35s                 Terminate app.ohthree.camera:37810
+2026-12-25 19:37:37.068 xcodebuild[35444:103821] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 19:37:37.069 xcodebuild[35444:103821] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    15.50s                 Setting up automation session
+    t =    24.95s                 Wait for app.ohthree.camera to idle
+<unknown>:0: warning: -[OhThreeUITests.WalkthroughTests testClip] : Update the Info.plist: Support for all orientations will soon be required.
+    t =    27.35s         Tap "start" Button
+    t =    27.35s             Wait for app.ohthree.camera to idle
+    t =    27.36s             Find the "start" Button
+    t =    27.88s             Check for interrupting elements affecting "start" Button
+    t =    28.25s                 Wait for com.apple.springboard to idle
+    t =    28.93s             Synthesize event
+    t =    29.55s             Wait for app.ohthree.camera to idle
+    t =    30.49s         Waiting 5.0s for "mainButton" Button to exist
+    t =    31.55s             Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =    31.56s                 Checking existence of `"mainButton" Button`
+    t =    32.70s         Tap "Switch to video" Button
+    t =    32.70s             Wait for app.ohthree.camera to idle
+    t =    32.73s             Find the "Switch to video" Button
+    t =    32.83s             Check for interrupting elements affecting "mode" Button
+    t =    32.91s                 Wait for com.apple.springboard to idle
+    t =    32.96s             Synthesize event
+    t =    33.30s             Wait for app.ohthree.camera to idle
+    t =    33.46s         Tap "mainButton" Button
+    t =    33.46s             Wait for app.ohthree.camera to idle
+    t =    33.48s             Find the "mainButton" Button
+    t =    33.67s             Check for interrupting elements affecting "mainButton" Button
+    t =    33.86s                 Wait for com.apple.springboard to idle
+    t =    33.93s             Synthesize event
+    t =    34.29s             Wait for app.ohthree.camera to idle
+    t =    34.31s         Waiting 15.0s for "goAhead" Button to exist
+    t =    35.36s             Checking `Expect predicate `existsNoRetry == 1` for object "goAhead" Button`
+    t =    35.37s                 Checking existence of `"goAhead" Button`
+    t =    35.44s         Tap "goAhead" Button
+    t =    35.44s             Wait for app.ohthree.camera to idle
+    t =    35.45s             Find the "goAhead" Button
+    t =    35.64s             Check for interrupting elements affecting "goAhead" Button
+    t =    35.78s                 Wait for com.apple.springboard to idle
+    t =    35.81s             Synthesize event
+    t =    36.19s             Wait for app.ohthree.camera to idle
+    t =    36.20s         Waiting 10.0s for Button (First Match) to exist
+    t =    37.27s             Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    37.28s                 Checking existence of `Button (First Match)`
+    t =    37.52s                 Capturing element debug description
+    t =    38.27s             Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    38.27s                 Checking existence of `Button (First Match)`
+    t =    38.51s         Checking existence of `"Allow" Button`
+    t =    38.56s         Tap "Allow" Button
+    t =    38.56s             Wait for com.apple.springboard to idle
+    t =    38.79s             Find the "Allow" Button
+    t =    38.89s             Check for interrupting elements affecting "kTCCServiceMicrophone-allow-button" Button
+    t =    39.99s             Synthesize event
+    t =    40.32s             Wait for com.apple.springboard to idle
+    t =    40.59s         Waiting 10.0s for "Stop" Button to exist
+    t =    41.65s             Checking `Expect predicate `existsNoRetry == 1` for object "Stop" Button`
+    t =    41.65s                 Checking existence of `"Stop" Button`
+    t =    41.70s         Waiting 12.0s for Any (First Match) to exist
+    t =    42.74s             Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    42.74s                 Checking existence of `Any (First Match)`
+    t =    43.46s                 Capturing element debug description
+    t =    43.74s             Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    43.74s                 Checking existence of `Any (First Match)`
+    t =    44.03s         Checking existence of `"The camera stopped. Tap to start it again." Button`
+    t =    46.07s Added attachment named 'screen-10-recording'
+    t =    46.09s         Tap "mainButton" Button
+    t =    46.09s             Wait for app.ohthree.camera to idle
+    t =    46.12s             Find the "mainButton" Button
+    t =    46.61s             Check for interrupting elements affecting "mainButton" Button
+    t =    47.03s                 Wait for com.apple.springboard to idle
+    t =    47.27s             Synthesize event
+    t =    47.74s             Wait for app.ohthree.camera to idle
+    t =    47.80s         Waiting 25.0s for "Next clip" Button to exist
+    t =    48.84s             Checking `Expect predicate `existsNoRetry == 1` for object "Next clip" Button`
+    t =    48.85s                 Checking existence of `"Next clip" Button`
+    t =    52.31s         Waiting 15.0s for "goAhead" Button to exist
+    t =    53.36s             Checking `Expect predicate `existsNoRetry == 1` for object "goAhead" Button`
+    t =    53.36s                 Checking existence of `"goAhead" Button`
+    t =    53.71s         Tap "goAhead" Button
+    t =    53.71s             Wait for app.ohthree.camera to idle
+    t =    53.74s             Find the "goAhead" Button
+    t =    53.99s             Check for interrupting elements affecting "goAhead" Button
+    t =    54.49s                 Wait for com.apple.springboard to idle
+    t =    54.56s             Found 1 interrupting element:
+    t =    54.56s                 Find the Alert (Identity Binding)
+    t =    54.79s Alert from Target Application 'app.ohthree.camera'
+    t =    54.79s             Invoking UI interruption monitors for Alert from Target Application 'app.ohthree.camera'
+    t =    54.79s                 Find the Alert
+    t =    54.94s                 Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    55.03s                 Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+    t =    55.21s                 Checking existence of `Button (Elements matching predicate 'label CONTAINS[d] "Don’t" OR label CONTAINS "Cancel"')`
+    t =    55.50s                 Requesting snapshot of accessibility hierarchy for app with pid 39002
+    t =    55.60s                 Find: Descendants matching type Alert
+    t =    55.60s                 Find: Identity Binding
+    t =    55.98s                 Requesting snapshot of accessibility hierarchy for app with pid 39002
+    t =    56.07s                 Find: Descendants matching type Alert
+    t =    56.07s                 Find: Identity Binding
+    t =    56.07s                 Requesting snapshot of accessibility hierarchy for app with pid 39002
+    t =    56.14s                 Find: Descendants matching type Alert
+    t =    56.14s                 Requesting snapshot of accessibility hierarchy for app with pid 39002
+    t =    56.30s Default interruption handler not attempting to dismiss alert: unable to find any qualified button in Attributes: Alert, 0x10a5b4c80, {{0.0, 0.0}, {820.0, 1180.0}}
+Element subtree:
+ →Alert, 0x10a5b4c80, {{0.0, 0.0}, {820.0, 1180.0}}
+    Image, 0x10a5b4dc0, {{73.5, 50.0}, {673.5, 898.0}}
+    Other, 0x10a5b4f00, {{73.5, 50.0}, {673.5, 898.0}}
+      Other, 0x10a5b5040, {{73.5, 50.0}, {673.5, 898.0}}
+        Other, 0x10a5b5180, {{73.5, 50.0}, {673.5, 898.0}}
+          Other, 0x10a5b52c0, {{73.5, 50.0}, {673.5, 898.0}}
+            Other, 0x10a5b5400, {{73.5, 50.0}, {673.5, 898.0}}
+              Other, 0x10a5b5540, {{73.5, 50.0}, {673.5, 898.0}}
+                Other, 0x10a5b5680, {{73.5, 50.0}, {673.5, 898.0}}
+                  Other, 0x10a5b57c0, {{73.5, 50.0}, {673.5, 898.0}}
+                    Other, 0x10a5b5900, {{73.5, 50.0}, {673.5, 898.0}}, label: 'Video'
+                    Other, 0x10a5b5a40, {{73.5, 50.0}, {673.5, 898.0}}
+                  Other, 0x10a5b5b80, {{73.5, 50.0}, {673.5, 898.0}}
+                    Other, 0x10a5b5cc0, {{73.5, 50.0}, {673.5, 898.0}}
+                      Other, 0x10a5b5e00, {{73.5, 50.0}, {673.5, 898.0}}
+              Other, 0x10a5b5f40, {{73.5, 50.0}, {673.5, 898.0}}
+                Other, 0x10a5b6080, {{73.5, 50.0}, {673.5, 898.0}}
+        Other, 0x10a5b61c0, {{73.5, 50.0}, {673.5, 898.0}}
+        Other, 0x10a5b6300, {{73.5, 50.0}, {673.5, 898.0}}
+          Other, 0x10a5b6440, {{73.5, 50.0}, {673.5, 898.0}}
+            Other, 0x10a5b6580, {{73.5, 50.0}, {673.5, 898.0}}
+              Other, 0x10a5b66c0, {{73.5, 50.0}, {673.5, 898.0}}
+                Other, 0x10a5b6800, {{73.5, 50.0}, {673.5, 898.0}}
+                  Other, 0x10a5b6940, {{73.5, 50.0}, {673.5, 898.0}}
+                    Other, 0x10a5b6a80, {{73.5, 50.0}, {673.5, 116.5}}
+                      Other, 0x10a5b6bc0, {{73.5, 50.0}, {673.5, 116.5}}
+                      Other, 0x10a5b6d00, {{81.5, 58.5}, {38.0, 38.0}}
+                        Other, 0x10a5b6e40, {{81.5, 58.5}, {0.0, 0.0}}
+                        Other, 0x10a5b6f80, {{81.5, 58.5}, {38.0, 38.0}}
+                          Other, 0x10a5b70c0, {{85.5, 60.5}, {30.0, 34.0}}
+                            Button, 0x10a5b7200, {{85.5, 62.5}, {30.0, 32.0}}, identifier: 'AirPlay', label: 'AirPlay'
+                              StaticText, 0x10a5b7340, {{85.5, 62.5}, {0.0, 0.0}}
+                      Other, 0x10a5b7480, {{701.0, 58.5}, {38.0, 38.0}}
+                        Other, 0x10a5b75c0, {{701.0, 58.5}, {38.0, 38.0}}
+                        Other, 0x10a5b7700, {{701.0, 58.5}, {38.0, 38.0}}
+                          Slider, 0x10a5b7840, {{710.0, 73.5}, {18.0, 8.0}}, identifier: 'Volume Slider', label: 'Current position', Disabled
+                            Other, 0x10a5b7980, {{710.0, 73.5}, {18.0, 8.0}}
+                            Other, 0x10a5b7ac0, {{710.0, 73.5}, {18.0, 8.0}}
+                              Button, 0x10a5b7c00, {{710.0, 68.5}, {18.0, 18.0}}, identifier: 'Mute/Unmute', label: 'Volume', value: 0%
+                              Other, 0x10a5b7d40, {{710.0, 73.5}, {0.0, 8.0}}
+                                Other, 0x10a5b7e80, {{710.0, 73.5}, {0.0, 8.0}}
+                                Other, 0x106bdaa80, {{710.0, 73.5}, {0.0, 8.0}}
+                                Other, 0x106bda940, {{710.0, 73.5}, {0.0, 8.0}}
+                                Other, 0x106bd9f40, {{710.0, 73.5}, {0.0, 8.0}}
+                                Other, 0x106bda080, {{710.0, 81.5}, {0.0, 0.0}}
+                                  Other, 0x106bda300, {{710.0, 81.5}, {0.0, 0.0}}
+                    Other, 0x106bda440, {{73.5, 50.0}, {673.5, 898.0}}
+                      Other, 0x106bda800, {{73.5, 50.0}, {673.5, 898.0}}
+                      Other, 0x10a5e8000, {{81.5, 535.0}, {657.5, 408.0}}
+                        Other, 0x10a5e8140, {{81.5, 535.0}, {657.5, 408.0}}
+                          Other, 0x10a5e8280, {{81.5, 899.0}, {657.5, 0.0}}
+                            Other, 0x10a5e83c0, {{81.5, 899.0}, {0.0, 0.0}}
+                          Other, 0x10a5e8500, {{81.5, 905.0}, {657.5, 38.0}}
+                            Other, 0x10a5e8640, {{81.5, 905.0}, {626.5, 38.0}}
+                              Other, 0x10a5e8780, {{81.5, 905.0}, {626.5, 38.0}}
+                              Other, 0x10a5e88c0, {{81.5, 905.0}, {626.5, 38.0}}
+                                StaticText, 0x10a5e8a00, {{81.5, 905.0}, {0.0, 0.0}}, identifier: 'Remaining Time', label: '(null) remaining'
+                                StaticText, 0x10a5e8b40, {{81.5, 905.0}, {0.0, 0.0}}, identifier: 'Elapsed Time', label: '(null) elapsed'
+                                Other, 0x10a5e8c80, {{92.5, 905.0}, {604.5, 38.0}}
+                                Slider, 0x10a5e8dc0, {{92.5, 920.0}, {604.5, 8.0}}, identifier: 'Current position', label: 'Current position', value: zero seconds of on...
+                            Other, 0x10a5e8f00, {{697.5, 905.0}, {38.0, 38.0}}
+                              Other, 0x10a5e9040, {{697.5, 905.0}, {38.0, 38.0}}
+                                Other, 0x10a5e9180, {{697.5, 905.0}, {0.0, 0.0}}
+                                  Button, 0x10a5e92c0, {{697.5, 905.0}, {0.0, 0.0}}, identifier: 'Audible Options', label: 'Audio Track'
+                                    StaticText, 0x10a5e9400, {{697.5, 905.0}, {0.0, 0.0}}
+                                Other, 0x10a5e9540, {{697.5, 905.0}, {0.0, 0.0}}
+                                  Button, 0x10a5e9680, {{697.5, 905.0}, {0.0, 0.0}}, identifier: 'Legible Options', label: 'Subtitles'
+                                    StaticText, 0x10a5e97c0, {{697.5, 905.0}, {0.0, 0.0}}
+                                Button, 0x10a5e9900, {{697.5, 905.0}, {20.5, 38.0}}, identifier: 'Overflow Menu', label: 'More Controls'
+                                Other, 0x10a5e9a40, {{705.0, 905.0}, {23.0, 38.0}}
+                                  Button, 0x10a5e9b80, {{705.0, 912.2}, {23.0, 23.5}}, identifier: 'AVPlaybackSpeedControl', label: 'Playback Speed'
+                                    StaticText, 0x10a5e9cc0, {{705.0, 912.2}, {0.0, 0.0}}
+                    Other, 0x10a5e9e00, {{81.5, 368.0}, {657.5, 262.0}}
+                      Other, 0x10a5e9f40, {{81.5, 368.0}, {657.5, 262.0}}
+                      Other, 0x10a5ea080, {{81.5, 463.0}, {657.5, 72.0}}
+                        Button, 0x10a5ea1c0, {{254.2, 473.0}, {52.0, 52.0}}, identifier: 'Skip Backward', label: 'Go Backward 10 Seconds'
+                        Button, 0x10a5ea300, {{374.2, 463.0}, {72.0, 72.0}}, identifier: 'Play/Pause', label: 'Pause'
+                        Button, 0x10a5ea440, {{514.2, 473.0}, {52.0, 52.0}}, identifier: 'Skip Forward', label: 'Go Forward 10 Seconds'
+    StaticText, 0x10a5ea580, {{7.0, 941.0}, {243.0, 150.0}}, label: 'Pocket 03, Saving'
+      Image, 0x10a5ea6c0, {{7.0, 941.0}, {150.0, 150.0}}, label: 'camera-pocket'
+      StaticText, 0x10a5ea800, {{156.0, 990.5}, {94.0, 27.0}}, label: 'Pocket 03'
+      StaticText, 0x10a5ea940, {{156.0, 1021.5}, {45.5, 20.0}}, label: 'Saving'
+    Button, 0x10a5eaa80, {{24.0, 1084.0}, {72.0, 60.0}}, identifier: 'trash', label: 'Delete'
+    Button, 0x10a5eabc0, {{108.0, 1084.0}, {604.0, 60.0}}, identifier: 'next', label: 'Next clip'
+    Button, 0x10a5ead00, {{724.0, 1084.0}, {72.0, 60.0}}, identifier: 'square.and.arrow.up', label: 'Share'
+Path to element:
+ →Application, 0x10a5b43c0, pid: 39002, label: 'Oh Three'
+  ↳Window (Main), 0x10a5b4640, {{0.0, 0.0}, {820.0, 1180.0}}
+   ↳Other, 0x10a5b4780, {{0.0, 0.0}, {820.0, 1180.0}}
+    ↳Other, 0x10a5b48c0, {{0.0, 0.0}, {820.0, 1180.0}}
+     ↳Other, 0x10a5b4a00, {{0.0, 0.0}, {820.0, 1180.0}}
+      ↳Other, 0x10a5b4b40, {{0.0, 0.0}, {820.0, 1180.0}}
+       ↳Alert, 0x10a5b4c80, {{0.0, 0.0}, {820.0, 1180.0}}
+Query chain:
+ →Find: Target Application 'app.ohthree.camera'
+  Output: {
+    Application, 0x10a8d6800, pid: 39002, label: 'Oh Three'
+  }
+  ↪︎Find: Descendants matching type Alert
+    Output: {
+      Alert, 0x10a8c5e00, {{0.0, 0.0}, {820.0, 1180.0}}
+      Alert, 0x10a8d48c0, {{0.0, 0.0}, {820.0, 1180.0}}
+    }
+    ↪︎Find: Identity Binding
+      Output: {
+        Alert, 0x10a5ed540, {{0.0, 0.0}, {820.0, 1180.0}}
+      }
+.
+    t =    56.31s                 Find the Alert at {{0.0, 0.0}, {820.0, 1180.0}}
+    t =    56.41s                 Find the Alert
+    t =    56.47s No monitors handled UI interruption, checking to see if element still exists...
+    t =    56.48s                     Checking existence of `Alert`
+    t =    56.52s Did not handle the interruption, but will attempt to continue…
+    t =    56.52s             Synthesize event
+    t =    56.84s             Wait for app.ohthree.camera to idle
+    t =    56.85s         Waiting 10.0s for Button (First Match) to exist
+    t =    57.99s             Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    58.01s                 Checking existence of `Button (First Match)`
+    t =    58.33s         Checking existence of `"Allow" Button`
+    t =    58.50s         Tap "Allow" Button
+    t =    58.50s             Wait for com.apple.springboard to idle
+    t =    58.54s             Find the "Allow" Button
+    t =    58.68s             Check for interrupting elements affecting "kTCCServicePhotosAdd-allow-button" Button
+    t =    58.78s             Synthesize event
+    t =    59.12s             Wait for com.apple.springboard to idle
+    t =    60.45s         Checking existence of `StaticText (First Match)`
+    t =    60.93s Added attachment named 'screen-11-clip'
+    t =    60.94s Tear Down
+Test Case '-[OhThreeUITests.WalkthroughTests testClip]' passed (61.398 seconds).
+Test Case '-[OhThreeUITests.WalkthroughTests testFromFirstOpenToPaidScreen]' started.
+    t =     0.00s Start Test at 2026-12-25 19:38:23.440
+    t =     0.06s Set Up
+    t =     0.40s         Open app.ohthree.camera
+    t =     0.40s             Launch app.ohthree.camera
+    t =     0.40s                 Terminate app.ohthree.camera:39002
+2026-12-25 19:38:24.936 xcodebuild[35444:103821] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 19:38:24.936 xcodebuild[35444:103821] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.73s                 Setting up automation session
+    t =     6.89s                 Wait for app.ohthree.camera to idle
+<unknown>:0: warning: -[OhThreeUITests.WalkthroughTests testFromFirstOpenToPaidScreen] : Update the Info.plist: Support for all orientations will soon be required.
+    t =     8.90s         Waiting 10.0s for "start" Button to exist
+    t =     9.97s             Checking `Expect predicate `existsNoRetry == 1` for object "start" Button`
+    t =     9.97s                 Checking existence of `"start" Button`
+    t =    10.25s Added attachment named 'screen-01-first-open'
+    t =    10.25s         Tap "start" Button
+    t =    10.26s             Wait for app.ohthree.camera to idle
+    t =    10.26s             Find the "start" Button
+    t =    10.28s             Check for interrupting elements affecting "start" Button
+    t =    10.31s                 Wait for com.apple.springboard to idle
+    t =    10.34s             Synthesize event
+    t =    10.64s             Wait for app.ohthree.camera to idle
+    t =    10.68s         Waiting 5.0s for "mainButton" Button to exist
+    t =    11.70s             Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =    11.71s                 Checking existence of `"mainButton" Button`
+    t =    13.15s Added attachment named 'screen-02-camera'
+    t =    13.16s         Tap "Options" Button
+    t =    13.16s             Wait for app.ohthree.camera to idle
+    t =    13.17s             Find the "Options" Button
+    t =    13.24s             Check for interrupting elements affecting "options" Button
+    t =    13.31s                 Wait for com.apple.springboard to idle
+    t =    13.36s             Synthesize event
+    t =    13.69s             Wait for app.ohthree.camera to idle
+    t =    14.39s         Waiting 3.0s for "Done" Button to exist
+    t =    15.41s             Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    15.42s                 Checking existence of `"Done" Button`
+    t =    16.76s Added attachment named 'screen-03-options'
+    t =    16.76s         Tap "Done" Button
+    t =    16.76s             Wait for app.ohthree.camera to idle
+    t =    16.76s             Find the "Done" Button
+    t =    16.82s             Check for interrupting elements affecting "done" Button
+    t =    16.87s                 Wait for com.apple.springboard to idle
+    t =    16.90s             Synthesize event
+    t =    17.21s             Wait for app.ohthree.camera to idle
+    t =    17.60s         Tap "mainButton" Button
+    t =    17.60s             Wait for app.ohthree.camera to idle
+    t =    17.63s             Find the "mainButton" Button
+    t =    17.70s             Check for interrupting elements affecting "mainButton" Button
+    t =    17.72s                 Wait for com.apple.springboard to idle
+    t =    17.76s             Synthesize event
+    t =    18.14s             Wait for app.ohthree.camera to idle
+    t =    18.49s         Waiting 25.0s for "Next photo" Button to exist
+    t =    19.58s             Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    19.58s                 Checking existence of `"Next photo" Button`
+    t =    19.89s Added attachment named 'screen-04-allow-saving'
+    t =    19.89s         Waiting 15.0s for "goAhead" Button to exist
+    t =    20.90s             Checking `Expect predicate `existsNoRetry == 1` for object "goAhead" Button`
+    t =    20.91s                 Checking existence of `"goAhead" Button`
+    t =    20.93s         Tap "goAhead" Button
+    t =    20.93s             Wait for app.ohthree.camera to idle
+    t =    20.93s             Find the "goAhead" Button
+    t =    20.98s             Check for interrupting elements affecting "goAhead" Button
+    t =    21.08s                 Wait for com.apple.springboard to idle
+    t =    21.11s             Found 1 interrupting element:
+    t =    21.11s                 Find the Alert (Identity Binding)
+    t =    21.13s Alert from Target Application 'app.ohthree.camera'
+    t =    21.14s             Invoking UI interruption monitors for Alert from Target Application 'app.ohthree.camera'
+    t =    21.14s                 Find the Alert
+    t =    21.17s                 Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    21.20s                 Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+    t =    21.24s                 Checking existence of `Button (Elements matching predicate 'label CONTAINS[d] "Don’t" OR label CONTAINS "Cancel"')`
+    t =    21.28s                 Requesting snapshot of accessibility hierarchy for app with pid 39891
+    t =    21.31s                 Find: Descendants matching type Alert
+    t =    21.31s                 Find: Identity Binding
+    t =    21.41s                 Requesting snapshot of accessibility hierarchy for app with pid 39891
+    t =    21.44s                 Find: Descendants matching type Alert
+    t =    21.44s                 Find: Identity Binding
+    t =    21.44s                 Requesting snapshot of accessibility hierarchy for app with pid 39891
+    t =    21.48s                 Find: Descendants matching type Alert
+    t =    21.48s                 Requesting snapshot of accessibility hierarchy for app with pid 39891
+    t =    21.53s Default interruption handler not attempting to dismiss alert: unable to find any qualified button in Attributes: Alert, 0x106bdbe80, {{0.0, 0.0}, {820.0, 1180.0}}
+Element subtree:
+ →Alert, 0x106bdbe80, {{0.0, 0.0}, {820.0, 1180.0}}
+    Button, 0x106bd9a40, {{24.0, 50.0}, {330.0, 440.0}}, identifier: 'firstPicture', label: 'The pose'
+    StaticText, 0x106bd8a00, {{366.0, 56.0}, {85.0, 27.0}}, label: 'The pose'
+    Button, 0x10a5e8000, {{466.0, 508.0}, {330.0, 440.0}}, identifier: 'secondPicture', label: 'The one after'
+    StaticText, 0x10a5e8140, {{330.0, 915.0}, {124.0, 27.0}}, label: 'The one after'
+    StaticText, 0x10a5e8280, {{7.0, 941.0}, {243.0, 150.0}}, label: 'Pocket 03, Saving'
+      Image, 0x10a5e83c0, {{7.0, 941.0}, {150.0, 150.0}}, label: 'camera-pocket'
+      StaticText, 0x10a5e8500, {{156.0, 990.5}, {94.0, 27.0}}, label: 'Pocket 03'
+      StaticText, 0x10a5e8640, {{156.0, 1021.5}, {45.5, 20.0}}, label: 'Saving'
+    Button, 0x10a5e8780, {{24.0, 1084.0}, {72.0, 60.0}}, identifier: 'trash', label: 'Delete'
+    Button, 0x10a5e88c0, {{108.0, 1084.0}, {604.0, 60.0}}, identifier: 'next', label: 'Next photo'
+    Button, 0x10a5e8a00, {{724.0, 1084.0}, {72.0, 60.0}}, identifier: 'square.and.arrow.up', label: 'Share'
+Path to element:
+ →Application, 0x106bdb480, pid: 39891, label: 'Oh Three'
+  ↳Window (Main), 0x106bd92c0, {{0.0, 0.0}, {820.0, 1180.0}}
+   ↳Other, 0x106bd9400, {{0.0, 0.0}, {820.0, 1180.0}}
+    ↳Other, 0x106bd9680, {{0.0, 0.0}, {820.0, 1180.0}}
+     ↳Other, 0x106bd97c0, {{0.0, 0.0}, {820.0, 1180.0}}
+      ↳Other, 0x106bd9cc0, {{0.0, 0.0}, {820.0, 1180.0}}
+       ↳Alert, 0x106bdbe80, {{0.0, 0.0}, {820.0, 1180.0}}
+Query chain:
+ →Find: Target Application 'app.ohthree.camera'
+  Output: {
+    Application, 0x10a8c1900, pid: 39891, label: 'Oh Three'
+  }
+  ↪︎Find: Descendants matching type Alert
+    Output: {
+      Alert, 0x10a5ee6c0, {{0.0, 0.0}, {820.0, 1180.0}}
+      Alert, 0x10a5ef5c0, {{0.0, 0.0}, {820.0, 1180.0}}
+    }
+    ↪︎Find: Identity Binding
+      Output: {
+        Alert, 0x10a5eb5c0, {{0.0, 0.0}, {820.0, 1180.0}}
+      }
+.
+    t =    21.54s                 Find the Alert at {{0.0, 0.0}, {820.0, 1180.0}}
+    t =    21.59s                 Find the Alert
+    t =    21.61s No monitors handled UI interruption, checking to see if element still exists...
+    t =    21.62s                     Checking existence of `Alert`
+    t =    21.64s Did not handle the interruption, but will attempt to continue…
+    t =    21.64s             Synthesize event
+    t =    21.96s             Wait for app.ohthree.camera to idle
+    t =    21.97s         Waiting 10.0s for Button (First Match) to exist
+    t =    22.99s             Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    22.99s                 Checking existence of `Button (First Match)`
+    t =    23.04s         Checking existence of `"Allow" Button`
+    t =    23.12s         Tap "Allow" Button
+    t =    23.12s             Wait for com.apple.springboard to idle
+    t =    23.12s             Find the "Allow" Button
+    t =    23.18s             Check for interrupting elements affecting "kTCCServicePhotosAdd-allow-button" Button
+    t =    23.25s             Synthesize event
+    t =    23.57s             Wait for com.apple.springboard to idle
+    t =    23.85s         Waiting 10.0s for StaticText (First Match) to exist
+    t =    24.88s             Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    24.88s                 Checking existence of `StaticText (First Match)`
+    t =    25.44s Added attachment named 'screen-05-photo'
+    t =    25.44s         Tap "Next photo" Button
+    t =    25.44s             Wait for app.ohthree.camera to idle
+    t =    25.45s             Find the "Next photo" Button
+    t =    25.54s             Check for interrupting elements affecting "next" Button
+    t =    25.66s                 Wait for com.apple.springboard to idle
+    t =    25.70s             Synthesize event
+    t =    26.03s             Wait for app.ohthree.camera to idle
+    t =    26.47s         Waiting 3.0s for "Not now" Button to exist
+    t =    27.51s             Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    27.51s                 Checking existence of `"Not now" Button`
+    t =    28.58s         Tap "Not now" Button
+    t =    28.58s             Wait for app.ohthree.camera to idle
+    t =    28.59s             Find the "Not now" Button
+    t =    28.70s             Check for interrupting elements affecting "closePrices" Button
+    t =    28.84s                 Wait for com.apple.springboard to idle
+    t =    28.87s             Synthesize event
+    t =    29.20s             Wait for app.ohthree.camera to idle
+    t =    29.56s         Waiting 5.0s for "Next photo" Button to exist
+    t =    30.59s             Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    30.59s                 Checking existence of `"Next photo" Button`
+    t =    31.64s         Tap "Next photo" Button
+    t =    31.64s             Wait for app.ohthree.camera to idle
+    t =    31.65s             Find the "Next photo" Button
+    t =    31.72s             Check for interrupting elements affecting "next" Button
+    t =    31.82s                 Wait for com.apple.springboard to idle
+    t =    31.85s             Synthesize event
+    t =    32.16s             Wait for app.ohthree.camera to idle
+    t =    33.18s         Swipe left "cameraPicker" Any
+    t =    33.18s             Wait for app.ohthree.camera to idle
+    t =    33.19s             Find the "cameraPicker" Any
+    t =    33.30s             Check for interrupting elements affecting "cameraPicker" Other
+    t =    33.36s                 Wait for com.apple.springboard to idle
+    t =    33.42s             Synthesize event
+    t =    33.91s             Wait for app.ohthree.camera to idle
+    t =    34.96s         Swipe left "cameraPicker" Other
+    t =    34.97s             Wait for app.ohthree.camera to idle
+    t =    34.97s             Find the "cameraPicker" Other
+    t =    35.07s             Check for interrupting elements affecting "cameraPicker" Other
+    t =    35.14s                 Wait for com.apple.springboard to idle
+    t =    35.24s             Synthesize event
+    t =    35.77s             Wait for app.ohthree.camera to idle
+    t =    36.78s         Swipe left "cameraPicker" Other
+    t =    36.78s             Wait for app.ohthree.camera to idle
+    t =    36.79s             Find the "cameraPicker" Other
+    t =    36.96s             Check for interrupting elements affecting "cameraPicker" Other
+    t =    37.04s                 Wait for com.apple.springboard to idle
+    t =    37.15s             Synthesize event
+    t =    37.68s             Wait for app.ohthree.camera to idle
+    t =    38.80s         Find the "cameraPicker" Other
+    t =    39.35s Added attachment named 'screen-06-paid-camera'
+    t =    39.36s         Tap "mainButton" Button
+    t =    39.36s             Wait for app.ohthree.camera to idle
+    t =    39.36s             Find the "mainButton" Button
+    t =    39.46s             Check for interrupting elements affecting "mainButton" Button
+    t =    39.52s                 Wait for com.apple.springboard to idle
+    t =    39.55s             Synthesize event
+    t =    39.90s             Wait for app.ohthree.camera to idle
+    t =    39.92s         Waiting 25.0s for "Next photo" Button to exist
+    t =    40.95s             Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    40.95s                 Checking existence of `"Next photo" Button`
+    t =    41.05s                 Capturing element debug description
+    t =    41.98s             Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    41.98s                 Checking existence of `"Next photo" Button`
+    t =    42.05s         Tap "Next photo" Button
+    t =    42.05s             Wait for app.ohthree.camera to idle
+    t =    42.05s             Find the "Next photo" Button
+    t =    42.17s             Check for interrupting elements affecting "next" Button
+    t =    42.33s                 Wait for com.apple.springboard to idle
+    t =    42.37s             Synthesize event
+    t =    42.71s             Wait for app.ohthree.camera to idle
+    t =    42.72s         Waiting 3.0s for "Not now" Button to exist
+    t =    43.74s             Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    43.74s                 Checking existence of `"Not now" Button`
+    t =    43.82s                 Capturing element debug description
+    t =    44.74s             Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    44.74s                 Checking existence of `"Not now" Button`
+    t =    44.79s                 Capturing element debug description
+    t =    45.72s             Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    45.72s                 Checking existence of `"Not now" Button`
+    t =    45.82s                 Capturing element debug description
+    t =    45.82s             Checking existence of `"Not now" Button`
+    t =    45.92s         Collecting debug information to assist test failure triage
+    t =    45.93s             Requesting snapshot of accessibility hierarchy for app with pid 39891
+    t =    46.97s         Tap "mainButton" Button
+    t =    46.97s             Wait for app.ohthree.camera to idle
+    t =    46.98s             Find the "mainButton" Button
+    t =    47.08s             Check for interrupting elements affecting "mainButton" Button
+    t =    47.15s                 Wait for com.apple.springboard to idle
+    t =    47.20s             Synthesize event
+    t =    47.61s             Wait for app.ohthree.camera to idle
+    t =    47.62s         Waiting 25.0s for "Next photo" Button to exist
+    t =    48.64s             Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    48.64s                 Checking existence of `"Next photo" Button`
+    t =    48.84s                 Capturing element debug description
+    t =    49.68s             Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    49.68s                 Checking existence of `"Next photo" Button`
+    t =    49.75s         Tap "Next photo" Button
+    t =    49.75s             Wait for app.ohthree.camera to idle
+    t =    49.76s             Find the "Next photo" Button
+    t =    49.83s             Check for interrupting elements affecting "next" Button
+    t =    49.98s                 Wait for com.apple.springboard to idle
+    t =    50.01s             Synthesize event
+    t =    50.36s             Wait for app.ohthree.camera to idle
+    t =    50.38s         Waiting 3.0s for "Not now" Button to exist
+    t =    51.41s             Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    51.41s                 Checking existence of `"Not now" Button`
+    t =    51.46s                 Capturing element debug description
+    t =    52.38s             Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    52.38s                 Checking existence of `"Not now" Button`
+    t =    52.43s                 Capturing element debug description
+    t =    53.38s             Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    53.38s                 Checking existence of `"Not now" Button`
+    t =    53.42s                 Capturing element debug description
+    t =    53.43s             Checking existence of `"Not now" Button`
+    t =    53.45s         Collecting debug information to assist test failure triage
+    t =    53.45s             Requesting snapshot of accessibility hierarchy for app with pid 39891
+    t =    54.52s         Tap "mainButton" Button
+    t =    54.52s             Wait for app.ohthree.camera to idle
+    t =    54.53s             Find the "mainButton" Button
+    t =    54.64s             Check for interrupting elements affecting "mainButton" Button
+    t =    54.70s                 Wait for com.apple.springboard to idle
+    t =    54.76s             Synthesize event
+    t =    55.14s             Wait for app.ohthree.camera to idle
+    t =    55.17s         Waiting 25.0s for "Next photo" Button to exist
+    t =    56.19s             Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    56.19s                 Checking existence of `"Next photo" Button`
+    t =    56.32s                 Capturing element debug description
+    t =    57.18s             Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    57.18s                 Checking existence of `"Next photo" Button`
+    t =    58.74s Added attachment named 'screen-07-last-free-photo'
+    t =    58.75s         Tap "Next photo" Button
+    t =    58.75s             Wait for app.ohthree.camera to idle
+    t =    58.75s             Find the "Next photo" Button
+    t =    59.02s             Check for interrupting elements affecting "next" Button
+    t =    59.22s                 Wait for com.apple.springboard to idle
+    t =    59.31s             Synthesize event
+    t =    59.76s             Wait for app.ohthree.camera to idle
+    t =    59.76s         Waiting 3.0s for "Not now" Button to exist
+    t =    60.79s             Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    60.79s                 Checking existence of `"Not now" Button`
+    t =    60.81s                 Capturing element debug description
+    t =    61.77s             Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    61.77s                 Checking existence of `"Not now" Button`
+    t =    61.97s                 Capturing element debug description
+    t =    62.77s             Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    62.77s                 Checking existence of `"Not now" Button`
+    t =    62.81s                 Capturing element debug description
+    t =    62.81s             Checking existence of `"Not now" Button`
+    t =    62.85s         Collecting debug information to assist test failure triage
+    t =    62.85s             Requesting snapshot of accessibility hierarchy for app with pid 39891
+    t =    63.90s         Tap "mainButton" Button
+    t =    63.90s             Wait for app.ohthree.camera to idle
+    t =    63.91s             Find the "mainButton" Button
+    t =    64.58s             Check for interrupting elements affecting "mainButton" Button
+    t =    65.50s                 Wait for com.apple.springboard to idle
+    t =    65.55s             Synthesize event
+    t =    66.30s             Wait for app.ohthree.camera to idle
+    t =    66.74s         Waiting 5.0s for "Keep my 3 free cameras" Button to exist
+    t =    67.78s             Checking `Expect predicate `existsNoRetry == 1` for object "Keep my 3 free cameras" Button`
+    t =    67.78s                 Checking existence of `"Keep my 3 free cameras" Button`
+    t =    68.65s         Waiting 10.0s for "buy" Button to exist
+    t =    69.69s             Checking `Expect predicate `existsNoRetry == 1` for object "buy" Button`
+    t =    69.69s                 Checking existence of `"buy" Button`
+    t =    72.46s Added attachment named 'screen-08-paid-screen'
+    t =    72.46s         Tap "Keep my 3 free cameras" Button
+    t =    72.46s             Wait for app.ohthree.camera to idle
+    t =    72.47s             Find the "Keep my 3 free cameras" Button
+    t =    73.06s             Check for interrupting elements affecting "closePrices" Button
+    t =    73.83s                 Wait for com.apple.springboard to idle
+    t =    73.87s             Synthesize event
+    t =    75.73s             Wait for app.ohthree.camera to idle
+    t =    77.02s         Find the "cameraPicker" Other
+    t =    88.64s         Tap "Album" Button
+    t =    88.64s             Wait for app.ohthree.camera to idle
+    t =    88.90s             Find the "Album" Button
+    t =    90.53s             Check for interrupting elements affecting "album" Button
+    t =    92.04s                 Wait for com.apple.springboard to idle
+    t =    92.07s             Synthesize event
+    t =    92.67s             Wait for app.ohthree.camera to idle
+    t =    93.16s         Waiting 3.0s for "Use a photo you already have" Button to exist
+    t =    94.22s             Checking `Expect predicate `existsNoRetry == 1` for object "Use a photo you already have" Button`
+    t =    94.22s                 Checking existence of `"Use a photo you already have" Button`
+    t =    96.35s         Get number of matches for: Elements matching predicate 'label == "Photo"'
+    t =    97.47s Added attachment named 'screen-09-album'
+    t =    97.47s Tear Down
+Test Case '-[OhThreeUITests.WalkthroughTests testFromFirstOpenToPaidScreen]' passed (100.314 seconds).
+Test Case '-[OhThreeUITests.WalkthroughTests testOldPhoto]' started.
+    t =     0.00s Start Test at 2026-12-25 19:40:03.755
+    t =     0.06s Set Up
+    t =     0.24s         Open app.ohthree.camera
+    t =     0.25s             Launch app.ohthree.camera
+    t =     0.25s                 Terminate app.ohthree.camera:39891
+2026-12-25 19:40:12.502 xcodebuild[35444:103821] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 19:40:12.502 xcodebuild[35444:103821] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    20.99s                 Setting up automation session
+    t =    21.20s                 Wait for app.ohthree.camera to idle
+    t =    23.32s         Tap "start" Button
+    t =    23.32s             Wait for app.ohthree.camera to idle
+    t =    23.32s             Find the "start" Button
+    t =    23.53s             Check for interrupting elements affecting "start" Button
+    t =    23.64s                 Wait for com.apple.springboard to idle
+    t =    23.69s             Synthesize event
+    t =    24.05s             Wait for app.ohthree.camera to idle
+    t =    24.29s         Waiting 5.0s for "Album" Button to exist
+    t =    25.31s             Checking `Expect predicate `existsNoRetry == 1` for object "Album" Button`
+    t =    25.31s                 Checking existence of `"Album" Button`
+    t =    25.36s         Tap "Album" Button
+    t =    25.36s             Wait for app.ohthree.camera to idle
+    t =    25.37s             Find the "Album" Button
+    t =    25.45s             Check for interrupting elements affecting "album" Button
+    t =    25.50s                 Wait for com.apple.springboard to idle
+    t =    25.54s             Synthesize event
+    t =    25.88s             Wait for app.ohthree.camera to idle
+    t =    26.33s         Waiting 5.0s for "Use a photo you already have" Button to exist
+    t =    27.36s             Checking `Expect predicate `existsNoRetry == 1` for object "Use a photo you already have" Button`
+    t =    27.36s                 Checking existence of `"Use a photo you already have" Button`
+    t =    27.72s Added attachment named 'screen-14-empty-album'
+    t =    27.72s         Tap "Use a photo you already have" Button
+    t =    27.72s             Wait for app.ohthree.camera to idle
+    t =    27.73s             Find the "Use a photo you already have" Button
+    t =    27.85s             Check for interrupting elements affecting "oldPhoto" Button
+    t =    27.94s                 Wait for com.apple.springboard to idle
+    t =    27.97s             Synthesize event
+    t =    28.27s             Wait for app.ohthree.camera to idle
+    t =    28.53s         Waiting 15.0s for Image (First Match) to exist
+    t =    29.56s             Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    29.56s                 Checking existence of `Image (First Match)`
+    t =    32.93s                 Capturing element debug description
+    t =    33.56s             Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    33.56s                 Checking existence of `Image (First Match)`
+    t =    35.67s                 Capturing element debug description
+    t =    36.62s             Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    36.63s                 Checking existence of `Image (First Match)`
+    t =    43.95s                 Capturing element debug description
+    t =    44.20s             Checking existence of `Image (First Match)`
+    t =    53.08s Added attachment named 'screen-15-photo-picker'
+    t =    53.08s         Tap Image (First Match)[0.50, 0.50]
+    t =    53.08s             Wait for app.ohthree.camera to idle
+    t =    53.09s             Find the Image (First Match)
+    t =    55.08s             Check for interrupting elements affecting "PXGGridLayout-Info" Image
+    t =    55.53s                 Wait for com.apple.springboard to idle
+    t =    55.59s             Synthesize event
+    t =    55.60s                 Find the "PXGGridLayout-Info" Image
+    t =    57.30s                 Find the "PXGGridLayout-Info" Image
+    t =    59.06s                 Find the "PXGGridLayout-Info" Image
+    t =    60.77s             Wait for app.ohthree.camera to idle
+    t =    60.78s         Waiting 15.0s for "Save a copy" Button to exist
+    t =    61.86s             Checking `Expect predicate `existsNoRetry == 1` for object "Save a copy" Button`
+    t =    61.87s                 Checking existence of `"Save a copy" Button`
+    t =    64.35s Ignoring failure to get hierarchy for remote element in process 43172 (Error getting main window kAXErrorServerNotFound)
+    t =    64.36s Ignoring failure to get hierarchy for remote element in process 43172 (Error getting main window kAXErrorServerNotFound)
+    t =    64.36s                 Capturing element debug description
+    t =    64.78s             Checking `Expect predicate `existsNoRetry == 1` for object "Save a copy" Button`
+    t =    64.78s                 Checking existence of `"Save a copy" Button`
+    t =    64.87s         Waiting 20.0s for "Your photo, before and after" Any to exist
+    t =    65.89s             Checking `Expect predicate `existsNoRetry == 1` for object "Your photo, before and after" Any`
+    t =    65.89s                 Checking existence of `"Your photo, before and after" Any`
+    t =    67.73s Added attachment named 'screen-16-give-it-a-look'
+    t =    67.73s         Find the "Your photo, before and after" Any
+    t =    68.36s         Find the "Save a copy" Button
+    t =    68.64s         Find the Target Application 'app.ohthree.camera'
+    t =    68.86s         Tap "Save a copy" Button
+    t =    68.86s             Wait for app.ohthree.camera to idle
+    t =    68.87s             Find the "Save a copy" Button
+    t =    69.01s             Check for interrupting elements affecting "Save a copy" Button
+    t =    69.13s                 Wait for com.apple.springboard to idle
+    t =    69.17s             Synthesize event
+    t =    69.54s             Wait for app.ohthree.camera to idle
+    t =    69.57s         Waiting 25.0s for "Next photo" Button to exist
+    t =    70.57s             Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    70.58s                 Checking existence of `"Next photo" Button`
+    t =    70.82s         Waiting 15.0s for "goAhead" Button to exist
+    t =    71.83s             Checking `Expect predicate `existsNoRetry == 1` for object "goAhead" Button`
+    t =    71.83s                 Checking existence of `"goAhead" Button`
+    t =    72.07s         Tap "goAhead" Button
+    t =    72.07s             Wait for app.ohthree.camera to idle
+    t =    72.08s             Find the "goAhead" Button
+    t =    72.25s             Check for interrupting elements affecting "goAhead" Button
+    t =    72.57s                 Wait for com.apple.springboard to idle
+    t =    72.59s             Found 1 interrupting element:
+    t =    72.59s                 Find the Alert (Identity Binding)
+    t =    72.73s Alert from Target Application 'app.ohthree.camera'
+    t =    72.73s             Invoking UI interruption monitors for Alert from Target Application 'app.ohthree.camera'
+    t =    72.73s                 Find the Alert
+    t =    72.99s                 Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    73.29s                 Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+    t =    73.38s                 Checking existence of `Button (Elements matching predicate 'label CONTAINS[d] "Don’t" OR label CONTAINS "Cancel"')`
+    t =    73.64s                 Requesting snapshot of accessibility hierarchy for app with pid 42697
+    t =    73.69s                 Find: Descendants matching type Alert
+    t =    73.69s                 Find: Identity Binding
+    t =    73.95s                 Requesting snapshot of accessibility hierarchy for app with pid 42697
+    t =    73.99s                 Find: Descendants matching type Alert
+    t =    73.99s                 Find: Identity Binding
+    t =    73.99s                 Requesting snapshot of accessibility hierarchy for app with pid 42697
+    t =    74.03s                 Find: Descendants matching type Alert
+    t =    74.04s                 Requesting snapshot of accessibility hierarchy for app with pid 42697
+    t =    74.24s Default interruption handler not attempting to dismiss alert: unable to find any qualified button in Attributes: Alert, 0x10a5ebac0, {{0.0, 0.0}, {820.0, 1180.0}}
+Element subtree:
+ →Alert, 0x10a5ebac0, {{0.0, 0.0}, {820.0, 1180.0}}
+    Image, 0x10a5e9b80, {{73.0, 50.0}, {674.0, 898.0}}, label: 'Your photo'
+    StaticText, 0x10a5e9680, {{7.0, 941.0}, {243.0, 150.0}}, label: 'Pocket 03, Saving'
+      Image, 0x10a5ee1c0, {{7.0, 941.0}, {150.0, 150.0}}, label: 'camera-pocket'
+      StaticText, 0x10a5ee080, {{156.0, 990.5}, {94.0, 27.0}}, label: 'Pocket 03'
+      StaticText, 0x10a8c4000, {{156.0, 1021.5}, {45.5, 20.0}}, label: 'Saving'
+    Button, 0x10a8c4140, {{24.0, 1084.0}, {72.0, 60.0}}, identifier: 'trash', label: 'Delete'
+    Button, 0x10a8c4280, {{108.0, 1084.0}, {604.0, 60.0}}, identifier: 'next', label: 'Next photo'
+    Button, 0x10a8c43c0, {{724.0, 1084.0}, {72.0, 60.0}}, identifier: 'square.and.arrow.up', label: 'Share'
+Path to element:
+ →Application, 0x10a5e97c0, pid: 42697, label: 'Oh Three'
+  ↳Window (Main), 0x10a5eb840, {{0.0, 0.0}, {820.0, 1180.0}}
+   ↳Other, 0x10a5e8140, {{0.0, 0.0}, {820.0, 1180.0}}
+    ↳Other, 0x10a5e8000, {{0.0, 0.0}, {820.0, 1180.0}}
+     ↳Other, 0x10a5ea300, {{0.0, 0.0}, {820.0, 1180.0}}
+      ↳Other, 0x10a5ea580, {{0.0, 0.0}, {820.0, 1180.0}}
+       ↳Alert, 0x10a5ebac0, {{0.0, 0.0}, {820.0, 1180.0}}
+Query chain:
+ →Find: Target Application 'app.ohthree.camera'
+  Output: {
+    Application, 0x10a8d2580, pid: 42697, label: 'Oh Three'
+  }
+  ↪︎Find: Descendants matching type Alert
+    Output: {
+      Alert, 0x10a8e2e40, {{0.0, 0.0}, {820.0, 1180.0}}
+      Alert, 0x10a8e3980, {{0.0, 0.0}, {820.0, 1180.0}}
+    }
+    ↪︎Find: Identity Binding
+      Output: {
+        Alert, 0x10a8c7840, {{0.0, 0.0}, {820.0, 1180.0}}
+      }
+.
+    t =    74.25s                 Find the Alert at {{0.0, 0.0}, {820.0, 1180.0}}
+    t =    74.37s                 Find the Alert
+    t =    74.50s No monitors handled UI interruption, checking to see if element still exists...
+    t =    74.59s                     Checking existence of `Alert`
+    t =    74.83s Did not handle the interruption, but will attempt to continue…
+    t =    74.84s             Synthesize event
+    t =    75.24s             Wait for app.ohthree.camera to idle
+    t =    75.25s         Waiting 10.0s for Button (First Match) to exist
+    t =    76.29s             Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    76.29s                 Checking existence of `Button (First Match)`
+    t =    76.38s         Checking existence of `"Allow" Button`
+    t =    76.43s         Tap "Allow" Button
+    t =    76.43s             Wait for com.apple.springboard to idle
+    t =    76.44s             Find the "Allow" Button
+    t =    76.52s             Check for interrupting elements affecting "kTCCServicePhotosAdd-allow-button" Button
+    t =    76.59s             Synthesize event
+    t =    76.92s             Wait for com.apple.springboard to idle
+    t =    78.52s Added attachment named 'screen-17-copy-saved'
+    t =    78.53s Tear Down
+Test Case '-[OhThreeUITests.WalkthroughTests testOldPhoto]' passed (79.012 seconds).
+Test Case '-[OhThreeUITests.WalkthroughTests testPaying]' started.
+    t =     0.00s Start Test at 2026-12-25 19:41:22.768
+    t =     0.04s Set Up
+    t =     0.09s         Open app.ohthree.camera
+    t =     0.09s             Launch app.ohthree.camera
+    t =     0.09s                 Terminate app.ohthree.camera:42697
+2026-12-25 19:41:23.975 xcodebuild[35444:103821] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 19:41:23.975 xcodebuild[35444:103821] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.67s                 Setting up automation session
+    t =     7.31s                 Wait for app.ohthree.camera to idle
+<unknown>:0: warning: -[OhThreeUITests.WalkthroughTests testPaying] : Update the Info.plist: Support for all orientations will soon be required.
+    t =     9.64s         Tap "start" Button
+    t =     9.64s             Wait for app.ohthree.camera to idle
+    t =     9.64s             Find the "start" Button
+    t =     9.88s             Check for interrupting elements affecting "start" Button
+    t =     9.93s                 Wait for com.apple.springboard to idle
+    t =     9.97s             Synthesize event
+    t =    10.00s                 Scroll element to visible
+    t =    10.00s                 Find the "start" Button
+    t =    10.10s                 Computed hit point {410, 1114} after scrolling to visible
+    t =    10.42s             Wait for app.ohthree.camera to idle
+    t =    10.69s         Waiting 5.0s for "Options" Button to exist
+    t =    11.74s             Checking `Expect predicate `existsNoRetry == 1` for object "Options" Button`
+    t =    11.74s                 Checking existence of `"Options" Button`
+    t =    11.80s         Tap "Options" Button
+    t =    11.80s             Wait for app.ohthree.camera to idle
+    t =    11.81s             Find the "Options" Button
+    t =    11.86s             Check for interrupting elements affecting "options" Button
+    t =    11.90s                 Wait for com.apple.springboard to idle
+    t =    11.93s             Synthesize event
+    t =    12.26s             Wait for app.ohthree.camera to idle
+    t =    12.66s         Tap Button (First Match)
+    t =    12.66s             Wait for app.ohthree.camera to idle
+    t =    13.18s             Find the Button (First Match)
+    t =    13.59s             Check for interrupting elements affecting "settings" Button
+    t =    13.70s                 Wait for com.apple.springboard to idle
+    t =    13.73s             Synthesize event
+    t =    14.06s             Wait for app.ohthree.camera to idle
+    t =    14.54s         Tap "See all cameras" Button
+    t =    14.54s             Wait for app.ohthree.camera to idle
+    t =    14.55s             Find the "See all cameras" Button
+    t =    14.74s             Check for interrupting elements affecting "seeAll" Button
+    t =    14.83s                 Wait for com.apple.springboard to idle
+    t =    14.87s             Synthesize event
+    t =    15.19s             Wait for app.ohthree.camera to idle
+    t =    15.58s         Waiting 10.0s for "buy" Button to exist
+    t =    16.61s             Checking `Expect predicate `existsNoRetry == 1` for object "buy" Button`
+    t =    16.61s                 Checking existence of `"buy" Button`
+    t =    18.00s Added attachment named 'screen-18-paid-from-settings'
+    t =    18.00s         Tap "buy" Button
+    t =    18.00s             Wait for app.ohthree.camera to idle
+    t =    18.01s             Find the "buy" Button
+    t =    18.19s             Check for interrupting elements affecting "buy" Button
+    t =    18.32s                 Wait for com.apple.springboard to idle
+    t =    18.36s             Synthesize event
+    t =    18.86s             Wait for app.ohthree.camera to idle
+    t =    18.89s         Waiting 8.0s for "The full set is open" StaticText to exist
+    t =    19.90s             Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    19.90s                 Checking existence of `"The full set is open" StaticText`
+    t =    20.19s         Waiting 15.0s for "The full set is open" StaticText to exist
+    t =    21.21s             Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    21.21s                 Checking existence of `"The full set is open" StaticText`
+    t =    22.98s Added attachment named 'screen-19-thank-you'
+    t =    22.98s         Tap "Done" Button
+    t =    22.98s             Wait for app.ohthree.camera to idle
+    t =    22.98s             Find the "Done" Button
+    t =    24.05s             Check for interrupting elements affecting "Done" Button
+    t =    24.55s                 Wait for com.apple.springboard to idle
+    t =    24.60s             Synthesize event
+    t =    25.11s             Wait for app.ohthree.camera to idle
+    t =    25.45s         Waiting 5.0s for StaticText (First Match) to exist
+    t =    26.48s             Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    26.48s                 Checking existence of `StaticText (First Match)`
+    t =    27.33s Added attachment named 'screen-20-settings-paid'
+    t =    27.33s Tear Down
+Test Case '-[OhThreeUITests.WalkthroughTests testPaying]' passed (27.678 seconds).
+Test Case '-[OhThreeUITests.WalkthroughTests testSettings]' started.
+    t =     0.00s Start Test at 2026-12-25 19:41:50.446
+    t =     0.04s Set Up
+    t =     0.09s         Open app.ohthree.camera
+    t =     0.09s             Launch app.ohthree.camera
+    t =     0.09s                 Terminate app.ohthree.camera:43914
+2026-12-25 19:41:51.550 xcodebuild[35444:103821] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 19:41:51.550 xcodebuild[35444:103821] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.61s                 Setting up automation session
+    t =     6.70s                 Wait for app.ohthree.camera to idle
+<unknown>:0: warning: -[OhThreeUITests.WalkthroughTests testSettings] : Update the Info.plist: Support for all orientations will soon be required.
+    t =     9.20s         Tap "start" Button
+    t =     9.20s             Wait for app.ohthree.camera to idle
+    t =     9.20s             Find the "start" Button
+    t =     9.38s             Check for interrupting elements affecting "start" Button
+    t =     9.44s                 Wait for com.apple.springboard to idle
+    t =     9.48s             Synthesize event
+    t =     9.82s             Wait for app.ohthree.camera to idle
+    t =    10.21s         Waiting 5.0s for "Options" Button to exist
+    t =    11.25s             Checking `Expect predicate `existsNoRetry == 1` for object "Options" Button`
+    t =    11.25s                 Checking existence of `"Options" Button`
+    t =    11.35s         Tap "Options" Button
+    t =    11.35s             Wait for app.ohthree.camera to idle
+    t =    11.36s             Find the "Options" Button
+    t =    11.44s             Check for interrupting elements affecting "options" Button
+    t =    11.50s                 Wait for com.apple.springboard to idle
+    t =    11.53s             Synthesize event
+    t =    11.88s             Wait for app.ohthree.camera to idle
+    t =    12.29s         Swipe up Target Application 'app.ohthree.camera'
+    t =    12.29s             Wait for app.ohthree.camera to idle
+    t =    12.78s             Find the Target Application 'app.ohthree.camera'
+    t =    13.05s             Check for interrupting elements affecting "Oh Three" Application
+    t =    13.13s                 Wait for com.apple.springboard to idle
+    t =    13.16s             Synthesize event
+    t =    13.63s             Wait for app.ohthree.camera to idle
+    t =    14.20s         Tap Button (First Match)
+    t =    14.20s             Wait for app.ohthree.camera to idle
+    t =    14.21s             Find the Button (First Match)
+    t =    14.41s             Check for interrupting elements affecting "settings" Button
+    t =    14.51s                 Wait for com.apple.springboard to idle
+    t =    14.55s             Synthesize event
+    t =    14.90s             Wait for app.ohthree.camera to idle
+    t =    15.33s         Waiting 5.0s for "Restore purchase" Button to exist
+    t =    16.35s             Checking `Expect predicate `existsNoRetry == 1` for object "Restore purchase" Button`
+    t =    16.35s                 Checking existence of `"Restore purchase" Button`
+    t =    17.68s Added attachment named 'screen-13-settings'
+    t =    17.68s Tear Down
+Test Case '-[OhThreeUITests.WalkthroughTests testSettings]' passed (17.954 seconds).
+Test Suite 'WalkthroughTests' failed at 2026-12-25 19:42:08.400.
+	 Executed 6 tests, with 1 failure (0 unexpected) in 590.637 (592.213) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-25 19:42:08.406.
+	 Executed 6 tests, with 1 failure (0 unexpected) in 590.637 (592.219) seconds
+Test Suite 'Selected tests' failed at 2026-12-25 19:42:08.407.
+	 Executed 6 tests, with 1 failure (0 unexpected) in 590.637 (592.220) seconds
+2026-12-25 19:43:02.745 xcodebuild[35444:103821] [MT] IDETestOperationsObserverDebug: 906.710 elapsed -- Testing started completed.
+2026-12-25 19:43:02.745 xcodebuild[35444:103821] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 19:43:02.745 xcodebuild[35444:103821] [MT] IDETestOperationsObserverDebug: 906.710 sec, +906.710 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/out-ipad.xcresult
+
+Failing tests:
+	WalkthroughTests.testCameraRefused()
+
+** TEST EXECUTE FAILED **
+
+Testing started
