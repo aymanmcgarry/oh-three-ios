@@ -13,8 +13,15 @@ final class StoreTests: AppCase {
         app.buttons["date"].tap()
         let years = app.sliders["year"]
         XCTAssertTrue(years.waitForExistence(timeout: 5))
-        years.adjust(toNormalizedSliderPosition: place)
-        sleep(2)
+        // The test's own finger often stops one year off, so it checks and tries a little to the side.
+        let wanted = "'" + String(String(1998 + Int((place * 11).rounded())).suffix(2))
+        for aside in [0, -0.03, 0.03, -0.06, 0.06] {
+            years.adjust(toNormalizedSliderPosition: min(max(place + aside, 0), 1))
+            sleep(1)
+            if app.buttons["date"].label.contains(wanted) { break }
+        }
+        XCTAssertTrue(app.buttons["date"].label.contains(wanted), app.buttons["date"].label)
+        sleep(1)
         if let name { keep(name) }
         app.buttons["date"].tap()
         XCTAssertTrue(years.waitForNonExistence(timeout: 5))
@@ -73,7 +80,7 @@ final class StoreTests: AppCase {
         app.buttons["mode"].tap()
         button.tap()
         answerSystemQuestion()
-        sleep(6)
+        sleep(14) // The first recording can start late, and 0:00 on the counter looks broken.
         keep("store-\(language)-3-video")
         button.tap()
         XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 25))

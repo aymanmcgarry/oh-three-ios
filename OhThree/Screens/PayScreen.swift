@@ -28,6 +28,8 @@ struct PayScreen: View {
         .onChange(of: shop.isPaid) { if $1 { message = nil; withAnimation { isBought = true } } }
         // Counts as seen only when there was a price to see.
         .onChange(of: shop.shelf, initial: true) { if $1 == .ready { model.prefs.hasSeenPrices = true } }
+        // Without a connection at the start there was no price yet. By now there may be one.
+        .task { if shop.shelf == .failed { await shop.load() } }
         .sheet(isPresented: $showsPrivacy) { PrivacyScreen() }
         .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) { Button("OK", role: .cancel) {} }
     }
@@ -48,17 +50,18 @@ struct PayScreen: View {
         let top: CGFloat = fades ? 0.08 : 0.18, bottom: CGFloat = fades ? 0.9 : 0.8
         return GeometryReader { space in
             let width = fades ? min(space.size.width, space.size.height * 1.7) : space.size.width
-            Image("group").resizable().scaledToFill().frame(width: width, height: space.size.height)
+            let height = fades ? min(space.size.height, width / 1.6) : space.size.height
+            Image("group").resizable().scaledToFill().frame(width: width, height: height)
                 .mask {
                     LinearGradient(stops: [.init(color: side, location: 0), .init(color: .black, location: 0.12), .init(color: .black, location: 0.88), .init(color: side, location: 1)],
                                    startPoint: .leading, endPoint: .trailing)
                 }
-                .frame(width: space.size.width).opacity(space.size.height < 84 ? 0 : 1)
+                .mask {
+                    LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: top), .init(color: .black, location: bottom), .init(color: .clear, location: 1)],
+                                   startPoint: .top, endPoint: .bottom)
+                }
+                .frame(width: space.size.width, height: space.size.height).opacity(space.size.height < 84 ? 0 : 1)
         }
-            .mask {
-                LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: top), .init(color: .black, location: bottom), .init(color: .clear, location: 1)],
-                               startPoint: .top, endPoint: .bottom)
-            }
             .padding(.horizontal, -24)
             .accessibilityHidden(true)
     }
