@@ -381,6 +381,7 @@ final class CameraController: NSObject, @unchecked Sendable {
             #if targetEnvironment(simulator)
             if seconds > 3, ProcessInfo.processInfo.arguments.contains("-phoneFills") { finishClip() }
             if seconds > 3, ProcessInfo.processInfo.arguments.contains("-callComesIn") { sessionInterrupted() }
+            if seconds > 3, ProcessInfo.processInfo.arguments.contains("-cameraStopsFilming") { cameraStopped() }
             #endif
         }
 
@@ -394,6 +395,13 @@ final class CameraController: NSObject, @unchecked Sendable {
     }
 
     @objc private func sessionFailed() {
+        #if !targetEnvironment(simulator)
+        cameraStopped()
+        #endif
+        // The simulator has no camera. Its session only carries sound, and the Mac's video service sometimes drops it while the picture goes on.
+    }
+
+    private func cameraStopped() {
         // Keeps what was filmed until now.
         queue.async { if self.recorder != nil { self.finishClip() } }
         DispatchQueue.main.async { self.state = .failed(String(localized: "The camera stopped. Tap to start it again.")) }
@@ -434,7 +442,7 @@ final class CameraController: NSObject, @unchecked Sendable {
         if ProcessInfo.processInfo.arguments.contains("-cameraRefused") { state = .refused; return }
         state = .running
         demoTimer?.invalidate()
-        if ProcessInfo.processInfo.arguments.contains("-cameraStops") { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { self.sessionFailed() } }
+        if ProcessInfo.processInfo.arguments.contains("-cameraStops") { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { self.cameraStopped() } }
         let began = Date.now
         demoTimer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
             guard let self, let picture = self.demoPicture.map(self.zoomed) else { return }

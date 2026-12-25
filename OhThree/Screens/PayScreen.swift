@@ -181,7 +181,7 @@ struct PayScreen: View {
     private func restore() {
         isBusy = true
         Task {
-            if await shop.restore() { withAnimation { isBought = true } } else { message = String(localized: "No running plan was found for this Apple Account.") }
+            if await shop.restore() { withAnimation { isBought = true } } else { message = String(localized: "No active plan was found for this Apple Account.") }
             isBusy = false
         }
     }

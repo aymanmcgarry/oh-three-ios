@@ -192,7 +192,7 @@ final class HardTests: AppCase {
 
     /// A phone call, or a phone that fills up, ends the video and keeps it.
     func testCallAndFullPhoneKeepTheVideo() {
-        for shortcut in ["-callComesIn", "-phoneFills"] {
+        for shortcut in ["-callComesIn", "-phoneFills", "-cameraStopsFilming"] {
             app.launchArguments = ["-freshStart", shortcut]
             openCamera()
             app.buttons["Switch to video"].tap()
@@ -201,6 +201,13 @@ final class HardTests: AppCase {
             XCTAssertTrue(app.buttons["Next clip"].waitForExistence(timeout: 40), "\(shortcut) ends the video by itself")
             answerSystemQuestion()
             goOn("Next clip")
+            if shortcut == "-cameraStopsFilming" {
+                let words = app.buttons["The camera stopped. Tap to start it again."]
+                XCTAssertTrue(words.waitForExistence(timeout: 5), "it says so after the video is safe")
+                keep("72-camera-stopped")
+                words.tap()
+                XCTAssertTrue(words.waitForNonExistence(timeout: 5), "one tap starts it again")
+            }
             app.buttons["Album"].tap()
             XCTAssertTrue(app.buttons["Video"].waitForExistence(timeout: 5), "\(shortcut) keeps the video")
             app.terminate()
@@ -396,11 +403,14 @@ final class HardTests: AppCase {
 
     /// One press gives the pose and the moment after it. Either one can go, and +1 switches the second one off.
     func testTheOneAfter() {
+        app.launchArguments += ["-longPause"]
         openCamera()
         XCTAssertEqual(app.buttons["oneAfter"].value as? String, "On")
         button.tap()
         XCTAssertTrue(app.staticTexts["oneMore"].waitForExistence(timeout: 5), "it says that one more is coming")
+        XCTAssertEqual(app.staticTexts["oneMore"].label, "Hold on, one more")
         keep("66-one-more-coming")
+        XCTAssertTrue(app.staticTexts["oneMore"].exists, "the words are there long enough to read, and are in the picture above")
         XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
         answerSystemQuestion()
         XCTAssertTrue(text("Saved to Photos").waitForExistence(timeout: 20))

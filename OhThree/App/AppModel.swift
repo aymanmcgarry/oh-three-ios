@@ -47,8 +47,15 @@ final class AppModel {
     private(set) var isTaking = false
     /// Between the pose and the picture after it.
     private(set) var isOneMoreComing = false
+    /// The second picture is being taken. The words stay until it is, so nobody lowers the phone too early.
+    private(set) var isTakingOneAfter = false
     /// How long the second picture waits, so people have time to relax.
-    private static let pause = Duration.seconds(1.2)
+    private static let pause: Duration = {
+        #if targetEnvironment(simulator)
+        if ProcessInfo.processInfo.arguments.contains("-longPause") { return .seconds(6) }
+        #endif
+        return .seconds(1.2)
+    }()
     private var isRatingMoment = false
     /// Goes up when a try is used, so the counters on screen refresh.
     private var triesVersion = 0
@@ -236,12 +243,12 @@ final class AppModel {
     private func takeOneAfter() async throws -> CIImage {
         isOneMoreComing = true
         camera.glow(true)
-        defer { isOneMoreComing = false; camera.glow(false) }
+        defer { isOneMoreComing = false; isTakingOneAfter = false; camera.glow(false) }
         try await Task.sleep(for: Self.pause / 2)
         // Off again well before the picture, so the light in it is right.
         camera.glow(false)
         try await Task.sleep(for: Self.pause / 2)
-        isOneMoreComing = false
+        isTakingOneAfter = true
         return try await camera.takePhoto(.oneAfter, flash: prefs.flash, silent: !prefs.sounds)
     }
 

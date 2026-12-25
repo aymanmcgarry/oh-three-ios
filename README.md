@@ -18,7 +18,7 @@ An iPhone camera that takes photos that look like 2003. SwiftUI, iOS 18 and late
 ## Building
 `brew install xcodegen && xcodegen generate`, then open `OhThree.xcodeproj`. Without a Mac, run the **Check** workflow by hand. It tests on seven pretend devices and saves logs and pictures on the `results-…` branches. Save up changes, because all our apps share five Macs. Never turn on paid minutes.
 
-The simulator has no camera, so it shows the picture named in `DEMO_PHOTO`.
+The simulator has no camera, so it shows the picture named in `DEMO_PHOTO`. Its video service can stop on a busy Mac; the app ignores that there. On a real iPhone, a camera that stops ends the video, keeps it, and says so (`testCallAndFullPhoneKeepTheVideo`).
 
 ## Languages
 The words are in `OhThree/Resources/*.xcstrings`: English and ten more. Customers get English plus the ones named in `RELEASED_LANGUAGES` in `project.yml`; a script there leaves the rest out of the released app. First update: Spanish (Mexico), Portuguese (Brazil), Japanese and German. The next: French, Spanish (Spain), Italian, Korean, Chinese (Traditional) and Arabic. A fluent reader has to check the payment words first. `tools/source_check.py` fails when a word on screen is missing in any language.

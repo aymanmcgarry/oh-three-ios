@@ -98,7 +98,7 @@ struct OptionRow<Control: View>: View {
             if !textSize.isAccessibilitySize { Spacer(minLength: 8) }
             control().font(.host(16, .bold))
         }
-        .frame(maxWidth: .infinity, minHeight: 62, alignment: .leading).padding(.vertical, 2)
+        .padding(.vertical, 10).frame(maxWidth: .infinity, minHeight: 66, alignment: .leading)
         .contentShape(.rect)
         .overlay(alignment: .bottom) { Color(hex: 0xDFE2EC).frame(height: 1) }
     }

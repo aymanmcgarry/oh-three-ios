@@ -71,7 +71,7 @@ struct SettingsScreen: View {
     private func restore() {
         isRestoring = true
         Task {
-            restoreAnswer = await model.purchases.restore() ? String(localized: "Your plan is running, and every camera is open.") : String(localized: "No running plan was found for this Apple Account.")
+            restoreAnswer = await model.purchases.restore() ? String(localized: "Your plan is active, and every camera is open.") : String(localized: "No active plan was found for this Apple Account.")
             isRestoring = false
         }
     }
@@ -83,7 +83,7 @@ struct PrivacyScreen: View {
         ("Your photos stay on your phone.", "The app has no server. It cannot send your photos, videos or location anywhere."),
         ("No account, no ads, no tracking.", "The app collects nothing about you, and there are no other companies’ tools inside it."),
         ("What it asks for, and why.", "The camera, to take pictures. The microphone, only when you start a video. Adding to Photos, so your pictures are saved there. It cannot look at the photos you already have. You choose old ones yourself, one at a time."),
-        ("Payments go through Apple.", "The app learns only whether your plan is running. It never sees your name or card."),
+        ("Payments go through Apple.", "The app learns only whether your plan is active. It never sees your name or card."),
         ("Deleting the app.", "This removes its album and settings. Copies in your Photos app stay."),
     ]
 

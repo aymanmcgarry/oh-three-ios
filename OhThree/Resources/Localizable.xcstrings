@@ -1019,71 +1019,6 @@
         }
       }
     },
-    "And one more": {
-      "extractionState": "manual",
-      "localizations": {
-        "es-MX": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Y una más"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "E mais uma"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "もう1枚"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Und noch eins"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Et encore une"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Y una más"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "E ancora una"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "한 장 더"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "再來一張"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "ولقطة أخرى"
-          }
-        }
-      }
-    },
     "Apple couldn’t confirm this purchase. The cameras are not open yet. Try Restore in a minute.": {
       "extractionState": "manual",
       "localizations": {
@@ -3359,6 +3294,71 @@
         }
       }
     },
+    "Hold on, one more": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Espera, una más"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Espere, mais uma"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "そのまま、もう1枚"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Moment, noch eins"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Attendez, encore une"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Espera, una más"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aspetta, ancora una"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "잠깐, 한 장 더"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "等等，再來一張"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لحظة، لقطة أخرى"
+          }
+        }
+      }
+    },
     "If it was also saved to the Photos app, that copy stays until you delete it there.": {
       "extractionState": "manual",
       "localizations": {
@@ -4724,6 +4724,71 @@
         }
       }
     },
+    "No active plan was found for this Apple Account.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se encontró un plan activo en esta Cuenta de Apple."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nenhum plano ativo foi encontrado nesta Conta Apple."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このApple Accountには有効なプランが見つかりませんでした。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Für diesen Apple Account wurde kein laufendes Abo gefunden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aucun abonnement en cours pour ce compte Apple."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No hay ningún plan activo en esta cuenta de Apple."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nessun piano attivo trovato per questo Apple Account."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 Apple 계정에서 이용 중인 플랜을 찾지 못했어요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "這個 Apple 帳號沒有使用中的方案。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لم يُعثر على خطة سارية لحساب Apple هذا."
+          }
+        }
+      }
+    },
     "No free tries left": {
       "extractionState": "manual",
       "localizations": {
@@ -4785,71 +4850,6 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "انتهت التجارب المجانية"
-          }
-        }
-      }
-    },
-    "No running plan was found for this Apple Account.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es-MX": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "No se encontró un plan activo en esta Cuenta de Apple."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Nenhum plano ativo foi encontrado nesta Conta Apple."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "このApple Accountには有効なプランが見つかりませんでした。"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Für diesen Apple Account wurde kein laufendes Abo gefunden."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Aucun abonnement en cours pour ce compte Apple."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "No hay ningún plan activo en esta cuenta de Apple."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Nessun piano attivo trovato per questo Apple Account."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "이 Apple 계정에서 이용 중인 플랜을 찾지 못했어요."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "這個 Apple 帳號沒有使用中的方案。"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "لم يُعثر على خطة سارية لحساب Apple هذا."
           }
         }
       }
@@ -8400,7 +8400,7 @@
         }
       }
     },
-    "The app learns only whether your plan is running. It never sees your name or card.": {
+    "The app learns only whether your plan is active. It never sees your name or card.": {
       "extractionState": "manual",
       "localizations": {
         "es-MX": {
@@ -10350,7 +10350,7 @@
         }
       }
     },
-    "Your plan is running, and every camera is open.": {
+    "Your plan is active, and every camera is open.": {
       "extractionState": "manual",
       "localizations": {
         "es-MX": {

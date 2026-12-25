@@ -150,7 +150,7 @@ final class ArabicTests: AppCase {
         button.tap()
         sleep(1)
         try look("08-counting-down", words: false)
-        if app.staticTexts["oneMore"].waitForExistence(timeout: 10) { try look("09-one-more", words: false) }
+        if app.staticTexts["oneMore"].firstMatch.waitForExistence(timeout: 10) { try look("09-one-more", words: false) }
         XCTAssertTrue(app.buttons["goAhead"].waitForExistence(timeout: 30))
         try look("10-before-photos-question")
         answerSystemQuestion()

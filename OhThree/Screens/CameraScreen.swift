@@ -56,12 +56,12 @@ struct CameraScreen: View {
                 Text("\(left)").font(.host(140, .heavy)).foregroundStyle(.white).shadow(radius: 12)
                     .contentTransition(.numericText(countsDown: true))
             }
+            Color.white.opacity(model.isTaking && (!model.isOneMoreComing || model.isTakingOneAfter) ? 0.72 : 0).allowsHitTesting(false)
             if model.isOneMoreComing {
-                Text("And one more").environment(\.layoutDirection, direction).font(.host(28, .heavy)).foregroundStyle(Color.ink).multilineTextAlignment(.center)
+                Text("Hold on, one more").environment(\.layoutDirection, direction).font(.host(28, .heavy)).foregroundStyle(Color.ink).multilineTextAlignment(.center)
                     .padding(.horizontal, 24).padding(.vertical, 14).background(.white, in: .capsule).padding(24)
                     .accessibilityIdentifier("oneMore")
             }
-            Color.white.opacity(model.isTaking && !model.isOneMoreComing ? 0.72 : 0).allowsHitTesting(false)
         }
         .overlay(alignment: .bottomTrailing) { date(width: width) }
         .overlay(alignment: .top) { topRow(spacing: width < 300 ? 4 : 8).padding(.horizontal, 14).padding(.top, max(top, 14)) }

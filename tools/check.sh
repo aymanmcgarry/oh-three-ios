@@ -20,7 +20,7 @@ print((fits or found)[-1]['identifier'] if found else '')" "$ios" "$device")
   id=$(xcrun simctl create "check-$name" "$device" "$runtime") || { echo "NO DEVICE: $name ($device, iOS $ios)"; FAILED=1; continue; }
   echo "=== $name: $device, $runtime"
   pick=(); for t in $tests; do pick+=("-only-testing:$t"); done
-  [ -z "$tests" ] && pick=("-skip-testing:OhThreeUITests/RandomTappingTests" "-skip-testing:OhThreeUITests/StoreTests")
+  [ -z "$tests" ] && pick=("-skip-testing:OhThreeUITests/RandomTappingTests" "-skip-testing:OhThreeUITests/StoreTests" "-skip-testing:OhThreeUITests/ArabicTests")
   # From iOS 27 on, the pretend App Store doesn't answer tests that run inside the app. Those run on iOS 26.
   [ -z "$tests" ] && [[ "$ios" == 27* ]] && pick+=("-skip-testing:OhThreeTests/PurchaseTests")
   xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination "id=$id" -derivedDataPath build \
@@ -37,7 +37,7 @@ if [ "${RELEASE:-}" = yes ]; then
     -derivedDataPath release CODE_SIGNING_ALLOWED=NO > "$RESULTS/release.log" 2>&1 || { grep "error:" "$RESULTS/release.log" | sort -u; exit 1; }
   APP=release/Build/Products/Release-iphoneos/OhThree.app
   find "$APP" -type f | sort > "$RESULTS/release-files.txt"; du -sh "$APP"
-  if strings -a "$APP/OhThree" | grep -nE "freshStart|sameAsBefore|photoFails|cameraRefused|cameraStops|DEMO_PHOTO|phoneFills|callComesIn|secondFails|secondNeverComes"; then echo "LEFTOVER test shortcut"; FAILED=1; else echo "No test shortcuts inside"; fi
+  if strings -a "$APP/OhThree" | grep -nE "freshStart|sameAsBefore|photoFails|cameraRefused|cameraStops|longPause|DEMO_PHOTO|phoneFills|callComesIn|secondFails|secondNeverComes"; then echo "LEFTOVER test shortcut"; FAILED=1; else echo "No test shortcuts inside"; fi
   if grep -iE "storekit$|lifeguard|neon\.jpg|xctest" "$RESULTS/release-files.txt"; then echo "LEFTOVER test file"; FAILED=1; else echo "No test files inside"; fi
   LANGUAGES=$(cd "$APP" && ls -d *.lproj 2>/dev/null | tr '\n' ' '); echo "Languages inside: $LANGUAGES"
   EXPECTED=$(for code in en $(sed -n 's/^ *RELEASED_LANGUAGES: "\(.*\)"$/\1/p' project.yml); do echo "$code.lproj"; done | sort | tr '\n' ' ')

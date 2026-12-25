@@ -67,6 +67,7 @@ final class WalkthroughTests: AppCase {
         XCTAssertTrue(app.buttons["Stop"].waitForExistence(timeout: 10) || button.label == "Stop")
         let moving = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES 'Recording, ([2-9]|1[0-9]) seconds'")).firstMatch
         XCTAssertTrue(moving.waitForExistence(timeout: 12), "the counter should move")
+        XCTAssertFalse(app.buttons["The camera stopped. Tap to start it again."].exists)
         keep("10-recording")
         button.tap()
         XCTAssertTrue(app.buttons["Next clip"].waitForExistence(timeout: 25))
