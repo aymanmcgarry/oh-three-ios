@@ -155,8 +155,8 @@ final class PictureTests: XCTestCase {
         XCTAssertTrue(reader.startReading())
         func ends(_ image: CIImage) -> [Double] {
             let e = image.extent, part = e.height / 8
-            return average(image.cropped(to: CGRect(x: e.minX, y: e.maxY - part, width: e.width, height: part))).map(Double.init)
-                + average(image.cropped(to: CGRect(x: e.minX, y: e.minY, width: e.width, height: part))).map(Double.init)
+            return average(image.cropped(to: CGRect(x: e.minX, y: e.maxY - part, width: e.width, height: part)))
+                + average(image.cropped(to: CGRect(x: e.minX, y: e.minY, width: e.width, height: part)))
         }
         let wanted = ends(picture)
         var count = 0
