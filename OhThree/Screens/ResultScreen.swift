@@ -98,6 +98,6 @@ private struct Pair: View {
                 .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(words)
+        .accessibilityLabel(words).accessibilityIdentifier(item.id == pose.id ? "firstPicture" : "secondPicture")
     }
 }

@@ -18,7 +18,7 @@ struct RootView: View {
             // The finished picture covers all of it, so VoiceOver shouldn't read what is behind.
             .accessibilityHidden(model.finished != nil)
             if let finished = model.finished {
-                ResultScreen(finished: finished).transition(.move(edge: .bottom))
+                ResultScreen(finished: finished).accessibilityElement(children: .contain).accessibilityAddTraits(.isModal).transition(.move(edge: .bottom))
             }
             if let next = model.headsUp {
                 HeadsUpCard(next: next, goAhead: model.continueAfterHeadsUp).transition(.opacity)
