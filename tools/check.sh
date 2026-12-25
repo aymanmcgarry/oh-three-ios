@@ -19,6 +19,11 @@ fits = [r for r in found if any(d['name'] == device for d in r.get('supportedDev
 print((fits or found)[-1]['identifier'] if found else '')" "$ios" "$device")
   id=$(xcrun simctl create "check-$name" "$device" "$runtime") || { echo "NO DEVICE: $name ($device, iOS $ios)"; FAILED=1; continue; }
   echo "=== $name: $device, $runtime"
+  # The very first start on a new device can take minutes on a slow Mac, so that happens here and not inside a test.
+  xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b > /dev/null
+  xcrun simctl install "$id" build/Build/Products/Debug-iphonesimulator/OhThree.app
+  for _ in 1 2 3; do xcrun simctl launch "$id" app.ohthree.camera > /dev/null && break; sleep 20; done
+  sleep 15; xcrun simctl terminate "$id" app.ohthree.camera; xcrun simctl uninstall "$id" app.ohthree.camera
   pick=(); for t in $tests; do pick+=("-only-testing:$t"); done
   [ -z "$tests" ] && pick=("-skip-testing:OhThreeUITests/RandomTappingTests" "-skip-testing:OhThreeUITests/StoreTests" "-skip-testing:OhThreeUITests/ArabicTests")
   # From iOS 27 on, the pretend App Store doesn't answer tests that run inside the app. Those run on iOS 26.
