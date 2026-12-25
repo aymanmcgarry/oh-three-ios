@@ -101,8 +101,11 @@ final class Purchases {
         do {
             switch try await product.purchase() {
             case .success(.verified(let transaction)):
+                // Apple has confirmed it, so the cameras open now. The details may take a moment longer.
+                isPaid = true
+                paidUntil = transaction.expirationDate
                 await transaction.finish()
-                await refresh()
+                await answer(within: .seconds(5)) { await self.refresh() }
                 return .bought
             case .success(.unverified):
                 return .failed(String(localized: "Apple couldn’t confirm this purchase. The cameras are not open yet. Try Restore in a minute."))

@@ -92,15 +92,21 @@ struct PayScreen: View {
                 Button(action: close) {
                     Text(closeWords).font(.host(17, .bold)).frame(maxWidth: .infinity, minHeight: 44).contentShape(.rect)
                 }
-                .disabled(isBusy)
+                // Always works, so a slow App Store can't lock anyone in here. A purchase that comes through later still opens the cameras.
                 .accessibilityIdentifier("closePrices")
-                HStack(spacing: 8) {
-                    Button(action: restore) { small("Restore") }
-                    Link(destination: AppInfo.termsURL) { small("Terms") }
-                    Button { showsPrivacy = true } label: { small("Privacy") }
+                // On one line where it fits, below each other where it doesn't.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 4) { smallButtons }
+                    VStack(spacing: 0) { smallButtons }
                 }
             }
         }
+    }
+
+    @ViewBuilder private var smallButtons: some View {
+        Button(action: restore) { small("Restore") }.disabled(isBusy)
+        Link(destination: AppInfo.termsURL) { small("Terms") }
+        Button { showsPrivacy = true } label: { small("Privacy") }
     }
 
     private var closeWords: LocalizedStringKey {
@@ -108,7 +114,7 @@ struct PayScreen: View {
     }
 
     private func small(_ words: LocalizedStringKey) -> some View {
-        Text(words).font(.host(14)).padding(.horizontal, 8).frame(minWidth: 44, minHeight: 44).contentShape(.rect)
+        Text(words).font(.host(14)).fixedSize().padding(.horizontal, 8).frame(minWidth: 44, minHeight: 44).contentShape(.rect)
     }
 
     /// What the plan adds each month, shown with the one this version brought.
