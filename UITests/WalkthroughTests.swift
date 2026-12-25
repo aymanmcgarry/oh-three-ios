@@ -98,6 +98,8 @@ final class WalkthroughTests: AppCase {
         XCTAssertTrue(comparison.waitForExistence(timeout: 20))
         sleep(1)
         keep("16-give-it-a-look")
+        XCTAssertGreaterThanOrEqual(comparison.frame.minY, 20, "the photo stays clear of the clock")
+        XCTAssertLessThanOrEqual(save.frame.maxY, app.frame.maxY - 16, "the buttons stay clear of the bottom edge")
         save.tap()
         XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
         answerSystemQuestion()

@@ -1,4 +1,5 @@
 import AVKit
+import Combine
 import SwiftUI
 
 /// Shows one photo, or plays one clip round and round.
@@ -6,23 +7,29 @@ struct ItemView: View {
     let item: Album.Item
     @State private var player: AVQueuePlayer?
     @State private var looper: AVPlayerLooper?
+    @State private var isPlaying = false
 
     var body: some View {
-        ZStack {
-            if item.isVideo {
-                if let player { VideoPlayer(player: player) } else { Color.black }
-            } else {
-                Thumbnail(item: item, edge: 2048, fits: true).accessibilityLabel("Your photo")
-            }
+        if item.isVideo {
+            // The first frame gives the clip its shape, and fills in until it plays.
+            Thumbnail(item: item, edge: 2048, fits: true)
+                .accessibilityHidden(true)
+                .overlay { if let player { VideoPlayer(player: player).opacity(isPlaying ? 1 : 0) } }
+                .task { await play() }
+                .onDisappear { player?.pause() }
+        } else {
+            Thumbnail(item: item, edge: 2048, fits: true).accessibilityLabel("Your photo")
         }
-        .onAppear {
-            guard item.isVideo, player == nil else { return }
-            let queue = AVQueuePlayer()
+    }
+
+    private func play() async {
+        let queue = player ?? AVQueuePlayer()
+        if player == nil {
             looper = AVPlayerLooper(player: queue, templateItem: AVPlayerItem(url: item.url))
             player = queue
-            queue.play()
         }
-        .onDisappear { player?.pause() }
+        queue.play()
+        for await state in queue.publisher(for: \.timeControlStatus).values where state == .playing { isPlaying = true; break }
     }
 }
 

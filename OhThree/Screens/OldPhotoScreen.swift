@@ -16,6 +16,7 @@ struct OldPhotoScreen: View {
 
     @Environment(\.layoutDirection) private var direction
 
+    private var edges: UIEdgeInsets { UIApplication.shared.connectedScenes.lazy.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first?.safeAreaInsets ?? .zero }
     private var look: CameraLook { CameraLook.look(lookID) }
     /// Before comes first, which is on the right in a language that reads that way.
     private var startsRight: Bool { direction == .rightToLeft }
@@ -34,6 +35,9 @@ struct OldPhotoScreen: View {
             .padding(.horizontal, 24).padding(.vertical, 16)
         }
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+        // This opens while Apple's photo picker is still closing, and then iOS can forget to keep the clock and the bottom edge free. The window always knows.
+        .padding(.top, max(20, edges.top)).padding(.bottom, edges.bottom)
+        .ignoresSafeArea()
         .background(look.back.ignoresSafeArea())
         .animation(.easeOut(duration: 0.25), value: lookID)
         .onAppear { lookID = model.look.id }
@@ -52,7 +56,7 @@ struct OldPhotoScreen: View {
                     Image(uiImage: after).resizable()
                     Image(uiImage: before).resizable().mask(alignment: startsRight ? .trailing : .leading) { Rectangle().frame(width: width * split) }
                     Rectangle().fill(.white).frame(width: 4).position(x: width * (startsRight ? 1 - split : split), y: height / 2)
-                    HStack { corner("Before"); Spacer(); corner("After") }.environment(\.layoutDirection, direction).padding(16).frame(maxHeight: .infinity, alignment: .bottom)
+                    HStack { corner("Before"); Spacer(); corner("After") }.environment(\.layoutDirection, direction).padding(16).frame(maxHeight: .infinity, alignment: .top) // The date is at the bottom.
                 }
                 .frame(width: width, height: height)
                 .contentShape(.rect)
