@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'app.ohthree.camera'
+  ↪︎Find: Descendants matching type Image
+    ↪︎Find: Elements matching predicate 'label BEGINSWITH "Photo"'
+      ↪︎Find: First Match
