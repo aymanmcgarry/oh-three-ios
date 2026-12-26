@@ -102,7 +102,7 @@ struct CameraScreen: View {
             .foregroundStyle(.white).padding(.horizontal, 14).frame(height: 36)
             .background(Color(hex: 0xC81824), in: .capsule)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityLabel("Recording, \(Int(model.camera.clipSeconds)) seconds")
+            .accessibilityLabel("Recording, \(Int(model.camera.clipSeconds)) seconds").accessibilityIdentifier("counter")
         } else {
             HStack(spacing: spacing) {
                 if !isVideo, model.camera.hasFlash {

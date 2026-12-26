@@ -13,14 +13,17 @@ final class StoreTests: AppCase {
         app.buttons["date"].tap()
         let years = app.sliders["year"]
         XCTAssertTrue(years.waitForExistence(timeout: 5))
-        // The test's own finger often stops one year off, so it checks and tries a little to the side.
-        let wanted = "'" + String(String(1998 + Int((place * 11).rounded())).suffix(2))
-        for aside in [0, -0.03, 0.03, -0.06, 0.06] {
-            years.adjust(toNormalizedSliderPosition: min(max(place + aside, 0), 1))
+        // The test's own finger often stops a year or two off, so it looks where it landed and aims that much further.
+        let wanted = 1998 + Int((place * 11).rounded())
+        func words(_ year: Int) -> String { "'" + String(String(year).suffix(2)) }
+        var aim = place
+        for _ in 0..<8 {
+            years.adjust(toNormalizedSliderPosition: min(max(aim, 0), 1))
             sleep(1)
-            if app.buttons["date"].label.contains(wanted) { break }
+            guard let landed = (1998...2009).first(where: { app.buttons["date"].label.contains(words($0)) }), landed != wanted else { break }
+            aim += Double(wanted - landed) / 11 * 0.7
         }
-        XCTAssertTrue(app.buttons["date"].label.contains(wanted), app.buttons["date"].label)
+        XCTAssertTrue(app.buttons["date"].label.contains(words(wanted)), app.buttons["date"].label)
         sleep(1)
         if let name { keep(name) }
         app.buttons["date"].tap()
@@ -80,7 +83,11 @@ final class StoreTests: AppCase {
         app.buttons["mode"].tap()
         button.tap()
         answerSystemQuestion()
-        sleep(14) // The first recording can start late, and 0:00 on the counter looks broken.
+        // The first recording on a test Mac can take a while to begin, and 0:00 on the counter looks broken.
+        let counter = app.descendants(matching: .any)["counter"].firstMatch
+        let isRunning = expectation(for: NSPredicate(format: "label MATCHES '.*[1-9].*'"), evaluatedWith: counter)
+        XCTAssertEqual(XCTWaiter().wait(for: [isRunning], timeout: 60), .completed)
+        sleep(5)
         keep("store-\(language)-3-video")
         button.tap()
         XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 25))
