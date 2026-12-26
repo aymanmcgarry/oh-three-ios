@@ -148,4 +148,22 @@ final class WalkthroughTests: AppCase {
         sleep(1)
         keep("13-settings")
     }
+
+    /// On the iPhone Duo's cover screen the button lies where iOS listens for "tap the top to scroll up". One tap has to close the page.
+    func testCloseWorksAfterScrolling() {
+        app.launch()
+        app.buttons["start"].tap()
+        XCTAssertTrue(app.buttons["Options"].waitForExistence(timeout: 5))
+        app.buttons["Options"].tap()
+        app.swipeUp()
+        app.buttons.matching(NSPredicate(format: "label CONTAINS 'Settings'")).firstMatch.tap()
+        XCTAssertTrue(app.buttons["Restore purchase"].waitForExistence(timeout: 5))
+        sleep(1)
+        app.swipeUp()
+        sleep(2)
+        keep("14-settings-scrolled")
+        app.buttons["close"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Restore purchase"].waitForNonExistence(timeout: 5), "Close only scrolled the page")
+        keep("15-settings-closed")
+    }
 }
