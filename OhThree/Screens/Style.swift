@@ -56,6 +56,7 @@ struct WideButton: ButtonStyle {
             .background(back, in: .capsule)
             .contentShape(.capsule)
             .opacity(configuration.isPressed ? 0.75 : 1)
+            .onChange(of: configuration.isPressed) { trace("wide button pressed: \($1)") }
     }
 }
 

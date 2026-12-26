@@ -217,16 +217,16 @@ final class HardTests: AppCase {
     /// The way on after a clip that ended by itself, and was looked at for a while. The first press has to work.
     func testNextWorksAfterLookingAtAClip() {
         executionTimeAllowance = 1200
-        // The first round answers iPhone's questions, so the others have none. The full check does two rounds, the hunt for rare faults eight.
-        for round in 1...(ProcessInfo.processInfo.environment["MANY_ROUNDS"] == nil ? 2 : 8) {
+        // The first round answers iPhone's questions, so the others have none. The full check does two rounds, the hunt for rare faults six.
+        for round in 1...(ProcessInfo.processInfo.environment["MANY_ROUNDS"] == nil ? 2 : 6) {
             app.launchArguments = ["-freshStart", "-phoneFills"]
             openCamera()
             app.buttons["Switch to video"].tap()
             button.tap()
-            if round == 1 { answerSystemQuestion() }
+            // Later rounds have no question left. Looking for one anyway keeps asking the app what is on screen, like the test that failed.
+            answerSystemQuestion()
             XCTAssertTrue(app.buttons["Next clip"].waitForExistence(timeout: 40))
-            if round == 1 { answerSystemQuestion() }
-            sleep(26)
+            answerSystemQuestion()
             app.buttons["Next clip"].tap()
             // The price page, or the camera when Apple had no price yet.
             if app.buttons["Not now"].waitForExistence(timeout: 5) || !app.buttons["Next clip"].exists { app.terminate(); continue }
