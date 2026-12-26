@@ -87,6 +87,7 @@ final class Purchases {
         // It also still lists a month that the card couldn't pay for. Apple's grace period has its own state and stays open.
         if let state = status?.state, state.rawValue == 0 || state == .inBillingRetryPeriod { found = nil }
         let plan = currentPlan(found, status)
+        trace("plan: look \(turn), state \(status?.state.rawValue ?? -1), price list \(product != nil), open \(found != nil)")
         guard turn > newestAnswer else { return }
         newestAnswer = turn
         isPaid = found != nil
@@ -97,7 +98,10 @@ final class Purchases {
 
     /// Works without the price list too. Nil when Apple can't be asked, and then a paid plan stays open.
     private func planStatus(of transaction: Transaction?) async -> Product.SubscriptionInfo.Status? {
-        guard let group = transaction?.subscriptionGroupID ?? product?.subscription?.subscriptionGroupID else { return nil }
+        var group = transaction?.subscriptionGroupID ?? product?.subscription?.subscriptionGroupID
+        // The last purchase knows it as well, so Settings can explain a refused card also when the price list doesn't load.
+        if group == nil { group = await Transaction.latest(for: Self.productID)?.unsafePayloadValue.subscriptionGroupID }
+        guard let group else { return nil }
         let statuses = (try? await Product.SubscriptionInfo.status(for: group)) ?? []
         return statuses.first { (try? $0.transaction.payloadValue.productID) == Self.productID }
     }

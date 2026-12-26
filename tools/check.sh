@@ -35,6 +35,9 @@ print((fits or found)[-1]['identifier'] if found else '')" "$ios" "$device")
   # What the app and iOS wrote down meanwhile.
   log=; [[ "$name" == repeat* ]] && { xcrun simctl boot "$id" 2> /dev/null; xcrun simctl bootstatus "$id" -b > /dev/null
     xcrun simctl spawn "$id" log stream --style compact --predicate 'process == "OhThree" AND (category == "trace" OR category == "EventDispatch" OR category == "Gesture" OR messageType == error OR messageType == fault OR eventMessage CONTAINS "present")' > "$RESULTS/$name-app.txt" 2>&1 & log=$!; }
+  # On iOS 27 the pretend App Store often gives no prices the first time, so one throwaway purchase wakes it up.
+  [[ "$ios" == 27* ]] && xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination "id=$id" -derivedDataPath build \
+    -only-testing:OhThreeUITests/WalkthroughTests/testPaying > "$RESULTS/$name-warmup.log" 2>&1
   xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination "id=$id" -derivedDataPath build \
     -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 1200 -resultBundlePath "out-$name.xcresult" > "$RESULTS/$name.log" 2>&1 "${pick[@]}" || FAILED=1
   grep -E "Test Case.*(passed|failed)|error:|^AUDIT|^memory|^random|\*\* " "$RESULTS/$name.log" | cut -c1-400
