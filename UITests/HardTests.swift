@@ -216,21 +216,30 @@ final class HardTests: AppCase {
 
     /// The way on after a clip that ended by itself, and was looked at for a while. The first press has to work.
     func testNextWorksAfterLookingAtAClip() {
-        app.launchArguments = ["-freshStart", "-phoneFills"]
-        openCamera()
-        app.buttons["Switch to video"].tap()
-        button.tap()
-        answerSystemQuestion()
-        XCTAssertTrue(app.buttons["Next clip"].waitForExistence(timeout: 40))
-        answerSystemQuestion()
-        app.buttons["Next clip"].tap()
-        if app.buttons["Not now"].waitForExistence(timeout: 5) { return }
-        keep("lost-press")
-        for _ in 1...2 { app.buttons["Next clip"].tap(); sleep(2) }
-        app.buttons["trash"].tap()
-        sleep(2)
-        keep("lost-press-then-trash")
-        XCTFail("Next clip did nothing")
+        executionTimeAllowance = 1200
+        // The first round answers iPhone's questions, so the others have none. The full check does two rounds, the hunt for rare faults eight.
+        for round in 1...(ProcessInfo.processInfo.environment["MANY_ROUNDS"] == nil ? 2 : 8) {
+            app.launchArguments = ["-freshStart", "-phoneFills"]
+            openCamera()
+            app.buttons["Switch to video"].tap()
+            button.tap()
+            if round == 1 { answerSystemQuestion() }
+            XCTAssertTrue(app.buttons["Next clip"].waitForExistence(timeout: 40))
+            if round == 1 { answerSystemQuestion() }
+            sleep(26)
+            app.buttons["Next clip"].tap()
+            // The price page, or the camera when Apple had no price yet.
+            if app.buttons["Not now"].waitForExistence(timeout: 5) || !app.buttons["Next clip"].exists { app.terminate(); continue }
+            keep("lost-press")
+            app.buttons["Next clip"].tap()
+            sleep(3)
+            keep("lost-press-2")
+            app.buttons["trash"].firstMatch.tap()
+            sleep(3)
+            keep("lost-press-then-trash")
+            XCTFail("Next clip did nothing, round \(round)")
+            return
+        }
     }
 
     /// Everything in the album can be shared at once and deleted at once, without paying.

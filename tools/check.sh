@@ -29,7 +29,7 @@ print((fits or found)[-1]['identifier'] if found else '')" "$ios" "$device")
   # From iOS 27 on, the pretend App Store doesn't answer tests that run inside the app. Those run on iOS 26.
   [ -z "$tests" ] && [[ "$ios" == 27* ]] && pick+=("-skip-testing:OhThreeTests/PurchaseTests")
   # A name like "repeat10" runs its tests ten times, to catch what only goes wrong now and then.
-  [[ "$name" == repeat* ]] && pick+=(-test-iterations "${name//[^0-9]/}")
+  [[ "$name" == repeat* ]] && { pick+=(-test-iterations "${name//[^0-9]/}"); export TEST_RUNNER_MANY_ROUNDS=yes; } || unset TEST_RUNNER_MANY_ROUNDS
   # A name that starts with "hang" notes every few seconds what the app is busy with, and keeps the recordings.
   [[ "$name" == hang* ]] && { mkdir -p "$RESULTS/$name-busy"; while sleep 6; do app=$(pgrep -nx OhThree) && sample "$app" 1 -file "$RESULTS/$name-busy/$(date +%H%M%S).txt" > /dev/null 2>&1; done & watch=$!; }
   # What the app and iOS wrote down meanwhile.
