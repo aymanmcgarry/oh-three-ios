@@ -28,6 +28,8 @@ print((fits or found)[-1]['identifier'] if found else '')" "$ios" "$device")
   [ -z "$tests" ] && pick=("-skip-testing:OhThreeUITests/RandomTappingTests" "-skip-testing:OhThreeUITests/StoreTests" "-skip-testing:OhThreeUITests/ArabicTests")
   # From iOS 27 on, the pretend App Store doesn't answer tests that run inside the app. Those run on iOS 26.
   [ -z "$tests" ] && [[ "$ios" == 27* ]] && pick+=("-skip-testing:OhThreeTests/PurchaseTests")
+  # A name that starts with "repeat" runs its tests ten times, to catch what only goes wrong now and then.
+  [[ "$name" == repeat* ]] && pick+=(-test-iterations 10)
   # A name that starts with "hang" notes every few seconds what the app is busy with, and keeps the recordings.
   [[ "$name" == hang* ]] && { mkdir -p "$RESULTS/$name-busy"; while sleep 6; do app=$(pgrep -nx OhThree) && sample "$app" 1 -file "$RESULTS/$name-busy/$(date +%H%M%S).txt" > /dev/null 2>&1; done & watch=$!; }
   xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination "id=$id" -derivedDataPath build \
@@ -36,6 +38,10 @@ print((fits or found)[-1]['identifier'] if found else '')" "$ios" "$device")
   xcrun xcresulttool export attachments --path "out-$name.xcresult" --output-path "$RESULTS/$name" > /dev/null || true
   [ -n "${watch:-}" ] && kill "$watch"; watch=
   [[ "$name" == hang* ]] || find "$RESULTS/$name" -name '*.mp4' -delete # screen recordings are too big to keep
+  # What the Mac wrote down about crashes. It can take a moment to finish writing.
+  sleep 10; mkdir -p "$RESULTS/$name-crashes"
+  find ~/Library/Logs/DiagnosticReports \( -name 'OhThree*' -o -name 'SimMetal*' -o -name 'SimRender*' \) -newer "$RESULTS/build.log" -exec cp {} "$RESULTS/$name-crashes/" \; 2> /dev/null
+  ls "$RESULTS/$name-crashes" | sed "s/^/CRASH $name: /"
   xcrun simctl shutdown "$id" || true; xcrun simctl delete "$id" || true
 done <<< "$RUNS"
 
