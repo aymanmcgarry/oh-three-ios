@@ -9,25 +9,28 @@ final class StoreTests: AppCase {
         XCTAssertTrue(pickerSays.contains(camera), pickerSays)
     }
 
-    private func setYear(_ place: Double, keepAs name: String? = nil) {
-        app.buttons["date"].tap()
-        let years = app.sliders["year"]
-        XCTAssertTrue(years.waitForExistence(timeout: 5))
-        // The test's own finger often stops a year or two off, so it looks where it landed and aims that much further.
-        let wanted = 1998 + Int((place * 11).rounded())
-        func words(_ year: Int) -> String { "'" + String(String(year).suffix(2)) }
-        var aim = place
-        for _ in 0..<8 {
-            years.adjust(toNormalizedSliderPosition: min(max(aim, 0), 1))
-            sleep(1)
-            guard let landed = (1998...2009).first(where: { app.buttons["date"].label.contains(words($0)) }), landed != wanted else { break }
-            aim += Double(wanted - landed) / 11 * 0.7
-        }
-        XCTAssertTrue(app.buttons["date"].label.contains(words(wanted)), app.buttons["date"].label)
+    /// Chosen in Options, because a test's finger rarely stops the slider at the right year.
+    private func setYear(_ year: Int, keepAs name: String? = nil) {
+        app.buttons["options"].tap()
+        let choice = app.buttons["yearPicker"].firstMatch
+        XCTAssertTrue(choice.waitForExistence(timeout: 5))
+        choice.tap()
+        let wanted = app.buttons[String(year)].firstMatch
+        XCTAssertTrue(wanted.waitForExistence(timeout: 5))
+        wanted.tap()
         sleep(1)
-        if let name { keep(name) }
-        app.buttons["date"].tap()
-        XCTAssertTrue(years.waitForNonExistence(timeout: 5))
+        app.buttons["done"].tap()
+        sleep(1)
+        let date = app.buttons["date"]
+        XCTAssertTrue(date.label.contains("'" + String(year).suffix(2)), date.label)
+        guard let name else { return }
+        date.tap()
+        let slider = app.sliders["year"]
+        XCTAssertTrue(slider.waitForExistence(timeout: 5))
+        sleep(1)
+        keep(name)
+        date.tap()
+        XCTAssertTrue(slider.waitForNonExistence(timeout: 5))
     }
 
     /// Back to the camera. The price page comes up once on the way.
@@ -73,11 +76,11 @@ final class StoreTests: AppCase {
         app.buttons["done"].tap()
         sleep(1)
 
-        setYear(5.0 / 11, keepAs: "store-\(language)-1-year")
+        setYear(2003, keepAs: "store-\(language)-1-year")
         shoot(isFirst: true)
-        setYear(0)
+        setYear(1998)
         shoot(keepAs: "store-\(language)-4-date")
-        setYear(5.0 / 11)
+        setYear(2003)
 
         goTo("Cool Blue")
         app.buttons["mode"].tap()

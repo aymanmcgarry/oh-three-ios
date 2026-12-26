@@ -17,11 +17,18 @@ final class ClipRecorder {
     private var began: CMTime?
     private var last: CMTime?
     private var failed = false
+    /// When the last sound came in. Until the first one, when the file was opened.
+    private var heard = ContinuousClock.now
 
     /// Short side of the finished clip. Early 2000s cameras shot smaller, and this still looks sharp on a phone.
     private static let shortSide = 720.0
 
-    init(stamp: String?, turn: CGFloat, withSound: Bool) {
+    /// The file waits for sound to go with the pictures. When the microphone stays silent this long, because another app
+    /// or a call holds it, the video goes on without sound. Losing the picture as well would be much worse.
+    private let waitForSound: Duration
+
+    init(stamp: String?, turn: CGFloat, withSound: Bool, waitForSound: Duration = .seconds(1.5)) {
+        self.waitForSound = waitForSound
         self.stamp = stamp
         self.turn = turn.truncatingRemainder(dividingBy: 360)
         self.withSound = withSound
@@ -36,6 +43,11 @@ final class ClipRecorder {
 
     func add(_ frame: CIImage, at time: CMTime) {
         if writer == nil, !failed { open(for: frame, at: time) }
+        if let audio, let video, !video.isReadyForMoreMediaData, heard.duration(to: .now) > waitForSound {
+            trace("clip: no sound comes in, goes on without")
+            audio.markAsFinished()
+            self.audio = nil
+        }
         guard let writer, writer.status == .writing, let video, video.isReadyForMoreMediaData,
               let adaptor, let pool = adaptor.pixelBufferPool, last.map({ time > $0 }) ?? true else { return }
         var made: CVPixelBuffer?
@@ -49,6 +61,7 @@ final class ClipRecorder {
     }
 
     func add(sound: CMSampleBuffer) {
+        heard = .now
         guard let writer, writer.status == .writing, let audio, audio.isReadyForMoreMediaData, let began,
               CMSampleBufferGetPresentationTimeStamp(sound) >= began else { return }
         audio.append(sound)
@@ -133,6 +146,8 @@ final class ClipRecorder {
             guard writer.startWriting() else { failed = true; return }
             writer.startSession(atSourceTime: time)
             began = time
+            heard = .now
+            trace("clip: file open, sound \(audio != nil)")
             self.writer = writer
             self.video = video
             self.adaptor = adaptor

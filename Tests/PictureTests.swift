@@ -191,6 +191,26 @@ final class PictureTests: XCTestCase {
         XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: left.path), [])
     }
 
+    /// Another app holds the microphone, so no sound ever comes. The pictures have to be filmed all the same.
+    func testASilentMicrophoneDoesNotStopTheVideo() async throws {
+        let picture = LookRenderer.shared.apply(CameraLook.look(.pocket).recipe, to: LookRenderer.croppedToCameraShape(try sample("neon")))
+        for wait in [Duration.seconds(1000), .seconds(1.5)] {
+            let recorder = ClipRecorder(stamp: nil, turn: 0, withSound: true, waitForSound: wait)
+            let start = CMClockGetTime(CMClockGetHostTimeClock())
+            var now = start
+            while (now - start).seconds < 8 {
+                recorder.add(picture, at: now)
+                try await Task.sleep(for: .milliseconds(33))
+                now = CMClockGetTime(CMClockGetHostTimeClock())
+            }
+            print("AUDIT silent microphone, waiting \(wait): \(recorder.seconds) of 8 seconds filmed")
+            if wait == .seconds(1.5) { XCTAssertGreaterThan(recorder.seconds, 7) }
+            let url = try await withCheckedThrowingContinuation { done in recorder.finish { done.resume(with: $0) } }
+            let length = try await AVURLAsset(url: url).load(.duration).seconds
+            if wait == .seconds(1.5) { XCTAssertGreaterThan(length, 7) }
+        }
+    }
+
     func testAFailedClipSaysSo() async {
         let recorder = ClipRecorder(stamp: nil, turn: 0, withSound: false)
         do {

@@ -310,6 +310,7 @@ final class CameraController: NSObject, @unchecked Sendable {
         clipSeconds = 0
         queue.async {
             if withSound { self.addMicrophone() }
+            trace("clip: microphone \(self.audioInput != nil)")
             // The selfie camera's frames are mirrored, which reverses the way they turn.
             let mirrored = self.cameraInput?.device.position == .front
             let turn = ((self.rotation?.videoRotationAngleForHorizonLevelCapture ?? 90) - 90) * (mirrored ? -1 : 1)
@@ -457,10 +458,10 @@ final class CameraController: NSObject, @unchecked Sendable {
         state = .running
         demoTimer?.invalidate()
         if ProcessInfo.processInfo.arguments.contains("-cameraStops") { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { self.cameraStopped() } }
-        let began = Date.now
         demoTimer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
             guard let self, let picture = self.demoPicture.map(self.zoomed) else { return }
-            let time = CMTime(seconds: Date.now.timeIntervalSince(began) + 1, preferredTimescale: 600)
+            // The same clock as the microphone, like on a real iPhone.
+            let time = CMClockGetTime(CMClockGetHostTimeClock())
             self.queue.async { self.handle(picture, at: time) }
         }
     }

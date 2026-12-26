@@ -242,6 +242,33 @@ final class HardTests: AppCase {
         }
     }
 
+    /// A clip starts over every few seconds behind the buttons. No press may get lost at that moment.
+    func testButtonsWorkWhileAClipPlays() {
+        executionTimeAllowance = 1200
+        let isHunt = ProcessInfo.processInfo.environment["MANY_ROUNDS"] != nil
+        for old in isHunt ? [true, false] : [false] {
+            app.launchArguments = ["-freshStart", "-phoneFills"] + (old ? ["-itemLooper"] : [])
+            openCamera()
+            app.buttons["Switch to video"].tap()
+            button.tap()
+            answerSystemQuestion()
+            XCTAssertTrue(app.buttons["Next clip"].waitForExistence(timeout: 40))
+            answerSystemQuestion()
+            var lost = 0
+            let presses = isHunt ? 60 : 12
+            for _ in 0..<presses {
+                app.buttons["Delete"].firstMatch.tap()
+                let cancel = app.alerts.buttons["Cancel"].firstMatch
+                guard cancel.waitForExistence(timeout: 3) else { lost += 1; continue }
+                cancel.tap()
+                if !cancel.waitForNonExistence(timeout: 3) { lost += 1; cancel.tap(); sleep(1) }
+            }
+            print("AUDIT presses lost while a clip plays, \(old ? "old way" : "new way"): \(lost) of \(presses)")
+            if !old { XCTAssertEqual(lost, 0) }
+            app.terminate()
+        }
+    }
+
     /// Everything in the album can be shared at once and deleted at once, without paying.
     func testShareAndDeleteEverything() {
         openCamera()

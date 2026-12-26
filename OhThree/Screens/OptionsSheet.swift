@@ -28,6 +28,7 @@ struct OptionsSheet: View {
                         Picker("Year", selection: Binding(get: { prefs.stampYear }, set: model.chooseYear)) {
                             ForEach(DateStamp.years, id: \.self) { Text(String($0)) }
                         }
+                        .accessibilityIdentifier("yearPicker")
                     }
                     if prefs.stampOn {
                         Text(DateStamp.text(for: .now, year: prefs.stampYear))
