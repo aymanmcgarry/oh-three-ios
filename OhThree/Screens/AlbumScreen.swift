@@ -42,8 +42,9 @@ struct AlbumScreen: View {
         .belowWindowButtons()
         .background(Color(hex: 0x0B0B0E).ignoresSafeArea())
         .fullScreenCover(item: $open) { item in ItemScreen(item: item) }
-        .confirmationDialog("Delete everything in this album?", isPresented: $asksToDeleteAll, titleVisibility: .visible) {
+        .alert("Delete everything in this album?", isPresented: $asksToDeleteAll) {
             Button("Delete all", role: .destructive) { model.deleteAll() }
+            Button("Cancel", role: .cancel) {}
         } message: { Text("This can’t be undone. Copies in your Photos app stay.") }
     }
 

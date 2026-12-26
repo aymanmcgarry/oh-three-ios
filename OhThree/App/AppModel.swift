@@ -331,7 +331,8 @@ final class AppModel {
     /// "Next photo": back to the camera. After the first finished picture the price page comes up on the way, once ever.
     /// Closing it returns to the picture, so nothing is lost and the next press goes on to the camera.
     func leaveResult() {
-        guard showsPricesNow else { finished = nil; return }
+        // A press while the price page is already asked for means that it never came up. Then this button still leads to the camera.
+        guard showsPricesNow, payReason == nil else { finished = nil; payReason = nil; return }
         payReason = .firstPicture
     }
 

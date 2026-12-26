@@ -45,7 +45,7 @@ struct DeleteButton<Label: View>: View {
     var body: some View {
         Button { asks = true } label: { label() }
             .accessibilityLabel("Delete")
-            .confirmationDialog("Delete from this album?", isPresented: $asks, titleVisibility: .visible) {
+            .alert("Delete from this album?", isPresented: $asks) { // An alert, because a confirmation dialog shows no Cancel button here.
                 if items.count == 2 {
                     Button("Delete the pose", role: .destructive) { model.delete([items[0]]); deleted() }
                     Button("Delete the one after", role: .destructive) { model.delete([items[1]]); deleted() }
@@ -53,6 +53,7 @@ struct DeleteButton<Label: View>: View {
                 } else {
                     Button("Delete", role: .destructive) { model.delete(items); deleted() }
                 }
+                Button("Cancel", role: .cancel) {}
             } message: { Text("If it was also saved to the Photos app, that copy stays until you delete it there.") }
     }
 }

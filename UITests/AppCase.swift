@@ -58,7 +58,11 @@ class AppCase: XCTestCase {
     /// Leaves the finished picture. The price page comes up on the way once, after the first picture, so close it if it's there.
     func goOn(_ title: String = "Next photo") {
         app.buttons[title].tap()
-        guard app.buttons["Not now"].waitForExistence(timeout: 3) else { return }
+        guard app.buttons["Not now"].waitForExistence(timeout: 3) else {
+            // Seen once in many runs: the press did nothing. Noted, because a second press has to work in any case.
+            if app.buttons[title].exists { print("AUDIT press on \(title) did nothing"); keep("lost-press"); app.buttons[title].tap(); sleep(1) }
+            return
+        }
         sleep(1)
         app.buttons["Not now"].tap()
         XCTAssertTrue(app.buttons[title].waitForExistence(timeout: 5), "closing goes back to the picture")
