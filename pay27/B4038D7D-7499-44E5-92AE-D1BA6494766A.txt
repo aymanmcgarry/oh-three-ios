@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'app.ohthree.camera'
+  ↪︎Find: Descendants matching type Any
+    ↪︎Find: Elements matching predicate 'label CONTAINS "Update it under Manage or cancel plan"'
+      ↪︎Find: First Match
