@@ -1,0 +1,18 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "56B8D134-5780-427C-A2D8-D7BF7209BDA4",
+        "deviceName" : "check-repeat7",
+        "exportedFileName" : "1EFD464E-AB26-4ED0-B9F7-BD51A9850074.mp4",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-26 at 08.33.51 PM.mp4",
+        "timestamp" : 1798317231.484
+      }
+    ],
+    "testIdentifier" : "HardTests/testNextWorksAfterLookingAtAClip()",
+    "testIdentifierURL" : "test://com.apple.xcode/OhThree/OhThreeUITests/HardTests/testNextWorksAfterLookingAtAClip"
+  }
+]
