@@ -5,6 +5,7 @@ struct RootView: View {
 
     var body: some View {
         @Bindable var model = model
+        let _ = trace("root draws: finished \(model.finished?.id ?? "none"), pay \(model.payReason?.id ?? "none")")
         ZStack {
             Group {
                 if !model.prefs.hasStarted {

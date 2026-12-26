@@ -28,15 +28,19 @@ print((fits or found)[-1]['identifier'] if found else '')" "$ios" "$device")
   [ -z "$tests" ] && pick=("-skip-testing:OhThreeUITests/RandomTappingTests" "-skip-testing:OhThreeUITests/StoreTests" "-skip-testing:OhThreeUITests/ArabicTests")
   # From iOS 27 on, the pretend App Store doesn't answer tests that run inside the app. Those run on iOS 26.
   [ -z "$tests" ] && [[ "$ios" == 27* ]] && pick+=("-skip-testing:OhThreeTests/PurchaseTests")
-  # A name that starts with "repeat" runs its tests ten times, to catch what only goes wrong now and then.
-  [[ "$name" == repeat* ]] && pick+=(-test-iterations 10)
+  # A name like "repeat10" runs its tests ten times, to catch what only goes wrong now and then.
+  [[ "$name" == repeat* ]] && pick+=(-test-iterations "${name//[^0-9]/}")
   # A name that starts with "hang" notes every few seconds what the app is busy with, and keeps the recordings.
   [[ "$name" == hang* ]] && { mkdir -p "$RESULTS/$name-busy"; while sleep 6; do app=$(pgrep -nx OhThree) && sample "$app" 1 -file "$RESULTS/$name-busy/$(date +%H%M%S).txt" > /dev/null 2>&1; done & watch=$!; }
+  # What the app and iOS wrote down meanwhile.
+  log=; [[ "$name" == repeat* ]] && { xcrun simctl boot "$id" 2> /dev/null; xcrun simctl bootstatus "$id" -b > /dev/null
+    xcrun simctl spawn "$id" log stream --style compact --predicate 'process == "OhThree" AND (category == "trace" OR category == "EventDispatch" OR category == "Gesture" OR messageType == error OR messageType == fault OR eventMessage CONTAINS "present")' > "$RESULTS/$name-app.txt" 2>&1 & log=$!; }
   xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination "id=$id" -derivedDataPath build \
     -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 1200 -resultBundlePath "out-$name.xcresult" > "$RESULTS/$name.log" 2>&1 "${pick[@]}" || FAILED=1
   grep -E "Test Case.*(passed|failed)|error:|^AUDIT|^memory|^random|\*\* " "$RESULTS/$name.log" | cut -c1-400
   xcrun xcresulttool export attachments --path "out-$name.xcresult" --output-path "$RESULTS/$name" > /dev/null || true
   [ -n "${watch:-}" ] && kill "$watch"; watch=
+  [ -n "$log" ] && { kill "$log"; tail -c 60000000 "$RESULTS/$name-app.txt" > "$RESULTS/x" && mv "$RESULTS/x" "$RESULTS/$name-app.txt"; }
   [[ "$name" == hang* ]] || find "$RESULTS/$name" -name '*.mp4' -delete # screen recordings are too big to keep
   # What the Mac wrote down about crashes. It can take a moment to finish writing.
   sleep 10; mkdir -p "$RESULTS/$name-crashes"

@@ -22,6 +22,7 @@ struct PayScreen: View {
             if isBought { thanks.dynamicTypeSize(...DynamicTypeSize.xLarge) } else { offer }
         }
         .belowWindowButtons()
+        .onAppear { trace("prices appear") }
         .foregroundStyle(Color.payInk)
         .preferredColorScheme(.light)
         // Also when a parent approves it later, or a held-up payment goes through.

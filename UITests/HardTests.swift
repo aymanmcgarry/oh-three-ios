@@ -214,6 +214,25 @@ final class HardTests: AppCase {
         }
     }
 
+    /// The way on after a clip that ended by itself, and was looked at for a while. The first press has to work.
+    func testNextWorksAfterLookingAtAClip() {
+        app.launchArguments = ["-freshStart", "-phoneFills"]
+        openCamera()
+        app.buttons["Switch to video"].tap()
+        button.tap()
+        answerSystemQuestion()
+        XCTAssertTrue(app.buttons["Next clip"].waitForExistence(timeout: 40))
+        answerSystemQuestion()
+        app.buttons["Next clip"].tap()
+        if app.buttons["Not now"].waitForExistence(timeout: 5) { return }
+        keep("lost-press")
+        for _ in 1...2 { app.buttons["Next clip"].tap(); sleep(2) }
+        app.buttons["trash"].tap()
+        sleep(2)
+        keep("lost-press-then-trash")
+        XCTFail("Next clip did nothing")
+    }
+
     /// Everything in the album can be shared at once and deleted at once, without paying.
     func testShareAndDeleteEverything() {
         openCamera()
