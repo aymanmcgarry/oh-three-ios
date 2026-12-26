@@ -33,7 +33,7 @@ jobs:
           one = os.environ["ONE"]
           if "|" in one:
               mac = os.environ["MAC"]
-              macs = [dict(name="one", on=mac, xcode=x27 if mac == "xcode-27" else x26, runs=one, release="")]
+              macs = [dict(name="one27" if mac == "xcode-27" else "one26", on=mac, xcode=x27 if mac == "xcode-27" else x26, runs=one, release="")]
           else:
               macs = [
                   dict(name="ios26", on="macos-15", xcode=x26, release="", runs="iphone17|iPhone 17|26.2|"),
