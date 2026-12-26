@@ -220,8 +220,7 @@ final class HardTests: AppCase {
         // The first round answers iPhone's questions, so the others have none. The full check does two rounds, the hunt for rare faults six.
         let isHunt = ProcessInfo.processInfo.environment["MANY_ROUNDS"] != nil
         for round in 1...(isHunt ? 6 : 2) {
-            let isOld = isHunt && round % 2 == 1 // The old way of playing the clip, to compare.
-            app.launchArguments = ["-freshStart", "-phoneFills"] + (isOld ? ["-itemLooper"] : [])
+            app.launchArguments = ["-freshStart", "-phoneFills"]
             openCamera()
             app.buttons["Switch to video"].tap()
             button.tap()
@@ -239,7 +238,7 @@ final class HardTests: AppCase {
             app.buttons["trash"].firstMatch.tap()
             sleep(3)
             keep("lost-press-then-trash")
-            print("AUDIT press on Next clip lost, \(isOld ? "old" : "new") way")
+            print("AUDIT press on Next clip lost")
             if !isHunt { return XCTFail("Next clip did nothing, round \(round)") }
             app.terminate()
         }

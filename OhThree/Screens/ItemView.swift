@@ -6,7 +6,6 @@ import SwiftUI
 struct ItemView: View {
     let item: Album.Item
     @State private var player: AVPlayer?
-    @State private var looper: AVPlayerLooper?
     @State private var isPlaying = false
 
     var body: some View {
@@ -17,7 +16,7 @@ struct ItemView: View {
                 .overlay { if let player { VideoPlayer(player: player).opacity(isPlaying ? 1 : 0) } }
                 .task { await play() }
                 .onReceive(NotificationCenter.default.publisher(for: AVPlayerItem.didPlayToEndTimeNotification).receive(on: DispatchQueue.main)) {
-                    if looper == nil, let ended = $0.object as? AVPlayerItem, ended === player?.currentItem { player?.seek(to: .zero) }
+                    if let ended = $0.object as? AVPlayerItem, ended === player?.currentItem { player?.seek(to: .zero) }
                 }
                 .onDisappear { player?.pause() }
         } else {
@@ -28,21 +27,10 @@ struct ItemView: View {
     private func play() async {
         let current = player ?? AVPlayer(url: item.url)
         if player == nil {
-            // The same clip starts over by itself. An AVPlayerLooper puts in a fresh copy each time, and a press on any button
-            // at that very moment got lost.
+            // The same clip starts over by itself, with nothing to swap in and out.
             current.actionAtItemEnd = .none
             player = current
         }
-        #if DEBUG
-        if looper == nil, ProcessInfo.processInfo.arguments.contains("-itemLooper") {
-            let queue = AVQueuePlayer()
-            looper = AVPlayerLooper(player: queue, templateItem: AVPlayerItem(url: item.url))
-            player = queue
-            queue.play()
-            isPlaying = true
-            return
-        }
-        #endif
         current.play()
         for await state in current.publisher(for: \.timeControlStatus).values where state == .playing { isPlaying = true; break }
     }
