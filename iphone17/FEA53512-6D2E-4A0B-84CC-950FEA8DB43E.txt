@@ -1,0 +1,42 @@
+Attributes: Button, 0x103a964f0, {{0.0, 0.0}, {402.0, 536.0}}, label: 'The camera stopped. Tap to start it again.'
+Element subtree:
+ →Button, 0x103a964f0, {{0.0, 0.0}, {402.0, 536.0}}, label: 'The camera stopped. Tap to start it again.'
+Path to element:
+ →Button, 0x103a964f0, {{0.0, 0.0}, {402.0, 536.0}}, label: 'The camera stopped. Tap to start it again.'
+Query chain:
+ →Find: Target Application 'app.ohthree.camera'
+  Output: {
+    Application, 0x103c9b950, pid: 32445, label: 'Oh Three'
+  }
+  ↪︎Find: Descendants matching type Button
+    Output: {
+      Button, 0x103aab6c0, {{24.0, 624.3}, {354.0, 66.3}}, identifier: 'buy', label: 'Subscribe, $4.99 a month'
+      Button, 0x103aabb40, {{24.0, 752.0}, {354.0, 44.0}}, identifier: 'closePrices', label: 'Not now'
+      Button, 0x103aabc60, {{109.7, 796.0}, {64.3, 44.0}}, label: 'Restore'
+      Button, 0x103aabd80, {{174.0, 796.0}, {55.3, 44.0}}, label: 'Terms'
+      Button, 0x103aabea0, {{229.3, 796.0}, {63.0, 44.0}}, label: 'Privacy'
+      Button, 0x103bb35d0, {{0.0, 0.0}, {402.0, 536.0}}, label: 'The camera stopped. Tap to start it again.'
+      Button, 0x103ba4ff0, {{217.0, 475.7}, {185.0, 60.3}}, identifier: 'date', label: 'Date stamp '03 12 26'
+      Button, 0x103bb9660, {{14.0, 62.0}, {44.0, 44.0}}, label: 'Self timer', value: Off
+      Button, 0x103bb8c00, {{66.0, 62.0}, {44.0, 44.0}}, identifier: 'options', label: 'Options'
+      Button, 0x103bba430, {{344.0, 62.0}, {44.0, 44.0}}, label: 'Turn camera around'
+      Button, 0x103bb99d0, {{30.0, 774.0}, {52.0, 52.0}}, identifier: 'album', label: 'Album'
+      Button, 0x103bbb8a0, {{161.0, 760.0}, {80.0, 80.0}}, identifier: 'mainButton', label: 'Start video', Disabled
+      Button, 0x103bb8500, {{320.0, 774.0}, {52.0, 52.0}}, identifier: 'mode', label: 'Switch to photos'
+      Button, 0x103aaa700, {{24.0, 764.0}, {72.0, 60.0}}, identifier: 'trash', label: 'Delete'
+      Button, 0x103aaa820, {{108.0, 764.0}, {186.0, 60.0}}, identifier: 'next', label: 'Next clip'
+      Button, 0x103aaa940, {{306.0, 764.0}, {72.0, 60.0}}, identifier: 'square.and.arrow.up', label: 'Share'
+      Button, 0x103aa9bc0, {{93.0, 327.0}, {52.0, 52.0}}, identifier: 'Skip Backward', label: 'go backward 10 seconds'
+      Button, 0x103aa9ce0, {{165.0, 317.0}, {72.0, 72.0}}, identifier: 'Play/Pause', label: 'Pause'
+      Button, 0x103aa9e00, {{257.0, 327.0}, {52.0, 52.0}}, identifier: 'Skip Forward', label: 'go forward 10 seconds'
+      Button, 0x103bae000, {{36.0, 129.7}, {30.0, 32.0}}, identifier: 'AirPlay', label: 'AirPlay'
+      Button, 0x103aa7cc0, {{341.0, 135.7}, {18.0, 18.0}}, identifier: 'Mute/Unmute', label: 'Volume', value: 0%
+      Button, 0x103aa93e0, {{328.3, 546.0}, {21.0, 38.0}}, identifier: 'Overflow Menu', label: 'More Controls'
+      Button, 0x103aa8e40, {{328.3, 546.0}, {0.0, 0.0}}, identifier: 'Audible Options', label: 'Audio Track'
+      Button, 0x103aa91a0, {{328.3, 546.0}, {0.0, 0.0}}, identifier: 'Legible Options', label: 'Legible Options'
+      Button, 0x103aa9620, {{335.7, 553.3}, {23.3, 23.3}}, identifier: 'AVPlaybackSpeedControl', label: 'Playback Speed'
+    }
+    ↪︎Find: Elements matching predicate '"The camera stopped. Tap to start it again." IN identifiers'
+      Output: {
+        Button, 0x103a9f1d0, {{0.0, 0.0}, {402.0, 536.0}}, label: 'The camera stopped. Tap to start it again.'
+      }

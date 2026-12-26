@@ -1,0 +1,97 @@
+Application, 0x103c8b460, pid: 29436, label: 'Oh Three' <App element pid: 29436>
+  Window (Main), 0x103c88370, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 29436, elementOrHash.elementID: 4387328592.3>
+    Other, 0x103c91000, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 29436, elementOrHash.elementID: 4384147008.4>
+      Other, 0x103c91120, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 29436, elementOrHash.elementID: 4384147824.5>
+        Other, 0x103c8d3a0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 29436, elementOrHash.elementID: 4384189520.6>
+          Other, 0x103c87860, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 29436, elementOrHash.elementID: 4387442384.7>
+            Other, 0x103c91240, {{0.0, 0.0}, {402.0, 536.0}}, label: 'Live picture', value: 1.0× <AX element pid: 29436, elementOrHash.elementID: 4387364672.14>
+              Other, 0x103c91360, {{0.0, 0.0}, {402.0, 536.0}} <AX element pid: 29436, elementOrHash.elementID: 4389081760.26>
+            StaticText, 0x103c91480, {{151.7, 447.7}, {222.3, 20.0}}, label: 'Tap the date to change the year' <AX element pid: 29436, elementOrHash.elementID: 4389105744.38>
+            Button, 0x103c915a0, {{217.0, 475.7}, {185.0, 60.3}}, identifier: 'date', label: 'Date stamp '03 12 26' <AX element pid: 29436, elementOrHash.elementID: 4387345824.16>
+            Button, 0x103c916c0, {{14.0, 62.0}, {44.0, 44.0}}, identifier: 'timer', label: 'Self timer', value: Off <AX element pid: 29436, elementOrHash.elementID: 4389102240.39>
+            Button, 0x103c917e0, {{66.0, 62.0}, {44.0, 44.0}}, identifier: 'options', label: 'Options' <AX element pid: 29436, elementOrHash.elementID: 4389100544.40>
+            Button, 0x103c91900, {{344.0, 62.0}, {44.0, 44.0}}, identifier: 'arrow.triangle.2.circlepath', label: 'Turn camera around' <AX element pid: 29436, elementOrHash.elementID: 4389098272.41>
+            Other, 0x103c91a20, {{0.0, 540.0}, {402.0, 210.0}}, identifier: 'cameraPicker', label: 'Camera', value: Pocket 03, Free <AX element pid: 29436, elementOrHash.elementID: 4387551248.22>
+              Image, 0x103c91b40, {{-361.0, 522.3}, {191.3, 191.3}}, label: 'camera-cool' <AX element pid: 29436, elementOrHash.elementID: 4387343760.27>
+              Image, 0x103c91c60, {{-127.7, 522.3}, {191.0, 191.3}}, label: 'camera-handheld' <AX element pid: 29436, elementOrHash.elementID: 4387344192.28>
+              Image, 0x103c91d80, {{68.3, 485.3}, {265.3, 265.3}}, label: 'camera-pocket' <AX element pid: 29436, elementOrHash.elementID: 4387549712.29>
+              Image, 0x103c91ea0, {{338.7, 522.3}, {191.0, 191.3}}, label: 'camera-flash' <AX element pid: 29436, elementOrHash.elementID: 4387550144.30>
+              Image, 0x103c91fc0, {{588.0, 538.7}, {158.7, 158.7}}, label: 'camera-flip' <AX element pid: 29436, elementOrHash.elementID: 4387552128.31>
+              StaticText, 0x103c920e0, {{154.2, 699.3}, {93.7, 26.7}}, label: 'Pocket 03' <AX element pid: 29436, elementOrHash.elementID: 4387553232.32>
+              StaticText, 0x103c92200, {{187.3, 728.0}, {27.3, 18.7}}, label: 'Free' <AX element pid: 29436, elementOrHash.elementID: 4387553664.33>
+            Button, 0x103c92320, {{30.0, 774.0}, {52.0, 52.0}}, identifier: 'album', label: 'Album' <AX element pid: 29436, elementOrHash.elementID: 4389046928.42>
+            Button, 0x103c92440, {{161.0, 760.0}, {80.0, 80.0}}, identifier: 'mainButton', label: 'Start video' <AX element pid: 29436, elementOrHash.elementID: 4387554096.24>
+            Button, 0x103c92560, {{320.0, 774.0}, {52.0, 52.0}}, identifier: 'mode', label: 'Switch to photos' <AX element pid: 29436, elementOrHash.elementID: 4387555664.25>
+            Alert, 0x103c92680, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 29436, elementOrHash.elementID: 4389112560.43>
+              Image, 0x103c927a0, {{24.0, 117.0}, {354.0, 472.0}} <AX element pid: 29436, elementOrHash.elementID: 4389147904.44>
+              Other, 0x103c928c0, {{24.0, 117.0}, {354.0, 472.0}} <AX element pid: 29436, elementOrHash.elementID: 4387719968.45>
+                Other, 0x103c929e0, {{24.0, 117.0}, {354.0, 472.0}} <AX element pid: 29436, elementOrHash.elementID: 4387718416.50>
+                  Other, 0x103c92b00, {{24.0, 117.0}, {354.0, 472.0}} <AX element pid: 29436, elementOrHash.elementID: 4387686640.55>
+                    Other, 0x103c92c20, {{24.0, 117.0}, {354.0, 472.0}}, label: 'Video' <AX element pid: 29436, elementOrHash.elementID: 4387682624.58>
+                    Other, 0x103c92d40, {{24.0, 117.0}, {354.0, 472.0}} <AX element pid: 29436, elementOrHash.elementID: 4387687648.59>
+                  Other, 0x103c88620, {{24.0, 117.0}, {354.0, 472.0}} <AX element pid: 29436, elementOrHash.elementID: 4389134240.56>
+                    Other, 0x103c88740, {{24.0, 117.0}, {354.0, 472.0}} <AX element pid: 29436, elementOrHash.elementID: 4387753456.60>
+                      Other, 0x103c88860, {{24.0, 117.0}, {354.0, 472.0}} <AX element pid: 29436, elementOrHash.elementID: 4387861936.65>
+                  Other, 0x103c88980, {{24.0, 117.0}, {354.0, 472.0}} <AX element pid: 29436, elementOrHash.elementID: 4387762464.57>
+                    Other, 0x103c88aa0, {{24.0, 117.0}, {354.0, 96.7}} <AX element pid: 29436, elementOrHash.elementID: 4389135456.61>
+                      Other, 0x103c88bc0, {{24.0, 117.0}, {354.0, 96.7}} <AX element pid: 29436, elementOrHash.elementID: 4389159024.66>
+                      Other, 0x103c8cd80, {{32.0, 125.7}, {38.0, 38.0}} <AX element pid: 29436, elementOrHash.elementID: 4389147296.67>
+                        Other, 0x103c8cea0, {{32.0, 125.7}, {0.0, 0.0}} <AX element pid: 29436, elementOrHash.elementID: 4389169920.73>
+                        Other, 0x103c8cfc0, {{32.0, 125.7}, {38.0, 38.0}} <AX element pid: 29436, elementOrHash.elementID: 4389170464.74>
+                          Other, 0x103c8d0e0, {{36.0, 127.7}, {30.0, 34.0}} <AX element pid: 29436, elementOrHash.elementID: 4389138272.82>
+                            Button, 0x103c93140, {{36.0, 129.7}, {30.0, 32.0}}, identifier: 'AirPlay', label: 'AirPlay' <AX element pid: 29436, elementOrHash.elementID: 4389152656.87>
+                              StaticText, 0x103c93260, {{36.0, 129.7}, {0.0, 0.0}} <AX element pid: 29436, elementOrHash.elementID: 4389275664.93>
+                      Other, 0x103c93380, {{332.0, 125.7}, {38.0, 38.0}} <AX element pid: 29436, elementOrHash.elementID: 4384528608.68>
+                        Other, 0x103c934a0, {{332.0, 125.7}, {38.0, 38.0}} <AX element pid: 29436, elementOrHash.elementID: 4384496096.75>
+                        Other, 0x103c935c0, {{332.0, 125.7}, {38.0, 38.0}} <AX element pid: 29436, elementOrHash.elementID: 4384529760.76>
+                          Slider, 0x103c936e0, {{339.0, 140.7}, {20.0, 8.0}}, identifier: 'Volume Slider', label: 'Current position', Disabled <AX element pid: 29436, elementOrHash.elementID: 4384532560.83>
+                            Other, 0x103c93800, {{339.0, 140.7}, {20.0, 8.0}} <AX element pid: 29436, elementOrHash.elementID: 4384547776.88>
+                            Other, 0x103c93920, {{339.0, 140.7}, {20.0, 8.0}} <AX element pid: 29436, elementOrHash.elementID: 4384554192.89>
+                              Other, 0x103c93a40, {{339.0, 140.7}, {120.0, 8.0}} <AX element pid: 29436, elementOrHash.elementID: 4384554800.94>
+                                Other, 0x103c93b60, {{339.0, 140.7}, {120.0, 8.0}} <AX element pid: 29436, elementOrHash.elementID: 4384555632.104>
+                                Other, 0x103c93c80, {{339.0, 140.7}, {0.0, 8.0}} <AX element pid: 29436, elementOrHash.elementID: 4384555216.105>
+                                  Other, 0x103c93da0, {{339.0, 140.7}, {0.0, 8.0}} <AX element pid: 29436, elementOrHash.elementID: 4384571936.112>
+                                Other, 0x103c93ec0, {{339.0, 140.7}, {0.0, 8.0}} <AX element pid: 29436, elementOrHash.elementID: 4384565680.106>
+                                Other, 0x103c93fe0, {{339.0, 140.7}, {120.0, 8.0}} <AX element pid: 29436, elementOrHash.elementID: 4384566528.107>
+                                Other, 0x103c94100, {{339.0, 140.7}, {120.0, 8.0}} <AX element pid: 29436, elementOrHash.elementID: 4387923312.116>
+                              Button, 0x103c94220, {{341.0, 135.7}, {18.0, 18.0}}, identifier: 'Mute/Unmute', label: 'Volume', value: 0% <AX element pid: 29436, elementOrHash.elementID: 4384530576.95>
+                    Other, 0x103a6d4a0, {{24.0, 117.0}, {354.0, 472.0}} <AX element pid: 29436, elementOrHash.elementID: 4384473184.62>
+                    Other, 0x103a736e0, {{24.0, 117.0}, {354.0, 472.0}} <AX element pid: 29436, elementOrHash.elementID: 4387795280.63>
+                      Other, 0x103a70d50, {{24.0, 117.0}, {354.0, 472.0}} <AX element pid: 29436, elementOrHash.elementID: 4387795760.69>
+                      Other, 0x103a66b70, {{32.0, 389.0}, {338.0, 195.0}} <AX element pid: 29436, elementOrHash.elementID: 4387796224.70>
+                        Other, 0x103a66c90, {{32.0, 540.0}, {338.0, 0.0}} <AX element pid: 29436, elementOrHash.elementID: 4389214096.77>
+                          Other, 0x103a76a20, {{32.0, 540.0}, {0.0, 0.0}} <AX element pid: 29436, elementOrHash.elementID: 4388902384.84>
+                        Other, 0x103a76b40, {{32.0, 546.0}, {338.0, 38.0}} <AX element pid: 29436, elementOrHash.elementID: 4387797456.78>
+                          Other, 0x103a7c6a0, {{32.0, 546.0}, {306.7, 38.0}} <AX element pid: 29436, elementOrHash.elementID: 4387451072.85>
+                            Other, 0x103a7c7c0, {{32.0, 546.0}, {306.7, 38.0}} <AX element pid: 29436, elementOrHash.elementID: 4387799696.90>
+                            Other, 0x103a6c950, {{32.0, 546.0}, {306.7, 38.0}} <AX element pid: 29436, elementOrHash.elementID: 4387801744.91>
+                              StaticText, 0x103a6ca70, {{32.0, 546.0}, {0.0, 0.0}}, identifier: 'Remaining Time', label: '(null) remaining' <AX element pid: 29436, elementOrHash.elementID: 4389208592.96>
+                              StaticText, 0x103a6d7b0, {{32.0, 546.0}, {0.0, 0.0}}, identifier: 'Elapsed Time', label: '(null) elapsed' <AX element pid: 29436, elementOrHash.elementID: 4389212208.97>
+                              Other, 0x103a6d8d0, {{43.0, 546.0}, {284.7, 38.0}} <AX element pid: 29436, elementOrHash.elementID: 4389040528.98>
+                              Slider, 0x103a6de00, {{43.0, 561.0}, {284.7, 8.0}}, identifier: 'Current position', label: 'Current position', value: zero seconds of on... <AX element pid: 29436, elementOrHash.elementID: 4387802864.99>
+                          Other, 0x103a6df20, {{328.3, 546.0}, {38.0, 38.0}} <AX element pid: 29436, elementOrHash.elementID: 4389215520.86>
+                            Other, 0x103a75050, {{328.3, 546.0}, {38.0, 38.0}} <AX element pid: 29436, elementOrHash.elementID: 4389216672.92>
+                              Other, 0x103a75170, {{328.3, 546.0}, {0.0, 0.0}} <AX element pid: 29436, elementOrHash.elementID: 4384522128.100>
+                                Button, 0x103a75290, {{328.3, 546.0}, {0.0, 0.0}}, identifier: 'Audible Options', label: 'Audio Track' <AX element pid: 29436, elementOrHash.elementID: 4405317632.109>
+                                  StaticText, 0x103a753b0, {{328.3, 546.0}, {0.0, 0.0}} <AX element pid: 29436, elementOrHash.elementID: 4389265120.113>
+                              Other, 0x103a754d0, {{328.3, 546.0}, {0.0, 0.0}} <AX element pid: 29436, elementOrHash.elementID: 4384528096.101>
+                                Button, 0x103a755f0, {{328.3, 546.0}, {0.0, 0.0}}, identifier: 'Legible Options', label: 'Legible Options' <AX element pid: 29436, elementOrHash.elementID: 4405347328.110>
+                                  StaticText, 0x103a75710, {{328.3, 546.0}, {0.0, 0.0}} <AX element pid: 29436, elementOrHash.elementID: 4389263008.114>
+                              Button, 0x103a75830, {{328.3, 546.0}, {21.0, 38.0}}, identifier: 'Overflow Menu', label: 'More Controls' <AX element pid: 29436, elementOrHash.elementID: 4414429696.102>
+                              Other, 0x103a75950, {{335.7, 546.0}, {23.3, 38.0}} <AX element pid: 29436, elementOrHash.elementID: 4384514912.103>
+                                Button, 0x103a71a70, {{335.7, 553.3}, {23.3, 23.3}}, identifier: 'AVPlaybackSpeedControl', label: 'Playback Speed' <AX element pid: 29436, elementOrHash.elementID: 4414331392.111>
+                                  StaticText, 0x103a71b90, {{335.7, 553.3}, {0.0, 0.0}} <AX element pid: 29436, elementOrHash.elementID: 4389260048.115>
+                    Other, 0x103a71cb0, {{32.0, 272.0}, {338.0, 162.0}} <AX element pid: 29436, elementOrHash.elementID: 4384490320.64>
+                      Other, 0x103a71dd0, {{32.0, 272.0}, {338.0, 162.0}} <AX element pid: 29436, elementOrHash.elementID: 4384491104.71>
+                      Other, 0x103a71ef0, {{32.0, 317.0}, {338.0, 72.0}} <AX element pid: 29436, elementOrHash.elementID: 4389196112.72>
+                        Button, 0x103a72010, {{93.0, 327.0}, {52.0, 52.0}}, identifier: 'Skip Backward', label: 'go backward 10 seconds' <AX element pid: 29436, elementOrHash.elementID: 4405491712.80>
+                        Button, 0x103a74ae0, {{165.0, 317.0}, {72.0, 72.0}}, identifier: 'Play/Pause', label: 'Pause' <AX element pid: 29436, elementOrHash.elementID: 4414283264.79>
+                        Button, 0x103a74c00, {{257.0, 327.0}, {52.0, 52.0}}, identifier: 'Skip Forward', label: 'go forward 10 seconds' <AX element pid: 29436, elementOrHash.elementID: 4405115904.81>
+              StaticText, 0x103a74d20, {{7.0, 621.0}, {281.3, 150.0}}, label: 'Pocket 03, Saved to Photos', Selected <AX element pid: 29436, elementOrHash.elementID: 4389108144.46>
+                Image, 0x103a75dc0, {{7.0, 621.0}, {150.0, 150.0}}, label: 'camera-pocket' <AX element pid: 29436, elementOrHash.elementID: 4389106688.51>
+                StaticText, 0x103a75ee0, {{156.0, 670.7}, {93.7, 26.7}}, label: 'Pocket 03' <AX element pid: 29436, elementOrHash.elementID: 4389107120.52>
+                Image, 0x103a76000, {{157.7, 706.7}, {12.0, 11.3}}, identifier: 'checkmark', label: 'Selected', Selected <AX element pid: 29436, elementOrHash.elementID: 4384619488.53>
+                StaticText, 0x103a76120, {{177.3, 701.3}, {111.0, 20.0}}, label: 'Saved to Photos' <AX element pid: 29436, elementOrHash.elementID: 4389107712.54>
+              Button, 0x103a76240, {{24.0, 764.0}, {72.0, 60.0}}, identifier: 'trash', label: 'Delete' <AX element pid: 29436, elementOrHash.elementID: 4389109040.47>
+              Button, 0x103a76360, {{108.0, 764.0}, {186.0, 60.0}}, identifier: 'next', label: 'Next clip' <AX element pid: 29436, elementOrHash.elementID: 4389110352.48>
+              Button, 0x103a76480, {{306.0, 764.0}, {72.0, 60.0}}, identifier: 'square.and.arrow.up', label: 'Share' <AX element pid: 29436, elementOrHash.elementID: 4389111456.49>
