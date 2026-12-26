@@ -411,6 +411,58 @@ final class HardTests: AppCase {
         keep("73-parent-said-no")
     }
 
+    /// Buys the plan from Settings and goes back there. In the pretend store a month lasts 30 seconds here.
+    private func buyAShortMonth() {
+        openCamera()
+        openSettings()
+        app.buttons["See all cameras"].tap()
+        XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 15))
+        buy()
+        XCTAssertTrue(app.staticTexts["The full set is open"].waitForExistence(timeout: 20))
+        app.buttons["Done"].firstMatch.tap()
+        XCTAssertTrue(text("Every camera").waitForExistence(timeout: 10))
+    }
+
+    private func openAgainInSettings() {
+        app.terminate()
+        app.launchArguments = ["-sameAsBefore"]
+        app.launch()
+        XCTAssertTrue(button.waitForExistence(timeout: 10))
+        openSettings()
+    }
+
+    /// The card can't pay for the next month and there are no extra days. iOS 27 still lists that month, but it wasn't paid.
+    func testUnpaidMonthClosesTheCameras() {
+        store.timeRate = .oneRenewalEveryThirtySeconds
+        store.billingGracePeriodIsEnabled = false
+        store.shouldEnterBillingRetryOnRenewal = true
+        buyAShortMonth()
+        sleep(45)
+        openAgainInSettings()
+        XCTAssertTrue(text("Update it under Manage or cancel plan").waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["See all cameras"].exists)
+        keep("74-unpaid-month")
+    }
+
+    /// The plan ended by itself. Subscribing again sells a new month, and the cameras stay open.
+    func testSubscribingAgainAfterThePlanEnded() throws {
+        store.timeRate = .oneRenewalEveryThirtySeconds
+        buyAShortMonth()
+        try store.disableAutoRenewForTransaction(identifier: XCTUnwrap(store.allTransactions().last).identifier)
+        sleep(75)
+        openAgainInSettings()
+        XCTAssertTrue(text("3 cameras, with photos and video").waitForExistence(timeout: 15))
+        let before = store.allTransactions().count
+        app.buttons["See all cameras"].tap()
+        XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 15))
+        buy()
+        XCTAssertTrue(app.staticTexts["The full set is open"].waitForExistence(timeout: 20))
+        XCTAssertGreaterThan(store.allTransactions().count, before, "a new month was really sold")
+        openAgainInSettings()
+        XCTAssertTrue(text("Every camera").waitForExistence(timeout: 15))
+        keep("75-subscribed-again")
+    }
+
     /// Every button does something, and every screen has a way back.
     func testEveryButton() {
         openCamera()

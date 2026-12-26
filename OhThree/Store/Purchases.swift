@@ -27,6 +27,9 @@ final class Purchases {
     /// True until Apple has told us once what this person has.
     private(set) var isChecking = true
     @ObservationIgnored private var paidUntil: Date?
+    /// Several looks can run at once. An older one that finishes late must not overwrite a newer answer.
+    @ObservationIgnored private var looksStarted = 0
+    @ObservationIgnored private var newestAnswer = 0
     @ObservationIgnored private var updates: [Task<Void, Never>] = []
 
     init() {
@@ -71,6 +74,8 @@ final class Purchases {
     }
 
     func refresh() async {
+        looksStarted += 1
+        let turn = looksStarted
         var found: Transaction?
         // Apple leaves out plans that have run out or were refunded, and keeps ones in the grace period.
         for await result in Transaction.currentEntitlements {
@@ -79,8 +84,11 @@ final class Purchases {
         }
         let status = await planStatus(of: found)
         // iOS 27 lists a purchase that a parent refused as if it were paid. Only its state gives it away: 0, while every real state is 1 to 5.
-        if status?.state.rawValue == 0 { found = nil }
+        // It also still lists a month that the card couldn't pay for. Apple's grace period has its own state and stays open.
+        if let state = status?.state, state.rawValue == 0 || state == .inBillingRetryPeriod { found = nil }
         let plan = currentPlan(found, status)
+        guard turn > newestAnswer else { return }
+        newestAnswer = turn
         isPaid = found != nil
         paidUntil = found?.expirationDate
         self.plan = plan
@@ -97,7 +105,7 @@ final class Purchases {
     private func currentPlan(_ transaction: Transaction?, _ status: Product.SubscriptionInfo.Status?) -> Plan {
         switch status?.state {
         case .inGracePeriod?: return .paymentProblem(stillOpen: true)
-        case .inBillingRetryPeriod?: return .paymentProblem(stillOpen: transaction != nil)
+        case .inBillingRetryPeriod?: return .paymentProblem(stillOpen: false)
         default: break
         }
         guard let transaction else { return .none }
@@ -107,9 +115,17 @@ final class Purchases {
 
     func buy(_ product: Product) async -> Outcome {
         do {
-            switch try await product.purchase() {
+            var result = try await product.purchase()
+            // After a plan has ended, iOS 27 can answer with the old month, and then nothing new was bought. Put that one away and ask again.
+            if let old = Self.endedMonth(in: result) {
+                await old.finish()
+                result = try await product.purchase()
+            }
+            guard Self.endedMonth(in: result) == nil else { return .failed(Self.didNotGoThrough) }
+            switch result {
             case .success(.verified(let transaction)):
                 // Apple has confirmed it, so the cameras open now. The details may take a moment longer.
+                newestAnswer = looksStarted
                 isPaid = true
                 paidUntil = transaction.expirationDate
                 await transaction.finish()
@@ -121,7 +137,14 @@ final class Purchases {
             case .pending: return .waiting
             @unknown default: return .cancelled
             }
-        } catch { return .failed(String(localized: "The purchase didn’t go through. Try again in a moment.")) }
+        } catch { return .failed(Self.didNotGoThrough) }
+    }
+
+    private static var didNotGoThrough: String { String(localized: "The purchase didn’t go through. Try again in a moment.") }
+
+    private static func endedMonth(in result: Product.PurchaseResult) -> Transaction? {
+        guard case .success(.verified(let transaction)) = result, let end = transaction.expirationDate, end <= .now else { return nil }
+        return transaction
     }
 
     /// Returns true when a running plan was found.
