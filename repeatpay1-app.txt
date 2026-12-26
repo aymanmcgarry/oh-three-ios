@@ -1,0 +1,97 @@
+getpwuid_r did not find a match for uid 501
+Filtering the log data using "process == "OhThree" AND (category == "trace" OR category == "EventDispatch" OR category == "Gesture" OR logType == 16 OR logType == 17 OR composedMessage CONTAINS "present")"
+Timestamp               Ty Process[PID:TID]
+2026-12-26 22:44:59.810 E  OhThree[5980:5c77] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:236
+2026-12-26 22:44:59.810 E  OhThree[5980:5c77] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:236
+2026-12-26 22:44:59.810 E  OhThree[5980:5c77] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:236
+2026-12-26 22:44:59.810 E  OhThree[5980:5c77] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:236
+2026-12-26 22:44:59.811 E  OhThree[5980:5c77] [com.apple.coremedia:] <<<< FormatDescription >>>> signalled err=-12710 at <>:990
+2026-12-26 22:44:59.811 E  OhThree[5980:5c77] [com.apple.coremedia:] (Fig) signalled err=-12710 at <>:645
+2026-12-26 22:44:59.811 E  OhThree[5980:5c77] [com.apple.coremedia:] <<<< FormatDescription >>>> signalled err=-12710 at <>:990
+2026-12-26 22:44:59.811 E  OhThree[5980:5c77] [com.apple.coremedia:] (Fig) signalled err=-12710 at <>:645
+2026-12-26 22:44:59.811 E  OhThree[5980:5c77] [com.apple.coremedia:] <<<< FormatDescription >>>> signalled err=-12710 at <>:990
+2026-12-26 22:44:59.812 E  OhThree[5980:5c77] [com.apple.coremedia:] (Fig) signalled err=-12710 at <>:645
+2026-12-26 22:44:59.812 E  OhThree[5980:5c77] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:236
+2026-12-26 22:44:59.812 E  OhThree[5980:5c77] [com.apple.cameracapture:] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:236
+2026-12-26 22:45:00.110 Df OhThree[5980:5c77] [app.ohthree.camera:trace] root draws: finished none, pay none
+2026-12-26 22:45:00.479 Df OhThree[5980:5c77] [app.ohthree.camera:trace] plan: look 1, state -1, price list false, open false
+2026-12-26 22:45:00.482 Df OhThree[5980:5c77] [app.ohthree.camera:trace] plan: look 2, state -1, price list false, open false
+2026-12-26 22:45:00.582 Df OhThree[5980:5c77] [app.ohthree.camera:trace] plan: look 3, state -1, price list false, open false
+2026-12-26 22:45:01.545 F  OhThree[5980:5e96] [com.apple.Foundation:general] NSPredicate: -[NSPredicate copy] called on a predicate that has _evaluationBlocked set. The resulting copy will drop _evaluationBlocked.
+2026-12-26 22:45:02.001 E  OhThree[5980:5c77] [com.apple.Accessibility:AXRuntimeCommon] Unknown client: OhThree
+2026-12-26 22:45:02.348 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:02.364 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1; dispatchLevel: 1
+2026-12-26 22:45:02.364 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x102ab4000>; contextId: 0xA95BB75C
+2026-12-26 22:45:02.385 Df OhThree[5980:5c77] [app.ohthree.camera:trace] finger down
+2026-12-26 22:45:02.409 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:02.424 Df OhThree[5980:5c77] [app.ohthree.camera:trace] wide button pressed: true
+2026-12-26 22:45:02.427 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:02.445 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:02.445 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1; dispatchLevel: 1
+2026-12-26 22:45:02.445 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x102ab4000>; contextId: 0xA95BB75C
+2026-12-26 22:45:02.466 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-26 22:45:02.467 Df OhThree[5980:5c77] [app.ohthree.camera:trace] wide button pressed: false
+2026-12-26 22:45:02.496 Df OhThree[5980:5c77] [app.ohthree.camera:trace] root draws: finished none, pay none
+2026-12-26 22:45:03.392 E  OhThree[5980:5e99] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-26 22:45:03.885 E  OhThree[5980:5ea5] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-26 22:45:04.557 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:04.557 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1; dispatchLevel: 1
+2026-12-26 22:45:04.557 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x102ab4000>; contextId: 0xA95BB75C
+2026-12-26 22:45:04.557 Df OhThree[5980:5c77] [app.ohthree.camera:trace] finger down
+2026-12-26 22:45:04.558 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:04.576 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:04.592 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:04.609 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:04.627 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:04.639 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:04.639 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1; dispatchLevel: 1
+2026-12-26 22:45:04.639 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x102ab4000>; contextId: 0xA95BB75C
+2026-12-26 22:45:05.764 E  OhThree[5980:5c77] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-26 22:45:05.767 E  OhThree[5980:5c77] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-26 22:45:05.767 E  OhThree[5980:5c77] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-26 22:45:05.819 E  OhThree[5980:5c77] [com.apple.BoardServices:XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+2026-12-26 22:45:05.822 E  OhThree[5980:5c77] [com.apple.UIKit:SystemGestureGate] <0x10575c780> Gesture: System gesture gate timed out.
+2026-12-26 22:45:05.825 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-26 22:45:06.325 E  OhThree[5980:5c77] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-26 22:45:06.325 E  OhThree[5980:5c77] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-26 22:45:06.728 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:06.728 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1; dispatchLevel: 1
+2026-12-26 22:45:06.728 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x102ab4000>; contextId: 0xA95BB75C
+2026-12-26 22:45:06.728 Df OhThree[5980:5c77] [app.ohthree.camera:trace] finger down
+2026-12-26 22:45:06.737 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:06.739 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:06.756 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:06.772 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:06.789 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:06.789 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:06.789 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1; dispatchLevel: 1
+2026-12-26 22:45:06.789 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x102ab4000>; contextId: 0xA95BB75C
+2026-12-26 22:45:06.948 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 1, systemGestureStateChange: 1
+2026-12-26 22:45:06.948 E  OhThree[5980:5c77] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-26 22:45:06.948 E  OhThree[5980:5c77] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-26 22:45:07.472 E  OhThree[5980:5c77] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-26 22:45:07.472 E  OhThree[5980:5c77] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-26 22:45:07.742 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:07.743 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1; dispatchLevel: 1
+2026-12-26 22:45:07.743 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x102ab4000>; contextId: 0xA95BB75C
+2026-12-26 22:45:07.744 Df OhThree[5980:5c77] [app.ohthree.camera:trace] finger down
+2026-12-26 22:45:07.749 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:07.756 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:07.772 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:07.789 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:07.805 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:07.822 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:07.822 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-26 22:45:07.823 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1; dispatchLevel: 1
+2026-12-26 22:45:07.823 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x102ab4000>; contextId: 0xA95BB75C
+2026-12-26 22:45:07.879 Df OhThree[5980:5c77] [app.ohthree.camera:trace] prices appear
+2026-12-26 22:45:07.934 Df OhThree[5980:5c77] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10570e400; type: 0; subtype: 0; backing type: 11; tagged context: 0xA95BB75C; shouldSend: 0; ignoreInteractionEvents: 1, systemGestureStateChange: 1
+2026-12-26 22:45:07.934 E  OhThree[5980:5c77] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-26 22:45:07.934 E  OhThree[5980:5c77] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-26 22:45:07.934 E  OhThree[5980:5c77] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-26 22:45:07.948 Df OhThree[5980:5c77] [app.ohthree.camera:trace] plan: look 4, state -1, price list false, open false
+2026-12-26 22:45:07.991 Df OhThree[5980:5c77] [app.ohthree.camera:trace] plan: look 5, state -1, price list false, open false
+2026-12-26 22:45:08.491 E  OhThree[5980:5c77] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-26 22:45:08.496 E  OhThree[5980:5c77] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+2026-12-26 22:45:08.511 E  OhThree[5980:5c77] [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+Child process terminated with signal 15: Terminated

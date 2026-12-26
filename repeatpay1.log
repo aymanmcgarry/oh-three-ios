@@ -1,0 +1,1 @@
+xcodebuild: error: Must specify -test-iterations with more than 1 iteration.
