@@ -24,9 +24,10 @@ extension Text {
     func tight(_ amount: CGFloat) -> Text { Arabic.isOn ? self : tracking(-amount) }
 }
 
-/// Dots and marks of Arabic letters reach above and below the line that the typeface claims, and iOS cuts them off there. This only makes the drawing area larger.
+/// Dots and marks of Arabic letters reach above and below the line that the typeface claims, and iOS cuts them off there. This only makes the drawing area taller.
+/// Not wider: from right to left, room at the sides also moves the words.
 private struct RoomyText: TextRenderer {
-    var displayPadding: EdgeInsets { EdgeInsets(top: 24, leading: 8, bottom: 24, trailing: 8) }
+    var displayPadding: EdgeInsets { EdgeInsets(top: 24, leading: 0, bottom: 24, trailing: 0) }
     func draw(layout: Text.Layout, in context: inout GraphicsContext) { for line in layout { context.draw(line) } }
 }
 
