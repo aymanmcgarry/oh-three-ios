@@ -1,0 +1,131 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=C918B4CD-F4C3-44FD-9C87-A56719AA53A3 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/HardTests/testPricePageComesUpOnce"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:C918B4CD-F4C3-44FD-9C87-A56719AA53A3, OS:26.2, name:check-breaks }
+{ platform:iOS Simulator, arch:x86_64, id:C918B4CD-F4C3-44FD-9C87-A56719AA53A3, OS:26.2, name:check-breaks }
+2026-12-27 14:27:30.925746+0000 OhThreeUITests-Runner[18345:310406] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-27 14:27:35.505.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-27 14:27:35.506.
+Test Suite 'HardTests' started at 2026-12-27 14:27:35.506.
+Test Case '-[OhThreeUITests.HardTests testPricePageComesUpOnce]' started.
+    t =     0.00s Start Test at 2026-12-27 14:27:35.507
+    t =     0.08s Set Up
+    t =     0.22s Open app.ohthree.camera
+    t =     0.22s     Launch app.ohthree.camera
+    t =     3.54s         Setting up automation session
+    t =     5.81s         Wait for app.ohthree.camera to idle
+    t =     7.95s Tap "start" Button
+    t =     7.95s     Wait for app.ohthree.camera to idle
+    t =     8.02s     Find the "start" Button
+    t =     8.16s     Check for interrupting elements affecting "start" Button
+    t =     8.21s     Synthesize event
+    t =     8.55s     Wait for app.ohthree.camera to idle
+    t =     8.73s Waiting 10.0s for "mainButton" Button to exist
+    t =     9.77s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =     9.77s         Checking existence of `"mainButton" Button`
+    t =    12.82s Tap "mainButton" Button
+    t =    12.82s     Wait for app.ohthree.camera to idle
+    t =    12.82s     Find the "mainButton" Button
+    t =    12.87s     Check for interrupting elements affecting "mainButton" Button
+    t =    12.94s     Synthesize event
+    t =    13.25s     Wait for app.ohthree.camera to idle
+    t =    13.28s Waiting 25.0s for "Next photo" Button to exist
+    t =    14.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    14.33s         Checking existence of `"Next photo" Button`
+    t =    14.35s         Capturing element debug description
+    t =    15.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    15.29s         Checking existence of `"Next photo" Button`
+    t =    15.32s         Capturing element debug description
+    t =    16.37s     Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    16.37s         Checking existence of `"Next photo" Button`
+    t =    16.40s Waiting 15.0s for "goAhead" Button to exist
+    t =    17.46s     Checking `Expect predicate `existsNoRetry == 1` for object "goAhead" Button`
+    t =    17.46s         Checking existence of `"goAhead" Button`
+    t =    17.48s Tap "goAhead" Button
+    t =    17.48s     Wait for app.ohthree.camera to idle
+    t =    17.48s     Find the "goAhead" Button
+    t =    17.51s     Check for interrupting elements affecting "goAhead" Button
+    t =    17.57s     Synthesize event
+    t =    17.87s     Wait for app.ohthree.camera to idle
+    t =    17.89s Waiting 10.0s for Button (First Match) to exist
+    t =    18.90s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    18.90s         Checking existence of `Button (First Match)`
+    t =    19.03s Checking existence of `"Allow" Button`
+    t =    19.11s Tap "Allow" Button
+    t =    19.11s     Wait for com.apple.springboard to idle
+    t =    19.12s     Find the "Allow" Button
+    t =    19.21s     Check for interrupting elements affecting "Allow" Button
+    t =    19.26s     Synthesize event
+    t =    19.56s     Wait for com.apple.springboard to idle
+    t =    19.85s Waiting 10.0s for Any (First Match) to exist
+    t =    20.93s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    20.93s         Checking existence of `Any (First Match)`
+    t =    20.96s Checking existence of `"buy" Button`
+    t =    20.99s Tap "Next photo" Button
+    t =    20.99s     Wait for app.ohthree.camera to idle
+    t =    20.99s     Find the "Next photo" Button
+    t =    21.00s     Check for interrupting elements affecting "next" Button
+    t =    21.05s     Synthesize event
+    t =    21.34s     Wait for app.ohthree.camera to idle
+    t =    21.80s Waiting 5.0s for "buy" Button to exist
+    t =    22.85s     Checking `Expect predicate `existsNoRetry == 1` for object "buy" Button`
+    t =    22.85s         Checking existence of `"buy" Button`
+    t =    22.89s Checking existence of `Any (First Match)`
+    t =    22.91s Find the "Not now" Button
+    t =    24.16s Added attachment named 'screen-61-price-page-once'
+    t =    24.16s Tap "Not now" Button
+    t =    24.16s     Wait for app.ohthree.camera to idle
+    t =    24.17s     Find the "Not now" Button
+    t =    24.21s     Check for interrupting elements affecting "closePrices" Button
+    t =    24.26s     Synthesize event
+    t =    24.56s     Wait for app.ohthree.camera to idle
+    t =    24.89s Waiting 5.0s for "buy" Button to not exist
+    t =    25.93s     Checking `Expect predicate `existsNoRetry == 0` for object "buy" Button`
+    t =    25.93s         Checking existence of `"buy" Button`
+    t =    25.95s Checking existence of `"Next photo" Button`
+    t =    25.97s Tap "Next photo" Button
+    t =    25.97s     Wait for app.ohthree.camera to idle
+    t =    25.98s     Find the "Next photo" Button
+    t =    26.01s     Check for interrupting elements affecting "next" Button
+    t =    26.04s     Synthesize event
+    t =    26.33s     Wait for app.ohthree.camera to idle
+    t =    26.68s Waiting 5.0s for "Next photo" Button to not exist
+    t =    27.71s     Checking `Expect predicate `existsNoRetry == 0` for object "Next photo" Button`
+    t =    27.71s         Checking existence of `"Next photo" Button`
+    t =    27.77s         Capturing element debug description
+    t =    28.70s     Checking `Expect predicate `existsNoRetry == 0` for object "Next photo" Button`
+    t =    28.70s         Checking existence of `"Next photo" Button`
+    t =    28.73s         Capturing element debug description
+    t =    29.75s     Checking `Expect predicate `existsNoRetry == 0` for object "Next photo" Button`
+    t =    29.75s         Checking existence of `"Next photo" Button`
+    t =    29.77s         Capturing element debug description
+    t =    30.71s     Checking `Expect predicate `existsNoRetry == 0` for object "Next photo" Button`
+    t =    30.71s         Checking existence of `"Next photo" Button`
+    t =    30.73s         Capturing element debug description
+    t =    31.68s     Checking `Expect predicate `existsNoRetry == 0` for object "Next photo" Button`
+    t =    31.69s         Checking existence of `"Next photo" Button`
+    t =    31.71s         Capturing element debug description
+    t =    31.71s     Checking existence of `"Next photo" Button`
+    t =    31.74s Collecting debug information to assist test failure triage
+    t =    31.74s     Requesting snapshot of accessibility hierarchy for app with pid 19038
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/HardTests.swift:442: error: -[OhThreeUITests.HardTests testPricePageComesUpOnce] : XCTAssertTrue failed
+    t =    32.06s Tear Down
+Test Case '-[OhThreeUITests.HardTests testPricePageComesUpOnce]' failed (32.491 seconds).
+Test Suite 'HardTests' failed at 2026-12-27 14:28:07.998.
+	 Executed 1 test, with 1 failure (0 unexpected) in 32.491 (32.492) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-27 14:28:07.999.
+	 Executed 1 test, with 1 failure (0 unexpected) in 32.491 (32.493) seconds
+Test Suite 'Selected tests' failed at 2026-12-27 14:28:07.999.
+	 Executed 1 test, with 1 failure (0 unexpected) in 32.491 (32.494) seconds
+2026-12-27 14:28:34.921 xcodebuild[18282:309936] [MT] IDETestOperationsObserverDebug: 70.974 elapsed -- Testing started completed.
+2026-12-27 14:28:34.922 xcodebuild[18282:309936] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 14:28:34.922 xcodebuild[18282:309936] [MT] IDETestOperationsObserverDebug: 70.975 sec, +70.974 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.27_14-27-20-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

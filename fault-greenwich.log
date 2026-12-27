@@ -1,0 +1,43 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=C918B4CD-F4C3-44FD-9C87-A56719AA53A3 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeTests/ModelTests/testTheStampFollowsTheClockOnTheWall"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:C918B4CD-F4C3-44FD-9C87-A56719AA53A3, OS:26.2, name:check-breaks }
+{ platform:iOS Simulator, arch:x86_64, id:C918B4CD-F4C3-44FD-9C87-A56719AA53A3, OS:26.2, name:check-breaks }
+2026-12-27 14:28:52.604878+0000 OhThree[22878:322066] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 14:28:52.608064+0000 OhThree[22878:322066] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 14:28:52.608668+0000 OhThree[22878:322066] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-27 14:28:52.608790+0000 OhThree[22878:322066] [] (Fig) signalled err=-12710 at <>:601
+2026-12-27 14:28:52.609281+0000 OhThree[22878:322066] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-27 14:28:52.609392+0000 OhThree[22878:322066] [] (Fig) signalled err=-12710 at <>:601
+2026-12-27 14:28:52.609684+0000 OhThree[22878:322066] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-27 14:28:52.609783+0000 OhThree[22878:322066] [] (Fig) signalled err=-12710 at <>:601
+2026-12-27 14:28:52.609909+0000 OhThree[22878:322066] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 14:28:52.609980+0000 OhThree[22878:322066] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 14:28:53.198163+0000 OhThree[22878:322066] [trace] root draws: finished none, pay none
+2026-12-27 14:28:53.726112+0000 OhThree[22878:322066] [trace] plan: look 2, state -1, price list false, open false
+2026-12-27 14:28:53.732953+0000 OhThree[22878:322066] [trace] plan: look 1, state -1, price list false, open false
+2026-12-27 14:28:53.756486+0000 OhThree[22878:322066] [trace] plan: look 3, state -1, price list true, open false
+Test Suite 'Selected tests' started at 2026-12-27 14:28:57.449.
+Test Suite 'OhThreeTests.xctest' started at 2026-12-27 14:28:57.450.
+Test Suite 'ModelTests' started at 2026-12-27 14:28:57.450.
+Test Case '-[OhThreeTests.ModelTests testTheStampFollowsTheClockOnTheWall]' started.
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/ModelTests.swift:239: error: -[OhThreeTests.ModelTests testTheStampFollowsTheClockOnTheWall] : XCTAssertTrue failed - Pacific/Kiritimati: '05 12 27, but it is '05 12 28
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/ModelTests.swift:242: error: -[OhThreeTests.ModelTests testTheStampFollowsTheClockOnTheWall] : XCTAssertGreaterThan failed: ("1") is not greater than ("1") - somewhere it is another day
+Test Case '-[OhThreeTests.ModelTests testTheStampFollowsTheClockOnTheWall]' failed (0.294 seconds).
+Test Suite 'ModelTests' failed at 2026-12-27 14:28:57.746.
+	 Executed 1 test, with 2 failures (0 unexpected) in 0.294 (0.296) seconds
+Test Suite 'OhThreeTests.xctest' failed at 2026-12-27 14:28:57.747.
+	 Executed 1 test, with 2 failures (0 unexpected) in 0.294 (0.297) seconds
+Test Suite 'Selected tests' failed at 2026-12-27 14:28:57.747.
+	 Executed 1 test, with 2 failures (0 unexpected) in 0.294 (0.297) seconds
+2026-12-27 14:29:25.266 xcodebuild[22695:321486] [MT] IDETestOperationsObserverDebug: 39.983 elapsed -- Testing started completed.
+2026-12-27 14:29:25.267 xcodebuild[22695:321486] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 14:29:25.267 xcodebuild[22695:321486] [MT] IDETestOperationsObserverDebug: 39.983 sec, +39.983 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.27_14-28-41-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

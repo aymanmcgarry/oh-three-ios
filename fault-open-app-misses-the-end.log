@@ -1,0 +1,50 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=C918B4CD-F4C3-44FD-9C87-A56719AA53A3 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeTests/PurchaseTests/testThePressNoticesTheEndOfTheMonth"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:C918B4CD-F4C3-44FD-9C87-A56719AA53A3, OS:26.2, name:check-breaks }
+{ platform:iOS Simulator, arch:x86_64, id:C918B4CD-F4C3-44FD-9C87-A56719AA53A3, OS:26.2, name:check-breaks }
+2026-12-27 14:05:20.388364+0000 OhThree[42968:122306] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 14:05:20.389408+0000 OhThree[42968:122306] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 14:05:20.389977+0000 OhThree[42968:122306] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-27 14:05:20.390122+0000 OhThree[42968:122306] [] (Fig) signalled err=-12710 at <>:601
+2026-12-27 14:05:20.390646+0000 OhThree[42968:122306] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-27 14:05:20.390793+0000 OhThree[42968:122306] [] (Fig) signalled err=-12710 at <>:601
+2026-12-27 14:05:20.391126+0000 OhThree[42968:122306] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-27 14:05:20.391249+0000 OhThree[42968:122306] [] (Fig) signalled err=-12710 at <>:601
+2026-12-27 14:05:20.391416+0000 OhThree[42968:122306] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 14:05:20.391491+0000 OhThree[42968:122306] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 14:05:21.067865+0000 OhThree[42968:122306] [trace] root draws: finished none, pay none
+2026-12-27 14:05:21.697633+0000 OhThree[42968:122306] [trace] plan: look 1, state -1, price list true, open false
+2026-12-27 14:05:21.703292+0000 OhThree[42968:122306] [trace] plan: look 2, state -1, price list true, open false
+2026-12-27 14:05:21.717559+0000 OhThree[42968:122306] [trace] plan: look 3, state -1, price list true, open false
+Test Suite 'Selected tests' started at 2026-12-27 14:05:25.685.
+Test Suite 'OhThreeTests.xctest' started at 2026-12-27 14:05:25.686.
+Test Suite 'PurchaseTests' started at 2026-12-27 14:05:25.687.
+Test Case '-[OhThreeTests.PurchaseTests testThePressNoticesTheEndOfTheMonth]' started.
+2026-12-27 14:05:25.821625+0000 OhThree[42968:122306] [trace] plan: look 1, state -1, price list true, open false
+2026-12-27 14:05:25.827332+0000 OhThree[42968:122306] [trace] plan: look 2, state -1, price list true, open false
+2026-12-27 14:05:26.640225+0000 OhThree[42968:122306] [trace] plan: look 3, state 1, price list true, open true
+2026-12-27 14:05:26.649614+0000 OhThree[42968:122306] [trace] plan: look 4, state 1, price list true, open true
+2026-12-27 14:05:26.703061+0000 OhThree[42968:122306] [trace] plan: look 4, state 1, price list true, open true
+2026-12-27 14:05:27.296183+0000 OhThree[42968:122306] [trace] plan: look 5, state 1, price list true, open true
+2026-12-27 14:05:27.300766+0000 OhThree[42968:122306] [trace] plan: look 5, state 1, price list true, open true
+2026-12-27 14:05:56.892038+0000 OhThree[42968:122306] [trace] plan: look 6, state 2, price list true, open false
+2026-12-27 14:05:56.894883+0000 OhThree[42968:122306] [trace] plan: look 6, state 2, price list true, open false
+Test Case '-[OhThreeTests.PurchaseTests testThePressNoticesTheEndOfTheMonth]' passed (76.206 seconds).
+Test Suite 'PurchaseTests' passed at 2026-12-27 14:06:41.945.
+	 Executed 1 test, with 0 failures (0 unexpected) in 76.206 (76.258) seconds
+Test Suite 'OhThreeTests.xctest' passed at 2026-12-27 14:06:41.948.
+	 Executed 1 test, with 0 failures (0 unexpected) in 76.206 (76.261) seconds
+Test Suite 'Selected tests' passed at 2026-12-27 14:06:41.948.
+	 Executed 1 test, with 0 failures (0 unexpected) in 76.206 (76.263) seconds
+2026-12-27 14:06:43.204 xcodebuild[41916:119702] [MT] IDETestOperationsObserverDebug: 93.838 elapsed -- Testing started completed.
+2026-12-27 14:06:43.204 xcodebuild[41916:119702] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 14:06:43.204 xcodebuild[41916:119702] [MT] IDETestOperationsObserverDebug: 93.838 sec, +93.838 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.27_14-05-02-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

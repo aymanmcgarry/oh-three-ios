@@ -1,0 +1,62 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=C918B4CD-F4C3-44FD-9C87-A56719AA53A3 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeTests/ModelTests/testThreeCopiesWithAPaidCameraAndThenThePrices"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:C918B4CD-F4C3-44FD-9C87-A56719AA53A3, OS:26.2, name:check-breaks }
+{ platform:iOS Simulator, arch:x86_64, id:C918B4CD-F4C3-44FD-9C87-A56719AA53A3, OS:26.2, name:check-breaks }
+2026-12-27 13:52:36.195851+0000 OhThree[7321:30966] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 13:52:36.197120+0000 OhThree[7321:30966] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 13:52:36.199366+0000 OhThree[7321:30966] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-27 13:52:36.208701+0000 OhThree[7321:30966] [] (Fig) signalled err=-12710 at <>:601
+2026-12-27 13:52:36.233133+0000 OhThree[7321:30966] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-27 13:52:36.236632+0000 OhThree[7321:30966] [] (Fig) signalled err=-12710 at <>:601
+2026-12-27 13:52:36.237193+0000 OhThree[7321:30966] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-27 13:52:36.237361+0000 OhThree[7321:30966] [] (Fig) signalled err=-12710 at <>:601
+2026-12-27 13:52:36.237635+0000 OhThree[7321:30966] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 13:52:36.237752+0000 OhThree[7321:30966] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 13:52:37.300084+0000 OhThree[7321:30966] [trace] root draws: finished none, pay none
+2026-12-27 13:52:38.071691+0000 OhThree[7321:30966] [trace] plan: look 2, state -1, price list false, open false
+2026-12-27 13:52:38.072376+0000 OhThree[7321:30966] [trace] plan: look 1, state -1, price list false, open false
+2026-12-27 13:52:38.108487+0000 OhThree[7321:30966] [trace] plan: look 3, state -1, price list false, open false
+Test Suite 'Selected tests' started at 2026-12-27 13:52:43.293.
+Test Suite 'OhThreeTests.xctest' started at 2026-12-27 13:52:43.294.
+Test Suite 'ModelTests' started at 2026-12-27 13:52:43.294.
+Test Case '-[OhThreeTests.ModelTests testThreeCopiesWithAPaidCameraAndThenThePrices]' started.
+2026-12-27 13:52:43.322900+0000 OhThree[7321:30966] [trace] plan: look 1, state -1, price list false, open false
+2026-12-27 13:52:43.677277+0000 OhThree[7321:32275] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-27 13:52:43.677643+0000 OhThree[7321:32275] Errors found! Invalidating cache...
+2026-12-27 13:52:44.485083+0000 OhThree[7321:32207] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-27 13:52:44.485271+0000 OhThree[7321:32207] Errors found! Invalidating cache...
+2026-12-27 13:52:45.353228+0000 OhThree[7321:30966] [trace] finished 1798379565346-C65C.jpg
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/ModelTests.swift:79: error: -[OhThreeTests.ModelTests testThreeCopiesWithAPaidCameraAndThenThePrices] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("That was free try 1 of 3.")")
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/ModelTests.swift:81: error: -[OhThreeTests.ModelTests testThreeCopiesWithAPaidCameraAndThenThePrices] : XCTAssertEqual failed: ("tries(left: 3)") is not equal to ("tries(left: 2)")
+2026-12-27 13:52:46.533630+0000 OhThree[7321:30966] [trace] finished 1798379566530-BA20.jpg
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/ModelTests.swift:79: error: -[OhThreeTests.ModelTests testThreeCopiesWithAPaidCameraAndThenThePrices] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("That was free try 2 of 3.")")
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/ModelTests.swift:81: error: -[OhThreeTests.ModelTests testThreeCopiesWithAPaidCameraAndThenThePrices] : XCTAssertEqual failed: ("tries(left: 3)") is not equal to ("tries(left: 1)")
+2026-12-27 13:52:47.004751+0000 OhThree[7321:30966] [trace] finished 1798379567002-EB1A.jpg
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/ModelTests.swift:79: error: -[OhThreeTests.ModelTests testThreeCopiesWithAPaidCameraAndThenThePrices] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("That was free try 3 of 3.")")
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/ModelTests.swift:81: error: -[OhThreeTests.ModelTests testThreeCopiesWithAPaidCameraAndThenThePrices] : XCTAssertEqual failed: ("tries(left: 3)") is not equal to ("tries(left: 0)")
+2026-12-27 13:52:47.364745+0000 OhThree[7321:30966] [trace] finished 1798379567362-EFB2.jpg
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/ModelTests.swift:84: error: -[OhThreeTests.ModelTests testThreeCopiesWithAPaidCameraAndThenThePrices] : XCTAssertFalse failed - the fourth one asks for the plan
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/ModelTests.swift:85: error: -[OhThreeTests.ModelTests testThreeCopiesWithAPaidCameraAndThenThePrices] : XCTAssertEqual failed: ("4") is not equal to ("3")
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/ModelTests.swift:88: error: -[OhThreeTests.ModelTests testThreeCopiesWithAPaidCameraAndThenThePrices] : XCTAssertEqual failed: ("tries(left: 3)") is not equal to ("tries(left: 0)")
+2026-12-27 13:52:47.388660+0000 OhThree[7321:30966] [trace] plan: look 1, state -1, price list false, open false
+2026-12-27 13:52:47.898534+0000 OhThree[7321:30966] [trace] finished 1798379567887-FB6F.jpg
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/ModelTests.swift:92: error: -[OhThreeTests.ModelTests testThreeCopiesWithAPaidCameraAndThenThePrices] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(OhThree.AppModel.PayReason.triesUsed(OhThree.CameraLook.ID.tape))")
+Test Case '-[OhThreeTests.ModelTests testThreeCopiesWithAPaidCameraAndThenThePrices]' failed (4.686 seconds).
+Test Suite 'ModelTests' failed at 2026-12-27 13:52:47.981.
+	 Executed 1 test, with 10 failures (0 unexpected) in 4.686 (4.687) seconds
+Test Suite 'OhThreeTests.xctest' failed at 2026-12-27 13:52:47.981.
+	 Executed 1 test, with 10 failures (0 unexpected) in 4.686 (4.688) seconds
+Test Suite 'Selected tests' failed at 2026-12-27 13:52:47.982.
+	 Executed 1 test, with 10 failures (0 unexpected) in 4.686 (4.688) seconds
+2026-12-27 13:53:22.033 xcodebuild[6359:24662] [MT] IDETestOperationsObserverDebug: 105.527 elapsed -- Testing started completed.
+2026-12-27 13:53:22.034 xcodebuild[6359:24662] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 13:53:22.034 xcodebuild[6359:24662] [MT] IDETestOperationsObserverDebug: 105.527 sec, +105.527 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.27_13-51-23-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

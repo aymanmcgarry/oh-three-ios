@@ -1,0 +1,193 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=C918B4CD-F4C3-44FD-9C87-A56719AA53A3 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/HardTests/testThePlanRunsOutWhileTheAppStaysOpen"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:C918B4CD-F4C3-44FD-9C87-A56719AA53A3, OS:26.2, name:check-breaks }
+{ platform:iOS Simulator, arch:x86_64, id:C918B4CD-F4C3-44FD-9C87-A56719AA53A3, OS:26.2, name:check-breaks }
+2026-12-27 14:08:42.567274+0000 OhThreeUITests-Runner[55602:152189] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-27 14:08:48.136.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-27 14:08:48.137.
+Test Suite 'HardTests' started at 2026-12-27 14:08:48.138.
+Test Case '-[OhThreeUITests.HardTests testThePlanRunsOutWhileTheAppStaysOpen]' started.
+    t =     0.00s Start Test at 2026-12-27 14:08:48.140
+    t =     0.15s Set Up
+    t =     0.31s Open app.ohthree.camera
+    t =     0.31s     Launch app.ohthree.camera
+    t =     6.69s         Setting up automation session
+    t =     9.36s         Wait for app.ohthree.camera to idle
+    t =    11.32s Tap "start" Button
+    t =    11.32s     Wait for app.ohthree.camera to idle
+    t =    11.33s     Find the "start" Button
+    t =    11.53s     Check for interrupting elements affecting "start" Button
+    t =    11.71s     Synthesize event
+    t =    12.10s     Wait for app.ohthree.camera to idle
+    t =    12.60s Waiting 10.0s for "mainButton" Button to exist
+    t =    13.67s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =    13.68s         Checking existence of `"mainButton" Button`
+    t =    13.79s Tap "Options" Button
+    t =    13.79s     Wait for app.ohthree.camera to idle
+    t =    13.81s     Find the "Options" Button
+    t =    13.92s     Check for interrupting elements affecting "options" Button
+    t =    13.99s     Synthesize event
+    t =    14.30s     Wait for app.ohthree.camera to idle
+    t =    15.51s Waiting 5.0s for Button (First Match) to exist
+    t =    16.56s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    16.56s         Checking existence of `Button (First Match)`
+    t =    16.88s Find the Button (First Match)
+    t =    17.21s Find the "settings" Button
+    t =    17.61s Find the "settings" Button
+    t =    18.27s Find the "settings" Button
+    t =    18.73s Tap "settings" Button
+    t =    18.73s     Wait for app.ohthree.camera to idle
+    t =    18.75s     Find the "settings" Button
+    t =    19.00s     Check for interrupting elements affecting "settings" Button
+    t =    19.10s     Synthesize event
+    t =    19.41s     Wait for app.ohthree.camera to idle
+    t =    19.92s Waiting 5.0s for "Restore purchase" Button to exist
+    t =    20.98s     Checking `Expect predicate `existsNoRetry == 1` for object "Restore purchase" Button`
+    t =    20.98s         Checking existence of `"Restore purchase" Button`
+    t =    22.10s Tap "See all cameras" Button
+    t =    22.11s     Wait for app.ohthree.camera to idle
+    t =    22.11s     Find the "See all cameras" Button
+    t =    22.17s     Check for interrupting elements affecting "seeAll" Button
+    t =    22.29s     Synthesize event
+    t =    22.64s     Wait for app.ohthree.camera to idle
+    t =    23.08s Waiting 15.0s for "buy" Button to exist
+    t =    24.12s     Checking `Expect predicate `existsNoRetry == 1` for object "buy" Button`
+    t =    24.12s         Checking existence of `"buy" Button`
+    t =    24.28s Tap "buy" Button
+    t =    24.28s     Wait for app.ohthree.camera to idle
+    t =    24.28s     Find the "buy" Button
+    t =    24.40s     Check for interrupting elements affecting "buy" Button
+    t =    24.50s     Synthesize event
+    t =    24.81s     Wait for app.ohthree.camera to idle
+    t =    24.81s Waiting 8.0s for "The full set is open" StaticText to exist
+    t =    25.87s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    25.87s         Checking existence of `"The full set is open" StaticText`
+    t =    26.07s Waiting 20.0s for "The full set is open" StaticText to exist
+    t =    27.12s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    27.12s         Checking existence of `"The full set is open" StaticText`
+    t =    27.17s Tap "Done" Button
+    t =    27.17s     Wait for app.ohthree.camera to idle
+    t =    27.18s     Find the "Done" Button
+    t =    27.21s     Check for interrupting elements affecting "Done" Button
+    t =    27.28s     Synthesize event
+    t =    27.58s     Wait for app.ohthree.camera to idle
+    t =    27.92s Waiting 10.0s for Any (First Match) to exist
+    t =    28.96s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    28.97s         Checking existence of `Any (First Match)`
+    t =    29.08s Tap "Close" Button
+    t =    29.08s     Wait for app.ohthree.camera to idle
+    t =    29.09s     Find the "Close" Button
+    t =    29.11s     Check for interrupting elements affecting "close" Button
+    t =    29.17s     Synthesize event
+    t =    29.51s     Wait for app.ohthree.camera to idle
+    t =    29.88s Waiting 5.0s for "Done" Button to exist
+    t =    30.89s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    30.89s         Checking existence of `"Done" Button`
+    t =    30.93s Tap "Done" Button
+    t =    30.93s     Wait for app.ohthree.camera to idle
+    t =    30.93s     Find the "Done" Button
+    t =    30.97s     Check for interrupting elements affecting "done" Button
+    t =    31.01s     Synthesize event
+    t =    31.30s     Wait for app.ohthree.camera to idle
+    t =    31.69s Find the "cameraPicker" Any
+    t =    31.92s Swipe left "cameraPicker" Any
+    t =    31.92s     Wait for app.ohthree.camera to idle
+    t =    31.93s     Find the "cameraPicker" Any
+    t =    32.02s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    32.12s     Synthesize event
+    t =    32.58s     Wait for app.ohthree.camera to idle
+    t =    33.60s Find the "cameraPicker" Any
+    t =    33.65s Swipe left "cameraPicker" Any
+    t =    33.65s     Wait for app.ohthree.camera to idle
+    t =    33.67s     Find the "cameraPicker" Any
+    t =    33.72s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    33.77s     Synthesize event
+    t =    34.24s     Wait for app.ohthree.camera to idle
+    t =    35.25s Find the "cameraPicker" Any
+    t =    35.32s Swipe left "cameraPicker" Any
+    t =    35.32s     Wait for app.ohthree.camera to idle
+    t =    35.32s     Find the "cameraPicker" Any
+    t =    35.36s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    35.43s     Synthesize event
+    t =    35.86s     Wait for app.ohthree.camera to idle
+    t =    36.87s Find the "cameraPicker" Any
+    t =    36.96s Swipe left "cameraPicker" Any
+    t =    36.96s     Wait for app.ohthree.camera to idle
+    t =    36.97s     Find the "cameraPicker" Any
+    t =    37.14s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    37.28s     Synthesize event
+    t =    37.84s     Wait for app.ohthree.camera to idle
+    t =    38.86s Find the "cameraPicker" Any
+    t =    38.96s Swipe left "cameraPicker" Any
+    t =    38.96s     Wait for app.ohthree.camera to idle
+    t =    38.97s     Find the "cameraPicker" Any
+    t =    39.05s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    39.11s     Synthesize event
+    t =    39.59s     Wait for app.ohthree.camera to idle
+    t =    40.61s Find the "cameraPicker" Any
+    t =    40.68s Find the "cameraPicker" Any
+    t =   115.82s Tap "mainButton" Button
+    t =   115.85s     Wait for app.ohthree.camera to idle
+    t =   115.97s     Find the "mainButton" Button
+    t =   116.21s     Check for interrupting elements affecting "mainButton" Button
+    t =   116.43s     Synthesize event
+    t =   116.84s     Wait for app.ohthree.camera to idle
+    t =   116.90s Waiting 15.0s for "goAhead" Button to exist
+    t =   117.98s     Checking `Expect predicate `existsNoRetry == 1` for object "goAhead" Button`
+    t =   118.00s         Checking existence of `"goAhead" Button`
+    t =   118.03s         Capturing element debug description
+    t =   118.98s     Checking `Expect predicate `existsNoRetry == 1` for object "goAhead" Button`
+    t =   118.98s         Checking existence of `"goAhead" Button`
+    t =   119.04s         Capturing element debug description
+    t =   120.00s     Checking `Expect predicate `existsNoRetry == 1` for object "goAhead" Button`
+    t =   120.00s         Checking existence of `"goAhead" Button`
+    t =   120.05s         Capturing element debug description
+    t =   120.91s     Checking `Expect predicate `existsNoRetry == 1` for object "goAhead" Button`
+    t =   120.91s         Checking existence of `"goAhead" Button`
+    t =   121.15s         Capturing element debug description
+    t =   121.98s     Checking `Expect predicate `existsNoRetry == 1` for object "goAhead" Button`
+    t =   121.98s         Checking existence of `"goAhead" Button`
+    t =   122.01s Tap "goAhead" Button
+    t =   122.01s     Wait for app.ohthree.camera to idle
+    t =   122.01s     Find the "goAhead" Button
+    t =   122.03s     Check for interrupting elements affecting "goAhead" Button
+    t =   122.11s     Synthesize event
+    t =   122.42s     Wait for app.ohthree.camera to idle
+    t =   122.48s Waiting 10.0s for Button (First Match) to exist
+    t =   123.53s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   123.54s         Checking existence of `Button (First Match)`
+    t =   123.85s Checking existence of `"Allow" Button`
+    t =   123.94s Tap "Allow" Button
+    t =   123.94s     Wait for com.apple.springboard to idle
+    t =   123.97s     Find the "Allow" Button
+    t =   124.07s     Check for interrupting elements affecting "Allow" Button
+    t =   124.17s     Synthesize event
+    t =   124.47s     Wait for com.apple.springboard to idle
+    t =   124.80s Waiting 25.0s for "Next photo" Button to exist
+    t =   125.87s     Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =   125.87s         Checking existence of `"Next photo" Button`
+    t =   126.18s Waiting 10.0s for Any (First Match) to exist
+    t =   127.18s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   127.18s         Checking existence of `Any (First Match)`
+    t =   127.72s Added attachment named 'screen-78-plan-ran-out'
+    t =   127.73s Tear Down
+Test Case '-[OhThreeUITests.HardTests testThePlanRunsOutWhileTheAppStaysOpen]' passed (129.372 seconds).
+Test Suite 'HardTests' passed at 2026-12-27 14:10:57.513.
+	 Executed 1 test, with 0 failures (0 unexpected) in 129.372 (129.375) seconds
+Test Suite 'OhThreeUITests.xctest' passed at 2026-12-27 14:10:57.515.
+	 Executed 1 test, with 0 failures (0 unexpected) in 129.372 (129.378) seconds
+Test Suite 'Selected tests' passed at 2026-12-27 14:10:57.517.
+	 Executed 1 test, with 0 failures (0 unexpected) in 129.372 (129.381) seconds
+2026-12-27 14:11:00.241 xcodebuild[55158:151027] [MT] IDETestOperationsObserverDebug: 143.510 elapsed -- Testing started completed.
+2026-12-27 14:11:00.242 xcodebuild[55158:151027] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 14:11:00.242 xcodebuild[55158:151027] [MT] IDETestOperationsObserverDebug: 143.510 sec, +143.510 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.27_14-08-33-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

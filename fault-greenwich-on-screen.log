@@ -1,0 +1,47 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=C918B4CD-F4C3-44FD-9C87-A56719AA53A3 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/HardTests/testTheDateIsTodayWhereverYouAre"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:C918B4CD-F4C3-44FD-9C87-A56719AA53A3, OS:26.2, name:check-breaks }
+{ platform:iOS Simulator, arch:x86_64, id:C918B4CD-F4C3-44FD-9C87-A56719AA53A3, OS:26.2, name:check-breaks }
+2026-12-27 14:29:40.523414+0000 OhThreeUITests-Runner[25947:330401] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-27 14:29:45.379.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-27 14:29:45.384.
+Test Suite 'HardTests' started at 2026-12-27 14:29:45.384.
+Test Case '-[OhThreeUITests.HardTests testTheDateIsTodayWhereverYouAre]' started.
+    t =     0.00s Start Test at 2026-12-27 14:29:45.385
+    t =     0.24s Set Up
+    t =     0.56s Open app.ohthree.camera
+    t =     0.56s     Launch app.ohthree.camera
+    t =     4.38s         Setting up automation session
+    t =     6.48s         Wait for app.ohthree.camera to idle
+    t =     8.37s Tap "start" Button
+    t =     8.37s     Wait for app.ohthree.camera to idle
+    t =     8.38s     Find the "start" Button
+    t =     8.51s     Check for interrupting elements affecting "start" Button
+    t =     8.57s     Synthesize event
+    t =     8.90s     Wait for app.ohthree.camera to idle
+    t =     9.02s Waiting 10.0s for "mainButton" Button to exist
+    t =    10.11s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =    10.11s         Checking existence of `"mainButton" Button`
+    t =    10.17s Find the "date" Button
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/HardTests.swift:219: error: -[OhThreeUITests.HardTests testTheDateIsTodayWhereverYouAre] : XCTAssertEqual failed: ("Date stamp '03 12 27") is not equal to ("Date stamp '03 12 28") - Pacific/Kiritimati
+    t =    10.60s Tear Down
+Test Case '-[OhThreeUITests.HardTests testTheDateIsTodayWhereverYouAre]' failed (10.855 seconds).
+Test Suite 'HardTests' failed at 2026-12-27 14:29:56.240.
+	 Executed 1 test, with 1 failure (0 unexpected) in 10.855 (10.856) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-27 14:29:56.240.
+	 Executed 1 test, with 1 failure (0 unexpected) in 10.855 (10.856) seconds
+Test Suite 'Selected tests' failed at 2026-12-27 14:29:56.240.
+	 Executed 1 test, with 1 failure (0 unexpected) in 10.855 (10.861) seconds
+2026-12-27 14:30:24.127 xcodebuild[25711:329671] [MT] IDETestOperationsObserverDebug: 47.663 elapsed -- Testing started completed.
+2026-12-27 14:30:24.128 xcodebuild[25711:329671] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 14:30:24.128 xcodebuild[25711:329671] [MT] IDETestOperationsObserverDebug: 47.663 sec, +47.663 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.27_14-29-32-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

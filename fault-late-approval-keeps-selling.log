@@ -1,0 +1,157 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=C918B4CD-F4C3-44FD-9C87-A56719AA53A3 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/HardTests/testApprovedLater"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:C918B4CD-F4C3-44FD-9C87-A56719AA53A3, OS:26.2, name:check-breaks }
+{ platform:iOS Simulator, arch:x86_64, id:C918B4CD-F4C3-44FD-9C87-A56719AA53A3, OS:26.2, name:check-breaks }
+2026-12-27 14:17:43.264182+0000 OhThreeUITests-Runner[86273:228227] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-27 14:17:49.013.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-27 14:17:49.013.
+Test Suite 'HardTests' started at 2026-12-27 14:17:49.013.
+Test Case '-[OhThreeUITests.HardTests testApprovedLater]' started.
+    t =     0.00s Start Test at 2026-12-27 14:17:49.014
+    t =     0.07s Set Up
+    t =     0.34s Open app.ohthree.camera
+    t =     0.34s     Launch app.ohthree.camera
+    t =     6.95s         Setting up automation session
+    t =     9.06s         Wait for app.ohthree.camera to idle
+    t =    11.18s Tap "start" Button
+    t =    11.19s     Wait for app.ohthree.camera to idle
+    t =    11.21s     Find the "start" Button
+    t =    11.53s     Check for interrupting elements affecting "start" Button
+    t =    11.70s     Synthesize event
+    t =    12.06s     Wait for app.ohthree.camera to idle
+    t =    12.36s Waiting 10.0s for "mainButton" Button to exist
+    t =    13.44s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =    13.44s         Checking existence of `"mainButton" Button`
+    t =    13.48s Tap "Options" Button
+    t =    13.48s     Wait for app.ohthree.camera to idle
+    t =    13.48s     Find the "Options" Button
+    t =    13.53s     Check for interrupting elements affecting "options" Button
+    t =    13.62s     Synthesize event
+    t =    13.94s     Wait for app.ohthree.camera to idle
+    t =    14.49s Waiting 5.0s for Button (First Match) to exist
+    t =    15.50s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    15.50s         Checking existence of `Button (First Match)`
+    t =    15.72s Find the Button (First Match)
+    t =    15.94s Find the "settings" Button
+    t =    16.07s Find the "settings" Button
+    t =    16.20s Find the "settings" Button
+    t =    16.41s Tap "settings" Button
+    t =    16.41s     Wait for app.ohthree.camera to idle
+    t =    16.41s     Find the "settings" Button
+    t =    16.53s     Check for interrupting elements affecting "settings" Button
+    t =    16.58s     Synthesize event
+    t =    16.90s     Wait for app.ohthree.camera to idle
+    t =    17.35s Waiting 5.0s for "Restore purchase" Button to exist
+    t =    18.35s     Checking `Expect predicate `existsNoRetry == 1` for object "Restore purchase" Button`
+    t =    18.35s         Checking existence of `"Restore purchase" Button`
+    t =    19.44s Tap "See all cameras" Button
+    t =    19.44s     Wait for app.ohthree.camera to idle
+    t =    19.45s     Find the "See all cameras" Button
+    t =    19.50s     Check for interrupting elements affecting "seeAll" Button
+    t =    19.56s     Synthesize event
+    t =    19.86s     Wait for app.ohthree.camera to idle
+    t =    20.26s Waiting 10.0s for "buy" Button to exist
+    t =    21.31s     Checking `Expect predicate `existsNoRetry == 1` for object "buy" Button`
+    t =    21.31s         Checking existence of `"buy" Button`
+    t =    21.37s Tap "buy" Button
+    t =    21.38s     Wait for app.ohthree.camera to idle
+    t =    21.38s     Find the "buy" Button
+    t =    21.45s     Check for interrupting elements affecting "buy" Button
+    t =    21.50s     Synthesize event
+    t =    21.82s     Wait for app.ohthree.camera to idle
+    t =    21.83s Waiting 10.0s for "OK" Button to exist
+    t =    22.89s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    22.89s         Checking existence of `"OK" Button`
+    t =    23.26s Added attachment named 'screen-33-waiting-for-approval'
+    t =    23.27s Tap "OK" Button
+    t =    23.27s     Wait for app.ohthree.camera to idle
+    t =    23.27s     Find the "OK" Button
+    t =    23.37s     Check for interrupting elements affecting "OK" Button
+    t =    23.47s     Synthesize event
+    t =    23.78s     Wait for app.ohthree.camera to idle
+    t =    24.12s Waiting 20.0s for "The full set is open" StaticText to exist
+    t =    25.19s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    25.19s         Checking existence of `"The full set is open" StaticText`
+    t =    25.25s         Capturing element debug description
+    t =    26.20s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    26.20s         Checking existence of `"The full set is open" StaticText`
+    t =    26.26s         Capturing element debug description
+    t =    27.19s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    27.19s         Checking existence of `"The full set is open" StaticText`
+    t =    27.24s         Capturing element debug description
+    t =    28.19s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    28.19s         Checking existence of `"The full set is open" StaticText`
+    t =    28.24s         Capturing element debug description
+    t =    29.19s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    29.19s         Checking existence of `"The full set is open" StaticText`
+    t =    29.28s         Capturing element debug description
+    t =    30.19s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    30.19s         Checking existence of `"The full set is open" StaticText`
+    t =    30.24s         Capturing element debug description
+    t =    31.19s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    31.19s         Checking existence of `"The full set is open" StaticText`
+    t =    31.24s         Capturing element debug description
+    t =    32.20s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    32.20s         Checking existence of `"The full set is open" StaticText`
+    t =    32.26s         Capturing element debug description
+    t =    33.19s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    33.19s         Checking existence of `"The full set is open" StaticText`
+    t =    33.24s         Capturing element debug description
+    t =    34.19s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    34.20s         Checking existence of `"The full set is open" StaticText`
+    t =    34.26s         Capturing element debug description
+    t =    35.12s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    35.12s         Checking existence of `"The full set is open" StaticText`
+    t =    35.17s         Capturing element debug description
+    t =    36.13s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    36.13s         Checking existence of `"The full set is open" StaticText`
+    t =    36.19s         Capturing element debug description
+    t =    37.15s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    37.15s         Checking existence of `"The full set is open" StaticText`
+    t =    37.19s         Capturing element debug description
+    t =    38.13s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    38.13s         Checking existence of `"The full set is open" StaticText`
+    t =    38.17s         Capturing element debug description
+    t =    39.13s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    39.13s         Checking existence of `"The full set is open" StaticText`
+    t =    39.17s         Capturing element debug description
+    t =    40.12s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    40.13s         Checking existence of `"The full set is open" StaticText`
+    t =    40.21s         Capturing element debug description
+    t =    41.12s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    41.13s         Checking existence of `"The full set is open" StaticText`
+    t =    41.19s         Capturing element debug description
+    t =    42.12s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    42.12s         Checking existence of `"The full set is open" StaticText`
+    t =    42.17s         Capturing element debug description
+    t =    43.19s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    43.19s         Checking existence of `"The full set is open" StaticText`
+    t =    43.24s         Capturing element debug description
+    t =    44.13s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    44.13s         Checking existence of `"The full set is open" StaticText`
+    t =    44.18s         Capturing element debug description
+    t =    44.18s     Checking existence of `"The full set is open" StaticText`
+    t =    44.26s Collecting debug information to assist test failure triage
+    t =    44.26s     Requesting snapshot of accessibility hierarchy for app with pid 87009
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/HardTests.swift:505: error: -[OhThreeUITests.HardTests testApprovedLater] : XCTAssertTrue failed
+    t =    44.65s Tear Down
+Test Case '-[OhThreeUITests.HardTests testApprovedLater]' failed (45.084 seconds).
+Test Suite 'HardTests' failed at 2026-12-27 14:18:34.098.
+	 Executed 1 test, with 1 failure (0 unexpected) in 45.084 (45.085) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-27 14:18:34.098.
+	 Executed 1 test, with 1 failure (0 unexpected) in 45.084 (45.085) seconds
+Test Suite 'Selected tests' failed at 2026-12-27 14:18:34.099.
+	 Executed 1 test, with 1 failure (0 unexpected) in 45.084 (45.086) seconds
+2026-12-27 14:19:04.513 xcodebuild[85196:225646] [MT] IDETestOperationsObserverDebug: 88.785 elapsed -- Testing started completed.
+2026-12-27 14:19:04.518 xcodebuild[85196:225646] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 14:19:04.518 xcodebuild[85196:225646] [MT] IDETestOperationsObserverDebug: 88.785 sec, +88.785 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.27_14-17-30-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

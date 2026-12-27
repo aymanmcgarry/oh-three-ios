@@ -1,0 +1,44 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=C918B4CD-F4C3-44FD-9C87-A56719AA53A3 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeTests/PurchaseTests/testTheAppHearsOfApprovalsAndRefundsByItself"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:C918B4CD-F4C3-44FD-9C87-A56719AA53A3, OS:26.2, name:check-breaks }
+{ platform:iOS Simulator, arch:x86_64, id:C918B4CD-F4C3-44FD-9C87-A56719AA53A3, OS:26.2, name:check-breaks }
+2026-12-27 14:12:26.386943+0000 OhThree[67882:181740] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 14:12:26.387920+0000 OhThree[67882:181740] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 14:12:26.388732+0000 OhThree[67882:181740] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-27 14:12:26.388873+0000 OhThree[67882:181740] [] (Fig) signalled err=-12710 at <>:601
+2026-12-27 14:12:26.389259+0000 OhThree[67882:181740] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-27 14:12:26.389417+0000 OhThree[67882:181740] [] (Fig) signalled err=-12710 at <>:601
+2026-12-27 14:12:26.390201+0000 OhThree[67882:181740] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-27 14:12:26.390335+0000 OhThree[67882:181740] [] (Fig) signalled err=-12710 at <>:601
+2026-12-27 14:12:26.390479+0000 OhThree[67882:181740] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 14:12:26.390559+0000 OhThree[67882:181740] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 14:12:26.812111+0000 OhThree[67882:181740] [trace] root draws: finished none, pay none
+2026-12-27 14:12:27.459506+0000 OhThree[67882:181740] [trace] plan: look 3, state 3, price list true, open false
+2026-12-27 14:12:27.477248+0000 OhThree[67882:181740] [trace] plan: look 2, state 3, price list true, open false
+2026-12-27 14:12:27.484719+0000 OhThree[67882:181740] [trace] plan: look 1, state 3, price list true, open false
+Test Suite 'Selected tests' started at 2026-12-27 14:12:31.418.
+Test Suite 'OhThreeTests.xctest' started at 2026-12-27 14:12:31.418.
+Test Suite 'PurchaseTests' started at 2026-12-27 14:12:31.418.
+Test Case '-[OhThreeTests.PurchaseTests testTheAppHearsOfApprovalsAndRefundsByItself]' started.
+2026-12-27 14:12:31.525898+0000 OhThree[67882:181740] [trace] plan: look 2, state 3, price list true, open false
+2026-12-27 14:12:31.538954+0000 OhThree[67882:181740] [trace] plan: look 1, state 3, price list true, open false
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PurchaseTests.swift:273: error: -[OhThreeTests.PurchaseTests testTheAppHearsOfApprovalsAndRefundsByItself] : XCTAssertTrue failed
+Test Case '-[OhThreeTests.PurchaseTests testTheAppHearsOfApprovalsAndRefundsByItself]' failed (32.353 seconds).
+Test Suite 'PurchaseTests' failed at 2026-12-27 14:13:03.772.
+	 Executed 1 test, with 1 failure (0 unexpected) in 32.353 (32.354) seconds
+Test Suite 'OhThreeTests.xctest' failed at 2026-12-27 14:13:03.772.
+	 Executed 1 test, with 1 failure (0 unexpected) in 32.353 (32.354) seconds
+Test Suite 'Selected tests' failed at 2026-12-27 14:13:03.773.
+	 Executed 1 test, with 1 failure (0 unexpected) in 32.353 (32.355) seconds
+2026-12-27 14:13:26.787 xcodebuild[66446:178351] [MT] IDETestOperationsObserverDebug: 67.313 elapsed -- Testing started completed.
+2026-12-27 14:13:26.788 xcodebuild[66446:178351] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 14:13:26.788 xcodebuild[66446:178351] [MT] IDETestOperationsObserverDebug: 67.313 sec, +67.313 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.27_14-12-15-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

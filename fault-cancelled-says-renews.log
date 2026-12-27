@@ -1,0 +1,165 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=C918B4CD-F4C3-44FD-9C87-A56719AA53A3 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/HardTests/testSettingsNamesTheRightDay"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:C918B4CD-F4C3-44FD-9C87-A56719AA53A3, OS:26.2, name:check-breaks }
+{ platform:iOS Simulator, arch:x86_64, id:C918B4CD-F4C3-44FD-9C87-A56719AA53A3, OS:26.2, name:check-breaks }
+2026-12-27 14:13:45.044703+0000 OhThreeUITests-Runner[72773:194228] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-27 14:13:48.562.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-27 14:13:48.562.
+Test Suite 'HardTests' started at 2026-12-27 14:13:48.562.
+Test Case '-[OhThreeUITests.HardTests testSettingsNamesTheRightDay]' started.
+    t =     0.00s Start Test at 2026-12-27 14:13:48.564
+    t =     0.08s Set Up
+    t =     0.18s Open app.ohthree.camera
+    t =     0.18s     Launch app.ohthree.camera
+    t =     3.45s         Setting up automation session
+    t =     5.20s         Wait for app.ohthree.camera to idle
+    t =     7.32s Tap "start" Button
+    t =     7.32s     Wait for app.ohthree.camera to idle
+    t =     7.32s     Find the "start" Button
+    t =     7.53s     Check for interrupting elements affecting "start" Button
+    t =     7.59s     Synthesize event
+    t =     7.94s     Wait for app.ohthree.camera to idle
+    t =     8.21s Waiting 10.0s for "mainButton" Button to exist
+    t =     9.26s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =     9.26s         Checking existence of `"mainButton" Button`
+    t =     9.31s Tap "Options" Button
+    t =     9.31s     Wait for app.ohthree.camera to idle
+    t =     9.31s     Find the "Options" Button
+    t =     9.33s     Check for interrupting elements affecting "options" Button
+    t =     9.38s     Synthesize event
+    t =     9.70s     Wait for app.ohthree.camera to idle
+    t =    10.31s Waiting 5.0s for Button (First Match) to exist
+    t =    11.38s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    11.38s         Checking existence of `Button (First Match)`
+    t =    11.62s Find the Button (First Match)
+    t =    11.88s Find the "settings" Button
+    t =    12.12s Find the "settings" Button
+    t =    12.26s Find the "settings" Button
+    t =    12.42s Tap "settings" Button
+    t =    12.42s     Wait for app.ohthree.camera to idle
+    t =    12.42s     Find the "settings" Button
+    t =    12.51s     Check for interrupting elements affecting "settings" Button
+    t =    12.58s     Synthesize event
+    t =    12.91s     Wait for app.ohthree.camera to idle
+    t =    13.33s Waiting 5.0s for "Restore purchase" Button to exist
+    t =    14.38s     Checking `Expect predicate `existsNoRetry == 1` for object "Restore purchase" Button`
+    t =    14.38s         Checking existence of `"Restore purchase" Button`
+    t =    15.48s Tap "See all cameras" Button
+    t =    15.49s     Wait for app.ohthree.camera to idle
+    t =    15.49s     Find the "See all cameras" Button
+    t =    15.55s     Check for interrupting elements affecting "seeAll" Button
+    t =    15.59s     Synthesize event
+    t =    15.88s     Wait for app.ohthree.camera to idle
+    t =    16.31s Waiting 15.0s for "buy" Button to exist
+    t =    17.32s     Checking `Expect predicate `existsNoRetry == 1` for object "buy" Button`
+    t =    17.32s         Checking existence of `"buy" Button`
+    t =    17.39s Tap "buy" Button
+    t =    17.39s     Wait for app.ohthree.camera to idle
+    t =    17.39s     Find the "buy" Button
+    t =    17.44s     Check for interrupting elements affecting "buy" Button
+    t =    17.48s     Synthesize event
+    t =    17.78s     Wait for app.ohthree.camera to idle
+    t =    17.79s Waiting 8.0s for "The full set is open" StaticText to exist
+    t =    18.88s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    18.88s         Checking existence of `"The full set is open" StaticText`
+    t =    19.00s Waiting 20.0s for "The full set is open" StaticText to exist
+    t =    20.02s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    20.03s         Checking existence of `"The full set is open" StaticText`
+    t =    20.12s Tap "Done" Button
+    t =    20.12s     Wait for app.ohthree.camera to idle
+    t =    20.12s     Find the "Done" Button
+    t =    20.15s     Check for interrupting elements affecting "Done" Button
+    t =    20.23s     Synthesize event
+    t =    20.53s     Wait for app.ohthree.camera to idle
+    t =    20.88s Waiting 10.0s for Any (First Match) to exist
+    t =    21.93s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    21.93s         Checking existence of `Any (First Match)`
+    t =    22.01s Checking existence of `Any (First Match)`
+    t =    22.18s Checking existence of `Any (First Match)`
+    t =    22.37s Added attachment named 'screen-79-renews'
+    t =    22.38s Waiting 20.0s for Any (First Match) to exist
+    t =    23.43s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    23.43s         Checking existence of `Any (First Match)`
+    t =    23.78s         Capturing element debug description
+    t =    24.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    24.38s         Checking existence of `Any (First Match)`
+    t =    24.57s         Capturing element debug description
+    t =    25.39s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    25.39s         Checking existence of `Any (First Match)`
+    t =    25.50s         Capturing element debug description
+    t =    26.43s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    26.43s         Checking existence of `Any (First Match)`
+    t =    26.56s         Capturing element debug description
+    t =    27.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    27.38s         Checking existence of `Any (First Match)`
+    t =    27.50s         Capturing element debug description
+    t =    28.46s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    28.46s         Checking existence of `Any (First Match)`
+    t =    28.60s         Capturing element debug description
+    t =    29.46s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    29.46s         Checking existence of `Any (First Match)`
+    t =    29.73s         Capturing element debug description
+    t =    30.46s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    30.46s         Checking existence of `Any (First Match)`
+    t =    30.64s         Capturing element debug description
+    t =    31.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    31.38s         Checking existence of `Any (First Match)`
+    t =    31.55s         Capturing element debug description
+    t =    32.39s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    32.39s         Checking existence of `Any (First Match)`
+    t =    32.57s         Capturing element debug description
+    t =    33.39s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    33.40s         Checking existence of `Any (First Match)`
+    t =    33.70s         Capturing element debug description
+    t =    34.42s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    34.43s         Checking existence of `Any (First Match)`
+    t =    34.63s         Capturing element debug description
+    t =    35.46s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    35.46s         Checking existence of `Any (First Match)`
+    t =    35.61s         Capturing element debug description
+    t =    36.39s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    36.39s         Checking existence of `Any (First Match)`
+    t =    36.55s         Capturing element debug description
+    t =    37.39s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    37.39s         Checking existence of `Any (First Match)`
+    t =    37.53s         Capturing element debug description
+    t =    38.39s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    38.39s         Checking existence of `Any (First Match)`
+    t =    38.51s         Capturing element debug description
+    t =    39.39s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    39.39s         Checking existence of `Any (First Match)`
+    t =    39.55s         Capturing element debug description
+    t =    40.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    40.38s         Checking existence of `Any (First Match)`
+    t =    40.53s         Capturing element debug description
+    t =    41.39s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    41.39s         Checking existence of `Any (First Match)`
+    t =    41.53s         Capturing element debug description
+    t =    42.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    42.38s         Checking existence of `Any (First Match)`
+    t =    42.50s         Capturing element debug description
+    t =    42.50s     Checking existence of `Any (First Match)`
+    t =    42.66s Collecting debug information to assist test failure triage
+    t =    42.66s     Requesting snapshot of accessibility hierarchy for app with pid 73586
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/HardTests.swift:203: error: -[OhThreeUITests.HardTests testSettingsNamesTheRightDay] : XCTAssertTrue failed
+    t =    43.12s Tear Down
+Test Case '-[OhThreeUITests.HardTests testSettingsNamesTheRightDay]' failed (43.488 seconds).
+Test Suite 'HardTests' failed at 2026-12-27 14:14:32.052.
+	 Executed 1 test, with 1 failure (0 unexpected) in 43.488 (43.489) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-27 14:14:32.052.
+	 Executed 1 test, with 1 failure (0 unexpected) in 43.488 (43.490) seconds
+Test Suite 'Selected tests' failed at 2026-12-27 14:14:32.053.
+	 Executed 1 test, with 1 failure (0 unexpected) in 43.488 (43.491) seconds
+2026-12-27 14:15:06.266 xcodebuild[71953:192023] [MT] IDETestOperationsObserverDebug: 85.576 elapsed -- Testing started completed.
+2026-12-27 14:15:06.267 xcodebuild[71953:192023] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 14:15:06.267 xcodebuild[71953:192023] [MT] IDETestOperationsObserverDebug: 85.576 sec, +85.576 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.27_14-13-37-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

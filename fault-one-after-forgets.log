@@ -1,0 +1,42 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=C918B4CD-F4C3-44FD-9C87-A56719AA53A3 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeTests/ModelTests/testEveryChoiceIsThereAfterAReopening"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:C918B4CD-F4C3-44FD-9C87-A56719AA53A3, OS:26.2, name:check-breaks }
+{ platform:iOS Simulator, arch:x86_64, id:C918B4CD-F4C3-44FD-9C87-A56719AA53A3, OS:26.2, name:check-breaks }
+2026-12-27 14:19:30.303693+0000 OhThree[92259:243620] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 14:19:30.309502+0000 OhThree[92259:243620] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 14:19:30.311355+0000 OhThree[92259:243620] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-27 14:19:30.311598+0000 OhThree[92259:243620] [] (Fig) signalled err=-12710 at <>:601
+2026-12-27 14:19:30.312100+0000 OhThree[92259:243620] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-27 14:19:30.312221+0000 OhThree[92259:243620] [] (Fig) signalled err=-12710 at <>:601
+2026-12-27 14:19:30.313985+0000 OhThree[92259:243620] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-27 14:19:30.314159+0000 OhThree[92259:243620] [] (Fig) signalled err=-12710 at <>:601
+2026-12-27 14:19:30.314340+0000 OhThree[92259:243620] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 14:19:30.314450+0000 OhThree[92259:243620] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 14:19:31.463404+0000 OhThree[92259:243620] [trace] root draws: finished none, pay none
+Test Suite 'Selected tests' started at 2026-12-27 14:19:35.464.
+Test Suite 'OhThreeTests.xctest' started at 2026-12-27 14:19:35.465.
+Test Suite 'ModelTests' started at 2026-12-27 14:19:35.465.
+Test Case '-[OhThreeTests.ModelTests testEveryChoiceIsThereAfterAReopening]' started.
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/ModelTests.swift:157: error: -[OhThreeTests.ModelTests testEveryChoiceIsThereAfterAReopening] : XCTAssertFalse failed
+2026-12-27 14:19:35.750967+0000 OhThree[92259:243620] [trace] plan: look 2, state 1, price list true, open true
+2026-12-27 14:19:35.751308+0000 OhThree[92259:243620] [trace] plan: look 1, state 1, price list true, open true
+Test Case '-[OhThreeTests.ModelTests testEveryChoiceIsThereAfterAReopening]' failed (0.287 seconds).
+Test Suite 'ModelTests' failed at 2026-12-27 14:19:35.753.
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.287 (0.288) seconds
+Test Suite 'OhThreeTests.xctest' failed at 2026-12-27 14:19:35.754.
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.287 (0.289) seconds
+Test Suite 'Selected tests' failed at 2026-12-27 14:19:35.754.
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.287 (0.290) seconds
+2026-12-27 14:19:35.763647+0000 OhThree[92259:243620] [trace] plan: look 3, state 1, price list true, open true
+2026-12-27 14:20:03.028 xcodebuild[91251:241055] [MT] IDETestOperationsObserverDebug: 45.050 elapsed -- Testing started completed.
+2026-12-27 14:20:03.029 xcodebuild[91251:241055] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 14:20:03.029 xcodebuild[91251:241055] [MT] IDETestOperationsObserverDebug: 45.050 sec, +45.050 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.27_14-19-13-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started
