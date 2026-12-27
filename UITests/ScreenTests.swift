@@ -17,12 +17,16 @@ final class ScreenTests: AppCase {
         let paper = try XCTUnwrap(CGContext(data: &pixels, width: 24, height: 24, bitsPerComponent: 8, bytesPerRow: 96, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
         paper.interpolationQuality = .high
         paper.draw(image, in: CGRect(x: 0, y: 0, width: 24, height: 24))
-        return stride(from: 0, to: pixels.count, by: 4).flatMap { [pixels[$0], pixels[$0 + 1], pixels[$0 + 2]] }.map { Double($0) / 255 }
+        var all: [Double] = []
+        for at in pixels.indices where at % 4 != 3 { all.append(Double(pixels[at]) / 255) }
+        return all
     }
 
     /// 0 is the same picture.
     private func difference(_ a: [Double], _ b: [Double], _ what: String) -> Double {
-        let far = zip(a, b).map { abs($0 - $1) }.reduce(0, +) / Double(a.count)
+        var sum = 0.0
+        for at in a.indices { sum += abs(a[at] - b[at]) }
+        let far = sum / Double(a.count)
         print("AUDIT difference \(what): \(far)")
         return far
     }
@@ -247,7 +251,10 @@ final class ScreenTests: AppCase {
             usleep(300_000)
         }
         XCTAssertGreaterThan(last, 100)
-        let numbers = shown.matches(of: #/\b([0-9]{1,2}):([0-5][0-9])\b/#).map { (Int($0.output.1)! * 60 + Int($0.output.2)!) }
+        let numbers = shown.matches(of: #/\b([0-9]{1,2}):([0-5][0-9])\b/#).map { (found) -> Int in
+            let minutes = Int(found.output.1) ?? 0, seconds = Int(found.output.2) ?? 0
+            return minutes * 60 + seconds
+        }
         print("AUDIT counter: said \(last), shown \(numbers)")
         XCTAssertTrue(numbers.contains { (61...last + 20).contains($0) }, "it also shows more than a minute: \(shown)")
         button.tap()
