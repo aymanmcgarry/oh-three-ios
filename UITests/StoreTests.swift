@@ -88,7 +88,7 @@ final class StoreTests: AppCase {
         answerSystemQuestion()
         // The first recording on a test Mac can take a while to begin, and 0:00 on the counter looks broken.
         let counter = app.descendants(matching: .any)["counter"].firstMatch
-        let isRunning = expectation(for: NSPredicate(format: "label MATCHES '.*[1-9].*'"), evaluatedWith: counter)
+        let isRunning = expectation(for: NSPredicate(format: "label MATCHES '.*[1-9١-٩].*'"), evaluatedWith: counter)
         XCTAssertEqual(XCTWaiter().wait(for: [isRunning], timeout: 60), .completed)
         sleep(5)
         keep("store-\(language)-3-video")

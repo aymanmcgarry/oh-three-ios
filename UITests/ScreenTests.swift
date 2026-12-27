@@ -746,6 +746,28 @@ final class ScreenTests: AppCase {
         XCTAssertTrue(app.buttons["date"].waitForNonExistence(timeout: 5))
     }
 
+    /// On iOS 27 the answers once took twice the room after the page had moved.
+    func testTheOptionsKeepTheirShape() {
+        openCamera()
+        app.buttons["options"].tap()
+        let year = app.buttons["yearPicker"].firstMatch, words = text("Older years look rougher")
+        XCTAssertTrue(year.waitForExistence(timeout: 5))
+        sleep(1)
+        let before = (year.frame.width, words.frame.size)
+        XCTAssertLessThan(before.0, 100); XCTAssertGreaterThan(before.0, 40)
+        for _ in 0..<2 {
+            app.swipeUp()
+            sleep(1)
+            XCTAssertEqual(year.frame.width, before.0, accuracy: 1)
+            XCTAssertEqual(words.frame.width, before.1.width, accuracy: 1); XCTAssertEqual(words.frame.height, before.1.height, accuracy: 1)
+            app.swipeDown(velocity: .slow)
+            if !app.buttons["done"].exists { app.buttons["options"].tap(); sleep(1) }
+        }
+        app.swipeUp()
+        sleep(1)
+        keep("options-after-moving")
+    }
+
     // MARK: The album
 
     func testTheAlbum() {

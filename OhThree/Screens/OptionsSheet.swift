@@ -12,11 +12,11 @@ struct OptionsSheet: View {
                 VStack(spacing: 0) {
                     if model.camera.hasFlash {
                         OptionRow(symbol: "bolt.fill", title: "Flash") {
-                            Picker("Flash", selection: $prefs.flash) { ForEach(FlashMode.allCases, id: \.self) { Text($0.label) } }
+                            Choice(title: "Flash", answer: prefs.flash.label, selection: $prefs.flash) { ForEach(FlashMode.allCases, id: \.self) { Text($0.label) } }
                         }
                     }
                     OptionRow(symbol: "timer", title: "Self timer") {
-                        Picker("Self timer", selection: $prefs.timer) { ForEach(SelfTimer.allCases, id: \.self) { Text($0.label) } }
+                        Choice(title: "Self timer", answer: prefs.timer.label, selection: $prefs.timer) { ForEach(SelfTimer.allCases, id: \.self) { Text($0.label) } }
                     }
                     OptionRow(symbol: "plus.square.on.square", title: "The one after", detail: "A second picture just after the pose, once everyone relaxes. The light glows first.") {
                         Toggle("The one after", isOn: $prefs.oneAfter).labelsHidden()
@@ -25,7 +25,7 @@ struct OptionsSheet: View {
                         Toggle("Date stamp", isOn: $prefs.stampOn).labelsHidden()
                     }
                     OptionRow(symbol: "calendar.badge.clock", title: "Year", detail: "Older years look rougher") {
-                        Picker("Year", selection: Binding(get: { prefs.stampYear }, set: model.chooseYear)) {
+                        Choice(title: "Year", answer: String(prefs.stampYear), selection: Binding(get: { prefs.stampYear }, set: model.chooseYear)) {
                             ForEach(DateStamp.years, id: \.self) { Text(String($0)) }
                         }
                         .accessibilityIdentifier("yearPicker")
@@ -74,6 +74,26 @@ struct OptionsSheet: View {
         .fullScreenCover(isPresented: $showsSettings) { SettingsScreen() }
         .onChange(of: showsSettings) { model.camera.cover(.settings, $1) }
         .onDisappear { if !showsSettings { model.camera.cover(.settings, false) } }
+    }
+}
+
+/// The answer is plain text, and the menu lies over it. A Picker takes twice the room on iOS 27 once the page has moved, and squeezes the words beside it.
+struct Choice<Value: Hashable, Rows: View>: View {
+    let title: LocalizedStringKey
+    let answer: String
+    @Binding var selection: Value
+    @ViewBuilder let rows: () -> Rows
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Text(answer)
+            Image(systemName: "chevron.up.chevron.down").font(.system(size: 12, weight: .semibold))
+        }
+        .foregroundStyle(Color.brandBlue).frame(minHeight: 44).accessibilityHidden(true)
+        .overlay {
+            Menu { Picker(title, selection: $selection, content: rows).pickerStyle(.inline).labelsHidden() } label: { Color.clear.contentShape(.rect) }
+                .accessibilityLabel(title).accessibilityValue(answer)
+        }
     }
 }
 
