@@ -29,7 +29,7 @@ final class ArabicTests: AppCase {
         try app.performAccessibilityAudit(for: [.textClipped]) { issue in
             // Apple's check goes by the height the typeface claims, which Arabic dots reach below. These were looked at in the pictures of Dec 27, and are whole.
             let label = issue.element?.label ?? ""
-            let isWhole = label.isEmpty || ["لا يوجد شيء هنا بعد", "كل الكاميرات. التجديد في", "جديدة. "].contains(where: label.hasPrefix)
+            let isWhole = label.isEmpty || ["لا يوجد شيء هنا بعد", "ستظهر هنا الصور والفيديوهات", "كل الكاميرات. التجديد في", "جديدة. "].contains(where: label.hasPrefix)
             if !isWhole { self.wrong.append("\(screen): cut off: \(label)") }
             print("AUDIT \(screen): \(label)")
             return true
