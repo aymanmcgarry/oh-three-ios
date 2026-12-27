@@ -221,6 +221,10 @@ final class StoreRulesTests: XCTestCase {
         let buying = Task { await shop.buy(product) }
         try? await Task.sleep(for: .milliseconds(300))
         XCTAssertTrue(shop.isPaid)
+        try? await Task.sleep(for: .milliseconds(900))
+        store.delay = .zero
+        await shop.refreshIfNeeded()
+        XCTAssertFalse(shop.isPaid, "that month is over")
         _ = await buying.value
     }
 

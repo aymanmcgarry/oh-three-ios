@@ -54,6 +54,7 @@ final class ModelOnLinuxTests: XCTestCase {
         let model = await open()
         XCTAssertEqual(model.camera.using, "pocket 2003")
         model.choose(.silver)
+        XCTAssertEqual(model.camera.using, "silver 2003")
         model.chooseYear(2005)
         XCTAssertEqual(model.camera.using, "silver 2005")
         model.prefs.flash = .on
@@ -442,7 +443,7 @@ final class ModelOnLinuxTests: XCTestCase {
         XCTAssertEqual(Set(try model.album.items.map { try String(contentsOf: $0.url, encoding: .utf8) }), ["video 5", "video 0.8"])
         XCTAssertTrue(model.album.items.allSatisfy(\.isVideo))
         XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: Album.unfinished.path), [])
-        XCTAssertEqual(AppModel(defaults: defaults, folder: folder).album.items, model.album.items)
+        XCTAssertEqual(Set(AppModel(defaults: defaults, folder: folder).album.items), Set(model.album.items)) // both can be moved in the same thousandth of a second
     }
 
     func testDeletingWhatIsGoneSaysSo() async throws {

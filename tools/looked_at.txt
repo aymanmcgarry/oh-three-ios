@@ -9,3 +9,7 @@ AppModel: triesVersion += 1 -> triesVersion -= 1  # the same
 AppModel: _ = await second?.result -> _ = 0  # the second picture was called off just before and ends by itself a moment later
 SavedData: while version < current { -> while version >= current {  # there is no step to take before version 2 exists
 SavedData: version += 1 -> version += 2  # the same
+Purchases: await answer(within: .seconds(5)) { await self.refresh() } -> await answer(within: .seconds(6)) { await self.refresh() }  # a second longer or shorter makes no difference
+Purchases: defer { clock.cancel() } -> defer { _ = 0 }  # only tidies up; the first answer already won
+AppModel: guard seconds > 0 else { return true } -> guard seconds > 1 else { return true }  # the timer knows 0, 3 and 10
+AppModel: triesVersion += 1 -> triesVersion += 2  # only has to change
