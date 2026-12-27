@@ -1,0 +1,115 @@
+Application, 0x112f113e0, pid: 43396, label: 'Oh Three' <App element pid: 43396>
+  Window (Main), 0x112f0c140, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 43396, elementOrHash.elementID: 4351958224.4>
+    Other, 0x112f0c4c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 43396, elementOrHash.elementID: 4349756192.5>
+      Other, 0x112f11980, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 43396, elementOrHash.elementID: 4349757216.6>
+        Other, 0x112f0ece0, {{-402.0, -874.0}, {1206.0, 2622.0}} <AX element pid: 43396, elementOrHash.elementID: 4352996272.39>
+        Other, 0x112f10f30, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 43396, elementOrHash.elementID: 4351667120.7>
+          Other, 0x112f11aa0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 43396, elementOrHash.elementID: 4352818912.8>
+            Other, 0x112f11bc0, {{0.0, 0.0}, {402.0, 536.0}}, label: 'المعاينة المباشرة', value: ١٫٠× <AX element pid: 43396, elementOrHash.elementID: 4350159344.14>
+              Other, 0x112f11ce0, {{0.0, 0.0}, {402.0, 536.0}} <AX element pid: 43396, elementOrHash.elementID: 4350148496.26>
+            StaticText, 0x112f11e00, {{145.0, 425.3}, {237.0, 66.3}}, label: 'اضغط على التاريخ لتغيير السنة' <AX element pid: 43396, elementOrHash.elementID: 4349977120.15>
+            Button, 0x112f11f20, {{217.0, 475.7}, {185.0, 60.3}}, identifier: 'date', label: 'ختم التاريخ ⁨⁨'03 12 27⁩⁩' <AX element pid: 43396, elementOrHash.elementID: 4350075168.16>
+            Button, 0x112f12040, {{14.0, 62.0}, {44.0, 44.0}}, identifier: 'bolt.badge.automatic.fill', label: 'الفلاش', value: تلقائي <AX element pid: 43396, elementOrHash.elementID: 4350005024.17>
+            Button, 0x112f12160, {{66.0, 62.0}, {44.0, 44.0}}, identifier: 'timer', label: 'المؤقّت', value: إيقاف <AX element pid: 43396, elementOrHash.elementID: 4350155936.18>
+            Button, 0x112f12280, {{118.0, 62.0}, {44.0, 44.0}}, identifier: 'oneAfter', label: 'اللقطة بعدها', value: تشغيل <AX element pid: 43396, elementOrHash.elementID: 4349969408.19>
+            Button, 0x112f123a0, {{170.0, 62.0}, {44.0, 44.0}}, identifier: 'options', label: 'الخيارات' <AX element pid: 43396, elementOrHash.elementID: 4350025760.20>
+            Button, 0x112f124c0, {{344.0, 62.0}, {44.0, 44.0}}, identifier: 'arrow.triangle.2.circlepath', label: 'تبديل الكاميرا الأمامية والخلفية' <AX element pid: 43396, elementOrHash.elementID: 4350090912.21>
+            Other, 0x112f125e0, {{0.0, 540.0}, {402.0, 210.0}}, identifier: 'cameraPicker', label: 'الكاميرا', value: ⁨Pocket 03⁩، ⁨⁨مجا... <AX element pid: 43396, elementOrHash.elementID: 4349961104.22>
+              Image, 0x112f12700, {{571.7, 522.3}, {191.3, 191.3}}, label: 'camera-cool' <AX element pid: 43396, elementOrHash.elementID: 4350157488.27>
+              Image, 0x112f12820, {{338.7, 522.3}, {191.0, 191.3}}, label: 'camera-handheld' <AX element pid: 43396, elementOrHash.elementID: 4350092896.28>
+              Image, 0x112f12940, {{68.3, 485.3}, {265.3, 265.3}}, label: 'camera-pocket' <AX element pid: 43396, elementOrHash.elementID: 4350063696.29>
+              Image, 0x112f12a60, {{-127.7, 522.3}, {191.0, 191.3}}, label: 'camera-flash' <AX element pid: 43396, elementOrHash.elementID: 4350064128.30>
+              Image, 0x112f12b80, {{-344.7, 538.7}, {158.7, 158.7}}, label: 'camera-flip' <AX element pid: 43396, elementOrHash.elementID: 4349959136.31>
+              StaticText, 0x112f12ca0, {{141.8, 677.0}, {118.3, 72.7}}, label: 'Pocket 03' <AX element pid: 43396, elementOrHash.elementID: 4349960240.32>
+              StaticText, 0x112f12dc0, {{170.5, 703.7}, {61.0, 65.3}}, label: 'مجانية' <AX element pid: 43396, elementOrHash.elementID: 4349960672.33>
+            Button, 0x112f12ee0, {{30.0, 774.0}, {52.0, 52.0}}, identifier: 'album', label: 'الألبوم' <AX element pid: 43396, elementOrHash.elementID: 4350115760.23>
+            Button, 0x112f13000, {{161.0, 760.0}, {80.0, 80.0}}, identifier: 'mainButton', label: 'التقاط صورة' <AX element pid: 43396, elementOrHash.elementID: 4350089728.24>
+            Button, 0x112f13120, {{320.0, 774.0}, {52.0, 52.0}}, identifier: 'mode', label: 'التبديل إلى الفيديو' <AX element pid: 43396, elementOrHash.elementID: 4349963008.25>
+    Other, 0x112f13240, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 43396, elementOrHash.elementID: 4353000176.36>
+      Other, 0x112f13360, {{-402.0, -874.0}, {1206.0, 2622.0}} <AX element pid: 43396, elementOrHash.elementID: 4352994288.37>
+      Other, 0x112f13480, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 43396, elementOrHash.elementID: 4352979472.38>
+        Other, 0x112f135a0, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 43396, elementOrHash.elementID: 4352999376.40>
+          Other, 0x112f136c0, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 43396, elementOrHash.elementID: 4353005376.41>
+            Other, 0x112f137e0, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 43396, elementOrHash.elementID: 4352835696.42>
+              Other, 0x112f13900, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 43396, elementOrHash.elementID: 4351637888.43>
+                Other, 0x112f13a20, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 43396, elementOrHash.elementID: 4350058096.44>
+                  Other, 0x112f13b40, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 43396, elementOrHash.elementID: 4350061264.45>
+                    Other, 0x112f13c60, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 43396, elementOrHash.elementID: 4713785200.47>
+                      Other, 0x112f13d80, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 43396, elementOrHash.elementID: 4352020192.49>
+                        Other, 0x112f13ea0, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 43396, elementOrHash.elementID: 4352224048.50>
+                          ScrollView, 0x112f13fc0, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 43396, elementOrHash.elementID: 4373539840.51>
+                            Other, 0x112f140e0, {{0.0, 142.0}, {402.0, 654.0}} <AX element pid: 43396, elementOrHash.elementID: 4713592928.54>
+                              StaticText, 0x112f14200, {{268.7, 140.5}, {75.3, 69.0}}, label: 'الفلاش' <AX element pid: 43396, elementOrHash.elementID: 4353002592.56>
+                              Button, 0x112f14320, {{24.0, 156.0}, {79.7, 38.3}}, label: 'الفلاش‏، تلقائي' <AX element pid: 43396, elementOrHash.elementID: 4353143648.57>
+                                StaticText, 0x112f14440, {{52.3, 163.0}, {39.3, 24.3}}, label: 'تلقائي' <AX element pid: 43396, elementOrHash.elementID: 4353161696.75>
+                              StaticText, 0x112f14560, {{264.7, 206.5}, {79.3, 69.0}}, label: 'المؤقّت' <AX element pid: 43396, elementOrHash.elementID: 4352178480.58>
+                              Button, 0x112f14680, {{24.0, 222.0}, {77.3, 38.3}}, label: 'المؤقّت‏، إيقاف' <AX element pid: 43396, elementOrHash.elementID: 4350250704.59>
+                                StaticText, 0x112f147a0, {{52.3, 229.0}, {37.0, 24.3}}, label: 'إيقاف' <AX element pid: 43396, elementOrHash.elementID: 4350261696.76>
+                              StaticText, 0x112f148c0, {{218.0, 260.0}, {126.0, 69.0}}, label: 'اللقطة بعدها' <AX element pid: 43396, elementOrHash.elementID: 4352182464.60>
+                              StaticText, 0x112f149e0, {{138.7, 283.0}, {205.3, 116.3}}, label: 'صورة ثانية بعد اللقطة الأولى مباشرة، حين يسترخي الجميع. قبلها يضيء الضوء الخلفي للهاتف.' <AX element pid: 43396, elementOrHash.elementID: 4352182896.61>
+                              Switch, 0x112f14b00, {{24.0, 315.7}, {61.0, 28.0}}, label: 'اللقطة بعدها', value: 1 <AX element pid: 43396, elementOrHash.elementID: 4352186736.62>
+                                Switch, 0x112f14c20, {{24.0, 315.7}, {63.0, 28.0}}, value: 1 <AX element pid: 43396, elementOrHash.elementID: 4350380704.77>
+                              StaticText, 0x112f14d40, {{243.7, 374.2}, {100.3, 69.0}}, label: 'ختم التاريخ' <AX element pid: 43396, elementOrHash.elementID: 4352189248.63>
+                              StaticText, 0x112f14e60, {{216.3, 397.2}, {127.7, 65.3}}, label: 'يُطبع على الصورة' <AX element pid: 43396, elementOrHash.elementID: 4352189680.64>
+                              Switch, 0x112f14f80, {{24.0, 404.3}, {61.0, 28.0}}, label: 'ختم التاريخ', value: 1 <AX element pid: 43396, elementOrHash.elementID: 4352192592.65>
+                                Switch, 0x112f150a0, {{24.0, 404.3}, {63.0, 28.0}}, value: 1 <AX element pid: 43396, elementOrHash.elementID: 4350519376.78>
+                              StaticText, 0x112f151c0, {{281.7, 437.3}, {62.3, 69.0}}, label: 'السنة' <AX element pid: 43396, elementOrHash.elementID: 4352194592.66>
+                              StaticText, 0x112f152e0, {{153.7, 460.3}, {190.3, 82.3}}, label: 'كلما كانت السنة أقدم، بدت الصورة أقل نقاءً' <AX element pid: 43396, elementOrHash.elementID: 4352195024.67>
+                              Button, 0x112f15400, {{24.0, 471.0}, {81.0, 38.3}}, identifier: 'yearPicker', label: 'السنة‏، 2003' <AX element pid: 43396, elementOrHash.elementID: 4713402496.68>
+                                StaticText, 0x112f15520, {{52.3, 478.0}, {40.7, 24.3}}, label: '2003' <AX element pid: 43396, elementOrHash.elementID: 4713411584.79>
+                              StaticText, 0x112f15640, {{24.0, 542.7}, {354.0, 96.0}}, label: 'مثال على الختم' <AX element pid: 43396, elementOrHash.elementID: 4352197936.69>
+                              StaticText, 0x112f15760, {{122.0, 638.7}, {222.0, 69.0}}, label: 'الاحتفاظ بنسخة بدون تأثير' <AX element pid: 43396, elementOrHash.elementID: 4352200176.70>
+                              StaticText, 0x112f15880, {{183.0, 661.7}, {161.0, 82.3}}, label: 'تُحفظ في الصور بجانب الصورة النهائية' <AX element pid: 43396, elementOrHash.elementID: 4352200608.71>
+                              Switch, 0x112f159a0, {{24.0, 677.3}, {61.0, 28.0}}, identifier: 'plainCopy', label: 'الاحتفاظ بنسخة بدون تأثير', value: 0 <AX element pid: 43396, elementOrHash.elementID: 4352204528.72>
+                                Switch, 0x112f15ac0, {{24.0, 677.3}, {63.0, 28.0}}, value: 0 <AX element pid: 43396, elementOrHash.elementID: 4713620464.80>
+                              Button, 0x112f15be0, {{24.0, 730.0}, {354.0, 66.0}}, identifier: 'settings', label: 'الإعدادات‏، كاميراتك والخصوصية والمساعدة' <AX element pid: 43396, elementOrHash.elementID: 4352212560.73>
+                                Image, 0x112f15d00, {{355.0, 753.0}, {20.3, 20.3}}, identifier: 'gearshape', label: 'gearshape' <AX element pid: 43396, elementOrHash.elementID: 4352205424.81>
+                                StaticText, 0x112f15e20, {{252.7, 718.8}, {91.3, 69.0}}, label: 'الإعدادات' <AX element pid: 43396, elementOrHash.elementID: 4352207728.82>
+                                StaticText, 0x112f15f40, {{118.3, 741.8}, {225.7, 65.3}}, label: 'كاميراتك والخصوصية والمساعدة' <AX element pid: 43396, elementOrHash.elementID: 4352208160.83>
+                                Image, 0x112f16060, {{24.7, 756.7}, {7.7, 12.7}}, identifier: 'chevron.forward', label: 'الأمام' <AX element pid: 43396, elementOrHash.elementID: 4352208976.84>
+                            Other, 0x112f16180, {{-24.0, 142.0}, {30.0, 670.0}}, label: 'شريط تمرير رأسي, صفحة واحدة', value: ‏٠٪؜ <AX element pid: 43396, elementOrHash.elementID: 4350476784.55>
+                              Other, 0x112f162a0, {{3.0, 189.0}, {3.0, 620.0}} <AX element pid: 43396, elementOrHash.elementID: 4350351072.74>
+                            Other, 0x112f163c0, {{-24.0, 142.0}, {30.0, 670.0}}, label: 'شريط تمرير رأسي, صفحة واحدة', value: ‏٠٪؜ <AX element pid: 43396, elementOrHash.elementID: 4350476784.55>
+                              Other, 0x112f164e0, {{3.0, 189.0}, {3.0, 620.0}} <AX element pid: 43396, elementOrHash.elementID: 4350351072.74>
+                          StaticText, 0x112f16600, {{259.7, 56.8}, {126.3, 82.3}}, label: 'الخيارات' <AX element pid: 43396, elementOrHash.elementID: 4352222048.52>
+                          Button, 0x112f16720, {{24.0, 76.0}, {58.7, 44.0}}, identifier: 'done', label: 'تم' <AX element pid: 43396, elementOrHash.elementID: 4352223152.53>
+                  Other, 0x112f16840, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 43396, elementOrHash.elementID: 4350073472.46>
+                    Other, 0x112f16960, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 43396, elementOrHash.elementID: 4350082336.48>
+    Other, 0x112f16a80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 43396, elementOrHash.elementID: 4350508272.94>
+      Other, 0x112f16ba0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 43396, elementOrHash.elementID: 4350470080.95>
+        Other, 0x112f16cc0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 43396, elementOrHash.elementID: 4713840160.96>
+          StaticText, 0x112f16de0, {{219.0, 48.3}, {167.0, 87.3}}, label: 'الإعدادات' <AX element pid: 43396, elementOrHash.elementID: 4713666400.97>
+          Button, 0x112f16f00, {{20.0, 70.0}, {44.0, 44.0}}, identifier: 'close', label: 'إغلاق' <AX element pid: 43396, elementOrHash.elementID: 4713673936.98>
+          ScrollView, 0x112f17020, {{0.0, 122.0}, {402.0, 752.0}} <AX element pid: 43396, elementOrHash.elementID: 4371516416.99>
+            Other, 0x112f17140, {{0.0, 122.0}, {402.0, 607.3}} <AX element pid: 43396, elementOrHash.elementID: 4713777248.100>
+              StaticText, 0x112f17260, {{302.0, 108.0}, {84.0, 69.0}}, label: 'كاميراتك' <AX element pid: 43396, elementOrHash.elementID: 4713665376.102>
+              StaticText, 0x112f17380, {{193.3, 131.0}, {192.7, 82.3}}, label: 'كل الكاميرات. التجديد في ⁨⁨١٩ شعبان، ١٤٤٨ هـ⁩⁩' <AX element pid: 43396, elementOrHash.elementID: 4350503600.103>
+              StaticText, 0x112f174a0, {{16.0, 126.8}, {110.7, 67.7}}, label: 'خطة شهرية' <AX element pid: 43396, elementOrHash.elementID: 4713558672.104>
+              Button, 0x112f175c0, {{24.0, 199.3}, {354.0, 66.0}}, label: 'إدارة الخطة أو إلغاؤها' <AX element pid: 43396, elementOrHash.elementID: 4350525232.105>
+                StaticText, 0x112f176e0, {{198.3, 197.8}, {187.7, 69.0}}, label: 'إدارة الخطة أو إلغاؤها' <AX element pid: 43396, elementOrHash.elementID: 4350404208.116>
+                Image, 0x112f17800, {{24.7, 226.0}, {7.7, 12.7}}, identifier: 'chevron.forward', label: 'الأمام' <AX element pid: 43396, elementOrHash.elementID: 4713601248.117>
+              Button, 0x112f17920, {{24.0, 265.3}, {354.0, 66.0}}, label: 'استعادة المشتريات' <AX element pid: 43396, elementOrHash.elementID: 4713633792.106>
+                StaticText, 0x112f17a40, {{216.0, 263.8}, {170.0, 69.0}}, label: 'استعادة المشتريات' <AX element pid: 43396, elementOrHash.elementID: 4350526128.118>
+                Image, 0x112f17b60, {{24.7, 292.0}, {7.7, 12.7}}, identifier: 'chevron.forward', label: 'الأمام' <AX element pid: 43396, elementOrHash.elementID: 4713629008.119>
+              StaticText, 0x112f17c80, {{254.7, 317.3}, {131.3, 69.0}}, label: 'أصوات الكاميرا' <AX element pid: 43396, elementOrHash.elementID: 4713634688.107>
+              StaticText, 0x112f17da0, {{180.0, 340.3}, {206.0, 82.3}}, label: 'في بعض البلدان، يصدر صوت الالتقاط دائمًا' <AX element pid: 43396, elementOrHash.elementID: 4713624864.108>
+              Switch, 0x112f17ec0, {{24.0, 356.0}, {61.0, 28.0}}, label: 'أصوات الكاميرا', value: 1 <AX element pid: 43396, elementOrHash.elementID: 4713610576.109>
+                Switch, 0x112f17fe0, {{24.0, 356.0}, {63.0, 28.0}}, value: 1 <AX element pid: 43396, elementOrHash.elementID: 4352251584.120>
+              Button, 0x112f18100, {{24.0, 408.7}, {354.0, 66.0}}, identifier: 'privacy', label: 'الخصوصية' <AX element pid: 43396, elementOrHash.elementID: 4713611904.110>
+                StaticText, 0x112f18220, {{281.3, 407.2}, {104.7, 69.0}}, label: 'الخصوصية' <AX element pid: 43396, elementOrHash.elementID: 4713611472.121>
+                Image, 0x112f18340, {{24.7, 435.3}, {7.7, 12.7}}, identifier: 'chevron.forward', label: 'الأمام' <AX element pid: 43396, elementOrHash.elementID: 4713637792.122>
+              Button, 0x112f18460, {{24.0, 474.7}, {354.0, 66.0}}, label: 'الشروط' <AX element pid: 43396, elementOrHash.elementID: 4713823040.111>
+                StaticText, 0x112f18580, {{311.7, 473.2}, {74.3, 69.0}}, label: 'الشروط' <AX element pid: 43396, elementOrHash.elementID: 4713820368.123>
+                Image, 0x112f186a0, {{24.7, 501.3}, {7.7, 12.7}}, identifier: 'chevron.forward', label: 'الأمام' <AX element pid: 43396, elementOrHash.elementID: 4713820800.124>
+              Button, 0x112f187c0, {{24.0, 540.7}, {354.0, 66.0}}, label: 'المساعدة' <AX element pid: 43396, elementOrHash.elementID: 4713827600.112>
+                StaticText, 0x112f188e0, {{291.3, 539.2}, {94.7, 69.0}}, label: 'المساعدة' <AX element pid: 43396, elementOrHash.elementID: 4713824608.125>
+                Image, 0x112f18a00, {{24.7, 567.3}, {7.7, 12.7}}, identifier: 'chevron.forward', label: 'الأمام' <AX element pid: 43396, elementOrHash.elementID: 4713825040.126>
+              Button, 0x112f18b20, {{24.0, 606.7}, {354.0, 66.0}}, label: 'إرسال رأيك إلينا‏، أسئلة ومشكلات وأفكار' <AX element pid: 43396, elementOrHash.elementID: 4713833616.113>
+                StaticText, 0x112f18c40, {{252.7, 595.5}, {133.3, 69.0}}, label: 'إرسال رأيك إلينا' <AX element pid: 43396, elementOrHash.elementID: 4713829168.127>
+                StaticText, 0x112f18d60, {{226.0, 618.5}, {160.0, 65.3}}, label: 'أسئلة ومشكلات وأفكار' <AX element pid: 43396, elementOrHash.elementID: 4713829600.128>
+                Image, 0x112f18e80, {{24.7, 633.3}, {7.7, 12.7}}, identifier: 'chevron.forward', label: 'الأمام' <AX element pid: 43396, elementOrHash.elementID: 4713830032.129>
+              StaticText, 0x112f18fa0, {{35.0, 668.7}, {351.0, 84.7}}, label: 'لا يوجد حساب ولا حاجة إلى تسجيل الخروج. صورك تبقى على هذا الهاتف.' <AX element pid: 43396, elementOrHash.elementID: 4713835184.114>
+            Other, 0x112f190c0, {{-24.0, 122.0}, {30.0, 690.0}}, label: 'شريط تمرير رأسي, صفحة واحدة', value: ‏٠٪؜ <AX element pid: 43396, elementOrHash.elementID: 4353187568.101>
+              Other, 0x101cd3080, {{3.0, 235.7}, {3.0, 573.3}} <AX element pid: 43396, elementOrHash.elementID: 4353188032.115>
+            Other, 0x101cd1010, {{-24.0, 122.0}, {30.0, 690.0}}, label: 'شريط تمرير رأسي, صفحة واحدة', value: ‏٠٪؜ <AX element pid: 43396, elementOrHash.elementID: 4353187568.101>
+              Other, 0x101ccc350, {{3.0, 235.7}, {3.0, 573.3}} <AX element pid: 43396, elementOrHash.elementID: 4353188032.115>

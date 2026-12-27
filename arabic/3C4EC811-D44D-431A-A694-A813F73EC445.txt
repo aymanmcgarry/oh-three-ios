@@ -1,0 +1,6 @@
+XCTAssertEqual failed: ("["66-price: cut off: no element", "66-price: starts with an invisible mark, so it is laid out left to right: ⁨$4.99⁩ شهريًا", "67-renewal-date: cut off: كل الكاميرات. التجديد في ⁨⁨١٩ شعبان، ١٤٤٨ هـ⁩⁩", "66-price: cut off: no element", "66-price: starts with an invisible mark, so it is laid out left to right: ⁨$4.99⁩ شهريًا", "67-renewal-date: cut off: كل الكاميرات. التجديد في ⁨⁨19 شعبان، 1448 هـ⁩⁩"]") is not equal to ("[]") - 66-price: cut off: no element
+66-price: starts with an invisible mark, so it is laid out left to right: ⁨$4.99⁩ شهريًا
+67-renewal-date: cut off: كل الكاميرات. التجديد في ⁨⁨١٩ شعبان، ١٤٤٨ هـ⁩⁩
+66-price: cut off: no element
+66-price: starts with an invisible mark, so it is laid out left to right: ⁨$4.99⁩ شهريًا
+67-renewal-date: cut off: كل الكاميرات. التجديد في ⁨⁨19 شعبان، 1448 هـ⁩⁩

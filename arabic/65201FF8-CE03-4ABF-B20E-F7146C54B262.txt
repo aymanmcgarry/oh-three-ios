@@ -1,0 +1,40 @@
+Application, 0x101b8d720, pid: 33008, label: 'Oh Three' <App element pid: 33008>
+  Window (Main), 0x112c14b20, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 33008, elementOrHash.elementID: 4320410288.4>
+    Other, 0x101b84510, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 33008, elementOrHash.elementID: 4320440368.5>
+      Other, 0x101b94fa0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 33008, elementOrHash.elementID: 4320441392.6>
+        Other, 0x101b8bb10, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 33008, elementOrHash.elementID: 4320289552.7>
+          Other, 0x101b82650, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 33008, elementOrHash.elementID: 4320542640.8>
+            Other, 0x101b80ad0, {{0.0, 0.0}, {402.0, 536.0}}, label: 'المعاينة المباشرة', value: 1.0× <AX element pid: 33008, elementOrHash.elementID: 4323365968.14>
+              Other, 0x101b959b0, {{0.0, 0.0}, {402.0, 536.0}} <AX element pid: 33008, elementOrHash.elementID: 4321761904.26>
+            StaticText, 0x101b8f8c0, {{145.0, 425.3}, {237.0, 66.3}}, label: 'اضغط على التاريخ لتغيير السنة' <AX element pid: 33008, elementOrHash.elementID: 4323643168.37>
+            Button, 0x101b71580, {{217.0, 475.7}, {185.0, 60.3}}, identifier: 'date', label: 'ختم التاريخ ⁨⁨'03 12 27⁩⁩' <AX element pid: 33008, elementOrHash.elementID: 4321646400.16>
+            Button, 0x101b90320, {{14.0, 62.0}, {44.0, 44.0}}, identifier: 'bolt.badge.automatic.fill', label: 'الفلاش', value: تلقائي <AX element pid: 33008, elementOrHash.elementID: 4321765120.17>
+            Button, 0x101b8e7e0, {{66.0, 62.0}, {44.0, 44.0}}, identifier: 'timer', label: 'المؤقّت', value: إيقاف <AX element pid: 33008, elementOrHash.elementID: 4321747952.18>
+            Button, 0x101b8fc20, {{118.0, 62.0}, {44.0, 44.0}}, identifier: 'oneAfter', label: 'اللقطة بعدها', value: تشغيل <AX element pid: 33008, elementOrHash.elementID: 4321721920.19>
+            Button, 0x101b83aa0, {{170.0, 62.0}, {44.0, 44.0}}, identifier: 'options', label: 'الخيارات' <AX element pid: 33008, elementOrHash.elementID: 4321229808.20>
+            Button, 0x101b88a10, {{344.0, 62.0}, {44.0, 44.0}}, identifier: 'arrow.triangle.2.circlepath', label: 'تبديل الكاميرا الأمامية والخلفية' <AX element pid: 33008, elementOrHash.elementID: 4321737712.21>
+            Other, 0x101b975a0, {{0.0, 540.0}, {402.0, 210.0}}, identifier: 'cameraPicker', label: 'الكاميرا', value: ⁨Pocket 03⁩، ⁨⁨مجا... <AX element pid: 33008, elementOrHash.elementID: 4321694288.22>
+              Image, 0x101b94200, {{571.7, 522.3}, {191.3, 191.3}}, label: 'camera-cool' <AX element pid: 33008, elementOrHash.elementID: 4321739712.27>
+              Image, 0x101b906c0, {{338.7, 522.3}, {191.0, 191.3}}, label: 'camera-handheld' <AX element pid: 33008, elementOrHash.elementID: 4321703232.28>
+              Image, 0x101b8f560, {{68.3, 485.3}, {265.3, 265.3}}, label: 'camera-pocket' <AX element pid: 33008, elementOrHash.elementID: 4321703664.29>
+              Image, 0x101b83e20, {{-127.7, 522.3}, {191.0, 191.3}}, label: 'camera-flash' <AX element pid: 33008, elementOrHash.elementID: 4321696544.30>
+              Image, 0x101b90dc0, {{-344.7, 538.7}, {158.7, 158.7}}, label: 'camera-flip' <AX element pid: 33008, elementOrHash.elementID: 4321696976.31>
+              StaticText, 0x101b8e470, {{141.8, 677.0}, {118.3, 72.7}}, label: 'Pocket 03' <AX element pid: 33008, elementOrHash.elementID: 4321741568.32>
+              StaticText, 0x101b93770, {{170.5, 703.7}, {61.0, 65.3}}, label: 'مجانية' <AX element pid: 33008, elementOrHash.elementID: 4321742000.33>
+            Button, 0x101b90a40, {{30.0, 774.0}, {52.0, 52.0}}, identifier: 'album', label: 'الألبوم' <AX element pid: 33008, elementOrHash.elementID: 4323718800.38>
+              Image, 0x101b93ae0, {{30.0, 774.0}, {52.0, 52.0}} <AX element pid: 33008, elementOrHash.elementID: 4320623136.36>
+            Button, 0x101b91f00, {{161.0, 760.0}, {80.0, 80.0}}, identifier: 'mainButton', label: 'التقاط صورة' <AX element pid: 33008, elementOrHash.elementID: 4321710976.24>
+            Button, 0x101b84f90, {{320.0, 774.0}, {52.0, 52.0}}, identifier: 'mode', label: 'التبديل إلى الفيديو' <AX element pid: 33008, elementOrHash.elementID: 4321665264.25>
+            Alert, 0x101b99880, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 33008, elementOrHash.elementID: 4323771584.39>
+              StaticText, 0x101b8f200, {{21.9, 60.0}, {150.0, 72.7}}, label: 'اللقطة الأولى' <AX element pid: 33008, elementOrHash.elementID: 4323658528.40>
+              StaticText, 0x101b99f70, {{230.1, 573.3}, {149.7, 72.7}}, label: 'اللقطة بعدها' <AX element pid: 33008, elementOrHash.elementID: 4323652240.41>
+              Button, 0x101b06030, {{176.0, 78.0}, {202.0, 269.7}}, identifier: 'firstPicture', label: 'اللقطة الأولى' <AX element pid: 33008, elementOrHash.elementID: 4323768192.42>
+              Button, 0x101b914d0, {{24.0, 358.7}, {202.0, 269.3}}, identifier: 'secondPicture', label: 'اللقطة بعدها' <AX element pid: 33008, elementOrHash.elementID: 4320858592.43>
+              StaticText, 0x101b93e60, {{80.0, 621.0}, {315.0, 150.0}}, label: 'Pocket 03‏، تم الحفظ في الصور', Selected <AX element pid: 33008, elementOrHash.elementID: 4323802992.44>
+                Image, 0x101b87230, {{245.0, 621.0}, {150.0, 150.0}}, label: 'camera-pocket' <AX element pid: 33008, elementOrHash.elementID: 4323715504.48>
+                StaticText, 0x101b848a0, {{135.7, 648.5}, {118.3, 72.7}}, label: 'Pocket 03' <AX element pid: 33008, elementOrHash.elementID: 4323715936.49>
+                Image, 0x101b811b0, {{232.3, 706.0}, {12.0, 11.3}}, identifier: 'checkmark', label: 'محدد', Selected <AX element pid: 33008, elementOrHash.elementID: 4321633296.50>
+                StaticText, 0x101b9aa00, {{80.0, 677.2}, {152.7, 66.3}}, label: 'تم الحفظ في الصور' <AX element pid: 33008, elementOrHash.elementID: 4323716368.51>
+              Button, 0x101b9a660, {{306.0, 764.0}, {72.0, 60.0}}, identifier: 'trash', label: 'حذف' <AX element pid: 33008, elementOrHash.elementID: 4323768896.45>
+              Button, 0x101b822f0, {{108.0, 764.0}, {186.0, 60.0}}, identifier: 'next', label: 'صورة جديدة' <AX element pid: 33008, elementOrHash.elementID: 4323769792.46>
+              Button, 0x101b98d70, {{24.0, 764.0}, {72.0, 60.0}}, identifier: 'square.and.arrow.up', label: 'مشاركة' <AX element pid: 33008, elementOrHash.elementID: 4323770688.47>

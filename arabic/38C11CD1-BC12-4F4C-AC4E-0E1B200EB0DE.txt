@@ -1,0 +1,6 @@
+XCTAssertEqual failed: ("["15-price-first-time: cut off: no element", "15-price-first-time: starts with an invisible mark, so it is laid out left to right: ⁨$4.99⁩ شهريًا", "19-empty-album: cut off: لا يوجد شيء هنا بعد", "24-price-asked: cut off: no element", "24-price-asked: starts with an invisible mark, so it is laid out left to right: ⁨$4.99⁩ شهريًا", "26-settings-paid: cut off: كل الكاميرات. التجديد في ⁨⁨27 يناير، 2027⁩⁩"]") is not equal to ("[]") - 15-price-first-time: cut off: no element
+15-price-first-time: starts with an invisible mark, so it is laid out left to right: ⁨$4.99⁩ شهريًا
+19-empty-album: cut off: لا يوجد شيء هنا بعد
+24-price-asked: cut off: no element
+24-price-asked: starts with an invisible mark, so it is laid out left to right: ⁨$4.99⁩ شهريًا
+26-settings-paid: cut off: كل الكاميرات. التجديد في ⁨⁨27 يناير، 2027⁩⁩

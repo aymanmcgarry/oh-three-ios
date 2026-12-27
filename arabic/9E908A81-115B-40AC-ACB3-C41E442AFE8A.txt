@@ -1,0 +1,3 @@
+XCTAssertEqual failed: ("["43-tries-used: cut off: no element", "43-tries-used: starts with an invisible mark, so it is laid out left to right: ⁨$4.99⁩ شهريًا", "44-newest-camera: cut off: جديدة. ⁨⁨بقيت ٣ تجارب مجانية⁩⁩"]") is not equal to ("[]") - 43-tries-used: cut off: no element
+43-tries-used: starts with an invisible mark, so it is laid out left to right: ⁨$4.99⁩ شهريًا
+44-newest-camera: cut off: جديدة. ⁨⁨بقيت ٣ تجارب مجانية⁩⁩

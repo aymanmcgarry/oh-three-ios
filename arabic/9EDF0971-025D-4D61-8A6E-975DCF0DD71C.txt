@@ -1,0 +1,31 @@
+Failed to tap "seeAll" Button: No matches found for Elements matching predicate '"seeAll" IN identifiers' from input {(
+    Button, identifier: 'close', label: 'إغلاق',
+    Button, identifier: 'date', label: 'ختم التاريخ ⁨⁨'03 12 27⁩⁩',
+    Button, identifier: 'bolt.badge.automatic.fill', label: 'الفلاش', value: تلقائي,
+    Button, identifier: 'timer', label: 'المؤقّت', value: إيقاف,
+    Button, identifier: 'oneAfter', label: 'اللقطة بعدها', value: تشغيل,
+    Button, identifier: 'options', label: 'الخيارات',
+    Button, identifier: 'arrow.triangle.2.circlepath', label: 'تبديل الكاميرا الأمامية والخلفية',
+    Button, identifier: 'album', label: 'الألبوم',
+    Button, identifier: 'mainButton', label: 'التقاط صورة',
+    Button, identifier: 'mode', label: 'التبديل إلى الفيديو',
+    Button, label: 'إدارة الخطة أو إلغاؤها',
+    Button, label: 'استعادة المشتريات',
+    Button, identifier: 'privacy', label: 'الخصوصية',
+    Button, label: 'الشروط',
+    Button, label: 'المساعدة',
+    Button, label: 'إرسال رأيك إلينا‏، أسئلة ومشكلات وأفكار',
+    Button, identifier: 'done', label: 'تم',
+    Button, label: 'الفلاش‏، تلقائي',
+    Button, label: 'المؤقّت‏، إيقاف',
+    Button, identifier: 'yearPicker', label: 'السنة‏، 2003',
+    Button, identifier: 'settings', label: 'الإعدادات‏، كاميراتك والخصوصية والمساعدة'
+)}
+Possibly caused by runtime issues:
+Automation type mismatch: computed Button from legacy attributes vs Link from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 42;
+    "XC_kAXXCAttributeElementBaseType" = UIResponder;
+    "XC_kAXXCAttributeElementType" = "SwiftUI.AccessibilityNode";
+    "XC_kAXXCAttributeTraits" = 8589934595;
+}
+See test report attachments for more detail.
