@@ -208,6 +208,72 @@ final class PurchaseTests: XCTestCase {
         XCTAssertTrue(reinstalled.isPaid)
     }
 
+    /// Someone subscribes, stops the renewal and never leaves the app. When the month is over, the paid cameras lock at the next press.
+    /// Nothing here asks the shop to look again: that is the app's own job.
+    func testAMonthThatRunsOutWhileTheAppStaysOpen() async throws {
+        executionTimeAllowance = 300
+        store.timeRate = .oneRenewalEveryThirtySeconds
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: "month"))
+        defaults.removePersistentDomain(forName: "month")
+        for id in [CameraLook.ID.beach, .tape] { for _ in 1...3 { FreeTries(defaults: defaults).use(.look(id), paid: false) } }
+        let model = AppModel(defaults: defaults, folder: FileManager.default.temporaryDirectory.appending(path: UUID().uuidString))
+        await model.purchases.load()
+        await model.startShooting()
+        model.prefs.oneAfter = false
+        model.choose(.beach)
+        let bought = await model.purchases.buy(try XCTUnwrap(model.purchases.product))
+        XCTAssertEqual(bought, .bought)
+        try store.disableAutoRenewForTransaction(identifier: XCTUnwrap(store.allTransactions().last).identifier)
+
+        func press() async throws {
+            model.finished = nil
+            model.payReason = nil
+            model.pressButton()
+            for _ in 0..<400 where model.finished == nil && model.payReason == nil { try await Task.sleep(for: .milliseconds(50)) }
+            for _ in 0..<400 where model.isTaking { try await Task.sleep(for: .milliseconds(50)) }
+            try await Task.sleep(for: .milliseconds(100))
+        }
+        try await press()
+        XCTAssertNotNil(model.finished, "paid for, so it takes the picture")
+        XCTAssertNil(model.finished?.note)
+        try await Task.sleep(for: .seconds(75))
+        let isSaved = await model.saveCopy(of: .forTests, look: .look(.tape))
+        XCTAssertFalse(isSaved, "a copy needs the plan as well")
+        try await press()
+        XCTAssertNil(model.finished)
+        XCTAssertEqual(model.payReason, .triesUsed(.beach))
+        XCTAssertEqual(model.status(for: model.look), "No free tries left")
+        XCTAssertEqual(model.album.items.count, 1)
+    }
+
+    /// The same for the press alone, because the copy above has already made the app look.
+    func testThePressNoticesTheEndOfTheMonth() async throws {
+        executionTimeAllowance = 300
+        store.timeRate = .oneRenewalEveryThirtySeconds
+        let shop = await openShop()
+        _ = await shop.buy(try XCTUnwrap(shop.product))
+        try store.disableAutoRenewForTransaction(identifier: XCTUnwrap(store.allTransactions().last).identifier)
+        XCTAssertTrue(shop.isPaid)
+        try await Task.sleep(for: .seconds(75))
+        await shop.refreshIfNeeded()
+        XCTAssertFalse(shop.isPaid)
+        XCTAssertEqual(shop.plan, .none)
+    }
+
+    /// What happens outside the app reaches it without anyone asking.
+    func testTheAppHearsOfApprovalsAndRefundsByItself() async throws {
+        let shop = await openShop()
+        store.askToBuyEnabled = true
+        _ = await shop.buy(try XCTUnwrap(shop.product))
+        let asked = try XCTUnwrap(store.allTransactions().first)
+        try store.approveAskToBuyTransaction(identifier: asked.identifier)
+        for _ in 0..<120 where !shop.isPaid { try await Task.sleep(for: .milliseconds(250)) }
+        XCTAssertTrue(shop.isPaid)
+        try store.refundTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
+        for _ in 0..<120 where shop.isPaid { try await Task.sleep(for: .milliseconds(250)) }
+        XCTAssertFalse(shop.isPaid)
+    }
+
     func testStoreOutOfReach() async throws {
         let shop = await openShop()
         _ = await shop.buy(try XCTUnwrap(shop.product))

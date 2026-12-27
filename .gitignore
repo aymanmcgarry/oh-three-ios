@@ -3,3 +3,4 @@ OhThree/Info.plist
 DerivedData/
 build/
 .DS_Store
+tools/linux/.build/

@@ -86,6 +86,145 @@ final class HardTests: AppCase {
         XCTAssertTrue(app.buttons["Photo"].waitForExistence(timeout: 5))
     }
 
+    /// Every choice on every screen is changed, the app is closed, and every one is still there.
+    func testEveryChoiceSurvivesAReopening() {
+        func flip(_ name: String) {
+            let row = app.switches[name].firstMatch
+            for _ in 0..<4 where !row.isHittable { app.swipeUp() }
+            row.switches.firstMatch.exists ? row.switches.firstMatch.tap() : row.tap()
+        }
+        func check(_ name: String, _ value: String) {
+            let row = app.switches[name].firstMatch
+            for _ in 0..<4 where !row.exists { app.swipeUp() }
+            XCTAssertEqual(row.value as? String, value, name)
+        }
+        openCamera()
+        goToSummer()
+        app.buttons["Flash"].tap()
+        app.buttons["Self timer"].tap(); app.buttons["Self timer"].tap()
+        takeSinglePictures()
+        app.buttons["date"].tap()
+        XCTAssertTrue(app.sliders["year"].waitForExistence(timeout: 5))
+        app.sliders["year"].adjust(toNormalizedSliderPosition: 1)
+        app.buttons["Options"].tap()
+        XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 5))
+        for name in ["The one after", "Date stamp"] { check(name, name == "Date stamp" ? "1" : "0") }
+        flip("Date stamp")
+        flip("plainCopy")
+        app.buttons["Done"].tap()
+        openSettings()
+        flip("Camera sounds")
+        sleep(1)
+
+        app.terminate()
+        app.launchArguments = ["-sameAsBefore"]
+        app.launch()
+        XCTAssertTrue(button.waitForExistence(timeout: 10))
+        XCTAssertTrue(pickerSays.contains("Summer 01"), pickerSays)
+        XCTAssertEqual(app.buttons["Flash"].value as? String, "On")
+        XCTAssertEqual(app.buttons["Self timer"].value as? String, "10 seconds")
+        XCTAssertEqual(app.buttons["oneAfter"].value as? String, "Off")
+        XCTAssertFalse(app.buttons["date"].exists, "the date stays switched off")
+        app.buttons["Options"].tap()
+        XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 5))
+        sleep(1)
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '2009' OR value CONTAINS '2009'")).firstMatch.exists, "the year")
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '10 seconds' OR value CONTAINS '10 seconds'")).firstMatch.exists, "the timer")
+        check("The one after", "0")
+        check("Date stamp", "0")
+        check("plainCopy", "1")
+        keep("76-choices-kept")
+        app.buttons["Done"].tap()
+        openSettings()
+        check("Camera sounds", "0")
+    }
+
+    /// Old photos take from the same three tries as new ones, and the fourth asks for the plan.
+    func testCopiesOfOldPhotosUseTries() {
+        openCamera()
+        goToSummer()
+        for shot in 1...4 {
+            app.buttons["Album"].tap()
+            let old = app.buttons["Use a photo you already have"]
+            XCTAssertTrue(old.waitForExistence(timeout: 5))
+            sleep(1)
+            old.tap()
+            let first = app.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo'")).firstMatch
+            XCTAssertTrue(first.waitForExistence(timeout: 60))
+            sleep(1)
+            first.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            let save = app.buttons["Save a copy"]
+            XCTAssertTrue(save.waitForExistence(timeout: 30))
+            XCTAssertTrue(app.descendants(matching: .any)["comparison"].firstMatch.waitForExistence(timeout: 30))
+            save.tap()
+            if shot == 4 { break }
+            XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
+            if shot == 1 { answerSystemQuestion() }
+            XCTAssertTrue(text("free try \(shot) of 3").waitForExistence(timeout: 10), "copy \(shot)")
+            goOn()
+            sleep(1)
+            XCTAssertTrue(pickerSays.contains(["2 free tries left", "1 free try left", "No free tries left"][shot - 1]), pickerSays)
+        }
+        XCTAssertTrue(app.buttons["Keep my 3 free cameras"].waitForExistence(timeout: 10))
+        XCTAssertTrue(text("You’ve used your 3 free tries with Summer 01").exists)
+        keep("77-copies-used-up")
+    }
+
+    /// The month runs out while the app stays open on the camera. Nothing tells the app, and the next picture counts as a free try again.
+    func testThePlanRunsOutWhileTheAppStaysOpen() throws {
+        if #unavailable(iOS 26) { throw XCTSkip("the pretend store answers only inside the app on this version of iOS") }
+        store.timeRate = .oneRenewalEveryThirtySeconds
+        buyAMonth()
+        try store.disableAutoRenewForTransaction(identifier: XCTUnwrap(store.allTransactions().last).identifier)
+        app.buttons["Close"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 5))
+        app.buttons["Done"].tap()
+        goToSummer()
+        sleep(75)
+        button.tap()
+        answerSystemQuestion()
+        XCTAssertTrue(app.buttons["Next photo"].waitForExistence(timeout: 25))
+        XCTAssertTrue(text("free try 1 of 3").waitForExistence(timeout: 10))
+        keep("78-plan-ran-out")
+    }
+
+    /// Settings names the day the plan renews, and the day it ends once it was cancelled.
+    func testSettingsNamesTheRightDay() throws {
+        if #unavailable(iOS 26) { throw XCTSkip("the pretend store answers only inside the app on this version of iOS") }
+        buyAMonth()
+        let words = DateFormatter()
+        words.locale = Locale(identifier: "en_US")
+        words.dateStyle = .medium
+        // A day of room, because the store counts in its own time zone.
+        let days = (-1...1).map { words.string(from: Calendar.current.date(byAdding: .day, value: $0, to: Calendar.current.date(byAdding: .month, value: 1, to: .now)!)!) }
+        XCTAssertTrue(days.contains { text("Every camera. Renews \($0)").exists }, "one of \(days): \(text("Every camera").label)")
+        keep("79-renews")
+        try store.disableAutoRenewForTransaction(identifier: XCTUnwrap(store.allTransactions().last).identifier)
+        XCTAssertTrue(text("It won’t renew").waitForExistence(timeout: 20))
+        XCTAssertTrue(days.contains { text("Every camera until \($0). It won’t renew").exists }, "one of \(days): \(text("Every camera").label)")
+        keep("80-ends")
+    }
+
+    /// The date on the camera is today's, at both ends of the world. At any moment one of them has another day than the test Mac, which may run on Greenwich time.
+    func testTheDateIsTodayWhereverYouAre() {
+        for place in ["Pacific/Kiritimati", "Pacific/Pago_Pago"] {
+            app.launchArguments = ["-freshStart"]
+            app.launchEnvironment["TZ"] = place
+            openCamera()
+            let words = DateFormatter()
+            words.locale = Locale(identifier: "en_US_POSIX")
+            words.timeZone = TimeZone(identifier: place)
+            words.dateFormat = "MM dd"
+            let today = "'03 \(words.string(from: .now))"
+            XCTAssertEqual(app.buttons["date"].label, "Date stamp \(today)", place)
+            app.buttons["Options"].tap()
+            let example = app.descendants(matching: .any)["Stamp example"].firstMatch
+            XCTAssertTrue(example.waitForExistence(timeout: 5))
+            XCTAssertEqual(example.value as? String, today, place)
+            app.terminate()
+        }
+    }
+
     func testPressingTwiceTakesOnePair() {
         openCamera()
         button.doubleTap()
@@ -126,6 +265,9 @@ final class HardTests: AppCase {
         button.tap()
         XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.buttons["buy"].label.contains("4.99 a month"))
+        for words in ["You’ve used your 3 free tries with Summer 01.", "All 11 cameras, for photos and video.", "Newest: Handheld 98", "Renews every month until you cancel."] {
+            XCTAssertTrue(text(words).exists, words)
+        }
         for name in ["Restore", "Terms", "Privacy", "Keep my 3 free cameras"] {
             XCTAssertTrue(app.descendants(matching: .any)[name].firstMatch.exists, name)
         }
@@ -474,6 +616,7 @@ final class HardTests: AppCase {
         XCTAssertTrue(app.buttons["See all cameras"].waitForExistence(timeout: 5))
         app.buttons["See all cameras"].tap()
         XCTAssertTrue(app.buttons["Not now"].waitForExistence(timeout: 5))
+        XCTAssertTrue(text("Add 8 cameras to your 3 free ones.").exists)
         app.buttons["Not now"].tap()
         app.buttons["Close"].firstMatch.tap()
         XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 5))

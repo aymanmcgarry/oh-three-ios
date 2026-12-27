@@ -18,6 +18,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/source_check.py
+  # The app's own rules, without a Mac.
+  rules:
+    runs-on: ubuntu-latest
+    container: swift:6.2-noble
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd tools/linux && swift test
   plan:
     runs-on: ubuntu-latest
     outputs: { macs: "${{ steps.plan.outputs.macs }}" }
@@ -47,10 +54,11 @@ jobs:
                   # The screens for the App Store pictures, in every language. Only runs when asked for by name.
                   dict(name="store", on="xcode-27", xcode=x27, release="", runs="store|iPhone 18 Pro Max|27.2|OhThreeUITests/StoreTests"),
                   # The cameras for later updates, put into a throwaway copy. Only runs when asked for by name.
-                  dict(name="next", on="macos-15", xcode=x26, release="", runs="next|iPhone 17|26.2|OhThreeTests/PictureTests OhThreeTests/RulesTests"),
+                  dict(name="next", on="macos-15", xcode=x26, release="", runs="next|iPhone 17|26.2|OhThreeTests/PictureTests OhThreeTests/RulesTests OhThreeTests/CoreTests OhThreeTests/ModelTests"),
               ]
+              macs += [dict(name="breaks", on="macos-15", xcode=x26, release="", runs="breaks|iPhone 17|26.2|breaks")]
               if not one:
-                  macs = [m for m in macs if m["name"] not in ("next", "store", "arabic", "arabicsizes")]
+                  macs = [m for m in macs if m["name"] not in ("next", "store", "arabic", "arabicsizes", "breaks")]
               if one:
                   macs = [m for m in macs if m["name"] in one.split(",")]
           print("macs=" + json.dumps(macs))
@@ -60,12 +68,13 @@ jobs:
     strategy: { fail-fast: false, max-parallel: 1, matrix: { mac: "${{ fromJSON(needs.plan.outputs.macs) }}" } }
     name: "${{ matrix.mac.name }}"
     runs-on: "${{ matrix.mac.on }}"
-    timeout-minutes: 75
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
       - name: Make the project
         run: |
           if [ "${{ matrix.mac.name }}" = next ]; then python3 tools/add_camera.py all; fi
+          if [ "${{ matrix.mac.name }}" = breaks ]; then python3 tools/breaks.py; fi # hides faults in this throwaway copy
           brew install xcodegen --quiet && xcodegen generate
       - name: Test
         env: { RUNS: "${{ matrix.mac.runs }}", RELEASE: "${{ matrix.mac.release }}", XCODE: "${{ matrix.mac.xcode }}" }

@@ -64,9 +64,10 @@ final class AppModel {
 
     var look: CameraLook { CameraLook.look(prefs.look) }
 
-    init() {
-        var defaults = UserDefaults.standard
-        var folder: URL?
+    /// Tests bring their own place for choices and pictures.
+    init(defaults ownDefaults: UserDefaults? = nil, folder ownFolder: URL? = nil) {
+        var defaults = ownDefaults ?? .standard
+        var folder = ownFolder
         #if DEBUG
         let wanted = ProcessInfo.processInfo.arguments
         if wanted.contains("-freshStart") || wanted.contains("-sameAsBefore") {
