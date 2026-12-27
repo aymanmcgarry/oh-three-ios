@@ -312,7 +312,7 @@ final class AppModel {
         do {
             guard let data else { throw CameraController.CameraError.noPicture }
             let copy = Made(item: try album.add(photo: data), data: data, plain: nil)
-            finish(copy.item, look: look, note: useTry(look))
+            finish(copy.item, look: look, note: nil)
             Task { await saveToPhotos([copy]) }
             return true
         } catch {

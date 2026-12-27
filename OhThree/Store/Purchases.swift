@@ -59,7 +59,7 @@ final class Purchases {
     /// Asks again only when the last answer may be out of date, such as a plan that ran out while the app was open.
     /// The App Store can be slow to answer, and nobody should miss a photo because of that, so this waits two seconds at most.
     func refreshIfNeeded() async {
-        if isChecking || (isPaid && (paidUntil ?? .distantFuture) <= .now) { await answer(within: .seconds(2)) { await self.refresh() } }
+        if isChecking { await answer(within: .seconds(2)) { await self.refresh() } }
     }
 
     /// The answer, or nil when it takes too long. The work carries on, so a late answer still counts.

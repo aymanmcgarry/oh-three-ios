@@ -1,0 +1,23 @@
+name: Planted bugs
+# Throwaway branch: bugs put in on purpose, to see whether the tests catch them. Never merge it.
+on: { push: { branches: [claude/planted-bugs] } }
+permissions: { contents: read }
+concurrency: { group: planted, cancel-in-progress: false }
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/source_check.py
+  phone:
+    runs-on: macos-15
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen --quiet && xcodegen generate
+      - run: xcrun simctl list runtimes
+      - env: { RUNS: "iphone17|iPhone 17|26.2|", RELEASE: "", XCODE: /Applications/Xcode_26.2.app }
+        run: sudo xcode-select -s "$XCODE" && tools/check.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: out-planted, path: results, retention-days: 7 }

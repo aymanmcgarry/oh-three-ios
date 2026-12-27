@@ -32,7 +32,7 @@ struct ResultScreen: View {
                     Text(look.name).font(.host(20, .bold))
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
                         if finished.saving == .saved { Image(systemName: "checkmark").font(.system(size: 13, weight: .bold)) }
-                        Text(savedLine).font(.host(15))
+                        Text(savedLine).font(.host(15)).lineLimit(1)
                     }
                 }
                 Spacer(minLength: 0)

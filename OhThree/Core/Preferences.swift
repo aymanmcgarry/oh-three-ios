@@ -30,7 +30,7 @@ final class Preferences {
     var stampOn: Bool { didSet { defaults.set(stampOn, forKey: "stampOn") } }
     var stampYear: Int { didSet { defaults.set(stampYear, forKey: "stampYear") } }
     /// Every photo gets a second one, a moment after the pose.
-    var oneAfter: Bool { didSet { defaults.set(oneAfter, forKey: "oneAfter") } }
+    var oneAfter: Bool { didSet { defaults.set(oneAfter, forKey: "isOneAfter") } }
     var keepPlainCopy: Bool { didSet { defaults.set(keepPlainCopy, forKey: "keepPlainCopy") } }
     var sounds: Bool { didSet { defaults.set(sounds, forKey: "sounds") } }
     private(set) var picturesTaken: Int { didSet { defaults.set(picturesTaken, forKey: "picturesTaken") } }
@@ -62,6 +62,12 @@ final class Preferences {
 
     static func isRatingMoment(_ pictures: Int) -> Bool { [10, 60, 200].contains(pictures) }
 
+    private static let calendar: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        return calendar
+    }()
+
     /// Today's stamp, or nil when the stamp is switched off.
-    var stampText: String? { stampOn ? DateStamp.text(for: .now, year: stampYear) : nil }
+    var stampText: String? { stampOn ? DateStamp.text(for: .now, year: stampYear, calendar: Self.calendar) : nil }
 }
