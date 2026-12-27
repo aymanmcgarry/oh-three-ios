@@ -40,6 +40,7 @@ struct AlbumScreen: View {
         }
         .foregroundStyle(.white)
         .belowWindowButtons()
+        .roomForArabic()
         .background(Color(hex: 0x0B0B0E).ignoresSafeArea())
         .fullScreenCover(item: $open) { item in ItemScreen(item: item) }
         .alert("Delete everything in this album?", isPresented: $asksToDeleteAll) {
@@ -77,6 +78,7 @@ struct ItemScreen: View {
             }
             .padding(.horizontal, 24).padding(.bottom, 16)
         }
+        .roomForArabic()
         .background(Color(hex: 0x0B0B0E).ignoresSafeArea())
     }
 }

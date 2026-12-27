@@ -68,6 +68,7 @@ struct OptionsSheet: View {
             }
             .toolbar(.hidden)
         }
+        .roomForArabic()
         .preferredColorScheme(.light)
         .presentationCornerRadius(28)
         .fullScreenCover(isPresented: $showsSettings) { SettingsScreen() }

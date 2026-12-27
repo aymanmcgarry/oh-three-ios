@@ -45,6 +45,7 @@ struct SettingsScreen: View {
             }
         }
         .belowWindowButtons()
+        .roomForArabic()
         .background(.white)
         .preferredColorScheme(.light)
         .fullScreenCover(isPresented: $showsPay) { PayScreen(reason: .asked, close: { showsPay = false }, done: { showsPay = false }) }
@@ -105,6 +106,7 @@ struct PrivacyScreen: View {
                 .frame(maxWidth: .infinity, alignment: .leading).padding(24)
             }
         }
+        .roomForArabic()
         .background(.white)
         .preferredColorScheme(.light)
     }

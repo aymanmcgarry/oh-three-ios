@@ -38,6 +38,7 @@ struct OldPhotoScreen: View {
         // This opens while Apple's photo picker is still closing, and then iOS can forget to keep the clock and the bottom edge free. The window always knows.
         .padding(.top, max(20, edges.top) + WindowButtons.room).padding(.bottom, edges.bottom)
         .ignoresSafeArea()
+        .roomForArabic()
         .background(look.back.ignoresSafeArea())
         .animation(.easeOut(duration: 0.25), value: lookID)
         .onAppear { lookID = model.look.id }

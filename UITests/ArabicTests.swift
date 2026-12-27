@@ -20,6 +20,8 @@ final class ArabicTests: AppCase {
     /// Names stay in Latin letters: ours, Apple's and the cameras'.
     private static let names = ["Oh Three", "Apple", "iPhone", "iCloud", "Pocket", "Party Flash", "Flip Phone", "Silver", "Night Mode", "Summer", "Tape Cam", "Webcam", "Mono", "Cool Blue", "Handheld"]
 
+    private static let applesPlayer = ["(null)", "Audio Track", "Legible Options"]
+
     private func look(_ screen: String, words: Bool = true) throws {
         sleep(1)
         keep("80-\(region.filter { $0.isLetter || $0.isNumber || $0 == "_" })-\(screen)")
@@ -30,7 +32,10 @@ final class ArabicTests: AppCase {
         }
         let edge = app.frame
         func visit(_ element: XCUIElementSnapshot) {
+            // The controls inside the playing clip are Apple's.
+            if Self.applesPlayer.contains(where: element.label.contains) { return }
             if [.staticText, .button, .switch, .alert, .link].contains(element.elementType), !element.label.isEmpty {
+                if element.label.hasPrefix("\u{2068}") { wrong.append("\(screen): starts with an invisible mark, so it is laid out left to right: \(element.label)") }
                 let left = Self.names.reduce(element.label) { $0.replacingOccurrences(of: $1, with: "") }
                 if left.range(of: "[A-Za-z]{2,}", options: .regularExpression) != nil { wrong.append("\(screen): not Arabic: \(element.label)") }
                 if element.elementType == .staticText, element.frame.width > 0, element.frame.minX < edge.minX - 1 || element.frame.maxX > edge.maxX + 1 {
@@ -125,7 +130,8 @@ final class ArabicTests: AppCase {
         isOnTheLeft(app.buttons["album"], "the album button")
         app.buttons["date"].tap()
         XCTAssertTrue(app.sliders["year"].waitForExistence(timeout: 5))
-        app.sliders["year"].adjust(toNormalizedSliderPosition: 0)
+        // One push of the slider doesn't always reach the end.
+        for _ in 0..<4 where !app.buttons["date"].label.contains("'98") { app.sliders["year"].adjust(toNormalizedSliderPosition: 0); sleep(1) }
         try look("03-years")
         XCTAssertTrue(app.buttons["date"].label.contains("'98"), app.buttons["date"].label)
         app.buttons["date"].tap()
