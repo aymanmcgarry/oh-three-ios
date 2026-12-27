@@ -1,0 +1,140 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=045A5527-E940-4437-9443-A1E85A658CD5 -derivedDataPath build -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 1200 -resultBundlePath out-next.xcresult "-only-testing:OhThreeTests/PictureTests" "-only-testing:OhThreeTests/RulesTests"
+
+Writing result bundle at path:
+	/Users/runner/work/oh-three-ios/oh-three-ios/out-next.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:045A5527-E940-4437-9443-A1E85A658CD5, OS:26.2, name:check-next }
+{ platform:iOS Simulator, arch:x86_64, id:045A5527-E940-4437-9443-A1E85A658CD5, OS:26.2, name:check-next }
+2026-12-27 05:52:20.737090+0000 OhThree[8050:29146] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 05:52:20.738107+0000 OhThree[8050:29146] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 05:52:20.739044+0000 OhThree[8050:29146] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-27 05:52:20.739414+0000 OhThree[8050:29146] [] (Fig) signalled err=-12710 at <>:601
+2026-12-27 05:52:20.740250+0000 OhThree[8050:29146] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-27 05:52:20.740407+0000 OhThree[8050:29146] [] (Fig) signalled err=-12710 at <>:601
+2026-12-27 05:52:20.740711+0000 OhThree[8050:29146] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-27 05:52:20.741080+0000 OhThree[8050:29146] [] (Fig) signalled err=-12710 at <>:601
+2026-12-27 05:52:20.741371+0000 OhThree[8050:29146] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 05:52:20.741511+0000 OhThree[8050:29146] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-27 05:52:21.695549+0000 OhThree[8050:29146] [trace] root draws: finished none, pay none
+2026-12-27 05:52:22.109184+0000 OhThree[8050:30324] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-27 05:52:22.329142+0000 OhThree[8050:30335] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2026-12-27 05:52:22.368663+0000 OhThree[8050:29146] [trace] plan: look 1, state -1, price list false, open false
+2026-12-27 05:52:22.368988+0000 OhThree[8050:29146] [trace] plan: look 2, state -1, price list false, open false
+2026-12-27 05:52:27.359510+0000 OhThree[8050:29146] [trace] plan: look 3, state -1, price list false, open false
+Test Suite 'Selected tests' started at 2026-12-27 05:52:27.396.
+Test Suite 'OhThreeTests.xctest' started at 2026-12-27 05:52:27.396.
+Test Suite 'PictureTests' started at 2026-12-27 05:52:27.396.
+Test Case '-[OhThreeTests.PictureTests testAClipCutOffByACrashIsRescued]' started.
+2026-12-27 05:52:27.816561+0000 OhThree[8050:30327] [] (Fig) signalled err=0 at <>:85
+2026-12-27 05:52:27.935013+0000 OhThree[8050:30327] [trace] clip: file open, sound false
+2026-12-27 05:52:27.954455+0000 OhThree[8050:30337] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-27 05:52:27.954645+0000 OhThree[8050:30337] Errors found! Invalidating cache...
+2026-12-27 05:52:28.626993+0000 OhThree[8050:30326] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-27 05:52:28.627286+0000 OhThree[8050:30326] Errors found! Invalidating cache...
+2026-12-27 05:52:34.443725+0000 OhThree[8050:31997] [] <<< FFR_Common >>> signalled err=-12848 at <>:4018
+Test Case '-[OhThreeTests.PictureTests testAClipCutOffByACrashIsRescued]' passed (7.123 seconds).
+Test Case '-[OhThreeTests.PictureTests testAFailedClipSaysSo]' started.
+Test Case '-[OhThreeTests.PictureTests testAFailedClipSaysSo]' passed (0.004 seconds).
+Test Case '-[OhThreeTests.PictureTests testASilentMicrophoneDoesNotStopTheVideo]' started.
+2026-12-27 05:52:34.702890+0000 OhThree[8050:30335] [trace] clip: file open, sound true
+Test Case '-[OhThreeTests.PictureTests testASilentMicrophoneDoesNotStopTheVideo]' passed (8.088 seconds).
+Test Case '-[OhThreeTests.PictureTests testClipIsWritten]' started.
+2026-12-27 05:52:42.641376+0000 OhThree[8050:30323] [trace] clip: file open, sound false
+Test Case '-[OhThreeTests.PictureTests testClipIsWritten]' passed (1.882 seconds).
+Test Case '-[OhThreeTests.PictureTests testEveryCameraMakesAPhoto]' started.
+Test Case '-[OhThreeTests.PictureTests testEveryCameraMakesAPhoto]' passed (24.834 seconds).
+Test Case '-[OhThreeTests.PictureTests testEveryFrameOfAClipIsWhole]' started.
+2026-12-27 05:53:09.530485+0000 OhThree[8050:30335] [trace] clip: file open, sound false
+2026-12-27 05:53:14.540505+0000 OhThree[8050:30323] [] (Fig) signalled err=-12900 at <>:1233
+Test Case '-[OhThreeTests.PictureTests testEveryFrameOfAClipIsWhole]' passed (7.018 seconds).
+Test Case '-[OhThreeTests.PictureTests testFilmingDoesNotEatMemory]' started.
+2026-12-27 05:53:16.389990+0000 OhThree[8050:30335] [trace] clip: file open, sound false
+memory: 174 MB, then 174 MB
+Test Case '-[OhThreeTests.PictureTests testFilmingDoesNotEatMemory]' passed (76.763 seconds).
+Test Case '-[OhThreeTests.PictureTests testGrainDoesNotShiftBrightness]' started.
+Test Case '-[OhThreeTests.PictureTests testGrainDoesNotShiftBrightness]' passed (0.130 seconds).
+Test Case '-[OhThreeTests.PictureTests testHandheldHasFourShades]' started.
+Test Case '-[OhThreeTests.PictureTests testHandheldHasFourShades]' passed (0.644 seconds).
+Test Case '-[OhThreeTests.PictureTests testInkedCamerasTakeTheirInkColor]' started.
+Test Case '-[OhThreeTests.PictureTests testInkedCamerasTakeTheirInkColor]' passed (0.271 seconds).
+Test Case '-[OhThreeTests.PictureTests testLiveFrameIsQuick]' started.
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:121: Test Case '-[OhThreeTests.PictureTests testLiveFrameIsQuick]' measured [Time, seconds] average: 0.421, relative standard deviation: 9.343%, values: [0.482776, 0.398703, 0.423698, 0.360385, 0.366539, 0.434370, 0.414823, 0.486153, 0.426739, 0.416542], performanceMetricID:com.apple.XCTPerformanceMetric_WallClockTime, baselineName: "", baselineAverage: , polarity: prefers smaller, maxPercentRegression: 10.000%, maxPercentRelativeStandardDeviation: 10.000%, maxRegression: 0.100, maxStandardDeviation: 0.100
+Test Case '-[OhThreeTests.PictureTests testLiveFrameIsQuick]' passed (5.761 seconds).
+Test Case '-[OhThreeTests.PictureTests testMonoHasNoColor]' started.
+Test Case '-[OhThreeTests.PictureTests testMonoHasNoColor]' passed (0.134 seconds).
+Test Case '-[OhThreeTests.PictureTests testOddOldPhotos]' started.
+Test Case '-[OhThreeTests.PictureTests testOddOldPhotos]' passed (0.576 seconds).
+Test Case '-[OhThreeTests.PictureTests testThePictureAgesWithTheYear]' started.
+Test Case '-[OhThreeTests.PictureTests testThePictureAgesWithTheYear]' passed (3.337 seconds).
+Test Case '-[OhThreeTests.PictureTests testWidePicturesStayWide]' started.
+Test Case '-[OhThreeTests.PictureTests testWidePicturesStayWide]' passed (0.001 seconds).
+Test Suite 'PictureTests' passed at 2026-12-27 05:54:43.971.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 136.565 (136.574) seconds
+Test Suite 'RulesTests' started at 2026-12-27 05:54:43.972.
+Test Case '-[OhThreeTests.RulesTests testAlbumKeepsNewestFirstAndDeletes]' started.
+Test Case '-[OhThreeTests.RulesTests testAlbumKeepsNewestFirstAndDeletes]' passed (0.018 seconds).
+Test Case '-[OhThreeTests.RulesTests testAlbumOfFiveThousandOpensQuickly]' started.
+Test Case '-[OhThreeTests.RulesTests testAlbumOfFiveThousandOpensQuickly]' passed (1.537 seconds).
+Test Case '-[OhThreeTests.RulesTests testChoicesAreRemembered]' started.
+Test Case '-[OhThreeTests.RulesTests testChoicesAreRemembered]' passed (0.006 seconds).
+Test Case '-[OhThreeTests.RulesTests testDamagedAlbumStillOpens]' started.
+2026-12-27 05:54:45.577267+0000 OhThree[8050:30326] [OhThree] CGImageSourceCreateThumbnailAtIndex:5277: *** ERROR: CGImageSourceCreateThumbnailAtIndex[0] - 'n/a ' - failed to create thumbnail [-50] {alw:1, abs: -1 tra:1 max:400}
+Test Case '-[OhThreeTests.RulesTests testDamagedAlbumStillOpens]' passed (0.044 seconds).
+Test Case '-[OhThreeTests.RulesTests testDamagedChoicesFallBack]' started.
+Test Case '-[OhThreeTests.RulesTests testDamagedChoicesFallBack]' passed (0.003 seconds).
+Test Case '-[OhThreeTests.RulesTests testEveryCameraHasItsPicture]' started.
+Test Case '-[OhThreeTests.RulesTests testEveryCameraHasItsPicture]' passed (0.041 seconds).
+Test Case '-[OhThreeTests.RulesTests testEveryPaidCameraGivesExactlyThreeTriesOfItsOwn]' started.
+Test Case '-[OhThreeTests.RulesTests testEveryPaidCameraGivesExactlyThreeTriesOfItsOwn]' passed (0.023 seconds).
+Test Case '-[OhThreeTests.RulesTests testFreeCamerasNeverRunOut]' started.
+Test Case '-[OhThreeTests.RulesTests testFreeCamerasNeverRunOut]' passed (0.001 seconds).
+Test Case '-[OhThreeTests.RulesTests testGoesEasyOnATiredPhone]' started.
+Test Case '-[OhThreeTests.RulesTests testGoesEasyOnATiredPhone]' passed (0.001 seconds).
+Test Case '-[OhThreeTests.RulesTests testLivePictureRestsWhileHidden]' started.
+Test Case '-[OhThreeTests.RulesTests testLivePictureRestsWhileHidden]' passed (2.527 seconds).
+Test Case '-[OhThreeTests.RulesTests testOpensDataSavedByVersion1]' started.
+Test Case '-[OhThreeTests.RulesTests testOpensDataSavedByVersion1]' passed (0.007 seconds).
+Test Case '-[OhThreeTests.RulesTests testPayingLiftsLimitsAndCostsNoTries]' started.
+Test Case '-[OhThreeTests.RulesTests testPayingLiftsLimitsAndCostsNoTries]' passed (0.002 seconds).
+Test Case '-[OhThreeTests.RulesTests testPricePageIsRememberedForGood]' started.
+Test Case '-[OhThreeTests.RulesTests testPricePageIsRememberedForGood]' passed (0.001 seconds).
+Test Case '-[OhThreeTests.RulesTests testRatingQuestionIsRare]' started.
+Test Case '-[OhThreeTests.RulesTests testRatingQuestionIsRare]' passed (0.140 seconds).
+Test Case '-[OhThreeTests.RulesTests testRowGoesRoundAtBothEnds]' started.
+Test Case '-[OhThreeTests.RulesTests testRowGoesRoundAtBothEnds]' passed (0.001 seconds).
+Test Case '-[OhThreeTests.RulesTests testSavedDataHasAVersion]' started.
+Test Case '-[OhThreeTests.RulesTests testSavedDataHasAVersion]' passed (0.002 seconds).
+Test Case '-[OhThreeTests.RulesTests testStamp]' started.
+Test Case '-[OhThreeTests.RulesTests testStamp]' passed (0.002 seconds).
+Test Case '-[OhThreeTests.RulesTests testStampAroundTheWorldAndTheClock]' started.
+Test Case '-[OhThreeTests.RulesTests testStampAroundTheWorldAndTheClock]' passed (0.021 seconds).
+Test Case '-[OhThreeTests.RulesTests testThreeCamerasAreFree]' started.
+Test Case '-[OhThreeTests.RulesTests testThreeCamerasAreFree]' passed (0.002 seconds).
+Test Case '-[OhThreeTests.RulesTests testTriesAreRemembered]' started.
+Test Case '-[OhThreeTests.RulesTests testTriesAreRemembered]' passed (0.002 seconds).
+Test Case '-[OhThreeTests.RulesTests testWhatTheAppAsksFor]' started.
+Test Case '-[OhThreeTests.RulesTests testWhatTheAppAsksFor]' passed (0.003 seconds).
+Test Case '-[OhThreeTests.RulesTests testWords]' started.
+Test Case '-[OhThreeTests.RulesTests testWords]' passed (0.006 seconds).
+Test Case '-[OhThreeTests.RulesTests testWordsStandOut]' started.
+Test Case '-[OhThreeTests.RulesTests testWordsStandOut]' passed (0.001 seconds).
+Test Case '-[OhThreeTests.RulesTests testZoomAndLightStayInRange]' started.
+Test Case '-[OhThreeTests.RulesTests testZoomAndLightStayInRange]' passed (0.002 seconds).
+Test Suite 'RulesTests' passed at 2026-12-27 05:54:48.374.
+	 Executed 24 tests, with 0 failures (0 unexpected) in 4.393 (4.402) seconds
+Test Suite 'OhThreeTests.xctest' passed at 2026-12-27 05:54:48.375.
+	 Executed 39 tests, with 0 failures (0 unexpected) in 140.958 (140.978) seconds
+Test Suite 'Selected tests' passed at 2026-12-27 05:54:48.375.
+	 Executed 39 tests, with 0 failures (0 unexpected) in 140.958 (140.979) seconds
+2026-12-27 05:54:49.569 xcodebuild[7192:26808] [MT] IDETestOperationsObserverDebug: 163.974 elapsed -- Testing started completed.
+2026-12-27 05:54:49.569 xcodebuild[7192:26808] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 05:54:49.569 xcodebuild[7192:26808] [MT] IDETestOperationsObserverDebug: 163.974 sec, +163.974 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/out-next.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
