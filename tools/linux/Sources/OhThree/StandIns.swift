@@ -50,7 +50,10 @@ final class CameraController: @unchecked Sendable {
     var state: State = .idle
     var isRecording = false
     @ObservationIgnored var onClipEnd: ((Result<URL, Error>) -> Void)?
-    @ObservationIgnored var asked: [String] = []
+    @ObservationIgnored var asked: [String] = [] { didSet { times.append(.now) } }
+    @ObservationIgnored var whileTaking: (@MainActor (Shot) -> Void)?
+    /// When each thing in `asked` happened.
+    @ObservationIgnored var times: [ContinuousClock.Instant] = []
     @ObservationIgnored var using = ""
     @ObservationIgnored var failing: [Shot] = []
     @ObservationIgnored var error: Error = CameraError.noPicture
@@ -64,6 +67,7 @@ final class CameraController: @unchecked Sendable {
     func use(_ look: CameraLook, year: Int) { using = "\(look.id.rawValue) \(year)" }
     func takePhoto(_ shot: Shot = .only, flash: FlashMode, silent: Bool) async throws -> CIImage {
         asked.append("\(shot) \(flash.rawValue)\(silent ? " silent" : "")")
+        await whileTaking?(shot)
         if failing.contains(shot) { throw error }
         return CIImage(name: "\(shot)")
     }

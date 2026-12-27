@@ -1,4 +1,5 @@
 import CoreImage
+import Observation
 import StoreKit
 import XCTest
 @testable import OhThree
@@ -90,6 +91,35 @@ final class ModelOnLinuxTests: XCTestCase {
         XCTAssertEqual(PhotoLibrary.added, ["pose | pocket | 2005 | \(today)", "oneAfter | pocket | 2005 | \(today)", "plain pose", "plain oneAfter"])
     }
 
+    /// The light glows for half of the wait and is off again well before the second picture. The words stay until that one is being taken.
+    func testTheWaitBeforeTheOneAfter() async {
+        let model = await open()
+        XCTAssertFalse(model.isTakingOneAfter)
+        XCTAssertFalse(model.takeRatingMoment())
+        model.prefs.oneAfter = true
+        var seen: [String] = []
+        model.camera.whileTaking = { seen.append("\($0) \(model.isOneMoreComing) \(model.isTakingOneAfter)") }
+        await press(model)
+        XCTAssertEqual(seen, ["pose false false", "oneAfter true true"])
+        XCTAssertFalse(model.isTakingOneAfter)
+        let times = model.camera.times
+        for (from, to) in [(1, 2), (2, 3)] {
+            let wait = times[from].duration(to: times[to])
+            XCTAssertGreaterThan(wait, .seconds(0.55))
+            XCTAssertLessThan(wait, .seconds(0.9))
+        }
+    }
+
+    /// The counter under the camera is drawn again as soon as a try is used.
+    func testTheCounterOnScreenFollows() async {
+        let model = await open()
+        model.choose(.beach)
+        nonisolated(unsafe) var isDrawnAgain = false
+        withObservationTracking { _ = model.status(for: model.look) } onChange: { isDrawnAgain = true }
+        await press(model)
+        XCTAssertTrue(isDrawnAgain)
+    }
+
     /// Nothing went out for a picture that failed, and it cost no try.
     func testAPhotoThatFails() async {
         let model = await open()
@@ -158,6 +188,7 @@ final class ModelOnLinuxTests: XCTestCase {
         PhotoLibrary.hasNotAsked = false
         model.continueAfterHeadsUp()
         XCTAssertNil(model.headsUp)
+        model.continueAfterHeadsUp() // a second press on Continue does no harm
         await soon("saved") { PhotoLibrary.added.count == 1 }
         XCTAssertNil(model.finished, "a picture that was left stays away")
     }
@@ -210,6 +241,17 @@ final class ModelOnLinuxTests: XCTestCase {
         model.choose(.flash)
         await film(model)
         XCTAssertNil(model.finished?.note)
+    }
+
+    func testTheExplanationComesFirstForAClipToo() async {
+        let model = await open()
+        model.mode = .video
+        PhotoLibrary.hasNotAsked = true
+        await film(model)
+        await soon("explains") { model.headsUp == .photos }
+        XCTAssertEqual(PhotoLibrary.added, [])
+        model.continueAfterHeadsUp()
+        await soon("saved") { model.finished?.saving == .saved }
     }
 
     func testTheCameraCannotChangeWhileFilming() async {
@@ -365,7 +407,9 @@ final class ModelOnLinuxTests: XCTestCase {
     func testTheTimerBeepsAndCountsDown() async {
         let model = await open()
         model.prefs.timer = .three
+        let began = ContinuousClock.now
         await press(model)
+        XCTAssertLessThan(began.duration(to: .now), .seconds(3.7))
         XCTAssertEqual(Sounds.beeps, 3)
         XCTAssertNil(model.countdown)
         model.prefs.sounds = false

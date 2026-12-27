@@ -132,6 +132,19 @@ final class StoreRulesTests: XCTestCase {
         XCTAssertEqual(store.looks, after, "nothing bought is no reason to ask again")
     }
 
+    /// Whoever paid gets in at once, also when the price list takes its time.
+    func testAPlanOpensBeforeThePriceIsThere() async {
+        have(.init(ends: .now + day))
+        store.priceDelay = .seconds(2)
+        let shop = Purchases()
+        let loading = Task { await shop.load() }
+        try? await Task.sleep(for: .milliseconds(500))
+        XCTAssertTrue(shop.isPaid)
+        XCTAssertEqual(shop.shelf, .loading)
+        await loading.value
+        XCTAssertEqual(shop.shelf, .ready)
+    }
+
     func testTheFirstPressAsksWhenNobodyHasYet() async {
         have(.init(ends: .now + day))
         let shop = Purchases()

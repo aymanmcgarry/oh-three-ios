@@ -12,6 +12,8 @@ public final class PretendStore: @unchecked Sendable {
     public var finished: [UInt64] = []
     /// How long Apple takes to say what this person has.
     public var delay = Duration.zero
+    /// How long the price takes.
+    public var priceDelay = Duration.zero
     public var looks = 0
     public let transactionNews = AsyncStream.makeStream(of: VerificationResult<Transaction>.self)
     public let statusNews = AsyncStream.makeStream(of: Product.SubscriptionInfo.Status.self)
@@ -80,6 +82,7 @@ public struct Product: Sendable {
     public var id: String
     public var subscription: SubscriptionInfo? = SubscriptionInfo()
     public static func products(for ids: [String]) async throws -> [Product] {
+        try? await Task.sleep(for: PretendStore.now.priceDelay)
         guard PretendStore.now.isReachable else { throw URLError(.notConnectedToInternet) }
         return ids.map { Product(id: $0) }
     }

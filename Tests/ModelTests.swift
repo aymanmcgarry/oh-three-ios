@@ -191,6 +191,7 @@ final class ModelTests: XCTestCase {
         XCTAssertTrue(prefs.hasStarted)
         XCTAssertEqual(FreeTries(defaults: defaults).access(to: .look(.beach), paid: false), .tries(left: 1))
         XCTAssertEqual(SavedData.version(defaults), 1)
+        XCTAssertEqual(SavedData.current, 1, "raise it only together with a step in SavedData, and add a test that opens the older data")
     }
 
     func testChoosingACameraAndAYearIsRemembered() async {

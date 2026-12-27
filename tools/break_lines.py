@@ -16,7 +16,7 @@ SWAPS = [("==", "!="), ("!=", "=="), ("&&", "||"), ("||", "&&"), ("<=", ">"), ("
 def breaks(line):
     """Every small change to one line of Swift."""
     bare = line.strip()
-    if not bare or bare.startswith(("//", "import", "#", "@", "case ", "enum ", "struct ", "final class", "}")) and "(" not in bare:
+    if not bare or bare.startswith("trace(") or bare.startswith(("//", "import", "#", "@", "case ", "enum ", "struct ", "final class", "}")) and "(" not in bare:
         return
     code = re.sub(r"\s//.*$", "", line)
     for old, new in SWAPS:

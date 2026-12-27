@@ -3,3 +3,9 @@ Album: try? FileManager.default.createDirectory(at: self.folder, withIntermediat
 Album: return folder.appending(path: "\(stamp)-\(UUID().uuidString.prefix(4)).\(ext)") -> return folder.appending(path: "\(stamp)-\(UUID().uuidString.prefix(5)).\(ext)")  # only keeps two names apart
 DateStamp: return String(format: "'%02d %02d %02d", year % 100, parts.month ?? 1, parts.day ?? 1) -> return String(format: "'%02d %02d %02d", year % 100, parts.month ?? 2, parts.day ?? 1)  # a date always has a month
 DateStamp: return String(format: "'%02d %02d %02d", year % 100, parts.month ?? 1, parts.day ?? 1) -> return String(format: "'%02d %02d %02d", year % 100, parts.month ?? 1, parts.day ?? 2)  # and a day
+Purchases: looksStarted += 1 -> looksStarted += 2  # only has to grow
+AppModel: private var triesVersion = 0 -> private var triesVersion = 1  # only has to change
+AppModel: triesVersion += 1 -> triesVersion -= 1  # the same
+AppModel: _ = await second?.result -> _ = 0  # the second picture was called off just before and ends by itself a moment later
+SavedData: while version < current { -> while version >= current {  # there is no step to take before version 2 exists
+SavedData: version += 1 -> version += 2  # the same
