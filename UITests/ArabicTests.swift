@@ -386,40 +386,45 @@ final class ArabicTests: AppCase {
         finish()
     }
 
-    /// The line about the plan in Settings: cancelled, held up at the bank, and refused by the bank.
-    func testPlanLines() throws {
-        func buy() {
-            openArabicSettings()
-            // The pretend store can take a while to forget the plan from the round before.
-            XCTAssertTrue(app.buttons["seeAll"].waitForExistence(timeout: 30))
-            app.buttons["seeAll"].tap()
-            XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 20))
-            app.buttons["buy"].tap()
-            XCTAssertTrue(app.buttons["تم"].firstMatch.waitForExistence(timeout: 20))
-            app.buttons["تم"].firstMatch.tap()
-            XCTAssertTrue(text("خطة شهرية").waitForExistence(timeout: 10))
-        }
+    // The line about the plan in Settings. One test each, because the pretend store is slow to forget a plan.
+
+    private func subscribe() {
         openCamera()
-        buy()
+        openArabicSettings()
+        for _ in 1...3 where !app.buttons["seeAll"].waitForExistence(timeout: 20) {
+            // Still a plan from the test before. Opening the app again looks once more.
+            app.terminate()
+            openCamera()
+            openArabicSettings()
+        }
+        app.buttons["seeAll"].tap()
+        XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 20))
+        app.buttons["buy"].tap()
+        XCTAssertTrue(app.buttons["تم"].firstMatch.waitForExistence(timeout: 20))
+        app.buttons["تم"].firstMatch.tap()
+        XCTAssertTrue(text("خطة شهرية").waitForExistence(timeout: 10))
+    }
+
+    func testPlanCancelled() throws {
+        subscribe()
         try store.disableAutoRenewForTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
         XCTAssertTrue(text("لن تتجدد").waitForExistence(timeout: 30))
         try look("58-plan-cancelled")
-
-        for (grace, words, name) in [(true, "ما زالت كاميراتك متاحة", "59-payment-late"), (false, "حدّث طريقة الدفع", "60-payment-refused")] {
-            app.terminate()
-            store.resetToDefaultState()
-            store.clearTransactions()
-            store.disableDialogs = true
-            store.billingGracePeriodIsEnabled = grace
-            openCamera()
-            buy()
-            store.shouldEnterBillingRetryOnRenewal = true
-            try store.forceRenewalOfSubscription(productIdentifier: "ohthree.all.monthly")
-            XCTAssertTrue(text(words).waitForExistence(timeout: 40), name)
-            try look(name)
-        }
         finish()
     }
+
+    private func cardFails(grace: Bool, _ words: String, _ name: String) throws {
+        store.billingGracePeriodIsEnabled = grace
+        subscribe()
+        store.shouldEnterBillingRetryOnRenewal = true
+        try store.forceRenewalOfSubscription(productIdentifier: "ohthree.all.monthly")
+        XCTAssertTrue(text(words).waitForExistence(timeout: 40), name)
+        try look(name)
+        finish()
+    }
+
+    func testPaymentLate() throws { try cardFails(grace: true, "ما زالت كاميراتك متاحة", "59-payment-late") }
+    func testPaymentRefused() throws { try cardFails(grace: false, "حدّث طريقة الدفع", "60-payment-refused") }
 
     func testOldPhoto() throws {
         openCamera()
