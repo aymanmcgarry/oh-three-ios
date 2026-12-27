@@ -213,6 +213,8 @@ final class PurchaseTests: XCTestCase {
     func testAMonthThatRunsOutWhileTheAppStaysOpen() async throws {
         executionTimeAllowance = 300
         store.timeRate = .oneRenewalEveryThirtySeconds
+        // Other tests leave half-made clips behind, and the app would put those in the album.
+        try? FileManager.default.removeItem(at: Album.unfinished)
         let defaults = try XCTUnwrap(UserDefaults(suiteName: "month"))
         defaults.removePersistentDomain(forName: "month")
         for id in [CameraLook.ID.beach, .tape] { for _ in 1...3 { FreeTries(defaults: defaults).use(.look(id), paid: false) } }

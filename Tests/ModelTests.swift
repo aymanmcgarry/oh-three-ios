@@ -12,6 +12,8 @@ final class ModelTests: XCTestCase {
     override func setUp() async throws {
         defaults = UserDefaults(suiteName: "model")
         defaults.removePersistentDomain(forName: "model")
+        // Other tests leave half-made clips behind, and the app would put those in the album.
+        try? FileManager.default.removeItem(at: Album.unfinished)
         folder = FileManager.default.temporaryDirectory.appending(path: "model-\(UUID().uuidString)")
     }
 

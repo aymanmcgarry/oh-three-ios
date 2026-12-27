@@ -109,7 +109,11 @@ final class StoreRulesTests: XCTestCase {
         XCTAssertEqual(shop.shelf, .failed)
         XCTAssertNil(shop.product)
         store.isReachable = true
-        await shop.load()
+        store.priceDelay = .milliseconds(200)
+        let again = Task { await shop.load() }
+        try? await Task.sleep(for: .milliseconds(50))
+        XCTAssertEqual(shop.shelf, .loading, "Try again shows that it is trying")
+        await again.value
         XCTAssertEqual(shop.shelf, .ready)
     }
 

@@ -137,6 +137,7 @@ final class ModelOnLinuxTests: XCTestCase {
             XCTAssertEqual(model.problem, "noPicture")
             LookRenderer.fails = false
         }
+        XCTAssertFalse(model.camera.asked.contains("oneAfter auto"), "no second picture without a first")
         model.camera.failing = [.pose]
         model.camera.error = CocoaError(.fileWriteOutOfSpace)
         await press(model)
