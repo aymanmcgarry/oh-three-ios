@@ -8265,7 +8265,7 @@
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "هذه التجربة المجانية رقم %1$lld من %2$lld."
+            "value": "التجربة المجانية %1$lld من %2$lld."
           }
         }
       }
