@@ -1,7 +1,10 @@
 @_exported import Foundation
 
 public enum AVMediaType { case audio, video }
-public struct CMTime: Sendable { public let seconds: Double }
+public struct CMTime: Sendable {
+    public let seconds: Double
+    public init(seconds: Double) { self.seconds = seconds }
+}
 
 /// A file that holds the words "video 5" is a video of 5 seconds. Anything else can't be played.
 public final class AVURLAsset {

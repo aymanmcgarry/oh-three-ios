@@ -94,8 +94,11 @@ struct OldPhotoScreen: View {
     private func save() {
         isSaving = true
         Task {
-            if !look.isFree { await model.purchases.refreshIfNeeded() }
-            if !model.access(to: look).isAllowed { payReason = .triesUsed(lookID) } else if await model.saveCopy(of: picture, look: look) { dismiss(); saved() }
+            switch await model.saveCopy(of: picture, look: look) {
+            case .saved: dismiss(); saved()
+            case .needsPlan: payReason = .triesUsed(lookID)
+            case .failed: break
+            }
             isSaving = false
         }
     }

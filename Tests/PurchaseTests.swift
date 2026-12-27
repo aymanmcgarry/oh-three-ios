@@ -239,7 +239,7 @@ final class PurchaseTests: XCTestCase {
         XCTAssertNotNil(model.finished, "paid for, so it takes the picture")
         XCTAssertNil(model.finished?.note)
         try await Task.sleep(for: .seconds(75))
-        let isSaved = await model.saveCopy(of: .forTests, look: .look(.tape))
+        let isSaved = await model.saveCopy(of: .forTests, look: .look(.tape)) == .saved
         XCTAssertFalse(isSaved, "a copy needs the plan as well")
         try await press()
         XCTAssertNil(model.finished)

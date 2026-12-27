@@ -8,9 +8,12 @@ import argparse, os, pathlib, queue, re, shutil, signal, subprocess, threading
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LINUX = ROOT / "tools/linux"
-FILES = ["Album", "DateStamp", "FreeTries", "Preferences", "SavedData", "AppModel", "Purchases"]
+FILES = ["Album", "DateStamp", "FreeTries", "Preferences", "SavedData", "AppModel", "Purchases", "CameraController"]
+# Where a file lives and which tests look at it. The camera has a place of its own, with another set of stand-ins.
+def part(name): return "OhThreeCamera" if name == "CameraController" else "OhThree"
+def tests(name): return "CameraTests" if name == "CameraController" else "OhThreeTests"
 SWAPS = [("==", "!="), ("!=", "=="), ("&&", "||"), ("||", "&&"), ("<=", ">"), (">=", "<"), ("+=", "-="), ("??", None),
-         ("true", "false"), ("false", "true"), (" < ", " >= "), (" > ", " <= "), (" + ", " - "), (" - ", " + ")]
+         ("true", "false"), ("false", "true"), (" < ", " >= "), (" > ", " <= "), (" + ", " - "), (" - ", " + "), ("min(", "max("), ("max(", "min("), (" % ", " / "), (" * ", " / "), (" / ", " * "), (".front", ".back"), (".back", ".front")]
 
 
 def breaks(line):
@@ -64,7 +67,7 @@ def main():
     for name in FILES:
         if args.only not in name:
             continue
-        lines[name] = (LINUX / f"Sources/OhThree/{name}.swift").read_text().split("\n")
+        lines[name] = (LINUX / f"Sources/{part(name)}/{name}.swift").read_text().split("\n")
         skipping = False
         for i, line in enumerate(lines[name]):
             # What only test Macs see is not part of the app.
@@ -73,7 +76,7 @@ def main():
                 for new in dict.fromkeys(breaks(line)):
                     if new.strip() != line.strip() and f"{name}: {line.strip()} -> {new.strip()}" not in fine:
                         work.put((name, i, new))
-            if line.strip() == "#endif": skipping = False
+            if line.strip() in ("#endif", "#else"): skipping = False
     total, missed, counts, lock = work.qsize(), [], {"caught": 0, "no build": 0, "missed": 0}, threading.Lock()
     print(f"{total} breaks", flush=True)
 
@@ -87,9 +90,9 @@ def main():
         while True:
             try: name, i, new = work.get_nowait()
             except queue.Empty: return
-            file = package / f"Sources/OhThree/{name}.swift"
+            file = package / f"Sources/{part(name)}/{name}.swift"
             file.write_text("\n".join(lines[name][:i] + [new] + lines[name][i + 1:]))
-            result = try_it(package, env)
+            result = try_it(package, env, tests(name))
             file.write_text("\n".join(lines[name]))
             with lock:
                 counts[result] += 1
@@ -98,10 +101,10 @@ def main():
                     print(f"NOT NOTICED {name}.swift:{i + 1}\n  {name}: {lines[name][i].strip()} -> {new.strip()}", flush=True)
                 if sum(counts.values()) % 25 == 0: print(f"... {sum(counts.values())} of {total} {counts}", flush=True)
 
-    def try_it(package, env):
+    def try_it(package, env, which):
         built = subprocess.run(["swift", "build", "--build-tests"], cwd=package, env=env, capture_output=True)
         if built.returncode: return "no build"
-        run = subprocess.Popen(["swift", "test", "--skip-build"], cwd=package, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
+        run = subprocess.Popen(["swift", "test", "--skip-build", "--filter", which], cwd=package, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
         clock = threading.Timer(150, lambda: os.killpg(run.pid, signal.SIGKILL))
         clock.start()
         failed = False

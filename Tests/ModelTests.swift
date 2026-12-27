@@ -74,15 +74,23 @@ final class ModelTests: XCTestCase {
     func testThreeCopiesWithAPaidCameraAndThenThePrices() async {
         let model = await open(), look = CameraLook.look(.tape)
         for (used, left) in [(1, 2), (2, 1), (3, 0)] {
-            let isSaved = await model.saveCopy(of: oldPhoto, look: look)
+            let isSaved = await model.saveCopy(of: oldPhoto, look: look) == .saved
             XCTAssertTrue(isSaved)
             XCTAssertEqual(model.finished?.note, "That was free try \(used) of 3.")
             XCTAssertEqual(model.finished?.look, look)
             XCTAssertEqual(model.access(to: look), .tries(left: left))
         }
-        let isSaved = await model.saveCopy(of: oldPhoto, look: look)
+        let isSaved = await model.saveCopy(of: oldPhoto, look: look) == .saved
         XCTAssertFalse(isSaved, "the fourth one asks for the plan")
-        XCTAssertEqual(model.album.items.count, 3)
+        // The camera on the main screen is a free one. The camera picked for the old photo counts.
+        XCTAssertTrue(model.look.isFree)
+        let fourth = await model.saveCopy(of: oldPhoto, look: look)
+        XCTAssertEqual(fourth, .needsPlan)
+        model.choose(.tape)
+        let withAFreeOne = await model.saveCopy(of: oldPhoto, look: .look(.flip))
+        XCTAssertEqual(withAFreeOne, .saved, "and the other way round")
+        model.choose(.pocket)
+        XCTAssertEqual(model.album.items.count, 4)
         XCTAssertNil(model.problem)
         let again = await open()
         XCTAssertEqual(again.access(to: look), .tries(left: 0))
@@ -113,7 +121,7 @@ final class ModelTests: XCTestCase {
             XCTAssertNil(model.payReason)
         }
         for _ in 1...4 {
-            let isSaved = await model.saveCopy(of: oldPhoto, look: .look(.flip))
+            let isSaved = await model.saveCopy(of: oldPhoto, look: .look(.flip)) == .saved
             XCTAssertTrue(isSaved)
             XCTAssertNil(model.finished?.note)
         }

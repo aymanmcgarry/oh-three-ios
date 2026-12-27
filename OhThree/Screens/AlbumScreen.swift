@@ -29,7 +29,7 @@ struct AlbumScreen: View {
                                     }
                                     .clipped().contentShape(.rect)
                             }
-                            .accessibilityLabel(item.isVideo ? "Video" : "Photo")
+                            .accessibilityLabel(item.isVideo ? "Video" : "Photo").accessibilityIdentifier(item.id)
                         }
                     }
                 }

@@ -57,8 +57,10 @@ jobs:
                   dict(name="next", on="macos-15", xcode=x26, release="", runs="next|iPhone 17|26.2|OhThreeTests/PictureTests OhThreeTests/RulesTests OhThreeTests/CoreTests OhThreeTests/ModelTests"),
               ]
               macs += [dict(name="breaks", on="macos-15", xcode=x26, release="", runs="breaks|iPhone 17|26.2|breaks")]
+              # Breaks every button and decision on the screens. Takes hours, so it comes in three parts. Only runs when asked for by name.
+              macs += [dict(name=f"screens{part}", on="macos-15", xcode=x26, release="", runs=f"screens{part}|iPhone 17|26.2|screens {part}/3") for part in (1, 2, 3)]
               if not one:
-                  macs = [m for m in macs if m["name"] not in ("next", "store", "arabic", "arabicsizes", "breaks")]
+                  macs = [m for m in macs if m["name"] not in ("next", "store", "arabic", "arabicsizes", "breaks") and not m["name"].startswith("screens")]
               if one:
                   macs = [m for m in macs if m["name"] in one.split(",")]
           print("macs=" + json.dumps(macs))
@@ -68,7 +70,7 @@ jobs:
     strategy: { fail-fast: false, max-parallel: 1, matrix: { mac: "${{ fromJSON(needs.plan.outputs.macs) }}" } }
     name: "${{ matrix.mac.name }}"
     runs-on: "${{ matrix.mac.on }}"
-    timeout-minutes: 110
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
       - name: Make the project
@@ -76,6 +78,7 @@ jobs:
         run: |
           if [ "${{ matrix.mac.name }}" = next ]; then python3 tools/add_camera.py all; fi
           if [[ "$RUNS" == *"|breaks"* ]]; then python3 tools/breaks.py; fi # hides faults in this throwaway copy
+          if [[ "$RUNS" == *"|screens"* ]]; then python3 tools/every_switch.py apply; fi # the same, at every button and decision
           brew install xcodegen --quiet && xcodegen generate
       - name: Test
         env: { RUNS: "${{ matrix.mac.runs }}", RELEASE: "${{ matrix.mac.release }}", XCODE: "${{ matrix.mac.xcode }}" }

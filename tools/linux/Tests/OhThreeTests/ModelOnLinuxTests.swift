@@ -198,15 +198,15 @@ final class ModelOnLinuxTests: XCTestCase {
     func testOldPhotosGetTheYearButNoDate() async throws {
         let model = await open()
         model.chooseYear(2001)
-        let isSaved = await model.saveCopy(of: .forTests, look: .look(.mono))
+        let isSaved = await model.saveCopy(of: .forTests, look: .look(.mono)) == .saved
         XCTAssertTrue(isSaved)
         XCTAssertEqual(try String(contentsOf: XCTUnwrap(model.finished?.item.url), encoding: .utf8), "old photo | mono | 2001 | no date")
         await soon("saved") { model.finished?.saving == .saved }
         XCTAssertEqual(PhotoLibrary.added, ["old photo | mono | 2001 | no date"])
         model.finished = nil
         LookRenderer.fails = true
-        let isSavedToo = await model.saveCopy(of: .forTests, look: .look(.mono))
-        XCTAssertFalse(isSavedToo)
+        let failed = await model.saveCopy(of: .forTests, look: .look(.mono))
+        XCTAssertEqual(failed, .failed)
         XCTAssertEqual(model.problem, "noPicture")
         XCTAssertEqual(model.access(to: .look(.mono)), .tries(left: 2))
     }
@@ -309,7 +309,7 @@ final class ModelOnLinuxTests: XCTestCase {
         let model = await open()
         model.choose(.beach)
         for _ in 1...4 { await press(model); XCTAssertNotNil(model.finished); XCTAssertNil(model.finished?.note) }
-        for _ in 1...4 { let isSaved = await model.saveCopy(of: .forTests, look: .look(.beach)); XCTAssertTrue(isSaved) }
+        for _ in 1...4 { let isSaved = await model.saveCopy(of: .forTests, look: .look(.beach)) == .saved; XCTAssertTrue(isSaved) }
         XCTAssertEqual(model.status(for: .look(.beach)), "In your plan")
         XCTAssertEqual(model.status(for: .newest), "New, in your plan")
         XCTAssertEqual(model.status(for: .look(.pocket)), "Free")
@@ -334,7 +334,7 @@ final class ModelOnLinuxTests: XCTestCase {
         await model.purchases.refresh()
         store.owned = []
         try? await Task.sleep(for: .milliseconds(400))
-        let isSaved = await model.saveCopy(of: .forTests, look: .look(.beach))
+        let isSaved = await model.saveCopy(of: .forTests, look: .look(.beach)) == .saved
         XCTAssertFalse(isSaved)
     }
 
@@ -356,7 +356,7 @@ final class ModelOnLinuxTests: XCTestCase {
         let model = await open(), began = ContinuousClock.now
         await press(model)
         XCTAssertLessThan(began.duration(to: .now), .seconds(1))
-        let isSaved = await model.saveCopy(of: .forTests, look: .look(.flip))
+        let isSaved = await model.saveCopy(of: .forTests, look: .look(.flip)) == .saved
         XCTAssertTrue(isSaved)
         XCTAssertLessThan(began.duration(to: .now), .seconds(1))
     }

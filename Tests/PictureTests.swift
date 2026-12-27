@@ -101,7 +101,7 @@ final class PictureTests: XCTestCase {
         XCTAssertGreaterThan(seen[true]!, 15)
         XCTAssertEqual(seen[false]!, 0)
         model.prefs.stampOn = true
-        let isSaved = await model.saveCopy(of: .forTests, look: .look(.mono))
+        let isSaved = await model.saveCopy(of: .forTests, look: .look(.mono)) == .saved
         XCTAssertTrue(isSaved)
         XCTAssertEqual(orange(try XCTUnwrap(CIImage(contentsOf: XCTUnwrap(model.finished?.item.url)))), 0, "an old photo has its own date")
 
@@ -257,6 +257,71 @@ final class PictureTests: XCTestCase {
         let url = try await withCheckedThrowingContinuation { done in recorder.finish { done.resume(with: $0) } }
         let length = try await AVURLAsset(url: url).load(.duration).seconds
         XCTAssertGreaterThan(length, 7)
+    }
+
+    /// More than two minutes, held sideways. The length goes on counting after a minute, the file says how to turn it, and the date is upright in its corner.
+    func testALongClipHeldSideways() async throws {
+        let gray = CIImage(color: .init(red: 0.3, green: 0.3, blue: 0.3)).cropped(to: CGRect(x: 0, y: 0, width: 720, height: 960))
+        for turn in [90.0, -90, 180] {
+            let recorder = ClipRecorder(stamp: "'03 12 24", turn: turn, withSound: false)
+            XCTAssertEqual(recorder.seconds, 0); XCTAssertFalse(recorder.hasFailed)
+            for second in [0.0, 0.1, 0.2, 59, 61, 60.5, 125] {
+                recorder.add(gray, at: CMTime(seconds: 500 + second, preferredTimescale: 600))
+                try await Task.sleep(for: .milliseconds(60))
+                XCTAssertEqual(recorder.seconds, second == 60.5 ? 61 : second, accuracy: 0.01, "a frame from the past is left out")
+            }
+            let url = try await withCheckedThrowingContinuation { done in recorder.finish { done.resume(with: $0) } }
+            let asset = AVURLAsset(url: url)
+            let length = try await asset.load(.duration).seconds
+            XCTAssertEqual(length, 125, accuracy: 1)
+            let sounds = try await asset.loadTracks(withMediaType: .audio)
+            XCTAssertEqual(sounds.count, 0)
+            let maker = AVAssetImageGenerator(asset: asset)
+            maker.appliesPreferredTrackTransform = true
+            let frame = try await maker.image(at: .zero).image
+            XCTAssertEqual(frame.width > frame.height, abs(turn) == 90, "\(turn)")
+            XCTAssertGreaterThan(orange(CIImage(cgImage: frame)), 15, "the date in its corner, \(turn)")
+        }
+    }
+
+    /// One tenth of a second of a quiet tone.
+    private func tone(at seconds: Double) throws -> CMSampleBuffer {
+        let count = 4410
+        var samples = (0..<count).map { Int16(3000 * sin(Double($0) * 0.06)) }
+        var kind = AudioStreamBasicDescription(mSampleRate: 44_100, mFormatID: kAudioFormatLinearPCM, mFormatFlags: kAudioFormatFlagIsSignedInteger | kAudioFormatFlagIsPacked,
+                                               mBytesPerPacket: 2, mFramesPerPacket: 1, mBytesPerFrame: 2, mChannelsPerFrame: 1, mBitsPerChannel: 16, mReserved: 0)
+        var format: CMAudioFormatDescription?
+        CMAudioFormatDescriptionCreate(allocator: nil, asbd: &kind, layoutSize: 0, layout: nil, magicCookieSize: 0, magicCookie: nil, extensions: nil, formatDescriptionOut: &format)
+        var block: CMBlockBuffer?
+        CMBlockBufferCreateWithMemoryBlock(allocator: nil, memoryBlock: nil, blockLength: count * 2, blockAllocator: nil, customBlockSource: nil, offsetToData: 0, dataLength: count * 2,
+                                           flags: kCMBlockBufferAssureMemoryNowFlag, blockBufferOut: &block)
+        CMBlockBufferReplaceDataBytes(with: &samples, blockBuffer: try XCTUnwrap(block), offsetIntoDestination: 0, dataLength: count * 2)
+        var made: CMSampleBuffer?
+        CMAudioSampleBufferCreateReadyWithPacketDescriptions(allocator: nil, dataBuffer: try XCTUnwrap(block), formatDescription: try XCTUnwrap(format), sampleCount: count,
+                                                             presentationTimeStamp: CMTime(seconds: seconds, preferredTimescale: 44_100), packetDescriptions: nil, sampleBufferOut: &made)
+        return try XCTUnwrap(made)
+    }
+
+    func testAClipHasItsSound() async throws {
+        for withSound in [true, false] {
+            let recorder = ClipRecorder(stamp: nil, turn: 0, withSound: withSound)
+            recorder.add(sound: try tone(at: 9.9)) // before there is a picture
+            for tenth in 0..<30 {
+                let now = 10 + Double(tenth) / 10
+                recorder.add(.forTests, at: CMTime(seconds: now, preferredTimescale: 600))
+                if tenth == 0 { recorder.add(sound: try tone(at: 9.5)) } // from before the clip began
+                recorder.add(sound: try tone(at: now))
+                try await Task.sleep(for: .milliseconds(30))
+            }
+            XCTAssertFalse(recorder.hasFailed)
+            let url = try await withCheckedThrowingContinuation { done in recorder.finish { done.resume(with: $0) } }
+            let sounds = try await AVURLAsset(url: url).loadTracks(withMediaType: .audio)
+            XCTAssertEqual(sounds.count, withSound ? 1 : 0)
+            if let sound = sounds.first {
+                let length = try await sound.load(.timeRange).duration.seconds
+                XCTAssertGreaterThan(length, 2)
+            }
+        }
     }
 
     func testAFailedClipSaysSo() async {

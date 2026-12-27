@@ -19,8 +19,9 @@ struct ItemView: View {
                     if let ended = $0.object as? AVPlayerItem, ended === player?.currentItem { player?.seek(to: .zero) }
                 }
                 .onDisappear { player?.pause() }
+                .accessibilityIdentifier(item.id)
         } else {
-            Thumbnail(item: item, edge: 2048, fits: true).accessibilityLabel("Your photo")
+            Thumbnail(item: item, edge: 2048, fits: true).accessibilityLabel("Your photo").accessibilityIdentifier(item.id)
         }
     }
 

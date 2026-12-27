@@ -95,14 +95,15 @@ struct CameraScreen: View {
 
     @ViewBuilder private func topRow(spacing: CGFloat) -> some View {
         if model.camera.isRecording {
+            let seconds = Int(model.camera.clipSeconds)
             HStack(spacing: 8) {
                 Circle().fill(.white).frame(width: 10, height: 10)
-                Text(Duration.seconds(Int(model.camera.clipSeconds)), format: .time(pattern: .minuteSecond)).font(.host(17, .bold)).monospacedDigit()
+                Text(Duration.seconds(seconds), format: .time(pattern: .minuteSecond)).font(.host(17, .bold)).monospacedDigit()
             }
             .foregroundStyle(.white).padding(.horizontal, 14).frame(height: 36)
             .background(Color(hex: 0xC81824), in: .capsule)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityLabel("Recording, \(Int(model.camera.clipSeconds)) seconds").accessibilityIdentifier("counter")
+            .accessibilityLabel("Recording, \(seconds) seconds").accessibilityIdentifier("counter")
         } else {
             HStack(spacing: spacing) {
                 if !isVideo, model.camera.hasFlash {

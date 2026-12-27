@@ -80,10 +80,15 @@ final class AppModel {
                 try? FileManager.default.removeItem(at: Album.unfinished)
             }
             folder = place
+            // Summer 01 with no tries left, without taking three pictures first.
+            if wanted.contains("-summerIsUsedUp") { for _ in 0..<FreeTries.perCamera { FreeTries(defaults: defaults).use(CameraLook.look(.beach), paid: false) } }
         }
         #endif
         SavedData.update(defaults)
         prefs = Preferences(defaults: defaults)
+        #if DEBUG
+        if wanted.contains("-pricesWereSeen") { prefs.hasSeenPrices = true }
+        #endif
         tries = FreeTries(defaults: defaults)
         album = Album(folder: folder)
         camera.use(look, year: prefs.stampYear)
@@ -303,10 +308,12 @@ final class AppModel {
 
     // MARK: Old photos
 
-    /// Saves a copy of an old photo with a look on it. Returns false when it needs paying for or failed.
-    func saveCopy(of picture: CIImage, look: CameraLook) async -> Bool {
+    enum Copy { case saved, needsPlan, failed }
+
+    /// Saves a copy of an old photo with a look on it. The camera picked for it counts, not the one on the main screen.
+    func saveCopy(of picture: CIImage, look: CameraLook) async -> Copy {
         if !look.isFree { await purchases.refreshIfNeeded() }
-        guard access(to: look).isAllowed else { return false }
+        guard access(to: look).isAllowed else { return .needsPlan }
         let year = prefs.stampYear
         let data = await Task.detached(priority: .userInitiated) {
             LookRenderer.shared.photo(from: picture, look: look, year: year, stamp: nil)
@@ -316,10 +323,10 @@ final class AppModel {
             let copy = Made(item: try album.add(photo: data), data: data, plain: nil)
             finish(copy.item, look: look, note: useTry(look))
             Task { await saveToPhotos([copy]) }
-            return true
+            return .saved
         } catch {
             problem = Self.words(for: error)
-            return false
+            return .failed
         }
     }
 

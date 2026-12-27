@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     container: swift:6.2-noble
     timeout-minutes: 120
-    strategy: { fail-fast: false, matrix: { file: [AppModel, Purchases, Preferences, Album, FreeTries, DateStamp, SavedData] } }
+    strategy: { fail-fast: false, matrix: { file: [AppModel, Purchases, Preferences, Album, FreeTries, DateStamp, SavedData, CameraController] } }
     name: "${{ matrix.file }}"
     steps:
       - uses: actions/checkout@v4

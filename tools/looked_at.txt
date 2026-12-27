@@ -14,3 +14,5 @@ Purchases: defer { clock.cancel() } -> defer { _ = 0 }  # only tidies up; the fi
 AppModel: guard seconds > 0 else { return true } -> guard seconds > 1 else { return true }  # the timer knows 0, 3 and 10
 AppModel: triesVersion += 1 -> triesVersion += 2  # only has to change
 Purchases: product = await answer(within: .seconds(20)) { try? await Product.products(for: [Self.productID]).first } ?? nil -> product = await answer(within: .seconds(21)) { try? await Product.products(for: [Self.productID]).first } ?? nil  # a second longer
+CameraController: let turn = ((self.rotation?.videoRotationAngleForHorizonLevelCapture ?? 90) - 90) * (mirrored ? -1 : 1) -> let turn = ((self.rotation?.videoRotationAngleForHorizonLevelCapture ?? 90) - 90) / (mirrored ? -1 : 1)  # by 1 or -1, both give the same
+CameraController: DispatchQueue.main.async { self.isRecording = false } -> DispatchQueue.main.async { _ = 0 }  # it is false already when there is no clip

@@ -1,0 +1,148 @@
+# For tools/every_switch.py. Which place (a pattern) | the test that has to fail when it is broken, or "nobody" | the reason, when nobody can.
+# The first line that fits counts. No line may be left over, and no place may be without one.
+
+# --- The app and its start
+OhThreeApp/await-model-purchases-load/skip | OhThreeUITests/ScreenTests/testEveryButtonOnThePricePage
+OhThreeApp/model-becameActive/skip | OhThreeUITests/ScreenTests/testLeavingAndComingBack
+OhThreeApp/model-camera-stop/skip | OhThreeUITests/HardTests/testLeavingWhileFilmingKeepsTheClip
+RootView/model-prefs-hasStarted/not | OhThreeUITests/ScreenTests/testLeavingAndComingBack
+RootView/model-camera-state-refused/not | OhThreeUITests/WalkthroughTests/testCameraRefused
+RootView/model-finished-nil/not | nobody | only VoiceOver hears it, and tests also see what is hidden from VoiceOver. On the list for the real iPhone
+RootView/model-camera-cover-.* | nobody | only saves battery. RulesTests and CameraTests look at the resting itself
+RootView/model-(keepFreeCameras|payReason)/.* | OhThreeUITests/HardTests/testPricePageComesUpOnce
+RootView/model-payReason-nil/skip | OhThreeUITests/HardTests/testBuyingBringsYouBack
+RootView/(0/not|model-problem-nil/skip) | OhThreeUITests/ScreenTests/testTheNoteAboutAFailure
+RootView/.* | OhThreeUITests/ScreenTests/testTheFinishedPicture
+WelcomeScreen/isStarting-(true|false)/skip | nobody | the welcome is gone a moment later, and iPhone's own question lies over it until then
+WelcomeScreen/ScreenEdges-hasSideClock/not | nobody | moves the picture on the iPhone Duo only, looked at there
+WelcomeScreen/.* | OhThreeUITests/ScreenTests/testLeavingAndComingBack
+CameraOffScreen/.* | OhThreeUITests/ScreenTests/testOpeningIPhoneSettings
+HeadsUpCard/.* | OhThreeUITests/ScreenTests/testTheFinishedPicture
+
+# --- Clips on their way into a file
+ClipRecorder/(self-turn-.*|last-map-.*|sideways/not|video-transform-.*|began/short|last/short|last-time/skip|turn-0/not|StampArt-.*|stampLayer.*|stamp/short|writer-nil/not|picture-stampLayer-.*) | OhThreeTests/PictureTests/testALongClipHeldSideways
+ClipRecorder/(audio-append-.*|audio/short|withSound/not|writer-canAdd-audio/not|writer-add-audio/skip|began/short/2|writer/short/2|writer-status-writing/not/2|audio-isReady.*|CMSampleBufferGetPresentationTimeStamp-.*) | OhThreeTests/PictureTests/testAClipHasItsSound
+ClipRecorder/(writer/short/3|writer-status-writing/not/3|answer-give-failure-.*) | OhThreeTests/PictureTests/testAFailedClipSaysSo
+ClipRecorder/writer-movieFragmentInterval-.* | OhThreeTests/PictureTests/testAClipCutOffByACrashIsRescued
+ClipRecorder/(15/number|try-await-Task-sleep-.*|answer-give-await-.*|await-Album-isPlayable-.*|clock-cancel/skip) | nobody | only when iPhone's video service has stopped answering for 15 seconds, which can't be called up
+ClipRecorder/(failed-true/.*|failed/not) | nobody | only when iPhone can't open a file at all. The camera's own test covers what follows (testClipsThatAreCutShort)
+ClipRecorder/last-nil/not | nobody | a file that is open always has its first picture a moment later
+ClipRecorder/(video|audio)-expectsMediaDataInRealTime-true/skip | nobody | only how iPhone shares its work between sound and pictures
+ClipRecorder/audio-markAsFinished/skip | nobody | iPhone finishes the sound together with the file
+ClipRecorder/video-markAsFinished/skip | nobody | iPhone finishes the pictures together with the file
+ClipRecorder/.* | OhThreeTests/PictureTests/testClipIsWritten
+
+# --- The camera
+CameraScreen/(UIApplication-.*|model-camera-cover-.*) | nobody | the pretend iPhone never locks itself, and resting only saves battery. On the list for the real iPhone
+CameraScreen/(width-300/not|300/number) | nobody | closer buttons on the smallest iPhone, looked at there
+CameraScreen/model-isTaking-model-isOneMoreComing-.*/not | nobody | the white flash of the screen, looked at in the pictures
+CameraScreen/(model-prefs-oneAfter/not(/2)?|model-prefs-flash-(off|auto)/not) | nobody | only which drawing the button has, looked at in the pictures. Its spoken value is tested
+CameraScreen/isVideo/not/[46] | nobody | only which drawing the button has, looked at in the pictures
+CameraScreen/model-camera-isRecording/not/4 | nobody | the white square in the red button, looked at in the pictures. Its name is tested
+CameraScreen/(words-.*|await-model-camera-start/skip|model-camera-state-running/not) | OhThreeUITests/ScreenTests/testACameraThatStopsStartsAgain
+CameraScreen/(1/not|showsYears-.*|hasSeenYears.*|isBusy/.*|model-prefs-picturesTaken-.*|2/number|showsYears/not|model-chooseYear/still) | OhThreeUITests/ScreenTests/testTheHintAndTheYears
+CameraScreen/model-prefs-stampText/none | OhThreeUITests/ScreenTests/testTheHintAndTheYears
+CameraScreen/model-choose/still | OhThreeUITests/ScreenTests/testTheRowOfCameras
+CameraScreen/model-camera-turnAround/skip | OhThreeUITests/ScreenTests/testZoom
+CameraScreen/(model-camera-isRecording/not.*|isVideo/not.*|model-mode-.*) | OhThreeUITests/ScreenTests/testAClipPlaysAndIsKept
+CameraScreen/(showsOptions.*) | OhThreeUITests/ScreenTests/testTheOptionsReachTheCamera
+CameraScreen/(showsAlbum.*) | OhThreeUITests/ScreenTests/testTheAlbum
+CameraScreen/.* | OhThreeUITests/ScreenTests/testTheButtonsOnTheCamera
+CameraPicker/direction-rightToLeft/not | OhThreeUITests/ScreenTests/testTheRowOfCameras
+CameraPicker/(isLocked/not/3|choose-CameraLook-[^/]*/skip|way-increment/not) | nobody | the swipe up and down of VoiceOver, which tests can't do. On the list for the real iPhone
+CameraPicker/(isLocked/not/4|isLocked/not/2|isLocked/not|drag-max-.*|reduceMotion/not|drag-reduceMotion-.*) | nobody | how the row moves under the finger, looked at. The camera itself can't change meanwhile, which ScreenTests looks at
+CameraPicker/.* | OhThreeUITests/ScreenTests/testTheRowOfCameras
+LivePicture/(camera-setZoom-camera-zoom-.*|way-increment/not|camera-setBrightness-camera-.*|0-5/number.*) | nobody | what VoiceOver offers for zoom and light, which tests can't press. On the list for the real iPhone
+LivePicture/(camera-zoom-1-04/not|camera-setZoom-.*|1/number|zoomBefore-start/skip|zoomBefore-nil/skip) | OhThreeUITests/ScreenTests/testZoom
+LivePicture/(1-04/number) | OhThreeUITests/ScreenTests/testZoom
+LivePicture/(spot-nil/skip/[23]|Task-isCancelled/not|brightnessBefore-nil/not) | nobody | only how long the square stays on the screen, looked at
+LivePicture/(camera-aim-.*) | nobody | the pretend iPhone can't focus. CameraTests looks at what the camera is told, and the light starting fresh
+LivePicture/zoomBefore-nil/not | nobody | two fingers and one at the same moment, which tests can't do
+LivePicture/.* | OhThreeUITests/ScreenTests/testFocusAndLight
+YearDial/(0/number) | nobody | the small 1998 at the end of the slider, looked at in the pictures
+YearDial/0/number/2 | OhThreeUITests/HardTests/testYearOnTheDate
+YearDial/.* | OhThreeUITests/ScreenTests/testTheHintAndTheYears
+
+# --- The finished picture and the album
+ItemView/(item-isVideo/not|player.*|isPlaying.*|0-object-.*|ended-.*|current-.*) | OhThreeUITests/ScreenTests/testAClipPlaysAndIsKept
+ItemView/asks.* | OhThreeUITests/ScreenTests/testDeletingTheOneAfter
+ItemView/items-count-2/not | OhThreeUITests/ScreenTests/testDeletingTheOneAfter
+ItemView/(model-delete-items-0-.*|items-0/fewer|0/number) | OhThreeUITests/ScreenTests/testDeletingThePose
+ItemView/(model-delete-items-1-.*|items-1/fewer|1/number) | OhThreeUITests/ScreenTests/testDeletingTheOneAfter
+ItemView/.* | OhThreeUITests/ScreenTests/testDeletingBothOrTheOnlyOne
+ResultScreen/(Saving/words|Kept-.*) | OhThreeUITests/ScreenTests/testSavingAndAlbumOnly
+ResultScreen/look-usesLightInk/.* | nobody | the colors of the button, looked at in the pictures of every camera
+ResultScreen/finished-saving-saved/not | nobody | the small check mark, looked at in the pictures. The words beside it are tested
+ResultScreen/(finished-saving-saved/not/2|model-takeRatingMoment/not|1/number|Task-isCancelled/not|requestReview/skip) | nobody | Apple's rating question never comes during tests. ModelOnLinuxTests looks at when it may come
+ResultScreen/side-leading/.* | nobody | at which side a name stands, looked at in the pictures
+ResultScreen/(finished-items/fewer) | OhThreeUITests/ScreenTests/testDeletingTheOneAfter
+ResultScreen/finished-item-isVideo/not | OhThreeUITests/ScreenTests/testAClipPlaysAndIsKept
+ResultScreen/(open.*|0/stuck) | OhThreeUITests/ScreenTests/testDeletingTheOneAfter
+ResultScreen/.* | OhThreeUITests/ScreenTests/testTheFinishedPicture
+AlbumScreen/item-isVideo/not | nobody | the small video sign, looked at in the pictures. The spoken name is tested
+AlbumScreen/item-isVideo/not/2 | OhThreeUITests/ScreenTests/testAClipPlaysAndIsKept
+AlbumScreen/dismiss/skip/3 | OhThreeUITests/ScreenTests/testAClipPlaysAndIsKept
+AlbumScreen/dismiss/skip/2 | OhThreeUITests/ScreenTests/testTheLimitOfTheCameraPickedForAnOldPhoto
+AlbumScreen/saved/still | OhThreeUITests/ScreenTests/testTheLimitOfTheCameraPickedForAnOldPhoto
+AlbumScreen/(isLoading/not|isLoading/not/2|isLoading-true/skip) | OhThreeUITests/ScreenTests/testTheRestOfTheOldPhotoPage
+AlbumScreen/(failed.*) | nobody | a photo that can't be opened, such as one in iCloud without a connection. The pretend iPhone has none
+AlbumScreen/(picked.*|item/short|try-await-.*|CIImage-.*|chosen.*|isLoading-false/skip) | OhThreeUITests/ScreenTests/testTheRestOfTheOldPhotoPage
+AlbumScreen/.* | OhThreeUITests/ScreenTests/testTheAlbum
+Thumbnail/(fits/not|generator-.*) | nobody | only the shape of a small picture, looked at in the pictures
+Thumbnail/(cache-.*|made/short) | nobody | only saves making it again
+Thumbnail/item-isVideo/not | OhThreeUITests/ScreenTests/testAClipPlaysAndIsKept
+Thumbnail/.* | OhThreeUITests/ScreenTests/testTheFinishedPicture
+OldPhotoScreen/(look-usesLightInk/.*|startsRight/not|startsRight/not/2) | nobody | colors and sides, looked at in the pictures, also in Arabic
+OldPhotoScreen/(needsBefore/not|Task-isCancelled/not) | nobody | only saves drawing the first picture again
+OldPhotoScreen/(isSaving.*) | nobody | the page closes a moment after the press. testBuyingForAnOldPhoto looks at the button after the price page
+OldPhotoScreen/(payReason-nil/skip/2) | OhThreeUITests/ScreenTests/testBuyingForAnOldPhoto
+OldPhotoScreen/(lookID-model-look-id/skip|split-.*|startsRight/not/3|dismiss/skip|before.*|made-0/none) | OhThreeUITests/ScreenTests/testTheRestOfTheOldPhotoPage
+OldPhotoScreen/.* | OhThreeUITests/ScreenTests/testTheLimitOfTheCameraPickedForAnOldPhoto
+
+# --- Options and settings
+OptionsSheet/(model-camera-cover-.*|showsSettings/not) | nobody | only saves battery
+OptionsSheet/symbol/short | nobody | the small signs beside the words, looked at in the pictures
+OptionsSheet/(textSize-.*) | OhThreeUITests/LargeTextTests/testLargestText
+OptionsSheet/(prefs-keepPlainCopy/stuck|showsSettings.*) | OhThreeUITests/HardTests/testEveryChoiceSurvivesAReopening
+OptionsSheet/.* | OhThreeUITests/ScreenTests/testTheOptionsReachTheCamera
+SettingsScreen/(Every-camera-renews-monthly|Every-camera-Cancelled)/words | nobody | only when Apple names no day, which the pretend store always does
+SettingsScreen/Every-camera-until-.* | OhThreeUITests/HardTests/testSettingsNamesTheRightDay
+SettingsScreen/Apple-couldn-t-take-your-last-payment-Your-ca/words | OhThreeUITests/ArabicTests/testPaymentLate
+SettingsScreen/Apple-couldn-t-take-your-last-payment-Update/words | OhThreeUITests/ArabicTests/testPaymentRefused
+SettingsScreen/(1/not|await-model-purchases-refresh/skip) | nobody | Apple's news comes at the same moment, so the line is right either way
+SettingsScreen/isRestoring/not | nobody | the small wheel while it asks, looked at
+SettingsScreen/isRestoring-true/skip | nobody | the store answers at once, so there is nothing to press twice
+SettingsScreen/prefs-sounds/stuck | OhThreeUITests/HardTests/testEveryChoiceSurvivesAReopening
+SettingsScreen/(showsPrivacy.*|dismiss/skip.*|isRestoring.*|restore/skip) | OhThreeUITests/ScreenTests/testSettingsWithoutAPlan
+SettingsScreen/(showsPay-true/skip|showsPay/stuck|showsPay-false/skip) | OhThreeUITests/ScreenTests/testEveryButtonOnThePricePage
+SettingsScreen/.* | OhThreeUITests/ScreenTests/testSettingsWithAPlan
+
+# --- The price page
+PayScreen/(fades/.*|space-size-height-84/not|84/number) | nobody | the picture on the iPhone Duo and on very short screens, looked at there
+PayScreen/textSize-isAccessibilitySize/not/2 | nobody | how large the letters may get, looked at in the pictures
+PayScreen/textSize-isAccessibilitySize/not | OhThreeUITests/LargeTextTests/testLargestText
+PayScreen/isBought-true/skip/3 | nobody | a plan that was found is news as well, and that opens the thank-you by itself
+PayScreen/isBought-true/skip/2 | nobody | the same: a purchase is news as well
+PayScreen/isBought-true/skip | OhThreeUITests/HardTests/testApprovedLater
+PayScreen/message-nil/skip | OhThreeUITests/ScreenTests/testApprovedWhileTheNoteIsOpen
+PayScreen/Waiting-for-approval-.* | OhThreeUITests/ScreenTests/testApprovedWhileTheNoteIsOpen
+PayScreen/(1-ready/not) | OhThreeUITests/ScreenTests/testAPageWithoutAPriceIsNotCounted
+PayScreen/model-prefs-hasSeenPrices-true/skip | OhThreeUITests/HardTests/testPricePageStaysAwayOnceSeen
+PayScreen/(shop-shelf-failed/not|await-shop-load/skip) | OhThreeUITests/ScreenTests/testThePriceLoadsWhenThePageOpens
+PayScreen/await-shop-load/skip/2 | OhThreeUITests/ScreenTests/testThePriceLoadsAtTheSecondTry
+PayScreen/(You-ve-used-.*) | OhThreeUITests/ScreenTests/testTheLimitOfTheCameraPickedForAnOldPhoto
+PayScreen/Your-first-shot-.* | OhThreeUITests/HardTests/testPricePageComesUpOnce
+PayScreen/triesUsed-reason/and | OhThreeUITests/ScreenTests/testTheLimitOfTheCameraPickedForAnOldPhoto
+PayScreen/id-reason/and | OhThreeUITests/ScreenTests/testBuyingForAnOldPhoto
+PayScreen/(isBusy-true/skip) | OhThreeUITests/HardTests/testBuyingBringsYouBack
+PayScreen/isBusy-true/skip/2 | nobody | the store answers at once, so there is nothing to press twice
+PayScreen/(isBusy-false/skip) | OhThreeUITests/ScreenTests/testAPaymentThatFails
+PayScreen/(done/still|buy-product/skip|1/not|isBought/not) | OhThreeUITests/ScreenTests/testSettingsWithAPlan
+PayScreen/.* | OhThreeUITests/ScreenTests/testEveryButtonOnThePricePage
+
+# --- Shared by all screens
+Style/(Arabic-isOn/not/2|usesLightInk/not|isTall/not|configuration-isPressed/not|dark/.*) | nobody | colors, sizes and how close the letters stand, looked at in the pictures
+Style/(Arabic-isOn/.*|Bundle-.*) | nobody | only which typeface is used, looked at in the pictures of the Arabic run
+Style/0/number | nobody | iPhone Duo only, looked at there
+Style/UIDevice-.* | nobody | iPad only, looked at there
+Style/close/still | OhThreeUITests/ScreenTests/testSettingsWithoutAPlan

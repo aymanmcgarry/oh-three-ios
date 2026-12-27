@@ -4,19 +4,29 @@
 set -uo pipefail
 RESULTS="${RESULTS:-results}"; mkdir -p "$RESULTS"; FAILED=0
 xcodebuild -version
+# A switch can't stand everywhere. Take out the ones that do not build, and try again.
+if [[ "$RUNS" == *"|screens"* ]]; then
+  for _ in 1 2 3 4 5 6; do
+    xcodebuild build -project OhThree.xcodeproj -scheme OhThree -destination "generic/platform=iOS Simulator" -derivedDataPath build CODE_SIGNING_ALLOWED=NO > "$RESULTS/switches.log" 2>&1 && break
+    grep -E "error:" "$RESULTS/switches.log" | sort -u | cut -c1-300 | head -20
+    out=$(python3 tools/every_switch.py drop "$RESULTS/switches.log"); echo "$out switches taken out"; [ "$out" = 0 ] && break
+  done
+fi
 xcodebuild build-for-testing -project OhThree.xcodeproj -scheme OhThree -destination "generic/platform=iOS Simulator" \
   -derivedDataPath build CODE_SIGNING_ALLOWED=NO > "$RESULTS/build.log" 2>&1 || { grep -E "error:" "$RESULTS/build.log" | sort -u | head -40; exit 1; }
 grep -E "warning: " "$RESULTS/build.log" | grep "/OhThree/OhThree" | sort -u || true
 
 # "breaks" as the tests to run means: hide one fault at a time, and every time a test has to fail. See tools/breaks.py. Names after it pick only those faults.
+# "screens 1/3" does the same with the first third of the switches from tools/every_switch.py.
 hide_and_seek() {
+  local list="python3 tools/breaks.py list"; [ -n "${3:-}" ] && list="python3 tools/every_switch.py list $3"
   while IFS='|' read -r fault test; do
     [ -n "${2// /}" ] && [[ " $2 " != *" $fault "* ]] && continue
     TEST_RUNNER_BREAK="$fault" xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination "id=$1" -derivedDataPath build \
-      -parallel-testing-enabled NO "-only-testing:$test" > "$RESULTS/fault-$fault.log" 2>&1 < /dev/null && { echo "NOT NOTICED $fault ($test)"; FAILED=1; continue; }
-    why=$(grep -m1 -E "swift:[0-9]+: error: -" "$RESULTS/fault-$fault.log" | sed 's/.*error: //' | cut -c1-300)
+      -parallel-testing-enabled NO "-only-testing:$test" > "$RESULTS/fault-${fault//\//_}.log" 2>&1 < /dev/null && { echo "NOT NOTICED $fault ($test)"; FAILED=1; continue; }
+    why=$(grep -m1 -E "swift:[0-9]+: error: -" "$RESULTS/fault-${fault//\//_}.log" | sed 's/.*error: //' | cut -c1-300)
     [ -n "$why" ] && echo "noticed $fault: $why" || { echo "UNCLEAR $fault: the test did not run properly"; FAILED=1; }
-  done < <(python3 tools/breaks.py list)
+  done < <($list)
 }
 
 while IFS='|' read -r name device ios tests; do
@@ -35,6 +45,7 @@ print((fits or found)[-1]['identifier'] if found else '')" "$ios" "$device")
   xcrun simctl install "$id" build/Build/Products/Debug-iphonesimulator/OhThree.app
   for _ in 1 2 3; do xcrun simctl launch "$id" app.ohthree.camera > /dev/null && break; sleep 20; done
   sleep 15; xcrun simctl terminate "$id" app.ohthree.camera; xcrun simctl uninstall "$id" app.ohthree.camera
+  [[ "$tests" == screens* ]] && { read -r _ part only <<< "$tests"; hide_and_seek "$id" "$only" "$part"; xcrun simctl shutdown "$id"; xcrun simctl delete "$id"; continue; }
   [[ "$tests" == breaks* ]] && { hide_and_seek "$id" "${tests#breaks}"; xcrun simctl shutdown "$id"; xcrun simctl delete "$id"; continue; }
   pick=(); for t in $tests; do pick+=("-only-testing:$t"); done
   [ -z "$tests" ] && pick=("-skip-testing:OhThreeUITests/RandomTappingTests" "-skip-testing:OhThreeUITests/StoreTests" "-skip-testing:OhThreeUITests/ArabicTests")
@@ -70,7 +81,7 @@ if [ "${RELEASE:-}" = yes ]; then
     -derivedDataPath release CODE_SIGNING_ALLOWED=NO > "$RESULTS/release.log" 2>&1 || { grep "error:" "$RESULTS/release.log" | sort -u; exit 1; }
   APP=release/Build/Products/Release-iphoneos/OhThree.app
   find "$APP" -type f | sort > "$RESULTS/release-files.txt"; du -sh "$APP"
-  if strings -a "$APP/OhThree" | grep -nE "freshStart|sameAsBefore|photoFails|cameraRefused|cameraStops|longPause|DEMO_PHOTO|phoneFills|callComesIn|secondFails|secondNeverComes"; then echo "LEFTOVER test shortcut"; FAILED=1; else echo "No test shortcuts inside"; fi
+  if strings -a "$APP/OhThree" | grep -nE "freshStart|sameAsBefore|photoFails|cameraRefused|cameraStops|longPause|DEMO_PHOTO|phoneFills|callComesIn|secondFails|secondNeverComes|summerIsUsedUp|pricesWereSeen|quickClock"; then echo "LEFTOVER test shortcut"; FAILED=1; else echo "No test shortcuts inside"; fi
   if grep -iE "storekit$|lifeguard|neon\.jpg|xctest" "$RESULTS/release-files.txt"; then echo "LEFTOVER test file"; FAILED=1; else echo "No test files inside"; fi
   LANGUAGES=$(cd "$APP" && ls -d *.lproj 2>/dev/null | tr '\n' ' '); echo "Languages inside: $LANGUAGES"
   EXPECTED=$(for code in en $(sed -n 's/^ *RELEASED_LANGUAGES: "\(.*\)"$/\1/p' project.yml); do echo "$code.lproj"; done | sort | tr '\n' ' ')

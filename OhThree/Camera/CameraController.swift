@@ -69,9 +69,9 @@ final class CameraController: NSObject, @unchecked Sendable {
     override init() {
         super.init()
         let center = NotificationCenter.default
-        center.addObserver(self, selector: #selector(sessionFailed), name: AVCaptureSession.runtimeErrorNotification, object: session)
-        center.addObserver(self, selector: #selector(sessionInterrupted), name: AVCaptureSession.wasInterruptedNotification, object: session)
-        center.addObserver(self, selector: #selector(sceneChanged), name: AVCaptureDevice.subjectAreaDidChangeNotification, object: nil)
+        _ = center.addObserver(forName: AVCaptureSession.runtimeErrorNotification, object: session, queue: nil) { [weak self] _ in self?.sessionFailed() }
+        _ = center.addObserver(forName: AVCaptureSession.wasInterruptedNotification, object: session, queue: nil) { [weak self] _ in self?.sessionInterrupted() }
+        _ = center.addObserver(forName: AVCaptureDevice.subjectAreaDidChangeNotification, object: nil, queue: nil) { [weak self] _ in self?.sceneChanged() }
     }
 
     func use(_ look: CameraLook, year: Int) {
@@ -220,7 +220,7 @@ final class CameraController: NSObject, @unchecked Sendable {
     }
 
     /// Pointed at something else: the phone goes back to looking after focus and light by itself.
-    @objc private func sceneChanged() {
+    private func sceneChanged() {
         DispatchQueue.main.async { self.brightness = 0 }
         change { device in
             let middle = CGPoint(x: 0.5, y: 0.5)
@@ -300,9 +300,14 @@ final class CameraController: NSObject, @unchecked Sendable {
 
     static var isNearlyFull: Bool {
         let folder = URL(filePath: NSHomeDirectory())
-        guard let room = try? folder.resourceValues(forKeys: [.volumeAvailableCapacityKey]).volumeAvailableCapacity else { return false }
-        return room < 500_000_000
+        return isTooLittle(try? folder.resourceValues(forKeys: [.volumeAvailableCapacityKey]).volumeAvailableCapacity)
     }
+
+    /// Tests put a full phone here.
+    @ObservationIgnored var isPhoneFull: () -> Bool = { CameraController.isNearlyFull }
+
+    /// Not knowing how much room there is doesn't stop anyone.
+    static func isTooLittle(_ room: Int?) -> Bool { room.map { $0 < 500_000_000 } ?? false }
 
     func startClip(stamp: String?, withSound: Bool) {
         guard !isRecording else { return }
@@ -392,7 +397,7 @@ final class CameraController: NSObject, @unchecked Sendable {
             let seconds = recorder.seconds
             if Int(seconds * 4) != Int(clipSeconds * 4) { DispatchQueue.main.async { self.clipSeconds = seconds } }
             // There is no time limit. A nearly full phone ends the clip while there is still room to save it.
-            if recorder.hasFailed || (frameCount % 60 == 0 && Self.isNearlyFull) { finishClip() }
+            if recorder.hasFailed || (frameCount % 60 == 0 && isPhoneFull()) { finishClip() }
             #if targetEnvironment(simulator)
             if seconds > 3, ProcessInfo.processInfo.arguments.contains("-phoneFills") { finishClip() }
             if seconds > 3, ProcessInfo.processInfo.arguments.contains("-callComesIn") { sessionInterrupted() }
@@ -409,7 +414,7 @@ final class CameraController: NSObject, @unchecked Sendable {
         }
     }
 
-    @objc private func sessionFailed() {
+    private func sessionFailed() {
         #if !targetEnvironment(simulator)
         cameraStopped()
         #endif
@@ -422,7 +427,7 @@ final class CameraController: NSObject, @unchecked Sendable {
         DispatchQueue.main.async { self.state = .failed(String(localized: "The camera stopped. Tap to start it again.")) }
     }
 
-    @objc private func sessionInterrupted() {
+    private func sessionInterrupted() {
         queue.async { self.finishClip() }
     }
 
@@ -458,10 +463,13 @@ final class CameraController: NSObject, @unchecked Sendable {
         state = .running
         demoTimer?.invalidate()
         if ProcessInfo.processInfo.arguments.contains("-cameraStops") { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { self.cameraStopped() } }
+        // A long video in a short test: every second counts for thirty.
+        let begin = CMClockGetTime(CMClockGetHostTimeClock()), isQuick = ProcessInfo.processInfo.arguments.contains("-quickClock")
         demoTimer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
             guard let self, let picture = self.demoPicture.map(self.zoomed) else { return }
             // The same clock as the microphone, like on a real iPhone.
-            let time = CMClockGetTime(CMClockGetHostTimeClock())
+            var time = CMClockGetTime(CMClockGetHostTimeClock())
+            if isQuick { time = begin + CMTimeMultiplyByFloat64(time - begin, multiplier: 30) }
             self.queue.async { self.handle(picture, at: time) }
         }
     }
