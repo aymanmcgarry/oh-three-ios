@@ -196,6 +196,14 @@ final class StoreRulesTests: XCTestCase {
         await soon("the end of it") { !shop.isPaid }
     }
 
+    func testATestCanSwitchTheNewsOff() async {
+        let shop = Purchases(hearsNews: false)
+        have(.init(ends: .now + day))
+        store.transactionNews.continuation.yield(store.owned[0])
+        try? await Task.sleep(for: .milliseconds(200))
+        XCTAssertFalse(shop.isPaid)
+    }
+
     // MARK: Buying
 
     private func shopWithPrice() async throws -> (Purchases, Product) {

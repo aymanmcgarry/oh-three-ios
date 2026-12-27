@@ -8,9 +8,10 @@ xcodebuild build-for-testing -project OhThree.xcodeproj -scheme OhThree -destina
   -derivedDataPath build CODE_SIGNING_ALLOWED=NO > "$RESULTS/build.log" 2>&1 || { grep -E "error:" "$RESULTS/build.log" | sort -u | head -40; exit 1; }
 grep -E "warning: " "$RESULTS/build.log" | grep "/OhThree/OhThree" | sort -u || true
 
-# "breaks" as the tests to run means: hide one fault at a time, and every time a test has to fail. See tools/breaks.py.
+# "breaks" as the tests to run means: hide one fault at a time, and every time a test has to fail. See tools/breaks.py. Names after it pick only those faults.
 hide_and_seek() {
   while IFS='|' read -r fault test; do
+    [ -n "${2// /}" ] && [[ " $2 " != *" $fault "* ]] && continue
     TEST_RUNNER_BREAK="$fault" xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination "id=$1" -derivedDataPath build \
       -parallel-testing-enabled NO "-only-testing:$test" > "$RESULTS/fault-$fault.log" 2>&1 < /dev/null && { echo "NOT NOTICED $fault ($test)"; FAILED=1; continue; }
     why=$(grep -m1 -E "swift:[0-9]+: error: -" "$RESULTS/fault-$fault.log" | sed 's/.*error: //' | cut -c1-300)
@@ -34,7 +35,7 @@ print((fits or found)[-1]['identifier'] if found else '')" "$ios" "$device")
   xcrun simctl install "$id" build/Build/Products/Debug-iphonesimulator/OhThree.app
   for _ in 1 2 3; do xcrun simctl launch "$id" app.ohthree.camera > /dev/null && break; sleep 20; done
   sleep 15; xcrun simctl terminate "$id" app.ohthree.camera; xcrun simctl uninstall "$id" app.ohthree.camera
-  [ "$tests" = breaks ] && { hide_and_seek "$id"; xcrun simctl shutdown "$id"; xcrun simctl delete "$id"; continue; }
+  [[ "$tests" == breaks* ]] && { hide_and_seek "$id" "${tests#breaks}"; xcrun simctl shutdown "$id"; xcrun simctl delete "$id"; continue; }
   pick=(); for t in $tests; do pick+=("-only-testing:$t"); done
   [ -z "$tests" ] && pick=("-skip-testing:OhThreeUITests/RandomTappingTests" "-skip-testing:OhThreeUITests/StoreTests" "-skip-testing:OhThreeUITests/ArabicTests")
   # From iOS 27 on, the pretend App Store doesn't answer tests that run inside the app. Those run on iOS 26.

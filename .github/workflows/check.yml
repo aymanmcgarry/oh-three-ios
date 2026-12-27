@@ -72,9 +72,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Make the project
+        env: { RUNS: "${{ matrix.mac.runs }}" }
         run: |
           if [ "${{ matrix.mac.name }}" = next ]; then python3 tools/add_camera.py all; fi
-          if [ "${{ matrix.mac.name }}" = breaks ]; then python3 tools/breaks.py; fi # hides faults in this throwaway copy
+          if [[ "$RUNS" == *"|breaks"* ]]; then python3 tools/breaks.py; fi # hides faults in this throwaway copy
           brew install xcodegen --quiet && xcodegen generate
       - name: Test
         env: { RUNS: "${{ matrix.mac.runs }}", RELEASE: "${{ matrix.mac.release }}", XCODE: "${{ matrix.mac.xcode }}" }

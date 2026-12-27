@@ -209,7 +209,7 @@ final class PurchaseTests: XCTestCase {
     }
 
     /// Someone subscribes, stops the renewal and never leaves the app. When the month is over, the paid cameras lock at the next press.
-    /// Nothing here asks the shop to look again: that is the app's own job.
+    /// Nothing here asks the shop to look again: that is the app's own job. Apple's news is off, because on a real iPhone none comes then.
     func testAMonthThatRunsOutWhileTheAppStaysOpen() async throws {
         executionTimeAllowance = 300
         store.timeRate = .oneRenewalEveryThirtySeconds
@@ -218,7 +218,7 @@ final class PurchaseTests: XCTestCase {
         let defaults = try XCTUnwrap(UserDefaults(suiteName: "month"))
         defaults.removePersistentDomain(forName: "month")
         for id in [CameraLook.ID.beach, .tape] { for _ in 1...3 { FreeTries(defaults: defaults).use(.look(id), paid: false) } }
-        let model = AppModel(defaults: defaults, folder: FileManager.default.temporaryDirectory.appending(path: UUID().uuidString))
+        let model = AppModel(defaults: defaults, folder: FileManager.default.temporaryDirectory.appending(path: UUID().uuidString), purchases: Purchases(hearsNews: false))
         await model.purchases.load()
         await model.startShooting()
         model.prefs.oneAfter = false
@@ -252,14 +252,33 @@ final class PurchaseTests: XCTestCase {
     func testThePressNoticesTheEndOfTheMonth() async throws {
         executionTimeAllowance = 300
         store.timeRate = .oneRenewalEveryThirtySeconds
-        let shop = await openShop()
+        let shop = Purchases(hearsNews: false)
+        await shop.load()
         _ = await shop.buy(try XCTUnwrap(shop.product))
         try store.disableAutoRenewForTransaction(identifier: XCTUnwrap(store.allTransactions().last).identifier)
-        XCTAssertTrue(shop.isPaid)
         try await Task.sleep(for: .seconds(75))
+        XCTAssertTrue(shop.isPaid, "nobody has looked yet")
         await shop.refreshIfNeeded()
         XCTAssertFalse(shop.isPaid)
         XCTAssertEqual(shop.plan, .none)
+    }
+
+    /// Coming back to the app is a reason to look too, also when Apple sent no news.
+    func testComingBackToTheAppLooksAgain() async throws {
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: "back"))
+        defaults.removePersistentDomain(forName: "back")
+        let model = AppModel(defaults: defaults, folder: FileManager.default.temporaryDirectory.appending(path: UUID().uuidString), purchases: Purchases(hearsNews: false))
+        await model.purchases.load()
+        _ = await model.purchases.buy(try XCTUnwrap(model.purchases.product))
+        try store.expireSubscription(productIdentifier: Purchases.productID)
+        try await Task.sleep(for: .seconds(3))
+        XCTAssertTrue(model.purchases.isPaid, "nobody has looked yet")
+        for _ in 0..<10 where model.purchases.isPaid {
+            model.becameActive()
+            try await Task.sleep(for: .seconds(1))
+        }
+        XCTAssertFalse(model.purchases.isPaid)
+        XCTAssertEqual(model.purchases.plan, .none)
     }
 
     /// What happens outside the app reaches it without anyone asking.

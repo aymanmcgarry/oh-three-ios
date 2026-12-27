@@ -32,7 +32,9 @@ final class Purchases {
     @ObservationIgnored private var newestAnswer = 0
     @ObservationIgnored private var updates: [Task<Void, Never>] = []
 
-    init() {
+    /// Apple doesn't always say that a month is over. Tests switch its news off, to see that the app finds out by itself.
+    init(hearsNews: Bool = true) {
+        guard hearsNews else { return }
         updates = [
             Task { [weak self] in
                 for await result in Transaction.updates {

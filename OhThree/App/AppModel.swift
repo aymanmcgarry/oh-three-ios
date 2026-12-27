@@ -34,7 +34,7 @@ final class AppModel {
     let prefs: Preferences
     let album: Album
     let camera = CameraController()
-    let purchases = Purchases()
+    let purchases: Purchases
     private let tries: FreeTries
 
     var mode: Mode = .photo
@@ -64,8 +64,9 @@ final class AppModel {
 
     var look: CameraLook { CameraLook.look(prefs.look) }
 
-    /// Tests bring their own place for choices and pictures.
-    init(defaults ownDefaults: UserDefaults? = nil, folder ownFolder: URL? = nil) {
+    /// Tests bring their own place for choices and pictures, and their own shop.
+    init(defaults ownDefaults: UserDefaults? = nil, folder ownFolder: URL? = nil, purchases ownShop: Purchases? = nil) {
+        purchases = ownShop ?? Purchases()
         var defaults = ownDefaults ?? .standard
         var folder = ownFolder
         #if DEBUG

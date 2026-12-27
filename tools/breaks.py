@@ -21,14 +21,13 @@ BREAKS = [
     # The plan
     ("open-app-misses-the-end", "Store/Purchases.swift", "(isPaid && (paidUntil ?? .distantFuture) <= .now)", "false", SHOP + "testThePressNoticesTheEndOfTheMonth"),
     ("open-app-misses-the-end-press", "Store/Purchases.swift", "(isPaid && (paidUntil ?? .distantFuture) <= .now)", "false", SHOP + "testAMonthThatRunsOutWhileTheAppStaysOpen"),
-    ("open-app-misses-the-end-on-screen", "Store/Purchases.swift", "(isPaid && (paidUntil ?? .distantFuture) <= .now)", "false", HARD + "testThePlanRunsOutWhileTheAppStaysOpen"),
-    ("unpaid-month-stays-open", "Store/Purchases.swift", "state == .inBillingRetryPeriod", "false", HARD + "testUnpaidMonthClosesTheCameras"),
+    # Not here: a month that the card did not pay. Only iOS 27 still lists it, so nothing changes on this Mac. StoreRulesTests on Linux and HardTests on iOS 27 look at it.
     ("news-is-not-heard", "Store/Purchases.swift", "-                    await self?.refresh()\n", "", SHOP + "testTheAppHearsOfApprovalsAndRefundsByItself"),
     # Two kinds of news lead to the same look, so the fault takes both.
     ("news-is-not-heard", "Store/Purchases.swift", "-for await _ in Product.SubscriptionInfo.Status.updates { await self?.refresh() }", "", ""),
     ("cancelled-says-renews", "Store/Purchases.swift", "!renewal.willAutoRenew", "false", HARD + "testSettingsNamesTheRightDay"),
     ("wrong-day-in-settings", "Screens/SettingsScreen.swift", "date.formatted(date: .abbreviated, time: .omitted)", "Date.now.formatted(date: .abbreviated, time: .omitted)", HARD + "testSettingsNamesTheRightDay"),
-    ("coming-back-does-not-look", "App/AppModel.swift", "-Task { await purchases.refresh() }\n        guard", "", HARD + "testPlanEndingTakesNothingAway"),
+    ("coming-back-does-not-look", "App/AppModel.swift", "-Task { await purchases.refresh() }\n        guard", "", SHOP + "testComingBackToTheAppLooksAgain"),
     ("late-approval-keeps-selling", "Screens/PayScreen.swift", "-message = nil; withAnimation { isBought = true }", "", HARD + "testApprovedLater"),
     # What is kept
     ("one-after-forgets", "Core/Preferences.swift", '"oneAfter") } }', '"isOneAfter"', MODEL + "testEveryChoiceIsThereAfterAReopening"),
