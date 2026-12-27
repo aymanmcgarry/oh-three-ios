@@ -386,8 +386,8 @@ final class HardTests: AppCase {
         keep("73-parent-said-no")
     }
 
-    /// Buys the plan from Settings and goes back there. In the pretend store a month lasts 30 seconds here.
-    private func buyAShortMonth() {
+    /// Buys the plan from Settings and goes back there.
+    private func buyAMonth() {
         openCamera()
         openSettings()
         app.buttons["See all cameras"].tap()
@@ -407,12 +407,13 @@ final class HardTests: AppCase {
     }
 
     /// The card can't pay for the next month and there are no extra days. iOS 27 still lists that month, but it wasn't paid.
-    func testUnpaidMonthClosesTheCameras() {
-        store.timeRate = .oneRenewalEveryThirtySeconds
+    func testUnpaidMonthClosesTheCameras() throws {
         store.billingGracePeriodIsEnabled = false
         store.shouldEnterBillingRetryOnRenewal = true
-        buyAShortMonth()
-        sleep(45)
+        buyAMonth()
+        // The next month starts now. Letting short months pass doesn't work: the pretend store then gives up on the card within seconds.
+        try store.forceRenewalOfSubscription(productIdentifier: "ohthree.all.monthly")
+        sleep(5)
         openAgainInSettings()
         XCTAssertTrue(text("Update it under Manage or cancel plan").waitForExistence(timeout: 15))
         XCTAssertTrue(app.buttons["See all cameras"].exists)
@@ -422,7 +423,7 @@ final class HardTests: AppCase {
     /// The plan ended by itself. Subscribing again sells a new month, and the cameras stay open.
     func testSubscribingAgainAfterThePlanEnded() throws {
         store.timeRate = .oneRenewalEveryThirtySeconds
-        buyAShortMonth()
+        buyAMonth()
         try store.disableAutoRenewForTransaction(identifier: XCTUnwrap(store.allTransactions().last).identifier)
         sleep(75)
         openAgainInSettings()
