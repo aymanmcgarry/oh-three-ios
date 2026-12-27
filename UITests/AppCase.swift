@@ -17,6 +17,8 @@ class AppCase: XCTestCase {
         app.resetAuthorizationStatus(for: .microphone)
         app.launchArguments = ["-freshStart"]
         app.launchEnvironment["DEMO_PHOTO"] = ProcessInfo.processInfo.environment["DEMO_PHOTO"] ?? ""
+        // Only tools/breaks.py uses this, to see whether the tests notice a fault.
+        app.launchEnvironment["BREAK"] = ProcessInfo.processInfo.environment["BREAK"] ?? ""
     }
 
     func keep(_ name: String) {

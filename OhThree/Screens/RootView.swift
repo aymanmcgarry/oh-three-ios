@@ -26,6 +26,7 @@ struct RootView: View {
             }
         }
         .belowWindowButtons()
+        .roomForArabic()
         .onChange(of: model.finished != nil) { model.camera.cover(.finishedPicture, $1) }
         .onChange(of: model.payReason != nil) { model.camera.cover(.prices, $1) }
         .animation(.snappy(duration: 0.3), value: model.finished?.id)

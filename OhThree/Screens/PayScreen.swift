@@ -22,6 +22,7 @@ struct PayScreen: View {
             if isBought { thanks.dynamicTypeSize(...DynamicTypeSize.xLarge) } else { offer }
         }
         .belowWindowButtons()
+        .roomForArabic()
         .onAppear { trace("prices appear") }
         .foregroundStyle(Color.payInk)
         .preferredColorScheme(.light)
@@ -156,7 +157,7 @@ struct PayScreen: View {
             if let product = shop.product { price(product).disabled(isBusy) }
         case .loading: ProgressView().tint(.payInk).frame(maxWidth: .infinity, minHeight: 64)
         case .failed:
-            Button("The price didn’t load. Try again") { Task { await shop.load() } }.buttonStyle(WideButton(back: .payInk, front: .white))
+            Button("The price didn’t load. Try again") { Task { await shop.refresh() } }.buttonStyle(WideButton(back: .payInk, front: .white))
         }
     }
 

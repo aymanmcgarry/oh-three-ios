@@ -30,8 +30,8 @@ struct OptionsSheet: View {
                         }
                         .accessibilityIdentifier("yearPicker")
                     }
-                    if prefs.stampOn {
-                        Text(DateStamp.text(for: .now, year: prefs.stampYear))
+                    if let stamp = prefs.stampText {
+                        Text(stamp)
                             .font(.custom(StampArt.fontName, fixedSize: 44)).kerning(2)
                             .foregroundStyle(Color(uiColor: StampArt.color))
                             .shadow(color: Color(uiColor: StampArt.glow), radius: 8)
@@ -39,7 +39,7 @@ struct OptionsSheet: View {
                             .background(.black, in: .rect(cornerRadius: 14))
                             .padding(.vertical, 14)
                             .environment(\.layoutDirection, .leftToRight)
-                            .accessibilityLabel("Stamp example")
+                            .accessibilityLabel("Stamp example").accessibilityValue(stamp)
                     }
                     OptionRow(symbol: "photo.on.rectangle", title: "Keep a plain copy too", detail: "Saved to Photos next to the finished one") {
                         Toggle("Keep a plain copy too", isOn: $prefs.keepPlainCopy).labelsHidden().accessibilityIdentifier("plainCopy")
@@ -68,6 +68,7 @@ struct OptionsSheet: View {
             }
             .toolbar(.hidden)
         }
+        .roomForArabic()
         .preferredColorScheme(.light)
         .presentationCornerRadius(28)
         .fullScreenCover(isPresented: $showsSettings) { SettingsScreen() }

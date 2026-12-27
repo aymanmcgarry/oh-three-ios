@@ -14,7 +14,7 @@ struct ResultScreen: View {
         case .saved: String(localized: "Saved to Photos")
         case .albumOnly: String(localized: "Kept in this app’s album")
         }
-        return finished.note.map { finished.saving == .working ? $0 : String(localized: "\(base). \($0)", comment: "Saved to Photos. That was free try 1 of 3.") } ?? base
+        return finished.note.map { finished.saving == .working ? $0 : String(localized: "\(base). \($0)", comment: "Saved to Photos. That was free try 1 of 3.").withoutMarks } ?? base
     }
 
     var body: some View {
@@ -32,7 +32,7 @@ struct ResultScreen: View {
                     Text(look.name).font(.host(20, .bold))
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
                         if finished.saving == .saved { Image(systemName: "checkmark").font(.system(size: 13, weight: .bold)) }
-                        Text(savedLine).font(.host(15)).lineLimit(1)
+                        Text(savedLine).font(.host(15))
                     }
                 }
                 Spacer(minLength: 0)

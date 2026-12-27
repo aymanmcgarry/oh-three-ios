@@ -4,6 +4,12 @@ on: { push: { branches: [claude/planted-bugs] } }
 permissions: { contents: read }
 concurrency: { group: planted, cancel-in-progress: false }
 jobs:
+  rules:
+    runs-on: ubuntu-latest
+    container: swift:6.2-noble
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd tools/linux && swift test
   source:
     runs-on: ubuntu-latest
     steps:

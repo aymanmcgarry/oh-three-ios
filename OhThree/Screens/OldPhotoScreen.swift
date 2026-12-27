@@ -38,6 +38,7 @@ struct OldPhotoScreen: View {
         // This opens while Apple's photo picker is still closing, and then iOS can forget to keep the clock and the bottom edge free. The window always knows.
         .padding(.top, max(20, edges.top) + WindowButtons.room).padding(.bottom, edges.bottom)
         .ignoresSafeArea()
+        .roomForArabic()
         .background(look.back.ignoresSafeArea())
         .animation(.easeOut(duration: 0.25), value: lookID)
         .onAppear { lookID = model.look.id }
@@ -94,7 +95,7 @@ struct OldPhotoScreen: View {
         isSaving = true
         Task {
             if !look.isFree { await model.purchases.refreshIfNeeded() }
-            if !model.access(to: look).isAllowed { payReason = .triesUsed(lookID) } else if await model.saveCopy(of: picture, look: look) { dismiss(); saved() }
+            if !model.access(to: model.look).isAllowed { payReason = .triesUsed(lookID) } else if await model.saveCopy(of: picture, look: look) { dismiss(); saved() }
             isSaving = false
         }
     }

@@ -69,6 +69,57 @@ final class PictureTests: XCTestCase {
         }
     }
 
+    /// How much of the bottom right corner has the color of the date.
+    private func orange(_ image: CIImage) -> Int {
+        let e = image.extent, w = Int(e.width / 2), h = Int(e.height / 6)
+        var pixels = [UInt8](repeating: 0, count: w * h * 4)
+        LookRenderer.shared.context.render(image, toBitmap: &pixels, rowBytes: w * 4, bounds: CGRect(x: e.maxX - CGFloat(w), y: e.minY, width: CGFloat(w), height: CGFloat(h)),
+                                           format: .RGBA8, colorSpace: LookRenderer.colorSpace)
+        return stride(from: 0, to: pixels.count, by: 4).filter { pixels[$0] > 225 && (110...190).contains(pixels[$0 + 1]) && pixels[$0 + 2] < 90 }.count * 1000 / (w * h)
+    }
+
+    /// The whole way through the app: the date is on the photo when it is switched on, never on an old photo, and a clip has it too.
+    @MainActor
+    func testTheDateIsOnThePictureOnlyWhenWanted() async throws {
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: "date"))
+        defaults.removePersistentDomain(forName: "date")
+        let model = AppModel(defaults: defaults, folder: FileManager.default.temporaryDirectory.appending(path: UUID().uuidString))
+        await model.startShooting()
+        model.prefs.oneAfter = false
+        model.choose(.mono) // black and white, so the date is the only orange
+        var seen: [Bool: Int] = [:]
+        for isOn in [true, false] {
+            model.prefs.stampOn = isOn
+            model.finished = nil
+            model.pressButton()
+            for _ in 0..<600 where model.finished == nil { try await Task.sleep(for: .milliseconds(50)) }
+            seen[isOn] = orange(try XCTUnwrap(CIImage(contentsOf: XCTUnwrap(model.finished?.item.url))))
+            for _ in 0..<100 where model.isTaking { try await Task.sleep(for: .milliseconds(50)) }
+            try await Task.sleep(for: .milliseconds(100))
+        }
+        print("AUDIT date on the photo: \(seen)")
+        XCTAssertGreaterThan(seen[true]!, 15)
+        XCTAssertEqual(seen[false]!, 0)
+        model.prefs.stampOn = true
+        let isSaved = await model.saveCopy(of: .forTests, look: .look(.mono))
+        XCTAssertTrue(isSaved)
+        XCTAssertEqual(orange(try XCTUnwrap(CIImage(contentsOf: XCTUnwrap(model.finished?.item.url)))), 0, "an old photo has its own date")
+
+        for stamp in ["'03 12 24", nil] {
+            let gray = CIImage(color: .init(red: 0.3, green: 0.3, blue: 0.3)).cropped(to: CGRect(x: 0, y: 0, width: 720, height: 960))
+            let recorder = ClipRecorder(stamp: stamp, turn: 0, withSound: false)
+            for i in 0..<30 {
+                recorder.add(gray, at: CMTime(value: CMTimeValue(i), timescale: 30))
+                try await Task.sleep(for: .milliseconds(20))
+            }
+            let url = try await withCheckedThrowingContinuation { done in recorder.finish { done.resume(with: $0) } }
+            let maker = AVAssetImageGenerator(asset: AVURLAsset(url: url))
+            let frame = orange(CIImage(cgImage: try await maker.image(at: .zero).image))
+            print("AUDIT date on the clip: \(frame)")
+            if stamp == nil { XCTAssertEqual(frame, 0) } else { XCTAssertGreaterThan(frame, 15) }
+        }
+    }
+
     func testGrainDoesNotShiftBrightness() {
         let gray = CIImage(color: CIColor(red: 0.5, green: 0.5, blue: 0.5, colorSpace: LookRenderer.colorSpace)!)
             .cropped(to: CGRect(x: 0, y: 0, width: 600, height: 800))

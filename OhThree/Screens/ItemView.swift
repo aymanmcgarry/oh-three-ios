@@ -51,7 +51,7 @@ struct DeleteButton<Label: View>: View {
             .alert("Delete from this album?", isPresented: $asks) { // An alert, because a confirmation dialog shows no Cancel button here.
                 if items.count == 2 {
                     Button("Delete the pose", role: .destructive) { model.delete([items[0]]); deleted() }
-                    Button("Delete the one after", role: .destructive) { model.delete([items[1]]); deleted() }
+                    Button("Delete the one after", role: .destructive) { model.delete([items[0]]); deleted() }
                     Button("Delete both", role: .destructive) { model.delete(items); deleted() }
                 } else {
                     Button("Delete", role: .destructive) { model.delete(items); deleted() }

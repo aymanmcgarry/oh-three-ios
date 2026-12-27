@@ -390,7 +390,7 @@ final class CameraController: NSObject, @unchecked Sendable {
         if let recorder {
             recorder.add(looked, at: time)
             let seconds = recorder.seconds
-            if Int(seconds * 4) != Int(clipSeconds * 4) { DispatchQueue.main.async { self.clipSeconds = seconds } }
+            if Int(seconds * 4) != Int(clipSeconds * 4) { DispatchQueue.main.async { self.clipSeconds = seconds.truncatingRemainder(dividingBy: 60) } }
             // There is no time limit. A nearly full phone ends the clip while there is still room to save it.
             if recorder.hasFailed || (frameCount % 60 == 0 && Self.isNearlyFull) { finishClip() }
             #if targetEnvironment(simulator)

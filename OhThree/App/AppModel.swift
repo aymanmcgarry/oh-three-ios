@@ -34,7 +34,7 @@ final class AppModel {
     let prefs: Preferences
     let album: Album
     let camera = CameraController()
-    let purchases = Purchases()
+    let purchases: Purchases
     private let tries: FreeTries
 
     var mode: Mode = .photo
@@ -64,9 +64,11 @@ final class AppModel {
 
     var look: CameraLook { CameraLook.look(prefs.look) }
 
-    init() {
-        var defaults = UserDefaults.standard
-        var folder: URL?
+    /// Tests bring their own place for choices and pictures, and their own shop.
+    init(defaults ownDefaults: UserDefaults? = nil, folder ownFolder: URL? = nil, purchases ownShop: Purchases? = nil) {
+        purchases = ownShop ?? Purchases()
+        var defaults = ownDefaults ?? .standard
+        var folder = ownFolder
         #if DEBUG
         let wanted = ProcessInfo.processInfo.arguments
         if wanted.contains("-freshStart") || wanted.contains("-sameAsBefore") {
@@ -312,7 +314,7 @@ final class AppModel {
         do {
             guard let data else { throw CameraController.CameraError.noPicture }
             let copy = Made(item: try album.add(photo: data), data: data, plain: nil)
-            finish(copy.item, look: look, note: nil)
+            finish(copy.item, look: look, note: useTry(look))
             Task { await saveToPhotos([copy]) }
             return true
         } catch {

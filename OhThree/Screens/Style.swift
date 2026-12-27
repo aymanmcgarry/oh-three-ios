@@ -24,6 +24,23 @@ extension Text {
     func tight(_ amount: CGFloat) -> Text { Arabic.isOn ? self : tracking(-amount) }
 }
 
+/// Dots and marks of Arabic letters reach above and below the line that the typeface claims, and iOS cuts them off there. This only makes the drawing area taller.
+/// Not wider: from right to left, room at the sides also moves the words.
+private struct RoomyText: TextRenderer {
+    var displayPadding: EdgeInsets { EdgeInsets(top: 24, leading: 0, bottom: 24, trailing: 0) }
+    func draw(layout: Text.Layout, in context: inout GraphicsContext) { for line in layout { context.draw(line) } }
+}
+
+extension View {
+    /// Goes on every screen and sheet. Changes nothing outside Arabic.
+    @ViewBuilder func roomForArabic() -> some View { if Arabic.isOn { textRenderer(RoomyText()) } else { self } }
+}
+
+extension String {
+    /// iOS wraps each part of a sentence in invisible marks. A line that starts with one is laid out left to right, also in Arabic.
+    var withoutMarks: String { filter { !"\u{2068}\u{2069}".contains($0) } }
+}
+
 extension Color {
     init(_ c: CameraLook.RGB) { self.init(.sRGB, red: c.red, green: c.green, blue: c.blue) }
     init(hex: UInt32) { self.init(CameraLook.RGB(hex)) }
