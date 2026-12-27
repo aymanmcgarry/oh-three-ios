@@ -1,0 +1,15 @@
+# Breaks the app's rules line by line, and a test has to notice each time. Needs no Mac. Started by hand.
+name: Break lines
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  lines:
+    runs-on: ubuntu-latest
+    container: swift:6.2-noble
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { file: [AppModel, Purchases, Preferences, Album, FreeTries, DateStamp, SavedData] } }
+    name: "${{ matrix.file }}"
+    steps:
+      - uses: actions/checkout@v4
+      - run: apt-get update -qq && apt-get install -yqq python3 > /dev/null
+      - run: python3 tools/break_lines.py ${{ matrix.file }}

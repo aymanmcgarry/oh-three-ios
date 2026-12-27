@@ -389,14 +389,14 @@ final class ModelOnLinuxTests: XCTestCase {
 
     func testClipsLeftByACrashAreRescued() async throws {
         try FileManager.default.createDirectory(at: Album.unfinished, withIntermediateDirectories: true)
-        for (name, words) in [("good", "video 5"), ("short", "video 0.5"), ("broken", "rubbish")] {
+        for (name, words) in [("good", "video 5"), ("quick", "video 0.8"), ("short", "video 0.5"), ("broken", "rubbish")] {
             try Data(words.utf8).write(to: Album.unfinished.appending(path: "\(name).mov"))
         }
         let model = await open()
-        await soon("rescued") { model.album.items.count == 1 }
+        await soon("rescued") { model.album.items.count == 2 }
         try? await Task.sleep(for: .milliseconds(100))
-        XCTAssertEqual(model.album.items.count, 1)
-        XCTAssertTrue(model.album.items[0].isVideo)
+        XCTAssertEqual(Set(try model.album.items.map { try String(contentsOf: $0.url, encoding: .utf8) }), ["video 5", "video 0.8"])
+        XCTAssertTrue(model.album.items.allSatisfy(\.isVideo))
         XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: Album.unfinished.path), [])
         XCTAssertEqual(AppModel(defaults: defaults, folder: folder).album.items, model.album.items)
     }
@@ -422,6 +422,8 @@ final class ModelOnLinuxTests: XCTestCase {
         try Data([1]).write(to: folder.appending(path: "notes.txt"))
         XCTAssertEqual(Album(folder: folder).items, [new, old])
         XCTAssertFalse(new.isVideo)
+        // Thousandths of a second since 1970, in every version of the app. Otherwise new pictures would land between old ones.
+        XCTAssertEqual(try XCTUnwrap(Double(new.id.prefix { $0 != "-" })) / 1000, Date.now.timeIntervalSince1970, accuracy: 5)
         XCTAssertEqual(try Data(contentsOf: new.url), Data([2]))
     }
 }

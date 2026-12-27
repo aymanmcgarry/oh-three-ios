@@ -1,0 +1,5 @@
+Breaks that nobody could notice, each with its reason. tools/break_lines.py skips them.
+Album: try? FileManager.default.createDirectory(at: self.folder, withIntermediateDirectories: true) -> try? FileManager.default.createDirectory(at: self.folder, withIntermediateDirectories: false)  # the folder around it always exists
+Album: return folder.appending(path: "\(stamp)-\(UUID().uuidString.prefix(4)).\(ext)") -> return folder.appending(path: "\(stamp)-\(UUID().uuidString.prefix(5)).\(ext)")  # only keeps two names apart
+DateStamp: return String(format: "'%02d %02d %02d", year % 100, parts.month ?? 1, parts.day ?? 1) -> return String(format: "'%02d %02d %02d", year % 100, parts.month ?? 2, parts.day ?? 1)  # a date always has a month
+DateStamp: return String(format: "'%02d %02d %02d", year % 100, parts.month ?? 1, parts.day ?? 1) -> return String(format: "'%02d %02d %02d", year % 100, parts.month ?? 1, parts.day ?? 2)  # and a day
