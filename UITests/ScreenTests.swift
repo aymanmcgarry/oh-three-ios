@@ -32,6 +32,33 @@ final class ScreenTests: AppCase {
         return far
     }
 
+    /// How much the dots in the middle differ from each other. An empty box has one color, so it comes out near 0.
+    private func variety(_ element: XCUIElement, _ what: String) throws -> Double {
+        let all = try dots(element)
+        var sum = 0.0
+        for color in 0..<3 {
+            var some: [Double] = []
+            for row in 5..<19 { for column in 5..<19 { some.append(all[(row * 24 + column) * 3 + color]) } }
+            let middle = some.reduce(0, +) / Double(some.count)
+            for dot in some { sum += abs(dot - middle) }
+        }
+        let far = sum / Double(14 * 14 * 3)
+        print("AUDIT variety \(what): \(far)")
+        return far
+    }
+
+    /// Looks at the middle of the screen for a while. The pretend camera's picture must be a moving one.
+    private func moves(_ what: String) throws -> Bool {
+        var last = try dots(app, middle: true)
+        for _ in 0..<20 {
+            usleep(300_000)
+            let now = try dots(app, middle: true)
+            if difference(last, now, what) > 0.08 { return true }
+            last = now
+        }
+        return false
+    }
+
     private func light(_ element: XCUIElement) throws -> Double {
         let all = try dots(element)
         return all.reduce(0, +) / Double(all.count)
@@ -172,7 +199,7 @@ final class ScreenTests: AppCase {
         XCTAssertEqual(app.buttons["next"].label, "Next photo")
         XCTAssertEqual(app.buttons["firstPicture"].label, "The pose"); XCTAssertEqual(app.buttons["secondPicture"].label, "The one after")
         XCTAssertLessThan(app.buttons["firstPicture"].frame.minY, app.buttons["secondPicture"].frame.minY)
-        XCTAssertGreaterThan(difference(try dots(app.buttons["firstPicture"]), [Double](repeating: 0.5, count: 24 * 24 * 3), "picture and gray"), 0.12, "the pictures are there")
+        for name in ["firstPicture", "secondPicture"] { XCTAssertGreaterThan(try variety(app.buttons[name], name), 0.03, "the picture is there") }
         app.buttons["Share"].tap()
         XCTAssertTrue(text("2 Images").waitForExistence(timeout: 30), "both are shared")
         let close = app.buttons["Close"].firstMatch
@@ -196,6 +223,7 @@ final class ScreenTests: AppCase {
     // MARK: A clip
 
     func testAClipPlaysAndIsKept() throws {
+        app.launchArguments.append("-movingPicture")
         openWithoutThePricePage()
         XCTAssertTrue(app.buttons["Flash"].exists); XCTAssertTrue(app.buttons["oneAfter"].exists)
         app.buttons["mode"].tap()
@@ -218,7 +246,9 @@ final class ScreenTests: AppCase {
         answerSystemQuestion()
         XCTAssertTrue(text("Saved to Photos").waitForExistence(timeout: 10))
         XCTAssertFalse(any("counter").exists)
-        sleep(3)
+        XCTAssertTrue(try moves("clip"), "it plays by itself")
+        sleep(8)
+        XCTAssertTrue(try moves("clip after its end"), "it goes round and round")
         keep("81-clip-plays")
         print("AUDIT player: \(app.debugDescription)")
         leave()
@@ -228,7 +258,7 @@ final class ScreenTests: AppCase {
         let video = app.buttons["Video"]
         XCTAssertTrue(video.waitForExistence(timeout: 5))
         sleep(2)
-        XCTAssertGreaterThan(difference(try dots(video), [Double](repeating: 0.5, count: 24 * 24 * 3), "video and gray"), 0.12, "its first frame is there")
+        XCTAssertGreaterThan(try variety(video, "video in the album"), 0.03, "its first frame is there")
         video.tap()
         XCTAssertTrue(app.buttons["Close"].waitForExistence(timeout: 5))
         // The album below has a Close of its own.
@@ -300,7 +330,7 @@ final class ScreenTests: AppCase {
         XCTAssertTrue(app.buttons["Photo"].firstMatch.waitForExistence(timeout: 5))
         app.buttons["close"].firstMatch.tap()
         sleep(1)
-        XCTAssertGreaterThan(difference(try dots(app.buttons["album"]), [Double](repeating: 0.5, count: 24 * 24 * 3), "album button and gray"), 0.12, "the album button shows the newest picture")
+        XCTAssertGreaterThan(try variety(app.buttons["album"], "album button"), 0.03, "the album button shows the newest picture")
     }
 
     func testTheHintAndTheYears() {
@@ -369,7 +399,7 @@ final class ScreenTests: AppCase {
         sleep(1)
         XCTAssertLessThan(difference(start, try dots(picker), "back in place after pressing"), 0.01)
         let middle = picker.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4))
-        for way in [0.06, -0.06] {
+        for way in [0.15, -0.15] {
             middle.press(forDuration: 0.1, thenDragTo: picker.coordinate(withNormalizedOffset: CGVector(dx: 0.5 + way, dy: 0.4)), withVelocity: .slow, thenHoldForDuration: 0.5)
             sleep(1)
             XCTAssertTrue(pickerSays.contains("Pocket 03"), "a small nudge changes nothing")
@@ -480,6 +510,9 @@ final class ScreenTests: AppCase {
         XCTAssertFalse(app.buttons["secondPicture"].exists)
         answerSystemQuestion()
         XCTAssertFalse(text("free try").exists)
+        leaveMeetingThePrices()
+        XCTAssertFalse(app.buttons["oldPhoto"].exists, "back at the camera, not in the album")
+        waitFor("the camera can be used") { button.isHittable }
     }
 
     /// The other way round: the main screen's camera is used up, and that is no reason to stop a copy with a free one.

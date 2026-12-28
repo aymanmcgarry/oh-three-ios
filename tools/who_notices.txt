@@ -22,7 +22,7 @@ HeadsUpCard/.* | OhThreeUITests/ScreenTests/testTheFinishedPicture
 # --- Clips on their way into a file
 ClipRecorder/(self-turn-.*|last-map-.*|sideways/not|video-transform-.*|began/short|last/short|last-time/skip|turn-0/not|StampArt-.*|stampLayer.*|stamp/short|writer-nil/not|picture-stampLayer-.*) | OhThreeTests/PictureTests/testALongClipHeldSideways
 ClipRecorder/(audio-append-.*|audio/short|withSound/not|writer-canAdd-audio/not|writer-add-audio/skip|began/short/2|writer/short/2|writer-status-writing/not/2|audio-isReady.*|CMSampleBufferGetPresentationTimeStamp-.*) | OhThreeTests/PictureTests/testAClipHasItsSound
-ClipRecorder/(writer/short/3|writer-status-writing/not/3|answer-give-failure-.*) | OhThreeTests/PictureTests/testAFailedClipSaysSo
+ClipRecorder/(writer/short/3|answer-give-failure-.*) | OhThreeTests/PictureTests/testAFailedClipSaysSo
 ClipRecorder/writer-movieFragmentInterval-.* | OhThreeTests/PictureTests/testAClipCutOffByACrashIsRescued
 ClipRecorder/(15/number|try-await-Task-sleep-.*|answer-give-await-.*|await-Album-isPlayable-.*|clock-cancel/skip) | nobody | only when iPhone's video service has stopped answering for 15 seconds, which can't be called up
 ClipRecorder/(failed-true/.*|failed/not) | nobody | only when iPhone can't open a file at all. The camera's own test covers what follows (testClipsThatAreCutShort)
@@ -84,7 +84,8 @@ AlbumScreen/item-isVideo/not/2 | OhThreeUITests/ScreenTests/testAClipPlaysAndIsK
 AlbumScreen/dismiss/skip/3 | OhThreeUITests/ScreenTests/testAClipPlaysAndIsKept
 AlbumScreen/dismiss/skip/2 | OhThreeUITests/ScreenTests/testTheLimitOfTheCameraPickedForAnOldPhoto
 AlbumScreen/saved/still | OhThreeUITests/ScreenTests/testTheLimitOfTheCameraPickedForAnOldPhoto
-AlbumScreen/(isLoading/not|isLoading/not/2|isLoading-true/skip) | OhThreeUITests/ScreenTests/testTheRestOfTheOldPhotoPage
+AlbumScreen/isLoading-true/skip | nobody | the waiting sign. On the pretend iPhone the photo is open before the picker has slid away
+AlbumScreen/(isLoading/not|isLoading/not/2) | OhThreeUITests/ScreenTests/testTheRestOfTheOldPhotoPage
 AlbumScreen/(failed.*) | nobody | a photo that can't be opened, such as one in iCloud without a connection. The pretend iPhone has none
 AlbumScreen/(picked.*|item/short|try-await-.*|CIImage-.*|chosen.*|isLoading-false/skip) | OhThreeUITests/ScreenTests/testTheRestOfTheOldPhotoPage
 AlbumScreen/.* | OhThreeUITests/ScreenTests/testTheAlbum
@@ -102,6 +103,7 @@ OldPhotoScreen/.* | OhThreeUITests/ScreenTests/testTheLimitOfTheCameraPickedForA
 # --- Options and settings
 OptionsSheet/(model-camera-cover-.*|showsSettings/not) | nobody | only saves battery
 OptionsSheet/symbol/short | nobody | the small signs beside the words, looked at in the pictures
+OptionsSheet/textSize-isAccessibilitySize/not/2 | OhThreeUITests/ScreenTests/testTheOptionsReachTheCamera
 OptionsSheet/(textSize-.*) | OhThreeUITests/LargeTextTests/testLargestText
 OptionsSheet/(prefs-keepPlainCopy/stuck|showsSettings.*) | OhThreeUITests/HardTests/testEveryChoiceSurvivesAReopening
 OptionsSheet/.* | OhThreeUITests/ScreenTests/testTheOptionsReachTheCamera
@@ -136,7 +138,7 @@ PayScreen/triesUsed-reason/and | OhThreeUITests/ScreenTests/testTheLimitOfTheCam
 PayScreen/id-reason/and | OhThreeUITests/ScreenTests/testBuyingForAnOldPhoto
 PayScreen/(isBusy-true/skip) | OhThreeUITests/HardTests/testBuyingBringsYouBack
 PayScreen/isBusy-true/skip/2 | nobody | the store answers at once, so there is nothing to press twice
-PayScreen/(isBusy-false/skip) | OhThreeUITests/ScreenTests/testAPaymentThatFails
+PayScreen/(isBusy-false/skip|message-words/skip) | OhThreeUITests/ScreenTests/testAPaymentThatFails
 PayScreen/(done/still|buy-product/skip|1/not|isBought/not) | OhThreeUITests/ScreenTests/testSettingsWithAPlan
 PayScreen/.* | OhThreeUITests/ScreenTests/testEveryButtonOnThePricePage
 

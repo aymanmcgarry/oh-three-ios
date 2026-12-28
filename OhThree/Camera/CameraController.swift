@@ -465,12 +465,15 @@ final class CameraController: NSObject, @unchecked Sendable {
         if ProcessInfo.processInfo.arguments.contains("-cameraStops") { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { self.cameraStopped() } }
         // A long video in a short test: every second counts for thirty.
         let begin = CMClockGetTime(CMClockGetHostTimeClock()), isQuick = ProcessInfo.processInfo.arguments.contains("-quickClock")
+        // A picture that turns to its negative and back every second, so that a clip that stands still can be told from one that plays.
+        let moves = ProcessInfo.processInfo.arguments.contains("-movingPicture")
         demoTimer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
-            guard let self, let picture = self.demoPicture.map(self.zoomed) else { return }
+            guard let self, var picture = self.demoPicture.map(self.zoomed) else { return }
             // The same clock as the microphone, like on a real iPhone.
             var time = CMClockGetTime(CMClockGetHostTimeClock())
             if isQuick { time = begin + CMTimeMultiplyByFloat64(time - begin, multiplier: 30) }
-            self.queue.async { self.handle(picture, at: time) }
+            if moves, Int((time - begin).seconds) % 2 == 1 { picture = picture.applyingFilter("CIColorInvert") }
+            self.queue.async { [picture] in self.handle(picture, at: time) }
         }
     }
     #endif
