@@ -1,0 +1,180 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/ScreenTests/testSettingsWithAPlan"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 05:35:02.108258+0000 OhThreeUITests-Runner[23507:594484] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 05:35:05.347.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-28 05:35:05.348.
+Test Suite 'ScreenTests' started at 2026-12-28 05:35:05.348.
+Test Case '-[OhThreeUITests.ScreenTests testSettingsWithAPlan]' started.
+    t =     0.00s Start Test at 2026-12-28 05:35:05.349
+    t =     0.05s Set Up
+    t =     0.15s Open app.ohthree.camera
+    t =     0.15s     Launch app.ohthree.camera
+    t =     3.35s         Setting up automation session
+    t =     4.87s         Wait for app.ohthree.camera to idle
+    t =     6.56s Tap "start" Button
+    t =     6.56s     Wait for app.ohthree.camera to idle
+    t =     6.57s     Find the "start" Button
+    t =     6.66s     Check for interrupting elements affecting "start" Button
+    t =     6.70s     Synthesize event
+    t =     7.03s     Wait for app.ohthree.camera to idle
+    t =     7.06s Waiting 10.0s for "mainButton" Button to exist
+    t =     8.10s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =     8.10s         Checking existence of `"mainButton" Button`
+    t =     8.12s Tap "Options" Button
+    t =     8.12s     Wait for app.ohthree.camera to idle
+    t =     8.12s     Find the "Options" Button
+    t =     8.13s     Check for interrupting elements affecting "options" Button
+    t =     8.15s     Synthesize event
+    t =     8.45s     Wait for app.ohthree.camera to idle
+    t =     8.67s Waiting 5.0s for Button (First Match) to exist
+    t =     9.74s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     9.74s         Checking existence of `Button (First Match)`
+    t =     9.85s Find the Button (First Match)
+    t =     9.93s Find the "settings" Button
+    t =    10.01s Find the "settings" Button
+    t =    10.09s Find the "settings" Button
+    t =    10.18s Tap "settings" Button
+    t =    10.18s     Wait for app.ohthree.camera to idle
+    t =    10.18s     Find the "settings" Button
+    t =    10.25s     Check for interrupting elements affecting "settings" Button
+    t =    10.28s     Synthesize event
+    t =    10.58s     Wait for app.ohthree.camera to idle
+    t =    10.98s Waiting 5.0s for "Restore purchase" Button to exist
+    t =    12.05s     Checking `Expect predicate `existsNoRetry == 1` for object "Restore purchase" Button`
+    t =    12.05s         Checking existence of `"Restore purchase" Button`
+    t =    13.13s Checking existence of `Any (First Match)`
+    t =    13.16s Checking existence of `"Free" StaticText`
+    t =    13.21s Checking existence of `"Manage or cancel plan" Button`
+    t =    13.24s Tap "seeAll" Button
+    t =    13.25s     Wait for app.ohthree.camera to idle
+    t =    13.25s     Find the "seeAll" Button
+    t =    13.28s     Check for interrupting elements affecting "seeAll" Button
+    t =    13.32s     Synthesize event
+    t =    13.62s     Wait for app.ohthree.camera to idle
+    t =    13.98s Waiting 10.0s for "closePrices" Button to exist
+    t =    15.04s     Checking `Expect predicate `existsNoRetry == 1` for object "closePrices" Button`
+    t =    15.04s         Checking existence of `"closePrices" Button`
+    t =    15.11s Waiting 15.0s for "buy" Button to exist
+    t =    16.15s     Checking `Expect predicate `existsNoRetry == 1` for object "buy" Button`
+    t =    16.15s         Checking existence of `"buy" Button`
+    t =    16.20s Tap "buy" Button
+    t =    16.20s     Wait for app.ohthree.camera to idle
+    t =    16.21s     Find the "buy" Button
+    t =    16.25s     Check for interrupting elements affecting "buy" Button
+    t =    16.30s     Synthesize event
+    t =    16.59s     Wait for app.ohthree.camera to idle
+    t =    16.59s Waiting 8.0s for "The full set is open" StaticText to exist
+    t =    17.64s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    17.64s         Checking existence of `"The full set is open" StaticText`
+    t =    17.70s Waiting 20.0s for "The full set is open" StaticText to exist
+    t =    18.75s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    18.75s         Checking existence of `"The full set is open" StaticText`
+    t =    18.79s Checking existence of `"buy" Button`
+    t =    18.82s Tap "Done" Button
+    t =    18.82s     Wait for app.ohthree.camera to idle
+    t =    18.82s     Find the "Done" Button
+    t =    18.84s     Check for interrupting elements affecting "Done" Button
+    t =    18.89s     Synthesize event
+    t =    19.18s     Wait for app.ohthree.camera to idle
+    t =    19.52s Waiting 5.0s for "The full set is open" StaticText to not exist
+    t =    20.59s     Checking `Expect predicate `existsNoRetry == 0` for object "The full set is open" StaticText`
+    t =    20.59s         Checking existence of `"The full set is open" StaticText`
+    t =    20.64s Waiting 10.0s for Any (First Match) to exist
+    t =    21.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    21.67s         Checking existence of `Any (First Match)`
+    t =    21.70s Checking existence of `Any (First Match)`
+    t =    21.74s Checking existence of `"seeAll" Button`
+    t =    21.77s Tap "Restore purchase" Button
+    t =    21.78s     Wait for app.ohthree.camera to idle
+    t =    21.78s     Find the "Restore purchase" Button
+    t =    21.82s     Check for interrupting elements affecting "Restore purchase" Button
+    t =    21.85s     Synthesize event
+    t =    22.15s     Wait for app.ohthree.camera to idle
+    t =    22.15s Waiting 20.0s for "Your plan is active, and every camera is open." Alert to exist
+    t =    23.18s     Checking `Expect predicate `existsNoRetry == 1` for object "Your plan is active, and every camera is open." Alert`
+    t =    23.18s         Checking existence of `"Your plan is active, and every camera is open." Alert`
+    t =    23.22s         Capturing element debug description
+    t =    24.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Your plan is active, and every camera is open." Alert`
+    t =    24.16s         Checking existence of `"Your plan is active, and every camera is open." Alert`
+    t =    24.20s         Capturing element debug description
+    t =    25.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Your plan is active, and every camera is open." Alert`
+    t =    25.16s         Checking existence of `"Your plan is active, and every camera is open." Alert`
+    t =    25.19s         Capturing element debug description
+    t =    26.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Your plan is active, and every camera is open." Alert`
+    t =    26.16s         Checking existence of `"Your plan is active, and every camera is open." Alert`
+    t =    26.19s         Capturing element debug description
+    t =    27.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Your plan is active, and every camera is open." Alert`
+    t =    27.16s         Checking existence of `"Your plan is active, and every camera is open." Alert`
+    t =    27.19s         Capturing element debug description
+    t =    28.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Your plan is active, and every camera is open." Alert`
+    t =    28.16s         Checking existence of `"Your plan is active, and every camera is open." Alert`
+    t =    28.19s         Capturing element debug description
+    t =    29.25s     Checking `Expect predicate `existsNoRetry == 1` for object "Your plan is active, and every camera is open." Alert`
+    t =    29.25s         Checking existence of `"Your plan is active, and every camera is open." Alert`
+    t =    29.28s         Capturing element debug description
+    t =    30.18s     Checking `Expect predicate `existsNoRetry == 1` for object "Your plan is active, and every camera is open." Alert`
+    t =    30.18s         Checking existence of `"Your plan is active, and every camera is open." Alert`
+    t =    30.22s         Capturing element debug description
+    t =    31.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Your plan is active, and every camera is open." Alert`
+    t =    31.16s         Checking existence of `"Your plan is active, and every camera is open." Alert`
+    t =    31.22s         Capturing element debug description
+    t =    32.17s     Checking `Expect predicate `existsNoRetry == 1` for object "Your plan is active, and every camera is open." Alert`
+    t =    32.17s         Checking existence of `"Your plan is active, and every camera is open." Alert`
+    t =    32.20s         Capturing element debug description
+    t =    33.17s     Checking `Expect predicate `existsNoRetry == 1` for object "Your plan is active, and every camera is open." Alert`
+    t =    33.17s         Checking existence of `"Your plan is active, and every camera is open." Alert`
+    t =    33.21s         Capturing element debug description
+    t =    34.17s     Checking `Expect predicate `existsNoRetry == 1` for object "Your plan is active, and every camera is open." Alert`
+    t =    34.17s         Checking existence of `"Your plan is active, and every camera is open." Alert`
+    t =    34.20s         Capturing element debug description
+    t =    35.17s     Checking `Expect predicate `existsNoRetry == 1` for object "Your plan is active, and every camera is open." Alert`
+    t =    35.17s         Checking existence of `"Your plan is active, and every camera is open." Alert`
+    t =    35.23s         Capturing element debug description
+    t =    36.17s     Checking `Expect predicate `existsNoRetry == 1` for object "Your plan is active, and every camera is open." Alert`
+    t =    36.17s         Checking existence of `"Your plan is active, and every camera is open." Alert`
+    t =    36.23s         Capturing element debug description
+    t =    37.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Your plan is active, and every camera is open." Alert`
+    t =    37.17s         Checking existence of `"Your plan is active, and every camera is open." Alert`
+    t =    37.23s         Capturing element debug description
+    t =    38.17s     Checking `Expect predicate `existsNoRetry == 1` for object "Your plan is active, and every camera is open." Alert`
+    t =    38.17s         Checking existence of `"Your plan is active, and every camera is open." Alert`
+    t =    38.21s         Capturing element debug description
+    t =    39.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Your plan is active, and every camera is open." Alert`
+    t =    39.15s         Checking existence of `"Your plan is active, and every camera is open." Alert`
+    t =    39.22s         Capturing element debug description
+    t =    40.17s     Checking `Expect predicate `existsNoRetry == 1` for object "Your plan is active, and every camera is open." Alert`
+    t =    40.17s         Checking existence of `"Your plan is active, and every camera is open." Alert`
+    t =    40.23s         Capturing element debug description
+    t =    41.25s     Checking `Expect predicate `existsNoRetry == 1` for object "Your plan is active, and every camera is open." Alert`
+    t =    41.25s         Checking existence of `"Your plan is active, and every camera is open." Alert`
+    t =    41.28s         Capturing element debug description
+    t =    42.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Your plan is active, and every camera is open." Alert`
+    t =    42.16s         Checking existence of `"Your plan is active, and every camera is open." Alert`
+    t =    42.21s         Capturing element debug description
+    t =    42.21s     Checking existence of `"Your plan is active, and every camera is open." Alert`
+    t =    42.25s Collecting debug information to assist test failure triage
+    t =    42.25s     Requesting snapshot of accessibility hierarchy for app with pid 23824
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/ScreenTests.swift:686: error: -[OhThreeUITests.ScreenTests testSettingsWithAPlan] : XCTAssertTrue failed
+    t =    42.55s Tear Down
+Test Case '-[OhThreeUITests.ScreenTests testSettingsWithAPlan]' failed (42.873 seconds).
+Test Suite 'ScreenTests' failed at 2026-12-28 05:35:48.222.
+	 Executed 1 test, with 1 failure (0 unexpected) in 42.873 (42.874) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-28 05:35:48.222.
+	 Executed 1 test, with 1 failure (0 unexpected) in 42.873 (42.875) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 05:35:48.223.
+	 Executed 1 test, with 1 failure (0 unexpected) in 42.873 (42.876) seconds
+2026-12-28 05:36:08.596 xcodebuild[23210:593652] [MT] IDETestOperationsObserverDebug: 69.922 elapsed -- Testing started completed.
+2026-12-28 05:36:08.597 xcodebuild[23210:593652] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 05:36:08.597 xcodebuild[23210:593652] [MT] IDETestOperationsObserverDebug: 69.922 sec, +69.922 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_05-34-55-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

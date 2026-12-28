@@ -1,0 +1,50 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/ScreenTests/testACameraThatStopsStartsAgain"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 04:53:53.501381+0000 OhThreeUITests-Runner[99403:270157] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 04:53:57.572.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-28 04:53:57.573.
+Test Suite 'ScreenTests' started at 2026-12-28 04:53:57.573.
+Test Case '-[OhThreeUITests.ScreenTests testACameraThatStopsStartsAgain]' started.
+    t =     0.00s Start Test at 2026-12-28 04:53:57.574
+    t =     0.07s Set Up
+    t =     0.24s Open app.ohthree.camera
+    t =     0.24s     Launch app.ohthree.camera
+    t =     3.26s         Setting up automation session
+    t =     5.18s         Wait for app.ohthree.camera to idle
+    t =     7.04s Tap "start" Button
+    t =     7.04s     Wait for app.ohthree.camera to idle
+    t =     7.05s     Find the "start" Button
+    t =     7.11s     Check for interrupting elements affecting "start" Button
+    t =     7.17s     Synthesize event
+    t =     7.49s     Wait for app.ohthree.camera to idle
+    t =     7.63s Waiting 10.0s for "mainButton" Button to exist
+    t =     8.67s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =     8.67s         Checking existence of `"mainButton" Button`
+    t =     8.70s Waiting 10.0s for "The camera stopped. Tap to start it again." Button to exist
+    t =     9.76s     Checking `Expect predicate `existsNoRetry == 1` for object "The camera stopped. Tap to start it again." Button`
+    t =     9.76s         Checking existence of `"The camera stopped. Tap to start it again." Button`
+    t =     9.78s Find the "mainButton" Button
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/ScreenTests.swift:345: error: -[OhThreeUITests.ScreenTests testACameraThatStopsStartsAgain] : XCTAssertFalse failed
+    t =    10.21s Tear Down
+Test Case '-[OhThreeUITests.ScreenTests testACameraThatStopsStartsAgain]' failed (10.497 seconds).
+Test Suite 'ScreenTests' failed at 2026-12-28 04:54:08.070.
+	 Executed 1 test, with 1 failure (0 unexpected) in 10.497 (10.498) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-28 04:54:08.071.
+	 Executed 1 test, with 1 failure (0 unexpected) in 10.497 (10.498) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 04:54:08.072.
+	 Executed 1 test, with 1 failure (0 unexpected) in 10.497 (10.500) seconds
+2026-12-28 04:54:38.269 xcodebuild[98564:268162] [MT] IDETestOperationsObserverDebug: 50.429 elapsed -- Testing started completed.
+2026-12-28 04:54:38.270 xcodebuild[98564:268162] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 04:54:38.271 xcodebuild[98564:268162] [MT] IDETestOperationsObserverDebug: 50.429 sec, +50.429 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_04-53-40-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

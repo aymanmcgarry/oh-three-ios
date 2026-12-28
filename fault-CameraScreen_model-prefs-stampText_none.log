@@ -1,0 +1,47 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/ScreenTests/testTheHintAndTheYears"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 05:55:41.188152+0000 OhThreeUITests-Runner[86359:760163] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 05:55:45.195.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-28 05:55:45.197.
+Test Suite 'ScreenTests' started at 2026-12-28 05:55:45.197.
+Test Case '-[OhThreeUITests.ScreenTests testTheHintAndTheYears]' started.
+    t =     0.00s Start Test at 2026-12-28 05:55:45.198
+    t =     0.06s Set Up
+    t =     0.24s Open app.ohthree.camera
+    t =     0.24s     Launch app.ohthree.camera
+    t =     4.09s         Setting up automation session
+    t =     5.74s         Wait for app.ohthree.camera to idle
+    t =     7.43s Tap "start" Button
+    t =     7.43s     Wait for app.ohthree.camera to idle
+    t =     7.44s     Find the "start" Button
+    t =     7.50s     Check for interrupting elements affecting "start" Button
+    t =     7.54s     Synthesize event
+    t =     7.87s     Wait for app.ohthree.camera to idle
+    t =     7.95s Waiting 10.0s for "mainButton" Button to exist
+    t =     8.97s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =     8.97s         Checking existence of `"mainButton" Button`
+    t =     9.02s Checking existence of `Any (First Match)`
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/ScreenTests.swift:309: error: -[OhThreeUITests.ScreenTests testTheHintAndTheYears] : XCTAssertTrue failed
+    t =     9.44s Tear Down
+Test Case '-[OhThreeUITests.ScreenTests testTheHintAndTheYears]' failed (9.690 seconds).
+Test Suite 'ScreenTests' failed at 2026-12-28 05:55:54.888.
+	 Executed 1 test, with 1 failure (0 unexpected) in 9.690 (9.691) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-28 05:55:54.888.
+	 Executed 1 test, with 1 failure (0 unexpected) in 9.690 (9.691) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 05:55:54.889.
+	 Executed 1 test, with 1 failure (0 unexpected) in 9.690 (9.693) seconds
+2026-12-28 05:56:17.484 xcodebuild[86314:759874] [MT] IDETestOperationsObserverDebug: 40.326 elapsed -- Testing started completed.
+2026-12-28 05:56:17.484 xcodebuild[86314:759874] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 05:56:17.484 xcodebuild[86314:759874] [MT] IDETestOperationsObserverDebug: 40.326 sec, +40.326 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_05-55-34-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

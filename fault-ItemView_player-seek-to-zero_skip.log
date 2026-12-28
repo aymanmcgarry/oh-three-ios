@@ -1,0 +1,291 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/ScreenTests/testAClipPlaysAndIsKept"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 05:03:07.902910+0000 OhThreeUITests-Runner[28875:345938] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 05:03:12.860.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-28 05:03:12.861.
+Test Suite 'ScreenTests' started at 2026-12-28 05:03:12.861.
+Test Case '-[OhThreeUITests.ScreenTests testAClipPlaysAndIsKept]' started.
+    t =     0.00s Start Test at 2026-12-28 05:03:12.862
+    t =     0.08s Set Up
+    t =     0.42s Open app.ohthree.camera
+    t =     0.44s     Launch app.ohthree.camera
+    t =     4.08s         Setting up automation session
+    t =     6.31s         Wait for app.ohthree.camera to idle
+    t =     8.07s Tap "start" Button
+    t =     8.07s     Wait for app.ohthree.camera to idle
+    t =     8.08s     Find the "start" Button
+    t =     8.22s     Check for interrupting elements affecting "start" Button
+    t =     8.26s     Synthesize event
+    t =     8.58s     Wait for app.ohthree.camera to idle
+    t =     8.70s Waiting 10.0s for "mainButton" Button to exist
+    t =     9.79s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =     9.79s         Checking existence of `"mainButton" Button`
+    t =     9.84s Checking existence of `"Flash" Button`
+    t =     9.86s Checking existence of `"oneAfter" Button`
+    t =     9.88s Tap "mode" Button
+    t =     9.88s     Wait for app.ohthree.camera to idle
+    t =     9.88s     Find the "mode" Button
+    t =     9.90s     Check for interrupting elements affecting "mode" Button
+    t =     9.94s     Synthesize event
+    t =    10.24s     Wait for app.ohthree.camera to idle
+    t =    10.25s Find the "mode" Button
+    t =    10.31s Find the "mainButton" Button
+    t =    10.35s Checking existence of `"Flash" Button`
+    t =    10.39s Checking existence of `"oneAfter" Button`
+    t =    10.43s Tap "mainButton" Button
+    t =    10.43s     Wait for app.ohthree.camera to idle
+    t =    10.43s     Find the "mainButton" Button
+    t =    10.48s     Check for interrupting elements affecting "mainButton" Button
+    t =    10.53s     Synthesize event
+    t =    10.87s     Wait for app.ohthree.camera to idle
+    t =    10.88s Waiting 10.0s for "goAhead" Button to exist
+    t =    11.94s     Checking `Expect predicate `existsNoRetry == 1` for object "goAhead" Button`
+    t =    11.94s         Checking existence of `"goAhead" Button`
+    t =    11.95s Checking existence of `Any (First Match)`
+    t =    12.00s Waiting 15.0s for "goAhead" Button to exist
+    t =    13.05s     Checking `Expect predicate `existsNoRetry == 1` for object "goAhead" Button`
+    t =    13.05s         Checking existence of `"goAhead" Button`
+    t =    13.07s Tap "goAhead" Button
+    t =    13.07s     Wait for app.ohthree.camera to idle
+    t =    13.07s     Find the "goAhead" Button
+    t =    13.09s     Check for interrupting elements affecting "goAhead" Button
+    t =    13.15s     Synthesize event
+    t =    13.44s     Wait for app.ohthree.camera to idle
+    t =    13.47s Waiting 10.0s for Button (First Match) to exist
+    t =    14.49s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    14.49s         Checking existence of `Button (First Match)`
+    t =    14.60s Checking existence of `"Allow" Button`
+    t =    14.75s Tap "Allow" Button
+    t =    14.75s     Wait for com.apple.springboard to idle
+    t =    14.75s     Find the "Allow" Button
+    t =    14.86s     Check for interrupting elements affecting "Allow" Button
+    t =    14.93s     Synthesize event
+    t =    15.25s     Wait for com.apple.springboard to idle
+    t =    15.59s Find the "mainButton" Button
+    t =    15.73s Checking existence of `"counter" Any`
+    t =    15.85s Find the "cameraPicker" Any
+    t =    15.90s Checking existence of `"options" Button`
+    t =    15.92s Checking existence of `"Self timer" Button`
+    t =    15.96s Checking existence of `"Turn camera around" Button`
+    t =    15.98s Checking existence of `"album" Button`
+    t =    15.99s Checking existence of `"mode" Button`
+    t =    16.01s Find the "cameraPicker" Any
+    t =    16.04s Swipe left "cameraPicker" Any
+    t =    16.04s     Wait for app.ohthree.camera to idle
+    t =    16.05s     Find the "cameraPicker" Any
+    t =    16.10s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    16.14s     Synthesize event
+    t =    16.61s     Wait for app.ohthree.camera to idle
+    t =    19.63s Find the "cameraPicker" Any
+    t =    19.70s Tap "mainButton" Button
+    t =    19.70s     Wait for app.ohthree.camera to idle
+    t =    19.71s     Find the "mainButton" Button
+    t =    19.75s     Check for interrupting elements affecting "mainButton" Button
+    t =    19.83s     Synthesize event
+    t =    20.21s     Wait for app.ohthree.camera to idle
+    t =    20.23s Waiting 25.0s for "Next clip" Button to exist
+    t =    21.32s     Checking `Expect predicate `existsNoRetry == 1` for object "Next clip" Button`
+    t =    21.32s         Checking existence of `"Next clip" Button`
+    t =    21.45s Waiting 15.0s for "goAhead" Button to exist
+    t =    22.50s     Checking `Expect predicate `existsNoRetry == 1` for object "goAhead" Button`
+    t =    22.50s         Checking existence of `"goAhead" Button`
+    t =    22.56s Tap "goAhead" Button
+    t =    22.56s     Wait for app.ohthree.camera to idle
+    t =    22.56s     Find the "goAhead" Button
+    t =    22.61s     Check for interrupting elements affecting "goAhead" Button
+    t =    22.68s     Synthesize event
+    t =    22.97s     Wait for app.ohthree.camera to idle
+    t =    22.98s Waiting 10.0s for Button (First Match) to exist
+    t =    24.02s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    24.02s         Checking existence of `Button (First Match)`
+    t =    24.08s Checking existence of `"Allow" Button`
+    t =    24.17s Tap "Allow" Button
+    t =    24.17s     Wait for com.apple.springboard to idle
+    t =    24.17s     Find the "Allow" Button
+    t =    24.25s     Check for interrupting elements affecting "Allow" Button
+    t =    24.29s     Synthesize event
+    t =    24.59s     Wait for com.apple.springboard to idle
+    t =    24.85s Waiting 10.0s for Any (First Match) to exist
+    t =    25.92s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    25.92s         Checking existence of `Any (First Match)`
+    t =    25.96s Checking existence of `"counter" Any`
+    t =    29.42s Added attachment named 'screen-81-clip-plays'
+    t =    29.44s Requesting snapshot of accessibility hierarchy for app with pid 29497
+    t =    29.66s Requesting snapshot of accessibility hierarchy for app with pid 29497
+AUDIT player: Optional(Attributes: Application, 0x106397790, pid: 29497, label: 'Oh Three'
+Element subtree:
+ →Application, 0x106397790, pid: 29497, label: 'Oh Three'
+    Window (Main), 0x1060d1850, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10606fb70, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1060721b0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x106071ac0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x106072f90, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x106071050, {{0.0, 0.0}, {402.0, 536.0}}, label: 'Live picture', value: 1.0×
+                Other, 0x106073310, {{0.0, 0.0}, {402.0, 536.0}}
+              StaticText, 0x1060713a0, {{151.7, 447.7}, {222.3, 20.0}}, label: 'Tap the date to change the year'
+              Button, 0x106070250, {{217.0, 475.7}, {185.0, 60.3}}, identifier: 'date', label: 'Date stamp '03 12 28'
+              Button, 0x106071740, {{14.0, 62.0}, {44.0, 44.0}}, identifier: 'timer', label: 'Self timer', value: Off
+              Button, 0x106070cc0, {{66.0, 62.0}, {44.0, 44.0}}, identifier: 'options', label: 'Options'
+              Button, 0x1060705d0, {{344.0, 62.0}, {44.0, 44.0}}, identifier: 'arrow.triangle.2.circlepath', label: 'Turn camera around'
+              Other, 0x106072c20, {{0.0, 540.0}, {402.0, 210.0}}, identifier: 'cameraPicker', label: 'Camera', value: Pocket 03, Free
+                Image, 0x106070940, {{-361.0, 522.3}, {191.3, 191.3}}, label: 'camera-cool'
+                Image, 0x10606fed0, {{-127.7, 522.3}, {191.0, 191.3}}, label: 'camera-handheld'
+                Image, 0x10606ee00, {{68.3, 485.3}, {265.3, 265.3}}, label: 'camera-pocket'
+                Image, 0x10606f160, {{338.7, 522.3}, {191.0, 191.3}}, label: 'camera-flash'
+                Image, 0x10606eaa0, {{588.0, 538.7}, {158.7, 158.7}}, label: 'camera-flip'
+                StaticText, 0x10606f4d0, {{154.2, 699.3}, {93.7, 26.7}}, label: 'Pocket 03'
+                StaticText, 0x10606f810, {{187.3, 728.0}, {27.3, 18.7}}, label: 'Free'
+              Button, 0x10606e730, {{30.0, 774.0}, {52.0, 52.0}}, identifier: 'album', label: 'Album'
+              Button, 0x10606e390, {{161.0, 760.0}, {80.0, 80.0}}, identifier: 'mainButton', label: 'Start video'
+              Button, 0x10606dcc0, {{320.0, 774.0}, {52.0, 52.0}}, identifier: 'mode', label: 'Switch to photos'
+              Alert, 0x10606e010, {{0.0, 0.0}, {402.0, 874.0}}
+                Image, 0x10606d960, {{24.0, 117.0}, {354.0, 472.0}}, identifier: '1798434213097-0BE2.mov'
+                Other, 0x10639cac0, {{24.0, 117.0}, {354.0, 472.0}}, identifier: '1798434213097-0BE2.mov'
+                  Other, 0x10639c4a0, {{24.0, 117.0}, {354.0, 472.0}}
+                    Other, 0x10639c080, {{24.0, 117.0}, {354.0, 472.0}}
+                      Other, 0x106387300, {{24.0, 117.0}, {354.0, 472.0}}, label: 'Video'
+                      Other, 0x106396fb0, {{24.0, 117.0}, {354.0, 472.0}}
+                    Other, 0x1063970d0, {{24.0, 117.0}, {354.0, 472.0}}
+                      Other, 0x106387720, {{24.0, 117.0}, {354.0, 472.0}}
+                        Other, 0x106387840, {{24.0, 117.0}, {354.0, 472.0}}
+                    Other, 0x106389ef0, {{24.0, 117.0}, {354.0, 472.0}}
+                      Other, 0x10638a010, {{24.0, 117.0}, {354.0, 96.7}}
+                        Other, 0x10639acd0, {{24.0, 117.0}, {354.0, 96.7}}
+                        Other, 0x10639adf0, {{32.0, 125.7}, {38.0, 38.0}}
+                          Other, 0x106392bf0, {{32.0, 125.7}, {0.0, 0.0}}
+                          Other, 0x106392d10, {{32.0, 125.7}, {38.0, 38.0}}
+                            Other, 0x106392e30, {{36.0, 127.7}, {30.0, 34.0}}
+                              Button, 0x10639b7f0, {{36.0, 129.7}, {30.0, 32.0}}, identifier: 'AirPlay', label: 'AirPlay'
+                                StaticText, 0x10639b910, {{36.0, 129.7}, {0.0, 0.0}}
+                        Other, 0x10639ba30, {{332.0, 125.7}, {38.0, 38.0}}
+                          Other, 0x10639a6b0, {{332.0, 125.7}, {38.0, 38.0}}
+                          Other, 0x10639a7d0, {{332.0, 125.7}, {38.0, 38.0}}
+                            Slider, 0x10639a8f0, {{339.0, 140.7}, {20.0, 8.0}}, identifier: 'Volume Slider', label: 'Current position', Disabled
+                              Other, 0x10639d100, {{339.0, 140.7}, {20.0, 8.0}}
+                              Other, 0x10639d220, {{339.0, 140.7}, {20.0, 8.0}}
+                                Other, 0x10639d340, {{339.0, 140.7}, {120.0, 8.0}}
+                                  Other, 0x10639d460, {{339.0, 140.7}, {120.0, 8.0}}
+                                  Other, 0x10639d580, {{339.0, 140.7}, {0.0, 8.0}}
+                                    Other, 0x10639d6a0, {{339.0, 140.7}, {0.0, 8.0}}
+                                  Other, 0x10639d7c0, {{339.0, 140.7}, {0.0, 8.0}}
+                                  Other, 0x10639d8e0, {{339.0, 140.7}, {120.0, 8.0}}
+                                  Other, 0x10606d280, {{339.0, 140.7}, {120.0, 8.0}}
+                                Button, 0x106273b60, {{341.0, 135.7}, {18.0, 18.0}}, identifier: 'Mute/Unmute', label: 'Volume', value: 0%
+                      Other, 0x106272580, {{24.0, 117.0}, {354.0, 472.0}}
+                      Other, 0x106271e50, {{24.0, 117.0}, {354.0, 472.0}}
+                        Other, 0x106271f70, {{24.0, 117.0}, {354.0, 472.0}}
+                        Other, 0x106286670, {{32.0, 389.0}, {338.0, 195.0}}
+                          Other, 0x106286790, {{32.0, 540.0}, {338.0, 0.0}}
+                            Other, 0x1062868b0, {{32.0, 540.0}, {0.0, 0.0}}
+                          Other, 0x1062869d0, {{32.0, 546.0}, {338.0, 38.0}}
+                            Other, 0x106286af0, {{32.0, 546.0}, {306.7, 38.0}}
+                              Other, 0x106286c10, {{32.0, 546.0}, {306.7, 38.0}}
+                              Other, 0x106286d30, {{32.0, 546.0}, {306.7, 38.0}}
+                                StaticText, 0x106286e50, {{32.0, 546.0}, {0.0, 0.0}}, identifier: 'Remaining Time', label: '(null) remaining'
+                                StaticText, 0x106286f70, {{32.0, 546.0}, {0.0, 0.0}}, identifier: 'Elapsed Time', label: '(null) elapsed'
+                                Other, 0x106287090, {{43.0, 546.0}, {284.7, 38.0}}
+                                Slider, 0x1062871b0, {{43.0, 561.0}, {284.7, 8.0}}, identifier: 'Current position', label: 'Current position', value: zero seconds of on...
+                            Other, 0x1062872d0, {{328.3, 546.0}, {38.0, 38.0}}
+                              Other, 0x1062873f0, {{328.3, 546.0}, {38.0, 38.0}}
+                                Other, 0x106287510, {{328.3, 546.0}, {0.0, 0.0}}
+                                  Button, 0x106287630, {{328.3, 546.0}, {0.0, 0.0}}, identifier: 'Audible Options', label: 'Audio Track'
+                                    StaticText, 0x106287750, {{328.3, 546.0}, {0.0, 0.0}}
+                                Other, 0x106287870, {{328.3, 546.0}, {0.0, 0.0}}
+                                  Button, 0x106287990, {{328.3, 546.0}, {0.0, 0.0}}, identifier: 'Legible Options', label: 'Legible Options'
+                                    StaticText, 0x106287ab0, {{328.3, 546.0}, {0.0, 0.0}}
+                                Button, 0x106287bd0, {{328.3, 546.0}, {21.0, 38.0}}, identifier: 'Overflow Menu', label: 'More Controls'
+                                Other, 0x106287cf0, {{335.7, 546.0}, {23.3, 38.0}}
+                                  Button, 0x106287e10, {{335.7, 553.3}, {23.3, 23.3}}, identifier: 'AVPlaybackSpeedControl', label: 'Playback Speed'
+                                    StaticText, 0x106287f30, {{335.7, 553.3}, {0.0, 0.0}}
+                      Other, 0x106288050, {{32.0, 272.0}, {338.0, 162.0}}
+                        Other, 0x106288170, {{32.0, 272.0}, {338.0, 162.0}}
+                        Other, 0x106288290, {{32.0, 317.0}, {338.0, 72.0}}
+                          Button, 0x1062883b0, {{165.0, 317.0}, {72.0, 72.0}}, identifier: 'Play/Pause'
+                          Button, 0x1062884d0, {{93.0, 327.0}, {52.0, 52.0}}, identifier: 'Skip Backward', label: 'go backward 10 seconds'
+                          Button, 0x1062885f0, {{257.0, 327.0}, {52.0, 52.0}}, identifier: 'Skip Forward', label: 'go forward 10 seconds'
+                StaticText, 0x106288710, {{7.0, 621.0}, {281.3, 150.0}}, label: 'Pocket 03, Saved to Photos', Selected
+                  Image, 0x106288830, {{7.0, 621.0}, {150.0, 150.0}}, label: 'camera-pocket'
+                  StaticText, 0x106288950, {{156.0, 670.7}, {93.7, 26.7}}, label: 'Pocket 03'
+                  Image, 0x106288a70, {{157.7, 706.7}, {12.0, 11.3}}, identifier: 'checkmark', label: 'Selected', Selected
+                  StaticText, 0x106288b90, {{177.3, 701.3}, {111.0, 20.0}}, label: 'Saved to Photos'
+                Button, 0x106288cb0, {{24.0, 764.0}, {72.0, 60.0}}, identifier: 'trash', label: 'Delete'
+                Button, 0x106288dd0, {{108.0, 764.0}, {186.0, 60.0}}, identifier: 'next', label: 'Next clip'
+                Button, 0x106288ef0, {{306.0, 764.0}, {72.0, 60.0}}, identifier: 'square.and.arrow.up', label: 'Share'
+Path to element:
+ →Application, 0x106397790, pid: 29497, label: 'Oh Three'
+Query chain:
+ →Find: Target Application 'app.ohthree.camera'
+  Output: {
+    Application, 0x10606cf30, pid: 29497, label: 'Oh Three'
+  }
+)
+    t =    29.76s Tap "next" Button
+    t =    29.76s     Wait for app.ohthree.camera to idle
+    t =    29.76s     Find the "next" Button
+    t =    29.81s     Check for interrupting elements affecting "next" Button
+    t =    29.87s     Synthesize event
+    t =    30.18s     Wait for app.ohthree.camera to idle
+    t =    30.19s Waiting 5.0s for "next" Button to not exist
+    t =    31.21s     Checking `Expect predicate `existsNoRetry == 0` for object "next" Button`
+    t =    31.21s         Checking existence of `"next" Button`
+    t =    32.24s Tap "mode" Button
+    t =    32.24s     Wait for app.ohthree.camera to idle
+    t =    32.24s     Find the "mode" Button
+    t =    32.28s     Check for interrupting elements affecting "mode" Button
+    t =    32.32s     Synthesize event
+    t =    32.62s     Wait for app.ohthree.camera to idle
+    t =    32.62s Find the "mainButton" Button
+    t =    32.64s Tap "album" Button
+    t =    32.64s     Wait for app.ohthree.camera to idle
+    t =    32.65s     Find the "album" Button
+    t =    32.71s     Check for interrupting elements affecting "album" Button
+    t =    32.74s     Synthesize event
+    t =    33.07s     Wait for app.ohthree.camera to idle
+    t =    33.57s Waiting 5.0s for "Video" Button to exist
+    t =    34.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Video" Button`
+    t =    34.58s         Checking existence of `"Video" Button`
+    t =    36.68s Checking existence of `"Video" Button`
+    t =    36.71s Find the "Video" Button
+AUDIT difference video and gray: 0.25889615105301345
+    t =    36.79s Tap "1798434213097-0BE2.mov" Button
+    t =    36.79s     Wait for app.ohthree.camera to idle
+    t =    36.80s     Find the "1798434213097-0BE2.mov" Button
+    t =    36.84s     Check for interrupting elements affecting "1798434213097-0BE2.mov" Button
+    t =    36.87s     Synthesize event
+    t =    37.21s     Wait for app.ohthree.camera to idle
+    t =    37.55s Waiting 5.0s for "Close" Button to exist
+    t =    38.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Close" Button`
+    t =    38.59s         Checking existence of `"Close" Button`
+    t =    38.64s Find the "oldPhoto" Button
+    t =    38.71s Get all elements bound by index for: Elements matching predicate 'label == "Close"'
+    t =    38.77s Find the Button (Element at index 1)
+    t =    38.84s Tap "xmark" Button
+    t =    38.84s     Wait for app.ohthree.camera to idle
+    t =    38.84s     Find the "xmark" Button
+    t =    38.89s     Check for interrupting elements affecting "xmark" Button
+    t =    38.92s     Synthesize event
+    t =    39.24s     Wait for app.ohthree.camera to idle
+    t =    39.58s Find the "oldPhoto" Button
+    t =    39.67s Tear Down
+Test Case '-[OhThreeUITests.ScreenTests testAClipPlaysAndIsKept]' passed (40.142 seconds).
+Test Suite 'ScreenTests' passed at 2026-12-28 05:03:53.005.
+	 Executed 1 test, with 0 failures (0 unexpected) in 40.142 (40.144) seconds
+Test Suite 'OhThreeUITests.xctest' passed at 2026-12-28 05:03:53.006.
+	 Executed 1 test, with 0 failures (0 unexpected) in 40.142 (40.145) seconds
+Test Suite 'Selected tests' passed at 2026-12-28 05:03:53.006.
+	 Executed 1 test, with 0 failures (0 unexpected) in 40.142 (40.146) seconds
+2026-12-28 05:03:53.981 xcodebuild[28572:345146] [MT] IDETestOperationsObserverDebug: 49.438 elapsed -- Testing started completed.
+2026-12-28 05:03:53.982 xcodebuild[28572:345146] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 05:03:53.982 xcodebuild[28572:345146] [MT] IDETestOperationsObserverDebug: 49.438 sec, +49.438 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_05-03-01-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

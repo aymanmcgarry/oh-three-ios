@@ -1,0 +1,53 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/ScreenTests/testOpeningIPhoneSettings"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 05:30:08.443476+0000 OhThreeUITests-Runner[8179:553180] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 05:30:12.660.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-28 05:30:12.661.
+Test Suite 'ScreenTests' started at 2026-12-28 05:30:12.661.
+Test Case '-[OhThreeUITests.ScreenTests testOpeningIPhoneSettings]' started.
+    t =     0.00s Start Test at 2026-12-28 05:30:12.664
+    t =     0.05s Set Up
+    t =     0.12s Open app.ohthree.camera
+    t =     0.12s     Launch app.ohthree.camera
+    t =     4.26s         Setting up automation session
+    t =     6.41s         Wait for app.ohthree.camera to idle
+    t =     8.12s Tap "start" Button
+    t =     8.12s     Wait for app.ohthree.camera to idle
+    t =     8.12s     Find the "start" Button
+    t =     8.19s     Check for interrupting elements affecting "start" Button
+    t =     8.25s     Synthesize event
+    t =     8.58s     Wait for app.ohthree.camera to idle
+    t =     8.59s Waiting 5.0s for "Open iPhone Settings" Button to exist
+    t =     9.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Open iPhone Settings" Button`
+    t =     9.65s         Checking existence of `"Open iPhone Settings" Button`
+    t =     9.69s Tap "Open iPhone Settings" Button
+    t =     9.69s     Wait for app.ohthree.camera to idle
+    t =     9.69s     Find the "Open iPhone Settings" Button
+    t =     9.71s     Check for interrupting elements affecting "Open iPhone Settings" Button
+    t =     9.73s     Synthesize event
+    t =    10.04s     Wait for app.ohthree.camera to idle
+    t =    10.05s Wait for com.apple.Preferences to become Running Foreground
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/ScreenTests.swift:857: error: -[OhThreeUITests.ScreenTests testOpeningIPhoneSettings] : XCTAssertTrue failed
+    t =    30.34s Tear Down
+Test Case '-[OhThreeUITests.ScreenTests testOpeningIPhoneSettings]' failed (30.607 seconds).
+Test Suite 'ScreenTests' failed at 2026-12-28 05:30:43.270.
+	 Executed 1 test, with 1 failure (0 unexpected) in 30.607 (30.609) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-28 05:30:43.270.
+	 Executed 1 test, with 1 failure (0 unexpected) in 30.607 (30.610) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 05:30:43.271.
+	 Executed 1 test, with 1 failure (0 unexpected) in 30.607 (30.611) seconds
+2026-12-28 05:31:11.229 xcodebuild[8150:552942] [MT] IDETestOperationsObserverDebug: 66.458 elapsed -- Testing started completed.
+2026-12-28 05:31:11.229 xcodebuild[8150:552942] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 05:31:11.229 xcodebuild[8150:552942] [MT] IDETestOperationsObserverDebug: 66.458 sec, +66.458 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_05-30-03-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

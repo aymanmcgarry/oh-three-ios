@@ -1,0 +1,82 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/ScreenTests/testEveryButtonOnThePricePage"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 05:16:34.419621+0000 OhThreeUITests-Runner[67489:446120] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 05:16:41.627.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-28 05:16:41.628.
+Test Suite 'ScreenTests' started at 2026-12-28 05:16:41.628.
+Test Case '-[OhThreeUITests.ScreenTests testEveryButtonOnThePricePage]' started.
+    t =     0.00s Start Test at 2026-12-28 05:16:41.629
+    t =     0.14s Set Up
+    t =     0.36s Open app.ohthree.camera
+    t =     0.36s     Launch app.ohthree.camera
+    t =     5.21s         Setting up automation session
+    t =     7.65s         Wait for app.ohthree.camera to idle
+    t =     9.80s Tap "start" Button
+    t =     9.80s     Wait for app.ohthree.camera to idle
+    t =     9.80s     Find the "start" Button
+    t =    10.14s     Check for interrupting elements affecting "start" Button
+    t =    10.23s     Synthesize event
+    t =    10.57s     Wait for app.ohthree.camera to idle
+    t =    10.75s Waiting 10.0s for "mainButton" Button to exist
+    t =    11.78s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =    11.79s         Checking existence of `"mainButton" Button`
+    t =    11.92s Tap "Options" Button
+    t =    11.92s     Wait for app.ohthree.camera to idle
+    t =    11.93s     Find the "Options" Button
+    t =    12.05s     Check for interrupting elements affecting "options" Button
+    t =    12.15s     Synthesize event
+    t =    12.48s     Wait for app.ohthree.camera to idle
+    t =    13.12s Waiting 5.0s for Button (First Match) to exist
+    t =    14.18s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    14.18s         Checking existence of `Button (First Match)`
+    t =    14.52s Find the Button (First Match)
+    t =    15.38s Find the "settings" Button
+    t =    16.28s Find the "settings" Button
+    t =    16.67s Find the "settings" Button
+    t =    17.05s Tap "settings" Button
+    t =    17.05s     Wait for app.ohthree.camera to idle
+    t =    17.06s     Find the "settings" Button
+    t =    17.54s     Check for interrupting elements affecting "settings" Button
+    t =    17.74s     Synthesize event
+    t =    18.19s     Wait for app.ohthree.camera to idle
+    t =    18.32s Waiting 5.0s for "Restore purchase" Button to exist
+    t =    19.38s     Checking `Expect predicate `existsNoRetry == 1` for object "Restore purchase" Button`
+    t =    19.38s         Checking existence of `"Restore purchase" Button`
+    t =    20.65s Tap "seeAll" Button
+    t =    20.65s     Wait for app.ohthree.camera to idle
+    t =    20.66s     Find the "seeAll" Button
+    t =    20.77s     Check for interrupting elements affecting "seeAll" Button
+    t =    20.86s     Synthesize event
+    t =    21.18s     Wait for app.ohthree.camera to idle
+    t =    21.64s Waiting 10.0s for "closePrices" Button to exist
+    t =    22.69s     Checking `Expect predicate `existsNoRetry == 1` for object "closePrices" Button`
+    t =    22.69s         Checking existence of `"closePrices" Button`
+    t =    22.85s Waiting 15.0s for "buy" Button to exist
+    t =    23.88s     Checking `Expect predicate `existsNoRetry == 1` for object "buy" Button`
+    t =    23.89s         Checking existence of `"buy" Button`
+    t =    23.96s Find the "buy" Button
+    t =    24.03s Checking existence of `Any (First Match)`
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/ScreenTests.swift:614: error: -[OhThreeUITests.ScreenTests testEveryButtonOnThePricePage] : XCTAssertTrue failed
+    t =    24.73s Tear Down
+Test Case '-[OhThreeUITests.ScreenTests testEveryButtonOnThePricePage]' failed (25.067 seconds).
+Test Suite 'ScreenTests' failed at 2026-12-28 05:17:06.697.
+	 Executed 1 test, with 1 failure (0 unexpected) in 25.067 (25.069) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-28 05:17:06.698.
+	 Executed 1 test, with 1 failure (0 unexpected) in 25.067 (25.071) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 05:17:06.699.
+	 Executed 1 test, with 1 failure (0 unexpected) in 25.067 (25.072) seconds
+2026-12-28 05:17:39.016 xcodebuild[67285:445407] [MT] IDETestOperationsObserverDebug: 79.869 elapsed -- Testing started completed.
+2026-12-28 05:17:39.017 xcodebuild[67285:445407] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 05:17:39.017 xcodebuild[67285:445407] [MT] IDETestOperationsObserverDebug: 79.869 sec, +79.869 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_05-16-15-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

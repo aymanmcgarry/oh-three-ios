@@ -1,0 +1,55 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/ScreenTests/testAClipPlaysAndIsKept"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 04:56:40.156298+0000 OhThreeUITests-Runner[9204:294339] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 04:56:45.199.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-28 04:56:45.200.
+Test Suite 'ScreenTests' started at 2026-12-28 04:56:45.200.
+Test Case '-[OhThreeUITests.ScreenTests testAClipPlaysAndIsKept]' started.
+    t =     0.00s Start Test at 2026-12-28 04:56:45.201
+    t =     0.15s Set Up
+    t =     0.31s Open app.ohthree.camera
+    t =     0.32s     Launch app.ohthree.camera
+    t =     5.07s         Setting up automation session
+    t =     7.22s         Wait for app.ohthree.camera to idle
+    t =     9.18s Tap "start" Button
+    t =     9.18s     Wait for app.ohthree.camera to idle
+    t =     9.18s     Find the "start" Button
+    t =     9.26s     Check for interrupting elements affecting "start" Button
+    t =     9.34s     Synthesize event
+    t =     9.69s     Wait for app.ohthree.camera to idle
+    t =     9.86s Waiting 10.0s for "mainButton" Button to exist
+    t =    10.89s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =    10.89s         Checking existence of `"mainButton" Button`
+    t =    10.92s Checking existence of `"Flash" Button`
+    t =    10.96s Checking existence of `"oneAfter" Button`
+    t =    10.98s Tap "mode" Button
+    t =    10.98s     Wait for app.ohthree.camera to idle
+    t =    10.98s     Find the "mode" Button
+    t =    11.00s     Check for interrupting elements affecting "mode" Button
+    t =    11.04s     Synthesize event
+    t =    11.35s     Wait for app.ohthree.camera to idle
+    t =    11.36s Find the "mode" Button
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/ScreenTests.swift:202: error: -[OhThreeUITests.ScreenTests testAClipPlaysAndIsKept] : XCTAssertEqual failed: ("Switch to video") is not equal to ("Switch to photos")
+    t =    11.99s Tear Down
+Test Case '-[OhThreeUITests.ScreenTests testAClipPlaysAndIsKept]' failed (12.627 seconds).
+Test Suite 'ScreenTests' failed at 2026-12-28 04:56:57.829.
+	 Executed 1 test, with 1 failure (0 unexpected) in 12.627 (12.629) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-28 04:56:57.829.
+	 Executed 1 test, with 1 failure (0 unexpected) in 12.627 (12.630) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 04:56:57.831.
+	 Executed 1 test, with 1 failure (0 unexpected) in 12.627 (12.632) seconds
+2026-12-28 04:57:23.537 xcodebuild[8601:292798] [MT] IDETestOperationsObserverDebug: 50.027 elapsed -- Testing started completed.
+2026-12-28 04:57:23.538 xcodebuild[8601:292798] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 04:57:23.538 xcodebuild[8601:292798] [MT] IDETestOperationsObserverDebug: 50.027 sec, +50.027 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_04-56-29-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

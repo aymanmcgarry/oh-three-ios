@@ -1,0 +1,64 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeTests/PictureTests/testALongClipHeldSideways"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 04:33:36.811113+0000 OhThree[37058:104153] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 04:33:36.812062+0000 OhThree[37058:104153] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 04:33:36.819740+0000 OhThree[37058:104153] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 04:33:36.820425+0000 OhThree[37058:104153] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 04:33:36.822018+0000 OhThree[37058:104153] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 04:33:36.822341+0000 OhThree[37058:104153] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 04:33:36.823842+0000 OhThree[37058:104153] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 04:33:36.824356+0000 OhThree[37058:104153] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 04:33:36.824679+0000 OhThree[37058:104153] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 04:33:36.824901+0000 OhThree[37058:104153] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 04:33:37.841909+0000 OhThree[37058:104153] [trace] root draws: finished none, pay none
+2026-12-28 04:33:38.404555+0000 OhThree[37058:104153] [trace] plan: look 2, state -1, price list false, open false
+2026-12-28 04:33:38.407901+0000 OhThree[37058:104153] [trace] plan: look 1, state -1, price list false, open false
+2026-12-28 04:33:38.522165+0000 OhThree[37058:104153] [trace] plan: look 3, state -1, price list false, open false
+Test Suite 'Selected tests' started at 2026-12-28 04:33:42.441.
+Test Suite 'OhThreeTests.xctest' started at 2026-12-28 04:33:42.443.
+Test Suite 'PictureTests' started at 2026-12-28 04:33:42.443.
+Test Case '-[OhThreeTests.PictureTests testALongClipHeldSideways]' started.
+2026-12-28 04:33:42.483908+0000 OhThree[37058:104976] [] (Fig) signalled err=0 at <>:85
+2026-12-28 04:33:42.590879+0000 OhThree[37058:104976] [trace] clip: file open, sound false
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:271: error: -[OhThreeTests.PictureTests testALongClipHeldSideways] : XCTAssertEqualWithAccuracy failed: ("0.0") is not equal to ("0.1") +/- ("0.01") - a frame from the past is left out
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:271: error: -[OhThreeTests.PictureTests testALongClipHeldSideways] : XCTAssertEqualWithAccuracy failed: ("0.0") is not equal to ("0.2") +/- ("0.01") - a frame from the past is left out
+2026-12-28 04:33:44.885934+0000 OhThree[37058:106749] [] (Fig) signalled err=-12900 at <>:1233
+2026-12-28 04:33:45.059333+0000 OhThree[37058:104979] [trace] clip: file open, sound false
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:271: error: -[OhThreeTests.PictureTests testALongClipHeldSideways] : XCTAssertEqualWithAccuracy failed: ("0.0") is not equal to ("0.1") +/- ("0.01") - a frame from the past is left out
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:271: error: -[OhThreeTests.PictureTests testALongClipHeldSideways] : XCTAssertEqualWithAccuracy failed: ("0.0") is not equal to ("0.2") +/- ("0.01") - a frame from the past is left out
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:271: error: -[OhThreeTests.PictureTests testALongClipHeldSideways] : XCTAssertEqualWithAccuracy failed: ("0.0") is not equal to ("59.0") +/- ("0.01") - a frame from the past is left out
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:271: error: -[OhThreeTests.PictureTests testALongClipHeldSideways] : XCTAssertEqualWithAccuracy failed: ("0.0") is not equal to ("61.0") +/- ("0.01") - a frame from the past is left out
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:271: error: -[OhThreeTests.PictureTests testALongClipHeldSideways] : XCTAssertEqualWithAccuracy failed: ("0.0") is not equal to ("61.0") +/- ("0.01") - a frame from the past is left out
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:271: error: -[OhThreeTests.PictureTests testALongClipHeldSideways] : XCTAssertEqualWithAccuracy failed: ("0.0") is not equal to ("124.9") +/- ("0.01") - a frame from the past is left out
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:271: error: -[OhThreeTests.PictureTests testALongClipHeldSideways] : XCTAssertEqualWithAccuracy failed: ("0.0") is not equal to ("125.0") +/- ("0.01") - a frame from the past is left out
+2026-12-28 04:33:45.749439+0000 OhThree[37058:106838] [] (Fig) signalled err=-12900 at <>:1233
+2026-12-28 04:33:45.909750+0000 OhThree[37058:104976] [trace] clip: file open, sound false
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:271: error: -[OhThreeTests.PictureTests testALongClipHeldSideways] : XCTAssertEqualWithAccuracy failed: ("0.0") is not equal to ("0.1") +/- ("0.01") - a frame from the past is left out
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:271: error: -[OhThreeTests.PictureTests testALongClipHeldSideways] : XCTAssertEqualWithAccuracy failed: ("0.0") is not equal to ("0.2") +/- ("0.01") - a frame from the past is left out
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:271: error: -[OhThreeTests.PictureTests testALongClipHeldSideways] : XCTAssertEqualWithAccuracy failed: ("0.0") is not equal to ("59.0") +/- ("0.01") - a frame from the past is left out
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:271: error: -[OhThreeTests.PictureTests testALongClipHeldSideways] : XCTAssertEqualWithAccuracy failed: ("0.0") is not equal to ("61.0") +/- ("0.01") - a frame from the past is left out
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:271: error: -[OhThreeTests.PictureTests testALongClipHeldSideways] : XCTAssertEqualWithAccuracy failed: ("0.0") is not equal to ("61.0") +/- ("0.01") - a frame from the past is left out
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:271: error: -[OhThreeTests.PictureTests testALongClipHeldSideways] : XCTAssertEqualWithAccuracy failed: ("0.0") is not equal to ("124.9") +/- ("0.01") - a frame from the past is left out
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:271: error: -[OhThreeTests.PictureTests testALongClipHeldSideways] : XCTAssertEqualWithAccuracy failed: ("0.0") is not equal to ("125.0") +/- ("0.01") - a frame from the past is left out
+2026-12-28 04:33:46.706998+0000 OhThree[37058:106915] [] (Fig) signalled err=-12900 at <>:1233
+Test Case '-[OhThreeTests.PictureTests testALongClipHeldSideways]' failed (4.417 seconds).
+Test Suite 'PictureTests' failed at 2026-12-28 04:33:46.864.
+	 Executed 1 test, with 16 failures (0 unexpected) in 4.417 (4.421) seconds
+Test Suite 'OhThreeTests.xctest' failed at 2026-12-28 04:33:46.865.
+	 Executed 1 test, with 16 failures (0 unexpected) in 4.417 (4.423) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 04:33:46.866.
+	 Executed 1 test, with 16 failures (0 unexpected) in 4.417 (4.424) seconds
+2026-12-28 04:34:22.169 xcodebuild[36146:101889] [MT] IDETestOperationsObserverDebug: 56.360 elapsed -- Testing started completed.
+2026-12-28 04:34:22.170 xcodebuild[36146:101889] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 04:34:22.170 xcodebuild[36146:101889] [MT] IDETestOperationsObserverDebug: 56.360 sec, +56.360 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_04-33-19-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

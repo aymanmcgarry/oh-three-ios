@@ -1,0 +1,69 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/ScreenTests/testSettingsWithAPlan"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 05:33:18.049054+0000 OhThreeUITests-Runner[17845:579183] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 05:33:21.660.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-28 05:33:21.661.
+Test Suite 'ScreenTests' started at 2026-12-28 05:33:21.661.
+Test Case '-[OhThreeUITests.ScreenTests testSettingsWithAPlan]' started.
+    t =     0.00s Start Test at 2026-12-28 05:33:21.662
+    t =     0.03s Set Up
+    t =     0.08s Open app.ohthree.camera
+    t =     0.09s     Launch app.ohthree.camera
+    t =     2.52s         Setting up automation session
+    t =     3.64s         Wait for app.ohthree.camera to idle
+    t =     5.16s Tap "start" Button
+    t =     5.16s     Wait for app.ohthree.camera to idle
+    t =     5.16s     Find the "start" Button
+    t =     5.20s     Check for interrupting elements affecting "start" Button
+    t =     5.24s     Synthesize event
+    t =     5.55s     Wait for app.ohthree.camera to idle
+    t =     5.61s Waiting 10.0s for "mainButton" Button to exist
+    t =     6.65s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =     6.65s         Checking existence of `"mainButton" Button`
+    t =     6.68s Tap "Options" Button
+    t =     6.68s     Wait for app.ohthree.camera to idle
+    t =     6.69s     Find the "Options" Button
+    t =     6.71s     Check for interrupting elements affecting "options" Button
+    t =     6.72s     Synthesize event
+    t =     7.02s     Wait for app.ohthree.camera to idle
+    t =     7.30s Waiting 5.0s for Button (First Match) to exist
+    t =     8.35s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     8.35s         Checking existence of `Button (First Match)`
+    t =     8.44s Find the Button (First Match)
+    t =     8.53s Find the "settings" Button
+    t =     8.61s Find the "settings" Button
+    t =     8.73s Find the "settings" Button
+    t =     8.84s Tap "settings" Button
+    t =     8.84s     Wait for app.ohthree.camera to idle
+    t =     8.84s     Find the "settings" Button
+    t =     8.90s     Check for interrupting elements affecting "settings" Button
+    t =     8.97s     Synthesize event
+    t =     9.27s     Wait for app.ohthree.camera to idle
+    t =     9.69s Waiting 5.0s for "Restore purchase" Button to exist
+    t =    10.74s     Checking `Expect predicate `existsNoRetry == 1` for object "Restore purchase" Button`
+    t =    10.74s         Checking existence of `"Restore purchase" Button`
+    t =    11.80s Checking existence of `Any (First Match)`
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/ScreenTests.swift:673: error: -[OhThreeUITests.ScreenTests testSettingsWithAPlan] : XCTAssertTrue failed
+    t =    12.14s Tear Down
+Test Case '-[OhThreeUITests.ScreenTests testSettingsWithAPlan]' failed (12.388 seconds).
+Test Suite 'ScreenTests' failed at 2026-12-28 05:33:34.050.
+	 Executed 1 test, with 1 failure (0 unexpected) in 12.388 (12.389) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-28 05:33:34.051.
+	 Executed 1 test, with 1 failure (0 unexpected) in 12.388 (12.390) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 05:33:34.051.
+	 Executed 1 test, with 1 failure (0 unexpected) in 12.388 (12.391) seconds
+2026-12-28 05:33:53.972 xcodebuild[17813:578916] [MT] IDETestOperationsObserverDebug: 38.788 elapsed -- Testing started completed.
+2026-12-28 05:33:53.972 xcodebuild[17813:578916] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 05:33:53.972 xcodebuild[17813:578916] [MT] IDETestOperationsObserverDebug: 38.788 sec, +38.788 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_05-33-12-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

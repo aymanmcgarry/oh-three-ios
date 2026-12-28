@@ -1,0 +1,81 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/ScreenTests/testTheAlbum"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 05:40:37.303385+0000 OhThreeUITests-Runner[42474:643499] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 05:40:40.482.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-28 05:40:40.483.
+Test Suite 'ScreenTests' started at 2026-12-28 05:40:40.483.
+Test Case '-[OhThreeUITests.ScreenTests testTheAlbum]' started.
+    t =     0.00s Start Test at 2026-12-28 05:40:40.484
+    t =     0.05s Set Up
+    t =     0.10s Open app.ohthree.camera
+    t =     0.10s     Launch app.ohthree.camera
+    t =     2.60s         Setting up automation session
+    t =     3.69s         Wait for app.ohthree.camera to idle
+    t =     5.19s Tap "start" Button
+    t =     5.19s     Wait for app.ohthree.camera to idle
+    t =     5.20s     Find the "start" Button
+    t =     5.28s     Check for interrupting elements affecting "start" Button
+    t =     5.30s     Synthesize event
+    t =     5.61s     Wait for app.ohthree.camera to idle
+    t =     5.61s Waiting 10.0s for "mainButton" Button to exist
+    t =     6.65s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =     6.65s         Checking existence of `"mainButton" Button`
+    t =     6.67s Tap "album" Button
+    t =     6.67s     Wait for app.ohthree.camera to idle
+    t =     6.68s     Find the "album" Button
+    t =     6.69s     Check for interrupting elements affecting "album" Button
+    t =     6.71s     Synthesize event
+    t =     7.02s     Wait for app.ohthree.camera to idle
+    t =     7.45s Waiting 5.0s for "Nothing here yet" StaticText to exist
+    t =     8.51s     Checking `Expect predicate `existsNoRetry == 1` for object "Nothing here yet" StaticText`
+    t =     8.51s         Checking existence of `"Nothing here yet" StaticText`
+    t =     8.54s Checking existence of `"More" Button`
+    t =     8.55s Tap "close" Button
+    t =     8.55s     Wait for app.ohthree.camera to idle
+    t =     8.55s     Find the "close" Button
+    t =     8.56s     Check for interrupting elements affecting "close" Button
+    t =     8.59s     Synthesize event
+    t =     8.88s     Wait for app.ohthree.camera to idle
+    t =     8.89s Waiting 5.0s for "Nothing here yet" StaticText to not exist
+    t =     9.93s     Checking `Expect predicate `existsNoRetry == 0` for object "Nothing here yet" StaticText`
+    t =     9.93s         Checking existence of `"Nothing here yet" StaticText`
+    t =     9.94s         Capturing element debug description
+    t =    10.96s     Checking `Expect predicate `existsNoRetry == 0` for object "Nothing here yet" StaticText`
+    t =    10.96s         Checking existence of `"Nothing here yet" StaticText`
+    t =    10.98s         Capturing element debug description
+    t =    11.93s     Checking `Expect predicate `existsNoRetry == 0` for object "Nothing here yet" StaticText`
+    t =    11.93s         Checking existence of `"Nothing here yet" StaticText`
+    t =    11.95s         Capturing element debug description
+    t =    12.91s     Checking `Expect predicate `existsNoRetry == 0` for object "Nothing here yet" StaticText`
+    t =    12.91s         Checking existence of `"Nothing here yet" StaticText`
+    t =    12.95s         Capturing element debug description
+    t =    13.90s     Checking `Expect predicate `existsNoRetry == 0` for object "Nothing here yet" StaticText`
+    t =    13.90s         Checking existence of `"Nothing here yet" StaticText`
+    t =    13.92s         Capturing element debug description
+    t =    13.92s     Checking existence of `"Nothing here yet" StaticText`
+    t =    13.95s Collecting debug information to assist test failure triage
+    t =    13.95s     Requesting snapshot of accessibility hierarchy for app with pid 43057
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/ScreenTests.swift:793: error: -[OhThreeUITests.ScreenTests testTheAlbum] : XCTAssertTrue failed
+    t =    14.18s Tear Down
+Test Case '-[OhThreeUITests.ScreenTests testTheAlbum]' failed (14.408 seconds).
+Test Suite 'ScreenTests' failed at 2026-12-28 05:40:54.892.
+	 Executed 1 test, with 1 failure (0 unexpected) in 14.408 (14.409) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-28 05:40:54.892.
+	 Executed 1 test, with 1 failure (0 unexpected) in 14.408 (14.409) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 05:40:54.893.
+	 Executed 1 test, with 1 failure (0 unexpected) in 14.408 (14.410) seconds
+2026-12-28 05:41:11.906 xcodebuild[42447:643278] [MT] IDETestOperationsObserverDebug: 37.834 elapsed -- Testing started completed.
+2026-12-28 05:41:11.906 xcodebuild[42447:643278] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 05:41:11.906 xcodebuild[42447:643278] [MT] IDETestOperationsObserverDebug: 37.834 sec, +37.834 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_05-40-31-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

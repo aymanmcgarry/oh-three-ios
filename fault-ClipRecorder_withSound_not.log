@@ -1,0 +1,48 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeTests/PictureTests/testAClipHasItsSound"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 04:30:18.256358+0000 OhThree[28034:79904] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 04:30:18.256947+0000 OhThree[28034:79904] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 04:30:18.257081+0000 OhThree[28034:79904] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 04:30:18.257188+0000 OhThree[28034:79904] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 04:30:18.257707+0000 OhThree[28034:79904] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 04:30:18.257857+0000 OhThree[28034:79904] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 04:30:18.258019+0000 OhThree[28034:79904] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 04:30:18.258118+0000 OhThree[28034:79904] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 04:30:18.258264+0000 OhThree[28034:79904] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 04:30:18.258361+0000 OhThree[28034:79904] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 04:30:19.147064+0000 OhThree[28034:79904] [trace] root draws: finished none, pay none
+2026-12-28 04:30:19.513482+0000 OhThree[28034:80658] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-28 04:30:19.705908+0000 OhThree[28034:79904] [trace] plan: look 2, state -1, price list false, open false
+2026-12-28 04:30:19.706116+0000 OhThree[28034:79904] [trace] plan: look 1, state -1, price list false, open false
+2026-12-28 04:30:19.705848+0000 OhThree[28034:80665] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2026-12-28 04:30:19.768326+0000 OhThree[28034:79904] [trace] plan: look 3, state -1, price list false, open false
+Test Suite 'Selected tests' started at 2026-12-28 04:30:23.440.
+Test Suite 'OhThreeTests.xctest' started at 2026-12-28 04:30:23.440.
+Test Suite 'PictureTests' started at 2026-12-28 04:30:23.440.
+Test Case '-[OhThreeTests.PictureTests testAClipHasItsSound]' started.
+2026-12-28 04:30:23.570635+0000 OhThree[28034:80665] [] (Fig) signalled err=0 at <>:85
+2026-12-28 04:30:23.642820+0000 OhThree[28034:80665] [trace] clip: file open, sound false
+2026-12-28 04:30:25.248243+0000 OhThree[28034:80659] [trace] clip: file open, sound true
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:319: error: -[OhThreeTests.PictureTests testAClipHasItsSound] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:319: error: -[OhThreeTests.PictureTests testAClipHasItsSound] : XCTAssertEqual failed: ("1") is not equal to ("0")
+Test Case '-[OhThreeTests.PictureTests testAClipHasItsSound]' failed (3.085 seconds).
+Test Suite 'PictureTests' failed at 2026-12-28 04:30:26.526.
+	 Executed 1 test, with 2 failures (0 unexpected) in 3.085 (3.086) seconds
+Test Suite 'OhThreeTests.xctest' failed at 2026-12-28 04:30:26.527.
+	 Executed 1 test, with 2 failures (0 unexpected) in 3.085 (3.087) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 04:30:26.527.
+	 Executed 1 test, with 2 failures (0 unexpected) in 3.085 (3.087) seconds
+2026-12-28 04:31:10.791 xcodebuild[27371:78107] [MT] IDETestOperationsObserverDebug: 62.725 elapsed -- Testing started completed.
+2026-12-28 04:31:10.791 xcodebuild[27371:78107] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 04:31:10.791 xcodebuild[27371:78107] [MT] IDETestOperationsObserverDebug: 62.725 sec, +62.725 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_04-30-02-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

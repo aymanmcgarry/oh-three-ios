@@ -1,0 +1,275 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/ScreenTests/testTheOptionsReachTheCamera"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 06:06:09.183688+0000 OhThreeUITests-Runner[14735:834268] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 06:06:12.911.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-28 06:06:12.912.
+Test Suite 'ScreenTests' started at 2026-12-28 06:06:12.912.
+Test Case '-[OhThreeUITests.ScreenTests testTheOptionsReachTheCamera]' started.
+    t =     0.00s Start Test at 2026-12-28 06:06:12.913
+    t =     0.06s Set Up
+    t =     0.22s Open app.ohthree.camera
+    t =     0.22s     Launch app.ohthree.camera
+    t =     3.56s         Setting up automation session
+    t =     5.17s         Wait for app.ohthree.camera to idle
+    t =     6.65s Tap "start" Button
+    t =     6.65s     Wait for app.ohthree.camera to idle
+    t =     6.66s     Find the "start" Button
+    t =     6.70s     Check for interrupting elements affecting "start" Button
+    t =     6.73s     Synthesize event
+    t =     7.04s     Wait for app.ohthree.camera to idle
+    t =     7.11s Waiting 10.0s for "mainButton" Button to exist
+    t =     8.17s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =     8.17s         Checking existence of `"mainButton" Button`
+    t =     8.20s Tap "options" Button
+    t =     8.20s     Wait for app.ohthree.camera to idle
+    t =     8.20s     Find the "options" Button
+    t =     8.21s     Check for interrupting elements affecting "options" Button
+    t =     8.23s     Synthesize event
+    t =     8.54s     Wait for app.ohthree.camera to idle
+    t =     8.85s Waiting 5.0s for "done" Button to exist
+    t =     9.87s     Checking `Expect predicate `existsNoRetry == 1` for object "done" Button`
+    t =     9.87s         Checking existence of `"done" Button`
+    t =    11.01s Checking existence of `Any (First Match)`
+    t =    11.15s Requesting snapshot of accessibility hierarchy for app with pid 15144
+    t =    11.43s Requesting snapshot of accessibility hierarchy for app with pid 15144
+AUDIT options: Optional(Attributes: Application, 0x10565c370, pid: 15144, label: 'Oh Three'
+Element subtree:
+ →Application, 0x10565c370, pid: 15144, label: 'Oh Three'
+    Window (Main), 0x10565c1d0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x105678cf0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x105678e10, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x105679380, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          Other, 0x10567b380, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10566c200, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10566c320, {{0.0, 0.0}, {402.0, 536.0}}, label: 'Live picture', value: 1.0×
+                Other, 0x105679980, {{0.0, 0.0}, {402.0, 536.0}}
+              StaticText, 0x105679aa0, {{151.7, 447.7}, {222.3, 20.0}}, label: 'Tap the date to change the year'
+              Button, 0x105679bc0, {{217.0, 475.7}, {185.0, 60.3}}, identifier: 'date', label: 'Date stamp '03 12 28'
+              Button, 0x105679ce0, {{14.0, 62.0}, {44.0, 44.0}}, identifier: 'bolt.badge.automatic.fill', label: 'Flash', value: Auto
+              Button, 0x105679e00, {{66.0, 62.0}, {44.0, 44.0}}, identifier: 'timer', label: 'Self timer', value: Off
+              Button, 0x105679f20, {{118.0, 62.0}, {44.0, 44.0}}, identifier: 'oneAfter', label: 'The one after', value: On
+              Button, 0x10567a040, {{170.0, 62.0}, {44.0, 44.0}}, identifier: 'options', label: 'Options'
+              Button, 0x10567a160, {{344.0, 62.0}, {44.0, 44.0}}, identifier: 'arrow.triangle.2.circlepath', label: 'Turn camera around'
+              Other, 0x10567a280, {{0.0, 540.0}, {402.0, 210.0}}, identifier: 'cameraPicker', label: 'Camera', value: Pocket 03, Free
+                Image, 0x10567a5e0, {{-361.0, 522.3}, {191.3, 191.3}}, label: 'camera-cool'
+                Image, 0x10567a700, {{-127.7, 522.3}, {191.0, 191.3}}, label: 'camera-handheld'
+                Image, 0x10567a820, {{68.3, 485.3}, {265.3, 265.3}}, label: 'camera-pocket'
+                Image, 0x10567a940, {{338.7, 522.3}, {191.0, 191.3}}, label: 'camera-flash'
+                Image, 0x10567aa60, {{588.0, 538.7}, {158.7, 158.7}}, label: 'camera-flip'
+                StaticText, 0x10567ab80, {{154.2, 699.3}, {93.7, 26.7}}, label: 'Pocket 03'
+                StaticText, 0x10566e8c0, {{187.3, 728.0}, {27.3, 18.7}}, label: 'Free'
+              Button, 0x106862b10, {{30.0, 774.0}, {52.0, 52.0}}, identifier: 'album', label: 'Album'
+              Button, 0x1068739d0, {{161.0, 760.0}, {80.0, 80.0}}, identifier: 'mainButton', label: 'Take photo'
+              Button, 0x106863ff0, {{320.0, 774.0}, {52.0, 52.0}}, identifier: 'mode', label: 'Switch to video'
+      Other, 0x106861f10, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106862030, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x10686bd60, {{0.0, 62.0}, {402.0, 812.0}}
+          Other, 0x10686be80, {{0.0, 62.0}, {402.0, 812.0}}
+            Other, 0x106870050, {{0.0, 62.0}, {402.0, 812.0}}
+              Other, 0x106870170, {{0.0, 62.0}, {402.0, 812.0}}
+                Other, 0x106870290, {{0.0, 62.0}, {402.0, 812.0}}
+                  Other, 0x1068703b0, {{0.0, 62.0}, {402.0, 812.0}}
+                    Other, 0x1068704d0, {{0.0, 62.0}, {402.0, 812.0}}
+                      Other, 0x1068705f0, {{0.0, 62.0}, {402.0, 812.0}}
+                        Other, 0x106870bd0, {{0.0, 62.0}, {402.0, 812.0}}
+                          Other, 0x106870cf0, {{0.0, 62.0}, {402.0, 812.0}}
+                            ScrollView, 0x106870e10, {{0.0, 62.0}, {402.0, 812.0}}
+                              Other, 0x106870f30, {{0.0, 142.0}, {402.0, 636.7}}
+                                StaticText, 0x106871050, {{66.0, 163.7}, {40.3, 22.7}}, label: 'Flash'
+                                Button, 0x1068716c0, {{326.7, 153.0}, {51.3, 44.0}}, label: 'Flash', value: Auto
+                                  Button, 0x1068717e0, {{326.7, 153.0}, {51.3, 44.0}}
+                                StaticText, 0x106871900, {{66.0, 229.7}, {75.0, 22.7}}, label: 'Self timer'
+                                Button, 0x106871a20, {{337.7, 219.0}, {40.3, 44.0}}, label: 'Self timer', value: Off
+                                  Button, 0x106871b40, {{337.7, 219.0}, {40.3, 44.0}}
+                                StaticText, 0x106871c60, {{66.0, 284.0}, {105.3, 22.7}}, label: 'The one after'
+                                StaticText, 0x106871d80, {{66.0, 308.7}, {199.0, 56.0}}, label: 'A second picture just after the pose, once everyone relaxes. The light glows first.'
+                                Switch, 0x106871ea0, {{317.0, 310.3}, {61.0, 28.0}}, label: 'The one after', value: 1
+                                  Switch, 0x106871fc0, {{317.0, 310.3}, {63.0, 28.0}}, value: 1
+                                StaticText, 0x1068720e0, {{66.0, 386.0}, {89.7, 22.7}}, label: 'Date stamp'
+                                StaticText, 0x106872200, {{66.0, 410.7}, {132.0, 18.7}}, label: 'Printed on the photo'
+                                Switch, 0x106872320, {{317.0, 393.7}, {61.0, 28.0}}, label: 'Date stamp', value: 1
+                                  Switch, 0x106872440, {{317.0, 393.7}, {63.0, 28.0}}, value: 1
+                                StaticText, 0x106872560, {{66.0, 452.0}, {34.3, 22.7}}, label: 'Year'
+                                StaticText, 0x106872680, {{66.0, 476.7}, {159.7, 18.7}}, label: 'Older years look rougher'
+                                Button, 0x1068727a0, {{319.0, 451.7}, {59.0, 44.0}}, identifier: 'yearPicker', label: 'Year', value: 2003
+                                  Button, 0x1068728c0, {{319.0, 451.7}, {59.0, 44.0}}
+                                StaticText, 0x1068729e0, {{24.0, 520.7}, {354.0, 96.0}}, label: 'Stamp example', value: '03 12 28
+                                StaticText, 0x106872b00, {{66.0, 640.7}, {170.0, 22.7}}, label: 'Keep a plain copy too'
+                                StaticText, 0x106872c20, {{66.0, 665.3}, {182.3, 37.3}}, label: 'Saved to Photos next to the finished one'
+                                Switch, 0x106872d40, {{317.0, 657.7}, {61.0, 28.0}}, identifier: 'plainCopy', label: 'Keep a plain copy too', value: 0
+                                  Switch, 0x106872e60, {{317.0, 657.7}, {63.0, 28.0}}, value: 0
+                                Button, 0x106872f80, {{24.0, 712.7}, {354.0, 66.0}}, identifier: 'settings', label: 'Settings, Your cameras, privacy, help'
+                                  Image, 0x1068730a0, {{27.0, 735.7}, {20.3, 20.3}}, identifier: 'gearshape', label: 'gearshape'
+                                  StaticText, 0x1068731c0, {{66.0, 724.0}, {64.0, 22.7}}, label: 'Settings'
+                                  StaticText, 0x1068732e0, {{66.0, 748.7}, {176.0, 18.7}}, label: 'Your cameras, privacy, help'
+                                  Image, 0x106873400, {{369.7, 739.3}, {7.7, 12.7}}, identifier: 'chevron.forward', label: 'Forward'
+                              Other, 0x106873520, {{369.0, 142.0}, {30.0, 670.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                Other, 0x106873640, {{396.0, 206.3}, {3.0, 608.7}}
+                              Other, 0x106873f50, {{369.0, 142.0}, {30.0, 670.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                Other, 0x106874070, {{396.0, 206.3}, {3.0, 608.7}}
+                            StaticText, 0x106874190, {{24.0, 83.5}, {94.0, 29.0}}, label: 'Options'
+                            Button, 0x1068742b0, {{300.0, 76.0}, {78.0, 44.0}}, identifier: 'done', label: 'Done'
+                    Other, 0x1068743d0, {{0.0, 62.0}, {402.0, 812.0}}
+                      Other, 0x1068744f0, {{0.0, 62.0}, {402.0, 812.0}}
+Path to element:
+ →Application, 0x10565c370, pid: 15144, label: 'Oh Three'
+Query chain:
+ →Find: Target Application 'app.ohthree.camera'
+  Output: {
+    Application, 0x1068772b0, pid: 15144, label: 'Oh Three'
+  }
+)
+    t =    11.51s Get all elements bound by index for: Elements matching predicate 'label == "Flash" OR identifier == "Flash"'
+    t =    11.59s Find the Button (Element at index 1)
+    t =    11.65s Find the "Flash" Button
+    t =    11.69s Tap "Flash" Button
+    t =    11.69s     Wait for app.ohthree.camera to idle
+    t =    11.70s     Find the "Flash" Button
+    t =    11.73s     Check for interrupting elements affecting "Flash" Button
+    t =    11.77s     Synthesize event
+    t =    12.09s     Wait for app.ohthree.camera to idle
+    t =    12.42s Checking existence of `"On" Button`
+    t =    14.33s Find the "On" Button
+    t =    14.63s Checking existence of `"On" Button`
+    t =    14.83s Find the "On" Button
+    t =    14.99s Checking existence of `"On" Button`
+    t =    15.11s Find the "On" Button
+    t =    15.26s Checking existence of `"On" Button`
+    t =    15.37s Find the "On" Button
+    t =    15.50s Waiting 5.0s for "On" Button to exist
+    t =    16.51s     Checking `Expect predicate `existsNoRetry == 1` for object "On" Button`
+    t =    16.51s         Checking existence of `"On" Button`
+    t =    16.58s Tap "On" Button
+    t =    16.58s     Wait for app.ohthree.camera to idle
+    t =    16.59s     Find the "On" Button
+    t =    16.69s     Check for interrupting elements affecting "On" Button
+    t =    16.77s     Synthesize event
+    t =    17.08s     Wait for app.ohthree.camera to idle
+    t =    19.60s Get all elements bound by index for: Elements matching predicate 'label == "Self timer" OR identifier == "Self timer"'
+    t =    19.65s Find the Button (Element at index 1)
+    t =    19.70s Find the "Self timer" Button
+    t =    19.76s Tap "Self timer" Button
+    t =    19.76s     Wait for app.ohthree.camera to idle
+    t =    19.76s     Find the "Self timer" Button
+    t =    19.80s     Check for interrupting elements affecting "Self timer" Button
+    t =    19.85s     Synthesize event
+    t =    20.22s     Wait for app.ohthree.camera to idle
+    t =    21.38s Checking existence of `"10 seconds" Button`
+    t =    21.61s Find the "10 seconds" Button
+    t =    21.78s Checking existence of `"10 seconds" Button`
+    t =    21.84s Find the "10 seconds" Button
+    t =    21.93s Checking existence of `"10 seconds" Button`
+    t =    22.02s Find the "10 seconds" Button
+    t =    22.16s Checking existence of `"10 seconds" Button`
+    t =    22.25s Find the "10 seconds" Button
+    t =    22.37s Waiting 5.0s for "10 seconds" Button to exist
+    t =    23.42s     Checking `Expect predicate `existsNoRetry == 1` for object "10 seconds" Button`
+    t =    23.42s         Checking existence of `"10 seconds" Button`
+    t =    23.52s Tap "10 seconds" Button
+    t =    23.52s     Wait for app.ohthree.camera to idle
+    t =    23.53s     Find the "10 seconds" Button
+    t =    23.65s     Check for interrupting elements affecting "10 seconds" Button
+    t =    23.71s     Synthesize event
+    t =    24.01s     Wait for app.ohthree.camera to idle
+    t =    26.50s Find the "The one after" Switch
+    t =    26.58s Find the "The one after" Switch
+    t =    26.66s Find the "The one after" Switch
+    t =    26.76s Find the "The one after" Switch
+    t =    26.84s Find the "The one after" Switch
+    t =    26.88s Checking existence of `Switch (First Match)`
+    t =    26.95s Tap Switch (First Match)
+    t =    26.96s     Wait for app.ohthree.camera to idle
+    t =    26.96s     Find the Switch (First Match)
+    t =    27.03s     Check for interrupting elements affecting "1" Switch
+    t =    27.09s     Synthesize event
+    t =    27.41s     Wait for app.ohthree.camera to idle
+    t =    28.73s Find the "The one after" Switch
+    t =    28.79s Get all elements bound by index for: Elements matching predicate 'label == "yearPicker" OR identifier == "yearPicker"'
+    t =    28.83s Find the Button (Element at index 0)
+    t =    28.89s Find the "yearPicker" Button
+    t =    28.92s Tap "yearPicker" Button
+    t =    28.92s     Wait for app.ohthree.camera to idle
+    t =    28.92s     Find the "yearPicker" Button
+    t =    28.95s     Check for interrupting elements affecting "yearPicker" Button
+    t =    29.08s     Synthesize event
+    t =    29.39s     Wait for app.ohthree.camera to idle
+    t =    30.73s Checking existence of `"2005" Button`
+    t =    31.18s Find the "2005" Button
+    t =    31.54s Checking existence of `"2005" Button`
+    t =    31.84s Find the "2005" Button
+    t =    32.14s Checking existence of `"2005" Button`
+    t =    32.34s Find the "2005" Button
+    t =    32.60s Checking existence of `"2005" Button`
+    t =    32.79s Find the "2005" Button
+    t =    33.15s Waiting 5.0s for "2005" Button to exist
+    t =    34.15s     Checking `Expect predicate `existsNoRetry == 1` for object "2005" Button`
+    t =    34.15s         Checking existence of `"2005" Button`
+    t =    34.39s Tap "2005" Button
+    t =    34.39s     Wait for app.ohthree.camera to idle
+    t =    34.40s     Find the "2005" Button
+    t =    34.64s     Check for interrupting elements affecting "2005" Button
+    t =    34.77s     Synthesize event
+    t =    35.09s     Wait for app.ohthree.camera to idle
+    t =    37.62s Find the "Stamp example" Any
+    t =    37.92s Find the "plainCopy" Switch
+    t =    38.13s Find the "plainCopy" Switch
+    t =    38.33s Find the "plainCopy" Switch
+    t =    38.51s Find the "plainCopy" Switch
+    t =    38.64s Find the "plainCopy" Switch
+    t =    38.75s Checking existence of `Switch (First Match)`
+    t =    38.88s Tap Switch (First Match)
+    t =    38.88s     Wait for app.ohthree.camera to idle
+    t =    38.88s     Find the Switch (First Match)
+    t =    39.05s     Check for interrupting elements affecting "0" Switch
+    t =    39.11s     Synthesize event
+    t =    39.42s     Wait for app.ohthree.camera to idle
+    t =    40.75s Find the "plainCopy" Switch
+    t =    40.95s Tap "done" Button
+    t =    40.95s     Wait for app.ohthree.camera to idle
+    t =    40.96s     Find the "done" Button
+    t =    41.02s     Check for interrupting elements affecting "done" Button
+    t =    41.08s     Synthesize event
+    t =    41.39s     Wait for app.ohthree.camera to idle
+    t =    41.40s Waiting 5.0s for "done" Button to not exist
+    t =    42.42s     Checking `Expect predicate `existsNoRetry == 0` for object "done" Button`
+    t =    42.42s         Checking existence of `"done" Button`
+    t =    42.46s         Capturing element debug description
+    t =    43.40s     Checking `Expect predicate `existsNoRetry == 0` for object "done" Button`
+    t =    43.40s         Checking existence of `"done" Button`
+    t =    43.47s         Capturing element debug description
+    t =    44.42s     Checking `Expect predicate `existsNoRetry == 0` for object "done" Button`
+    t =    44.42s         Checking existence of `"done" Button`
+    t =    44.48s         Capturing element debug description
+    t =    45.42s     Checking `Expect predicate `existsNoRetry == 0` for object "done" Button`
+    t =    45.42s         Checking existence of `"done" Button`
+    t =    45.45s         Capturing element debug description
+    t =    46.41s     Checking `Expect predicate `existsNoRetry == 0` for object "done" Button`
+    t =    46.41s         Checking existence of `"done" Button`
+    t =    46.46s         Capturing element debug description
+    t =    46.46s     Checking existence of `"done" Button`
+    t =    46.50s Collecting debug information to assist test failure triage
+    t =    46.50s     Requesting snapshot of accessibility hierarchy for app with pid 15144
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/ScreenTests.swift:750: error: -[OhThreeUITests.ScreenTests testTheOptionsReachTheCamera] : XCTAssertTrue failed
+    t =    46.97s Tear Down
+Test Case '-[OhThreeUITests.ScreenTests testTheOptionsReachTheCamera]' failed (47.389 seconds).
+Test Suite 'ScreenTests' failed at 2026-12-28 06:07:00.302.
+	 Executed 1 test, with 1 failure (0 unexpected) in 47.389 (47.390) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-28 06:07:00.303.
+	 Executed 1 test, with 1 failure (0 unexpected) in 47.389 (47.391) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 06:07:00.303.
+	 Executed 1 test, with 1 failure (0 unexpected) in 47.389 (47.392) seconds
+2026-12-28 06:07:30.758 xcodebuild[14525:833651] [MT] IDETestOperationsObserverDebug: 84.959 elapsed -- Testing started completed.
+2026-12-28 06:07:30.759 xcodebuild[14525:833651] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 06:07:30.759 xcodebuild[14525:833651] [MT] IDETestOperationsObserverDebug: 84.959 sec, +84.959 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_06-06-03-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

@@ -1,0 +1,45 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeTests/PictureTests/testClipIsWritten"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 04:37:40.825924+0000 OhThree[49704:138467] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 04:37:40.827280+0000 OhThree[49704:138467] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 04:37:40.828572+0000 OhThree[49704:138467] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 04:37:40.828752+0000 OhThree[49704:138467] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 04:37:40.828847+0000 OhThree[49704:138467] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 04:37:40.828916+0000 OhThree[49704:138467] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 04:37:40.829563+0000 OhThree[49704:138467] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 04:37:40.829660+0000 OhThree[49704:138467] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 04:37:40.829771+0000 OhThree[49704:138467] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 04:37:40.829837+0000 OhThree[49704:138467] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 04:37:41.856895+0000 OhThree[49704:138467] [trace] root draws: finished none, pay none
+2026-12-28 04:37:42.547563+0000 OhThree[49704:138467] [trace] plan: look 2, state -1, price list false, open false
+2026-12-28 04:37:42.567214+0000 OhThree[49704:138467] [trace] plan: look 1, state -1, price list false, open false
+2026-12-28 04:37:46.807239+0000 OhThree[49704:138467] [trace] plan: look 3, state -1, price list false, open false
+Test Suite 'Selected tests' started at 2026-12-28 04:37:46.845.
+Test Suite 'OhThreeTests.xctest' started at 2026-12-28 04:37:46.846.
+Test Suite 'PictureTests' started at 2026-12-28 04:37:46.846.
+Test Case '-[OhThreeTests.PictureTests testClipIsWritten]' started.
+2026-12-28 04:37:47.184475+0000 OhThree[49704:139409] [] (Fig) signalled err=0 at <>:85
+2026-12-28 04:37:47.237428+0000 OhThree[49704:139409] [trace] clip: file open, sound false
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:185: error: -[OhThreeTests.PictureTests testClipIsWritten] : XCTAssertGreaterThan failed: ("0.0") is not greater than ("0.7")
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:186: error: -[OhThreeTests.PictureTests testClipIsWritten] : failed: caught error: "clipFailed"
+Test Case '-[OhThreeTests.PictureTests testClipIsWritten]' failed (1.467 seconds).
+Test Suite 'PictureTests' failed at 2026-12-28 04:37:48.317.
+	 Executed 1 test, with 2 failures (1 unexpected) in 1.467 (1.471) seconds
+Test Suite 'OhThreeTests.xctest' failed at 2026-12-28 04:37:48.318.
+	 Executed 1 test, with 2 failures (1 unexpected) in 1.467 (1.472) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 04:37:48.318.
+	 Executed 1 test, with 2 failures (1 unexpected) in 1.467 (1.473) seconds
+2026-12-28 04:38:18.950 xcodebuild[48780:136230] [MT] IDETestOperationsObserverDebug: 48.003 elapsed -- Testing started completed.
+2026-12-28 04:38:18.950 xcodebuild[48780:136230] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 04:38:18.950 xcodebuild[48780:136230] [MT] IDETestOperationsObserverDebug: 48.003 sec, +48.003 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_04-37-26-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

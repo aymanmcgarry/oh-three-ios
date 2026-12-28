@@ -1,0 +1,78 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/ScreenTests/testFocusAndLight"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 05:24:24.631089+0000 OhThreeUITests-Runner[90904:507696] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 05:24:29.677.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-28 05:24:29.678.
+Test Suite 'ScreenTests' started at 2026-12-28 05:24:29.678.
+Test Case '-[OhThreeUITests.ScreenTests testFocusAndLight]' started.
+    t =     0.00s Start Test at 2026-12-28 05:24:29.679
+    t =     0.09s Set Up
+    t =     0.29s Open app.ohthree.camera
+    t =     0.29s     Launch app.ohthree.camera
+    t =     3.89s         Setting up automation session
+    t =     5.81s         Wait for app.ohthree.camera to idle
+    t =     7.67s Tap "start" Button
+    t =     7.67s     Wait for app.ohthree.camera to idle
+    t =     7.67s     Find the "start" Button
+    t =     7.74s     Check for interrupting elements affecting "start" Button
+    t =     7.78s     Synthesize event
+    t =     8.10s     Wait for app.ohthree.camera to idle
+    t =     8.21s Waiting 10.0s for "mainButton" Button to exist
+    t =     9.24s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =     9.24s         Checking existence of `"mainButton" Button`
+    t =     9.27s Checking existence of `"Live picture" Any`
+    t =     9.29s Find the "Live picture" Any
+    t =     9.62s Checking existence of `"Live picture" Any`
+    t =     9.67s Find the "Live picture" Any
+    t =     9.92s Press "Live picture" Any[0.50, 0.60] for 0.1 seconds, then drag to "Live picture" Any[0.50, 0.30] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =     9.92s     Wait for app.ohthree.camera to idle
+    t =     9.93s     Find the "Live picture" Any
+    t =     9.96s     Check for interrupting elements affecting "Live picture" Other
+    t =    10.01s     Synthesize event
+    t =    10.01s         Find the "Live picture" Other
+    t =    10.04s         Find the "Live picture" Other
+    t =    10.10s         Find the "Live picture" Any
+    t =    10.13s         Find the "Live picture" Other
+    t =    10.16s         Find the "Live picture" Other
+    t =    10.84s     Wait for app.ohthree.camera to idle
+    t =    11.25s Checking existence of `"Live picture" Any`
+    t =    11.27s Find the "Live picture" Any
+    t =    11.54s Checking existence of `"Live picture" Any`
+    t =    11.56s Find the "Live picture" Any
+AUDIT difference without the square: 0.0018836238198983246
+    t =    11.81s Tap "Live picture" Any[0.50, 0.50]
+    t =    11.81s     Wait for app.ohthree.camera to idle
+    t =    11.83s     Find the "Live picture" Any
+    t =    11.87s     Check for interrupting elements affecting "Live picture" Other
+    t =    11.94s     Synthesize event
+    t =    11.94s         Find the "Live picture" Other
+    t =    11.97s         Find the "Live picture" Other
+    t =    12.01s         Find the "Live picture" Other
+    t =    12.34s     Wait for app.ohthree.camera to idle
+    t =    12.75s Checking existence of `"Live picture" Any`
+    t =    12.78s Find the "Live picture" Any
+AUDIT difference with the square: 0.0019017792302105973
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/ScreenTests.swift:419: error: -[OhThreeUITests.ScreenTests testFocusAndLight] : XCTAssertGreaterThan failed: ("0.0019017792302105973") is not greater than ("0.007883623819898326")
+    t =    13.36s Tear Down
+Test Case '-[OhThreeUITests.ScreenTests testFocusAndLight]' failed (13.652 seconds).
+Test Suite 'ScreenTests' failed at 2026-12-28 05:24:43.331.
+	 Executed 1 test, with 1 failure (0 unexpected) in 13.652 (13.653) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-28 05:24:43.332.
+	 Executed 1 test, with 1 failure (0 unexpected) in 13.652 (13.654) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 05:24:43.333.
+	 Executed 1 test, with 1 failure (0 unexpected) in 13.652 (13.656) seconds
+2026-12-28 05:25:11.632 xcodebuild[90741:507118] [MT] IDETestOperationsObserverDebug: 52.963 elapsed -- Testing started completed.
+2026-12-28 05:25:11.633 xcodebuild[90741:507118] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 05:25:11.633 xcodebuild[90741:507118] [MT] IDETestOperationsObserverDebug: 52.963 sec, +52.963 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_05-24-15-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

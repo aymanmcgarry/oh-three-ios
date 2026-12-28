@@ -1,0 +1,121 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/ScreenTests/testTheRowOfCameras"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 06:26:36.682804+0000 OhThreeUITests-Runner[67745:972139] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 06:26:41.595.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-28 06:26:41.595.
+Test Suite 'ScreenTests' started at 2026-12-28 06:26:41.595.
+Test Case '-[OhThreeUITests.ScreenTests testTheRowOfCameras]' started.
+    t =     0.00s Start Test at 2026-12-28 06:26:41.597
+    t =     0.16s Set Up
+    t =     0.29s Open app.ohthree.camera
+    t =     0.29s     Launch app.ohthree.camera
+    t =     5.50s         Setting up automation session
+    t =     8.00s         Wait for app.ohthree.camera to idle
+    t =     9.66s Tap "start" Button
+    t =     9.66s     Wait for app.ohthree.camera to idle
+    t =     9.67s     Find the "start" Button
+    t =     9.82s     Check for interrupting elements affecting "start" Button
+    t =     9.90s     Synthesize event
+    t =    10.23s     Wait for app.ohthree.camera to idle
+    t =    10.27s Waiting 10.0s for "mainButton" Button to exist
+    t =    11.34s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =    11.34s         Checking existence of `"mainButton" Button`
+    t =    11.41s Find the "cameraPicker" Any
+    t =    11.48s Checking existence of `"cameraPicker" Any`
+    t =    11.60s Find the "cameraPicker" Any
+    t =    11.91s Swipe left "cameraPicker" Any
+    t =    11.91s     Wait for app.ohthree.camera to idle
+    t =    11.91s     Find the "cameraPicker" Any
+    t =    11.97s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    12.11s     Synthesize event
+    t =    12.61s     Wait for app.ohthree.camera to idle
+    t =    12.68s Find the "cameraPicker" Any
+    t =    14.16s Checking existence of `"cameraPicker" Any`
+    t =    14.31s Find the "cameraPicker" Any
+AUDIT difference another camera: 0.41867737835875146
+    t =    14.56s Swipe right "cameraPicker" Any
+    t =    14.56s     Wait for app.ohthree.camera to idle
+    t =    14.57s     Find the "cameraPicker" Any
+    t =    14.69s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    14.82s     Synthesize event
+    t =    15.82s     Wait for app.ohthree.camera to idle
+    t =    15.99s Find the "cameraPicker" Any
+    t =    18.31s Checking existence of `"cameraPicker" Any`
+    t =    19.08s Find the "cameraPicker" Any
+AUDIT difference back in place: 0.0
+    t =    19.37s Tap "cameraPicker" Any[0.97, 0.40]
+    t =    19.37s     Wait for app.ohthree.camera to idle
+    t =    19.38s     Find the "cameraPicker" Any
+    t =    19.82s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    20.13s     Synthesize event
+    t =    20.13s         Find the "cameraPicker" Other
+    t =    20.94s         Find the "cameraPicker" Other
+    t =    21.16s         Find the "cameraPicker" Other
+    t =    21.63s     Wait for app.ohthree.camera to idle
+    t =    21.66s Find the "cameraPicker" Any
+    t =    23.51s Tap "cameraPicker" Any[0.03, 0.40]
+    t =    23.51s     Wait for app.ohthree.camera to idle
+    t =    23.52s     Find the "cameraPicker" Any
+    t =    23.69s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    23.82s     Synthesize event
+    t =    23.82s         Find the "cameraPicker" Other
+    t =    24.21s         Find the "cameraPicker" Other
+    t =    24.53s         Find the "cameraPicker" Other
+    t =    25.05s     Wait for app.ohthree.camera to idle
+    t =    25.07s Find the "cameraPicker" Any
+    t =    26.22s Checking existence of `"cameraPicker" Any`
+    t =    26.24s Find the "cameraPicker" Any
+AUDIT difference back in place after pressing: 0.0
+    t =    26.39s Press "cameraPicker" Any[0.50, 0.40] for 0.1 seconds, then drag to "cameraPicker" Any[0.56, 0.40] with velocity of 250.00 pixels per second, and then hold for 0.5 seconds 
+    t =    26.39s     Wait for app.ohthree.camera to idle
+    t =    26.40s     Find the "cameraPicker" Any
+    t =    26.43s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    26.50s     Synthesize event
+    t =    26.50s         Find the "cameraPicker" Other
+    t =    26.54s         Find the "cameraPicker" Other
+    t =    26.68s         Find the "cameraPicker" Any
+    t =    26.86s         Find the "cameraPicker" Other
+    t =    26.98s         Find the "cameraPicker" Other
+    t =    28.15s     Wait for app.ohthree.camera to idle
+    t =    29.18s Find the "cameraPicker" Any
+    t =    29.29s Checking existence of `"cameraPicker" Any`
+    t =    29.40s Find the "cameraPicker" Any
+AUDIT difference after a nudge: 0.0
+    t =    29.64s Press "cameraPicker" Other[0.50, 0.40] for 0.1 seconds, then drag to "cameraPicker" Any[0.44, 0.40] with velocity of 250.00 pixels per second, and then hold for 0.5 seconds 
+    t =    29.65s     Wait for app.ohthree.camera to idle
+    t =    29.67s     Find the "cameraPicker" Other
+    t =    29.80s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    29.93s     Synthesize event
+    t =    29.93s         Find the "cameraPicker" Other
+    t =    29.99s         Find the "cameraPicker" Other
+    t =    30.11s         Find the "cameraPicker" Any
+    t =    30.21s         Find the "cameraPicker" Other
+    t =    30.32s         Find the "cameraPicker" Other
+    t =    31.43s     Wait for app.ohthree.camera to idle
+    t =    32.45s Find the "cameraPicker" Any
+    t =    32.55s Checking existence of `"cameraPicker" Any`
+    t =    32.64s Find the "cameraPicker" Any
+AUDIT difference after a nudge: 0.0
+    t =    32.83s Tear Down
+Test Case '-[OhThreeUITests.ScreenTests testTheRowOfCameras]' passed (33.428 seconds).
+Test Suite 'ScreenTests' passed at 2026-12-28 06:27:15.025.
+	 Executed 1 test, with 0 failures (0 unexpected) in 33.428 (33.430) seconds
+Test Suite 'OhThreeUITests.xctest' passed at 2026-12-28 06:27:15.026.
+	 Executed 1 test, with 0 failures (0 unexpected) in 33.428 (33.430) seconds
+Test Suite 'Selected tests' passed at 2026-12-28 06:27:15.026.
+	 Executed 1 test, with 0 failures (0 unexpected) in 33.428 (33.431) seconds
+2026-12-28 06:27:15.898 xcodebuild[67317:971010] [MT] IDETestOperationsObserverDebug: 46.396 elapsed -- Testing started completed.
+2026-12-28 06:27:15.898 xcodebuild[67317:971010] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 06:27:15.898 xcodebuild[67317:971010] [MT] IDETestOperationsObserverDebug: 46.396 sec, +46.396 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_06-26-24-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

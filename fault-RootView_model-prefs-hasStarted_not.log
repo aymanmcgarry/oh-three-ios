@@ -1,0 +1,53 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/ScreenTests/testLeavingAndComingBack"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 05:29:11.741874+0000 OhThreeUITests-Runner[6261:547482] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 05:29:16.714.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-28 05:29:16.715.
+Test Suite 'ScreenTests' started at 2026-12-28 05:29:16.716.
+Test Case '-[OhThreeUITests.ScreenTests testLeavingAndComingBack]' started.
+    t =     0.00s Start Test at 2026-12-28 05:29:16.720
+    t =     0.11s Set Up
+    t =     0.34s Open app.ohthree.camera
+    t =     0.34s     Launch app.ohthree.camera
+    t =     4.62s         Setting up automation session
+    t =     7.20s         Wait for app.ohthree.camera to idle
+    t =     9.60s Tap "start" Button
+    t =     9.60s     Wait for app.ohthree.camera to idle
+    t =     9.62s     Find the "start" Button
+    t =    10.74s         Find the "start" Button (retry 1)
+    t =    11.77s         Find the "start" Button (retry 2)
+    t =    11.79s Requesting snapshot of accessibility hierarchy for app with pid 6326
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/AppCase.swift:86: error: -[OhThreeUITests.ScreenTests testLeavingAndComingBack] : Failed to tap "start" Button: No matches found for Elements matching predicate '"start" IN identifiers' from input {(
+    Button, identifier: 'date', label: 'Date stamp '03 12 28',
+    Button, identifier: 'bolt.badge.automatic.fill', label: 'Flash', value: Auto,
+    Button, identifier: 'timer', label: 'Self timer', value: Off,
+    Button, identifier: 'oneAfter', label: 'The one after', value: On,
+    Button, identifier: 'options', label: 'Options',
+    Button, identifier: 'arrow.triangle.2.circlepath', label: 'Turn camera around',
+    Button, identifier: 'album', label: 'Album',
+    Button, identifier: 'mainButton', label: 'Take photo', Disabled,
+    Button, identifier: 'mode', label: 'Switch to video'
+)}
+    t =    12.14s Tear Down
+Test Case '-[OhThreeUITests.ScreenTests testLeavingAndComingBack]' failed (12.397 seconds).
+Test Suite 'ScreenTests' failed at 2026-12-28 05:29:29.116.
+	 Executed 1 test, with 1 failure (0 unexpected) in 12.397 (12.400) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-28 05:29:29.117.
+	 Executed 1 test, with 1 failure (0 unexpected) in 12.397 (12.401) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 05:29:29.117.
+	 Executed 1 test, with 1 failure (0 unexpected) in 12.397 (12.404) seconds
+2026-12-28 05:29:56.156 xcodebuild[4973:544515] [MT] IDETestOperationsObserverDebug: 50.449 elapsed -- Testing started completed.
+2026-12-28 05:29:56.156 xcodebuild[4973:544515] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 05:29:56.157 xcodebuild[4973:544515] [MT] IDETestOperationsObserverDebug: 50.449 sec, +50.449 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_05-28-57-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

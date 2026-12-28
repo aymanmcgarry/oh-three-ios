@@ -1,0 +1,96 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/ScreenTests/testTheButtonsOnTheCamera"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 05:47:09.697889+0000 OhThreeUITests-Runner[62604:698385] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 05:47:13.974.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-28 05:47:13.975.
+Test Suite 'ScreenTests' started at 2026-12-28 05:47:13.975.
+Test Case '-[OhThreeUITests.ScreenTests testTheButtonsOnTheCamera]' started.
+    t =     0.00s Start Test at 2026-12-28 05:47:13.976
+    t =     0.09s Set Up
+    t =     0.27s Open app.ohthree.camera
+    t =     0.27s     Launch app.ohthree.camera
+    t =     4.64s         Setting up automation session
+    t =     7.54s         Wait for app.ohthree.camera to idle
+    t =     9.56s Tap "start" Button
+    t =     9.56s     Wait for app.ohthree.camera to idle
+    t =     9.70s     Find the "start" Button
+    t =     9.91s     Check for interrupting elements affecting "start" Button
+    t =    10.02s     Synthesize event
+    t =    10.36s     Wait for app.ohthree.camera to idle
+    t =    10.56s Waiting 10.0s for "mainButton" Button to exist
+    t =    11.60s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =    11.61s         Checking existence of `"mainButton" Button`
+    t =    11.64s Find the "Flash" Button
+    t =    11.65s Tap "bolt.badge.automatic.fill" Button
+    t =    11.65s     Wait for app.ohthree.camera to idle
+    t =    11.66s     Find the "bolt.badge.automatic.fill" Button
+    t =    11.70s     Check for interrupting elements affecting "bolt.badge.automatic.fill" Button
+    t =    11.74s     Synthesize event
+    t =    12.04s     Wait for app.ohthree.camera to idle
+    t =    12.10s Find the "bolt.badge.automatic.fill" Button
+    t =    12.22s Tap "bolt.fill" Button
+    t =    12.22s     Wait for app.ohthree.camera to idle
+    t =    12.23s     Find the "bolt.fill" Button
+    t =    12.32s     Check for interrupting elements affecting "bolt.fill" Button
+    t =    12.43s     Synthesize event
+    t =    12.79s     Wait for app.ohthree.camera to idle
+    t =    12.81s Find the "bolt.fill" Button
+    t =    12.90s Tap "bolt.slash.fill" Button
+    t =    12.90s     Wait for app.ohthree.camera to idle
+    t =    12.91s     Find the "bolt.slash.fill" Button
+    t =    12.94s     Check for interrupting elements affecting "bolt.slash.fill" Button
+    t =    13.03s     Synthesize event
+    t =    13.34s     Wait for app.ohthree.camera to idle
+    t =    13.34s Find the "bolt.slash.fill" Button
+    t =    13.36s Tap "oneAfter" Button
+    t =    13.36s     Wait for app.ohthree.camera to idle
+    t =    13.36s     Find the "oneAfter" Button
+    t =    13.41s     Check for interrupting elements affecting "oneAfter" Button
+    t =    13.46s     Synthesize event
+    t =    13.80s     Wait for app.ohthree.camera to idle
+    t =    13.80s Find the "oneAfter" Button
+    t =    13.83s Tap "oneAfter" Button
+    t =    13.83s     Wait for app.ohthree.camera to idle
+    t =    13.83s     Find the "oneAfter" Button
+    t =    13.84s     Check for interrupting elements affecting "oneAfter" Button
+    t =    13.86s     Synthesize event
+    t =    14.18s     Wait for app.ohthree.camera to idle
+    t =    14.18s Find the "oneAfter" Button
+    t =    14.20s Tap "Self timer" Button
+    t =    14.20s     Wait for app.ohthree.camera to idle
+    t =    14.21s     Find the "Self timer" Button
+    t =    14.23s     Check for interrupting elements affecting "Self timer" Button
+    t =    14.26s     Synthesize event
+    t =    14.57s     Wait for app.ohthree.camera to idle
+    t =    14.58s Find the "Self timer" Button
+    t =    14.63s Tap "timer" Button
+    t =    14.63s     Wait for app.ohthree.camera to idle
+    t =    14.63s     Find the "timer" Button
+    t =    14.65s     Check for interrupting elements affecting "timer" Button
+    t =    14.68s     Synthesize event
+    t =    15.01s     Wait for app.ohthree.camera to idle
+    t =    15.02s Find the "timer" Button
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/ScreenTests.swift:277: error: -[OhThreeUITests.ScreenTests testTheButtonsOnTheCamera] : XCTAssertTrue failed - the timer button shows its seconds
+    t =    17.62s Tear Down
+Test Case '-[OhThreeUITests.ScreenTests testTheButtonsOnTheCamera]' failed (17.930 seconds).
+Test Suite 'ScreenTests' failed at 2026-12-28 05:47:31.906.
+	 Executed 1 test, with 1 failure (0 unexpected) in 17.930 (17.931) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-28 05:47:31.907.
+	 Executed 1 test, with 1 failure (0 unexpected) in 17.930 (17.932) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 05:47:31.907.
+	 Executed 1 test, with 1 failure (0 unexpected) in 17.930 (17.934) seconds
+2026-12-28 05:48:00.880 xcodebuild[62346:697602] [MT] IDETestOperationsObserverDebug: 56.607 elapsed -- Testing started completed.
+2026-12-28 05:48:00.881 xcodebuild[62346:697602] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 05:48:00.881 xcodebuild[62346:697602] [MT] IDETestOperationsObserverDebug: 56.607 sec, +56.607 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_05-46-59-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

@@ -1,0 +1,138 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/ScreenTests/testSettingsWithoutAPlan"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 05:38:35.128293+0000 OhThreeUITests-Runner[35472:625244] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 05:38:38.379.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-28 05:38:38.379.
+Test Suite 'ScreenTests' started at 2026-12-28 05:38:38.379.
+Test Case '-[OhThreeUITests.ScreenTests testSettingsWithoutAPlan]' started.
+    t =     0.00s Start Test at 2026-12-28 05:38:38.381
+    t =     0.03s Set Up
+    t =     0.17s Open app.ohthree.camera
+    t =     0.17s     Launch app.ohthree.camera
+    t =     2.51s         Setting up automation session
+    t =     3.80s         Wait for app.ohthree.camera to idle
+    t =     5.39s Tap "start" Button
+    t =     5.39s     Wait for app.ohthree.camera to idle
+    t =     5.39s     Find the "start" Button
+    t =     5.47s     Check for interrupting elements affecting "start" Button
+    t =     5.51s     Synthesize event
+    t =     5.83s     Wait for app.ohthree.camera to idle
+    t =     5.84s Waiting 10.0s for "mainButton" Button to exist
+    t =     6.91s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =     6.91s         Checking existence of `"mainButton" Button`
+    t =     6.94s Tap "Options" Button
+    t =     6.94s     Wait for app.ohthree.camera to idle
+    t =     6.94s     Find the "Options" Button
+    t =     6.95s     Check for interrupting elements affecting "options" Button
+    t =     6.98s     Synthesize event
+    t =     7.28s     Wait for app.ohthree.camera to idle
+    t =     7.51s Waiting 5.0s for Button (First Match) to exist
+    t =     8.57s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     8.57s         Checking existence of `Button (First Match)`
+    t =     8.65s Find the Button (First Match)
+    t =     8.72s Find the "settings" Button
+    t =     8.80s Find the "settings" Button
+    t =     8.88s Find the "settings" Button
+    t =     8.95s Tap "settings" Button
+    t =     8.95s     Wait for app.ohthree.camera to idle
+    t =     8.96s     Find the "settings" Button
+    t =     9.00s     Check for interrupting elements affecting "settings" Button
+    t =     9.04s     Synthesize event
+    t =     9.35s     Wait for app.ohthree.camera to idle
+    t =     9.75s Waiting 5.0s for "Restore purchase" Button to exist
+    t =    10.80s     Checking `Expect predicate `existsNoRetry == 1` for object "Restore purchase" Button`
+    t =    10.80s         Checking existence of `"Restore purchase" Button`
+    t =    11.88s Tap "Restore purchase" Button
+    t =    11.88s     Wait for app.ohthree.camera to idle
+    t =    11.89s     Find the "Restore purchase" Button
+    t =    11.93s     Check for interrupting elements affecting "Restore purchase" Button
+    t =    11.97s     Synthesize event
+    t =    12.27s     Wait for app.ohthree.camera to idle
+    t =    12.27s Waiting 20.0s for "No active plan was found for this Apple Account." Alert to exist
+    t =    13.33s     Checking `Expect predicate `existsNoRetry == 1` for object "No active plan was found for this Apple Account." Alert`
+    t =    13.33s         Checking existence of `"No active plan was found for this Apple Account." Alert`
+    t =    13.38s         Capturing element debug description
+    t =    14.33s     Checking `Expect predicate `existsNoRetry == 1` for object "No active plan was found for this Apple Account." Alert`
+    t =    14.34s         Checking existence of `"No active plan was found for this Apple Account." Alert`
+    t =    14.38s         Capturing element debug description
+    t =    15.33s     Checking `Expect predicate `existsNoRetry == 1` for object "No active plan was found for this Apple Account." Alert`
+    t =    15.34s         Checking existence of `"No active plan was found for this Apple Account." Alert`
+    t =    15.41s         Capturing element debug description
+    t =    16.35s     Checking `Expect predicate `existsNoRetry == 1` for object "No active plan was found for this Apple Account." Alert`
+    t =    16.35s         Checking existence of `"No active plan was found for this Apple Account." Alert`
+    t =    16.40s         Capturing element debug description
+    t =    17.28s     Checking `Expect predicate `existsNoRetry == 1` for object "No active plan was found for this Apple Account." Alert`
+    t =    17.28s         Checking existence of `"No active plan was found for this Apple Account." Alert`
+    t =    17.33s         Capturing element debug description
+    t =    18.29s     Checking `Expect predicate `existsNoRetry == 1` for object "No active plan was found for this Apple Account." Alert`
+    t =    18.29s         Checking existence of `"No active plan was found for this Apple Account." Alert`
+    t =    18.32s         Capturing element debug description
+    t =    19.33s     Checking `Expect predicate `existsNoRetry == 1` for object "No active plan was found for this Apple Account." Alert`
+    t =    19.33s         Checking existence of `"No active plan was found for this Apple Account." Alert`
+    t =    19.38s         Capturing element debug description
+    t =    20.33s     Checking `Expect predicate `existsNoRetry == 1` for object "No active plan was found for this Apple Account." Alert`
+    t =    20.33s         Checking existence of `"No active plan was found for this Apple Account." Alert`
+    t =    20.40s         Capturing element debug description
+    t =    21.33s     Checking `Expect predicate `existsNoRetry == 1` for object "No active plan was found for this Apple Account." Alert`
+    t =    21.33s         Checking existence of `"No active plan was found for this Apple Account." Alert`
+    t =    21.37s         Capturing element debug description
+    t =    22.28s     Checking `Expect predicate `existsNoRetry == 1` for object "No active plan was found for this Apple Account." Alert`
+    t =    22.28s         Checking existence of `"No active plan was found for this Apple Account." Alert`
+    t =    22.32s         Capturing element debug description
+    t =    23.35s     Checking `Expect predicate `existsNoRetry == 1` for object "No active plan was found for this Apple Account." Alert`
+    t =    23.35s         Checking existence of `"No active plan was found for this Apple Account." Alert`
+    t =    23.39s         Capturing element debug description
+    t =    24.32s     Checking `Expect predicate `existsNoRetry == 1` for object "No active plan was found for this Apple Account." Alert`
+    t =    24.32s         Checking existence of `"No active plan was found for this Apple Account." Alert`
+    t =    24.35s         Capturing element debug description
+    t =    25.29s     Checking `Expect predicate `existsNoRetry == 1` for object "No active plan was found for this Apple Account." Alert`
+    t =    25.29s         Checking existence of `"No active plan was found for this Apple Account." Alert`
+    t =    25.33s         Capturing element debug description
+    t =    26.28s     Checking `Expect predicate `existsNoRetry == 1` for object "No active plan was found for this Apple Account." Alert`
+    t =    26.28s         Checking existence of `"No active plan was found for this Apple Account." Alert`
+    t =    26.32s         Capturing element debug description
+    t =    27.28s     Checking `Expect predicate `existsNoRetry == 1` for object "No active plan was found for this Apple Account." Alert`
+    t =    27.28s         Checking existence of `"No active plan was found for this Apple Account." Alert`
+    t =    27.32s         Capturing element debug description
+    t =    28.35s     Checking `Expect predicate `existsNoRetry == 1` for object "No active plan was found for this Apple Account." Alert`
+    t =    28.35s         Checking existence of `"No active plan was found for this Apple Account." Alert`
+    t =    28.38s         Capturing element debug description
+    t =    29.33s     Checking `Expect predicate `existsNoRetry == 1` for object "No active plan was found for this Apple Account." Alert`
+    t =    29.33s         Checking existence of `"No active plan was found for this Apple Account." Alert`
+    t =    29.36s         Capturing element debug description
+    t =    30.28s     Checking `Expect predicate `existsNoRetry == 1` for object "No active plan was found for this Apple Account." Alert`
+    t =    30.28s         Checking existence of `"No active plan was found for this Apple Account." Alert`
+    t =    30.34s         Capturing element debug description
+    t =    31.29s     Checking `Expect predicate `existsNoRetry == 1` for object "No active plan was found for this Apple Account." Alert`
+    t =    31.29s         Checking existence of `"No active plan was found for this Apple Account." Alert`
+    t =    31.34s         Capturing element debug description
+    t =    32.28s     Checking `Expect predicate `existsNoRetry == 1` for object "No active plan was found for this Apple Account." Alert`
+    t =    32.28s         Checking existence of `"No active plan was found for this Apple Account." Alert`
+    t =    32.33s         Capturing element debug description
+    t =    32.33s     Checking existence of `"No active plan was found for this Apple Account." Alert`
+    t =    32.36s Collecting debug information to assist test failure triage
+    t =    32.36s     Requesting snapshot of accessibility hierarchy for app with pid 36055
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/ScreenTests.swift:701: error: -[OhThreeUITests.ScreenTests testSettingsWithoutAPlan] : XCTAssertTrue failed
+    t =    32.64s Tear Down
+Test Case '-[OhThreeUITests.ScreenTests testSettingsWithoutAPlan]' failed (32.867 seconds).
+Test Suite 'ScreenTests' failed at 2026-12-28 05:39:11.248.
+	 Executed 1 test, with 1 failure (0 unexpected) in 32.867 (32.868) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-28 05:39:11.248.
+	 Executed 1 test, with 1 failure (0 unexpected) in 32.867 (32.869) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 05:39:11.249.
+	 Executed 1 test, with 1 failure (0 unexpected) in 32.867 (32.870) seconds
+2026-12-28 05:39:29.458 xcodebuild[35444:624982] [MT] IDETestOperationsObserverDebug: 57.652 elapsed -- Testing started completed.
+2026-12-28 05:39:29.459 xcodebuild[35444:624982] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 05:39:29.459 xcodebuild[35444:624982] [MT] IDETestOperationsObserverDebug: 57.652 sec, +57.652 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_05-38-29-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

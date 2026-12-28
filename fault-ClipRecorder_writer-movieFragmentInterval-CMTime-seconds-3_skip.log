@@ -1,0 +1,53 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeTests/PictureTests/testAClipCutOffByACrashIsRescued"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 04:27:32.153102+0000 OhThree[20092:57988] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 04:27:32.160682+0000 OhThree[20092:57988] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 04:27:32.167837+0000 OhThree[20092:57988] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 04:27:32.168809+0000 OhThree[20092:57988] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 04:27:32.171482+0000 OhThree[20092:57988] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 04:27:32.172185+0000 OhThree[20092:57988] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 04:27:32.172728+0000 OhThree[20092:57988] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 04:27:32.172840+0000 OhThree[20092:57988] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 04:27:32.173220+0000 OhThree[20092:57988] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 04:27:32.173511+0000 OhThree[20092:57988] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 04:27:33.105595+0000 OhThree[20092:57988] [trace] root draws: finished none, pay none
+2026-12-28 04:27:33.789029+0000 OhThree[20092:57988] [trace] root draws: finished none, pay none
+2026-12-28 04:27:33.943557+0000 OhThree[20092:57988] [trace] plan: look 1, state -1, price list false, open false
+2026-12-28 04:27:33.943872+0000 OhThree[20092:57988] [trace] plan: look 2, state -1, price list false, open false
+2026-12-28 04:27:33.983156+0000 OhThree[20092:57988] [trace] plan: look 3, state -1, price list false, open false
+Test Suite 'Selected tests' started at 2026-12-28 04:27:38.510.
+Test Suite 'OhThreeTests.xctest' started at 2026-12-28 04:27:38.511.
+Test Suite 'PictureTests' started at 2026-12-28 04:27:38.512.
+Test Case '-[OhThreeTests.PictureTests testAClipCutOffByACrashIsRescued]' started.
+2026-12-28 04:27:38.945527+0000 OhThree[20092:58640] [] (Fig) signalled err=0 at <>:85
+2026-12-28 04:27:39.112244+0000 OhThree[20092:58640] [trace] clip: file open, sound false
+2026-12-28 04:27:39.136041+0000 OhThree[20092:58639] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-28 04:27:39.136345+0000 OhThree[20092:58639] Errors found! Invalidating cache...
+2026-12-28 04:27:39.867825+0000 OhThree[20092:58776] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-28 04:27:39.868110+0000 OhThree[20092:58776] Errors found! Invalidating cache...
+2026-12-28 04:27:46.705736+0000 OhThree[20092:59741] [] <<< FFR_Common >>> signalled err=-12848 at <>:4018
+2026-12-28 04:27:46.714037+0000 OhThree[20092:59741] [] <<< FFR_Movie >>> signalled err=-12848 at <>:6826
+2026-12-28 04:27:46.714255+0000 OhThree[20092:59741] [] <<< FFR_Common >>> signalled err=-12848 at <>:4018
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:239: error: -[OhThreeTests.PictureTests testAClipCutOffByACrashIsRescued] : XCTAssertEqual failed: ("0") is not equal to ("1") - the video is kept and the broken file is not
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:240: error: -[OhThreeTests.PictureTests testAClipCutOffByACrashIsRescued] : XCTUnwrap failed: expected non-nil value of type "Item"
+Test Case '-[OhThreeTests.PictureTests testAClipCutOffByACrashIsRescued]' failed (8.912 seconds).
+Test Suite 'PictureTests' failed at 2026-12-28 04:27:47.426.
+	 Executed 1 test, with 2 failures (0 unexpected) in 8.912 (8.914) seconds
+Test Suite 'OhThreeTests.xctest' failed at 2026-12-28 04:27:47.426.
+	 Executed 1 test, with 2 failures (0 unexpected) in 8.912 (8.914) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 04:27:47.426.
+	 Executed 1 test, with 2 failures (0 unexpected) in 8.912 (8.916) seconds
+2026-12-28 04:28:30.555 xcodebuild[18473:53888] [MT] IDETestOperationsObserverDebug: 80.061 elapsed -- Testing started completed.
+2026-12-28 04:28:30.557 xcodebuild[18473:53888] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 04:28:30.557 xcodebuild[18473:53888] [MT] IDETestOperationsObserverDebug: 80.061 sec, +80.061 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_04-27-02-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

@@ -1,0 +1,84 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/ScreenTests/testTheRowOfCameras"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 06:25:14.096462+0000 OhThreeUITests-Runner[64305:962824] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 06:25:18.906.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-28 06:25:18.907.
+Test Suite 'ScreenTests' started at 2026-12-28 06:25:18.908.
+Test Case '-[OhThreeUITests.ScreenTests testTheRowOfCameras]' started.
+    t =     0.00s Start Test at 2026-12-28 06:25:18.911
+    t =     0.08s Set Up
+    t =     0.29s Open app.ohthree.camera
+    t =     0.30s     Launch app.ohthree.camera
+    t =     5.82s         Setting up automation session
+    t =     8.97s         Wait for app.ohthree.camera to idle
+    t =    11.42s Tap "start" Button
+    t =    11.42s     Wait for app.ohthree.camera to idle
+    t =    11.43s     Find the "start" Button
+    t =    11.74s     Check for interrupting elements affecting "start" Button
+    t =    11.81s     Synthesize event
+    t =    12.15s     Wait for app.ohthree.camera to idle
+    t =    12.43s Waiting 10.0s for "mainButton" Button to exist
+    t =    13.48s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =    13.48s         Checking existence of `"mainButton" Button`
+    t =    13.55s Find the "cameraPicker" Any
+    t =    13.68s Checking existence of `"cameraPicker" Any`
+    t =    13.78s Find the "cameraPicker" Any
+    t =    14.15s Swipe left "cameraPicker" Any
+    t =    14.15s     Wait for app.ohthree.camera to idle
+    t =    14.16s     Find the "cameraPicker" Any
+    t =    14.24s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    14.36s     Synthesize event
+    t =    14.86s     Wait for app.ohthree.camera to idle
+    t =    14.90s Find the "cameraPicker" Any
+    t =    16.04s Checking existence of `"cameraPicker" Any`
+    t =    16.10s Find the "cameraPicker" Any
+AUDIT difference another camera: 0.41867737835875146
+    t =    16.38s Swipe right "cameraPicker" Any
+    t =    16.39s     Wait for app.ohthree.camera to idle
+    t =    16.40s     Find the "cameraPicker" Any
+    t =    16.51s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    16.64s     Synthesize event
+    t =    17.20s     Wait for app.ohthree.camera to idle
+    t =    17.21s Find the "cameraPicker" Any
+    t =    17.61s Find the "cameraPicker" Any
+    t =    17.88s Find the "cameraPicker" Any
+    t =    18.14s Find the "cameraPicker" Any
+    t =    18.45s Find the "cameraPicker" Any
+    t =    18.72s Find the "cameraPicker" Any
+    t =    18.97s Find the "cameraPicker" Any
+    t =    19.24s Find the "cameraPicker" Any
+    t =    19.51s Find the "cameraPicker" Any
+    t =    19.75s Find the "cameraPicker" Any
+    t =    20.00s Find the "cameraPicker" Any
+    t =    20.31s Find the "cameraPicker" Any
+    t =    20.60s Find the "cameraPicker" Any
+    t =    20.91s Find the "cameraPicker" Any
+    t =    21.18s Find the "cameraPicker" Any
+    t =    21.47s Find the "cameraPicker" Any
+    t =    21.75s Find the "cameraPicker" Any
+    t =    22.09s Find the "cameraPicker" Any
+    t =    22.37s Find the "cameraPicker" Any
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/ScreenTests.swift:52: error: -[OhThreeUITests.ScreenTests testTheRowOfCameras] : XCTAssertTrue failed - and back
+    t =    22.88s Tear Down
+Test Case '-[OhThreeUITests.ScreenTests testTheRowOfCameras]' failed (23.266 seconds).
+Test Suite 'ScreenTests' failed at 2026-12-28 06:25:42.176.
+	 Executed 1 test, with 1 failure (0 unexpected) in 23.266 (23.268) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-28 06:25:42.176.
+	 Executed 1 test, with 1 failure (0 unexpected) in 23.266 (23.269) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 06:25:42.177.
+	 Executed 1 test, with 1 failure (0 unexpected) in 23.266 (23.271) seconds
+2026-12-28 06:26:16.071 xcodebuild[63757:961450] [MT] IDETestOperationsObserverDebug: 67.675 elapsed -- Testing started completed.
+2026-12-28 06:26:16.072 xcodebuild[63757:961450] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 06:26:16.072 xcodebuild[63757:961450] [MT] IDETestOperationsObserverDebug: 67.675 sec, +67.675 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_06-25-04-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

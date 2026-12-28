@@ -1,0 +1,106 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/ScreenTests/testTheNoteAboutAFailure"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 06:05:03.721006+0000 OhThreeUITests-Runner[11358:825334] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 06:05:07.638.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-28 06:05:07.638.
+Test Suite 'ScreenTests' started at 2026-12-28 06:05:07.638.
+Test Case '-[OhThreeUITests.ScreenTests testTheNoteAboutAFailure]' started.
+    t =     0.00s Start Test at 2026-12-28 06:05:07.639
+    t =     0.07s Set Up
+    t =     0.16s Open app.ohthree.camera
+    t =     0.16s     Launch app.ohthree.camera
+    t =     3.36s         Setting up automation session
+    t =     5.23s         Wait for app.ohthree.camera to idle
+    t =     6.89s Tap "start" Button
+    t =     6.89s     Wait for app.ohthree.camera to idle
+    t =     6.89s     Find the "start" Button
+    t =     6.95s     Check for interrupting elements affecting "start" Button
+    t =     6.97s     Synthesize event
+    t =     7.28s     Wait for app.ohthree.camera to idle
+    t =     7.35s Waiting 10.0s for "mainButton" Button to exist
+    t =     8.41s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =     8.41s         Checking existence of `"mainButton" Button`
+    t =     8.43s Tap "mainButton" Button
+    t =     8.43s     Wait for app.ohthree.camera to idle
+    t =     8.44s     Find the "mainButton" Button
+    t =     8.45s     Check for interrupting elements affecting "mainButton" Button
+    t =     8.47s     Synthesize event
+    t =     8.76s     Wait for app.ohthree.camera to idle
+    t =     8.82s Waiting 10.0s for "Something went wrong" Alert to exist
+    t =     9.87s     Checking `Expect predicate `existsNoRetry == 1` for object "Something went wrong" Alert`
+    t =     9.87s         Checking existence of `"Something went wrong" Alert`
+    t =     9.92s Checking existence of `"That photo didn’t come out. It didn’t count as a free try." StaticText`
+    t =     9.95s Tap "OK" Button
+    t =     9.95s     Wait for app.ohthree.camera to idle
+    t =     9.95s     Find the "OK" Button
+    t =    10.00s     Check for interrupting elements affecting "OK" Button
+    t =    10.04s     Synthesize event
+    t =    10.34s     Wait for app.ohthree.camera to idle
+    t =    10.59s Waiting 5.0s for Alert (First Match) to not exist
+    t =    11.61s     Checking `Expect predicate `existsNoRetry == 0` for object Alert (First Match)`
+    t =    11.61s         Checking existence of `Alert (First Match)`
+    t =    12.65s Checking existence of `Alert (First Match)`
+    t =    12.69s Tap "mainButton" Button
+    t =    12.69s     Wait for app.ohthree.camera to idle
+    t =    12.70s     Find the "mainButton" Button
+    t =    12.76s     Check for interrupting elements affecting "mainButton" Button
+    t =    12.82s     Synthesize event
+    t =    13.12s     Wait for app.ohthree.camera to idle
+    t =    13.12s Waiting 10.0s for "Something went wrong" Alert to exist
+    t =    14.14s     Checking `Expect predicate `existsNoRetry == 1` for object "Something went wrong" Alert`
+    t =    14.14s         Checking existence of `"Something went wrong" Alert`
+    t =    14.16s         Capturing element debug description
+    t =    15.21s     Checking `Expect predicate `existsNoRetry == 1` for object "Something went wrong" Alert`
+    t =    15.21s         Checking existence of `"Something went wrong" Alert`
+    t =    15.23s         Capturing element debug description
+    t =    16.14s     Checking `Expect predicate `existsNoRetry == 1` for object "Something went wrong" Alert`
+    t =    16.14s         Checking existence of `"Something went wrong" Alert`
+    t =    16.15s         Capturing element debug description
+    t =    17.21s     Checking `Expect predicate `existsNoRetry == 1` for object "Something went wrong" Alert`
+    t =    17.21s         Checking existence of `"Something went wrong" Alert`
+    t =    17.22s         Capturing element debug description
+    t =    18.18s     Checking `Expect predicate `existsNoRetry == 1` for object "Something went wrong" Alert`
+    t =    18.18s         Checking existence of `"Something went wrong" Alert`
+    t =    18.20s         Capturing element debug description
+    t =    19.14s     Checking `Expect predicate `existsNoRetry == 1` for object "Something went wrong" Alert`
+    t =    19.14s         Checking existence of `"Something went wrong" Alert`
+    t =    19.15s         Capturing element debug description
+    t =    20.19s     Checking `Expect predicate `existsNoRetry == 1` for object "Something went wrong" Alert`
+    t =    20.19s         Checking existence of `"Something went wrong" Alert`
+    t =    20.21s         Capturing element debug description
+    t =    21.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Something went wrong" Alert`
+    t =    21.16s         Checking existence of `"Something went wrong" Alert`
+    t =    21.17s         Capturing element debug description
+    t =    22.19s     Checking `Expect predicate `existsNoRetry == 1` for object "Something went wrong" Alert`
+    t =    22.19s         Checking existence of `"Something went wrong" Alert`
+    t =    22.21s         Capturing element debug description
+    t =    23.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Something went wrong" Alert`
+    t =    23.13s         Checking existence of `"Something went wrong" Alert`
+    t =    23.14s         Capturing element debug description
+    t =    23.14s     Checking existence of `"Something went wrong" Alert`
+    t =    23.16s Collecting debug information to assist test failure triage
+    t =    23.16s     Requesting snapshot of accessibility hierarchy for app with pid 11862
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/ScreenTests.swift:843: error: -[OhThreeUITests.ScreenTests testTheNoteAboutAFailure] : XCTAssertTrue failed
+    t =    23.47s Tear Down
+Test Case '-[OhThreeUITests.ScreenTests testTheNoteAboutAFailure]' failed (23.790 seconds).
+Test Suite 'ScreenTests' failed at 2026-12-28 06:05:31.429.
+	 Executed 1 test, with 1 failure (0 unexpected) in 23.790 (23.791) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-28 06:05:31.429.
+	 Executed 1 test, with 1 failure (0 unexpected) in 23.790 (23.791) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 06:05:31.430.
+	 Executed 1 test, with 1 failure (0 unexpected) in 23.790 (23.793) seconds
+2026-12-28 06:05:56.252 xcodebuild[10890:824159] [MT] IDETestOperationsObserverDebug: 56.663 elapsed -- Testing started completed.
+2026-12-28 06:05:56.253 xcodebuild[10890:824159] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 06:05:56.253 xcodebuild[10890:824159] [MT] IDETestOperationsObserverDebug: 56.663 sec, +56.663 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_06-04-56-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

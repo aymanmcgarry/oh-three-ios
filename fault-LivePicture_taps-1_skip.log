@@ -1,0 +1,91 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/ScreenTests/testFocusAndLight"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 05:27:55.048841+0000 OhThreeUITests-Runner[2846:538338] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 05:28:00.386.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-28 05:28:00.387.
+Test Suite 'ScreenTests' started at 2026-12-28 05:28:00.387.
+Test Case '-[OhThreeUITests.ScreenTests testFocusAndLight]' started.
+    t =     0.00s Start Test at 2026-12-28 05:28:00.388
+    t =     0.09s Set Up
+    t =     0.30s Open app.ohthree.camera
+    t =     0.30s     Launch app.ohthree.camera
+    t =     5.00s         Setting up automation session
+    t =     7.52s         Wait for app.ohthree.camera to idle
+    t =     9.89s Tap "start" Button
+    t =     9.89s     Wait for app.ohthree.camera to idle
+    t =     9.90s     Find the "start" Button
+    t =    10.13s     Check for interrupting elements affecting "start" Button
+    t =    10.18s     Synthesize event
+    t =    10.52s     Wait for app.ohthree.camera to idle
+    t =    10.80s Waiting 10.0s for "mainButton" Button to exist
+    t =    11.86s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =    11.86s         Checking existence of `"mainButton" Button`
+    t =    11.91s Checking existence of `"Live picture" Any`
+    t =    11.93s Find the "Live picture" Any
+    t =    12.28s Checking existence of `"Live picture" Any`
+    t =    12.31s Find the "Live picture" Any
+    t =    12.62s Press "Live picture" Any[0.50, 0.60] for 0.1 seconds, then drag to "Live picture" Any[0.50, 0.30] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    12.62s     Wait for app.ohthree.camera to idle
+    t =    12.63s     Find the "Live picture" Any
+    t =    12.65s     Check for interrupting elements affecting "Live picture" Other
+    t =    12.71s     Synthesize event
+    t =    12.72s         Find the "Live picture" Other
+    t =    12.75s         Find the "Live picture" Other
+    t =    12.80s         Find the "Live picture" Any
+    t =    12.87s         Find the "Live picture" Other
+    t =    12.96s         Find the "Live picture" Other
+    t =    13.68s     Wait for app.ohthree.camera to idle
+    t =    14.09s Checking existence of `"Live picture" Any`
+    t =    14.12s Find the "Live picture" Any
+    t =    14.50s Checking existence of `"Live picture" Any`
+    t =    14.53s Find the "Live picture" Any
+AUDIT difference without the square: 0.0018473129992737786
+    t =    14.84s Tap "Live picture" Any[0.50, 0.50]
+    t =    14.84s     Wait for app.ohthree.camera to idle
+    t =    14.86s     Find the "Live picture" Any
+    t =    14.90s     Check for interrupting elements affecting "Live picture" Other
+    t =    14.98s     Synthesize event
+    t =    14.99s         Find the "Live picture" Other
+    t =    15.05s         Find the "Live picture" Other
+    t =    15.10s         Find the "Live picture" Other
+    t =    15.48s     Wait for app.ohthree.camera to idle
+    t =    15.89s Checking existence of `"Live picture" Any`
+    t =    15.92s Find the "Live picture" Any
+AUDIT difference with the square: 0.018361928104575112
+    t =    16.21s Press "Live picture" Any[0.50, 0.60] for 0.1 seconds, then drag to "Live picture" Any[0.50, 0.35] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    16.22s     Wait for app.ohthree.camera to idle
+    t =    16.22s     Find the "Live picture" Any
+    t =    16.25s     Check for interrupting elements affecting "Live picture" Other
+    t =    16.31s     Synthesize event
+    t =    16.31s         Find the "Live picture" Other
+    t =    16.35s         Find the "Live picture" Other
+    t =    16.39s         Find the "Live picture" Any
+    t =    16.41s         Find the "Live picture" Other
+    t =    16.44s         Find the "Live picture" Other
+    t =    17.05s     Wait for app.ohthree.camera to idle
+    t =    17.48s Checking existence of `"Live picture" Any`
+    t =    17.50s Find the "Live picture" Any
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/ScreenTests.swift:422: error: -[OhThreeUITests.ScreenTests testFocusAndLight] : XCTAssertGreaterThan failed: ("0.5947848583878008") is not greater than ("0.6347939360929572")
+    t =    18.11s Tear Down
+Test Case '-[OhThreeUITests.ScreenTests testFocusAndLight]' failed (18.490 seconds).
+Test Suite 'ScreenTests' failed at 2026-12-28 05:28:18.878.
+	 Executed 1 test, with 1 failure (0 unexpected) in 18.490 (18.491) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-28 05:28:18.879.
+	 Executed 1 test, with 1 failure (0 unexpected) in 18.490 (18.492) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 05:28:18.879.
+	 Executed 1 test, with 1 failure (0 unexpected) in 18.490 (18.493) seconds
+2026-12-28 05:28:49.463 xcodebuild[1667:535531] [MT] IDETestOperationsObserverDebug: 61.166 elapsed -- Testing started completed.
+2026-12-28 05:28:49.464 xcodebuild[1667:535531] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 05:28:49.464 xcodebuild[1667:535531] [MT] IDETestOperationsObserverDebug: 61.166 sec, +61.166 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_05-27-42-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

@@ -1,0 +1,223 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/ScreenTests/testTheLimitOfTheCameraPickedForAnOldPhoto"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 06:03:38.992156+0000 OhThreeUITests-Runner[8021:816866] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 06:03:43.474.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-28 06:03:43.475.
+Test Suite 'ScreenTests' started at 2026-12-28 06:03:43.475.
+Test Case '-[OhThreeUITests.ScreenTests testTheLimitOfTheCameraPickedForAnOldPhoto]' started.
+    t =     0.00s Start Test at 2026-12-28 06:03:43.476
+    t =     0.04s Set Up
+    t =     0.15s Open app.ohthree.camera
+    t =     0.15s     Launch app.ohthree.camera
+    t =     3.70s         Setting up automation session
+    t =     5.63s         Wait for app.ohthree.camera to idle
+    t =     7.62s Tap "start" Button
+    t =     7.63s     Wait for app.ohthree.camera to idle
+    t =     7.64s     Find the "start" Button
+    t =     8.04s     Check for interrupting elements affecting "start" Button
+    t =     8.14s     Synthesize event
+    t =     8.49s     Wait for app.ohthree.camera to idle
+    t =     8.70s Waiting 10.0s for "mainButton" Button to exist
+    t =     9.75s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =     9.75s         Checking existence of `"mainButton" Button`
+    t =     9.84s Find the "cameraPicker" Any
+    t =    10.00s Tap "album" Button
+    t =    10.00s     Wait for app.ohthree.camera to idle
+    t =    10.02s     Find the "album" Button
+    t =    10.08s     Check for interrupting elements affecting "album" Button
+    t =    10.13s     Synthesize event
+    t =    10.44s     Wait for app.ohthree.camera to idle
+    t =    10.46s Checking existence of `"More" Button`
+    t =    10.57s Checking existence of `"oldPhoto" Button`
+    t =    10.65s Find the "oldPhoto" Button
+    t =    10.72s Find the "oldPhoto" Button
+    t =    10.88s Tap "oldPhoto" Button
+    t =    10.88s     Wait for app.ohthree.camera to idle
+    t =    10.98s     Find the "oldPhoto" Button
+    t =    11.12s     Check for interrupting elements affecting "oldPhoto" Button
+    t =    11.31s     Synthesize event
+    t =    11.70s     Wait for app.ohthree.camera to idle
+    t =    12.14s Waiting 60.0s for Image (First Match) to exist
+    t =    13.15s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    13.15s         Checking existence of `Image (First Match)`
+    t =    14.93s         Capturing element debug description
+    t =    15.15s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    15.15s         Checking existence of `Image (First Match)`
+    t =    16.26s         Capturing element debug description
+    t =    17.21s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    17.22s         Checking existence of `Image (First Match)`
+    t =    20.23s         Capturing element debug description
+    t =    21.20s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    21.21s         Checking existence of `Image (First Match)`
+    t =    24.74s Tap Image (First Match)[0.50, 0.50]
+    t =    24.74s     Wait for app.ohthree.camera to idle
+    t =    24.75s     Find the Image (First Match)
+    t =    25.74s     Check for interrupting elements affecting "PXGGridLayout-Info" Image
+    t =    26.28s     Synthesize event
+    t =    26.29s         Find the "PXGGridLayout-Info" Image
+    t =    27.06s         Find the "PXGGridLayout-Info" Image
+    t =    27.74s         Find the "PXGGridLayout-Info" Image
+    t =    28.66s     Wait for app.ohthree.camera to idle
+    t =    28.93s Waiting 30.0s for "Save a copy" Button to exist
+    t =    29.94s     Checking `Expect predicate `existsNoRetry == 1` for object "Save a copy" Button`
+    t =    29.94s         Checking existence of `"Save a copy" Button`
+    t =    30.33s Waiting 30.0s for "comparison" Any to exist
+    t =    31.40s     Checking `Expect predicate `existsNoRetry == 1` for object "comparison" Any`
+    t =    31.40s         Checking existence of `"comparison" Any`
+    t =    31.72s         Capturing element debug description
+    t =    32.35s     Checking `Expect predicate `existsNoRetry == 1` for object "comparison" Any`
+    t =    32.35s         Checking existence of `"comparison" Any`
+    t =    32.60s         Capturing element debug description
+    t =    33.34s     Checking `Expect predicate `existsNoRetry == 1` for object "comparison" Any`
+    t =    33.34s         Checking existence of `"comparison" Any`
+    t =    33.69s         Capturing element debug description
+    t =    34.40s     Checking `Expect predicate `existsNoRetry == 1` for object "comparison" Any`
+    t =    34.41s         Checking existence of `"comparison" Any`
+    t =    34.73s         Capturing element debug description
+    t =    35.35s     Checking `Expect predicate `existsNoRetry == 1` for object "comparison" Any`
+    t =    35.35s         Checking existence of `"comparison" Any`
+    t =    35.70s         Capturing element debug description
+    t =    36.34s     Checking `Expect predicate `existsNoRetry == 1` for object "comparison" Any`
+    t =    36.34s         Checking existence of `"comparison" Any`
+    t =    36.63s         Capturing element debug description
+    t =    37.33s     Checking `Expect predicate `existsNoRetry == 1` for object "comparison" Any`
+    t =    37.34s         Checking existence of `"comparison" Any`
+    t =    38.47s Find the "cameraPicker" Any
+    t =    38.60s Find the "cameraPicker" Any
+    t =    38.79s Swipe left "cameraPicker" Any
+    t =    38.79s     Wait for app.ohthree.camera to idle
+    t =    38.80s     Find the "cameraPicker" Any
+    t =    38.94s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    39.16s     Synthesize event
+    t =    39.64s     Wait for app.ohthree.camera to idle
+    t =    40.65s Find the "cameraPicker" Any
+    t =    40.83s Swipe left "cameraPicker" Any
+    t =    40.83s     Wait for app.ohthree.camera to idle
+    t =    40.83s     Find the "cameraPicker" Any
+    t =    41.00s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    41.06s     Synthesize event
+    t =    41.58s     Wait for app.ohthree.camera to idle
+    t =    42.61s Find the "cameraPicker" Any
+    t =    42.72s Swipe left "cameraPicker" Any
+    t =    42.72s     Wait for app.ohthree.camera to idle
+    t =    42.73s     Find the "cameraPicker" Any
+    t =    42.85s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    42.90s     Synthesize event
+    t =    43.37s     Wait for app.ohthree.camera to idle
+    t =    44.39s Find the "cameraPicker" Any
+    t =    44.50s Swipe left "cameraPicker" Any
+    t =    44.50s     Wait for app.ohthree.camera to idle
+    t =    44.50s     Find the "cameraPicker" Any
+    t =    44.56s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    44.61s     Synthesize event
+    t =    45.06s     Wait for app.ohthree.camera to idle
+    t =    46.09s Find the "cameraPicker" Any
+    t =    46.14s Swipe left "cameraPicker" Any
+    t =    46.14s     Wait for app.ohthree.camera to idle
+    t =    46.14s     Find the "cameraPicker" Any
+    t =    46.17s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    46.21s     Synthesize event
+    t =    46.64s     Wait for app.ohthree.camera to idle
+    t =    47.65s Find the "cameraPicker" Any
+    t =    47.72s Find the "cameraPicker" Any
+    t =    47.80s Find the "cameraPicker" Any
+    t =    47.84s Tap "Save a copy" Button
+    t =    47.85s     Wait for app.ohthree.camera to idle
+    t =    47.85s     Find the "Save a copy" Button
+    t =    47.88s     Check for interrupting elements affecting "Save a copy" Button
+    t =    47.92s     Synthesize event
+    t =    48.23s     Wait for app.ohthree.camera to idle
+    t =    48.69s Waiting 10.0s for "Keep my 3 free cameras" Button to exist
+    t =    49.74s     Checking `Expect predicate `existsNoRetry == 1` for object "Keep my 3 free cameras" Button`
+    t =    49.74s         Checking existence of `"Keep my 3 free cameras" Button`
+    t =    49.77s Checking existence of `Any (First Match)`
+    t =    49.79s Tap "Keep my 3 free cameras" Button
+    t =    49.79s     Wait for app.ohthree.camera to idle
+    t =    49.80s     Find the "Keep my 3 free cameras" Button
+    t =    49.83s     Check for interrupting elements affecting "closePrices" Button
+    t =    49.87s     Synthesize event
+    t =    50.19s     Wait for app.ohthree.camera to idle
+    t =    50.53s Waiting 5.0s for "Keep my 3 free cameras" Button to not exist
+    t =    51.59s     Checking `Expect predicate `existsNoRetry == 0` for object "Keep my 3 free cameras" Button`
+    t =    51.59s         Checking existence of `"Keep my 3 free cameras" Button`
+    t =    51.61s Find the "cameraPicker" Any
+    t =    51.67s Tap "Save a copy" Button
+    t =    51.67s     Wait for app.ohthree.camera to idle
+    t =    51.67s     Find the "Save a copy" Button
+    t =    51.69s     Check for interrupting elements affecting "Save a copy" Button
+    t =    51.72s     Synthesize event
+    t =    52.02s     Wait for app.ohthree.camera to idle
+    t =    52.03s Waiting 25.0s for "next" Button to exist
+    t =    53.04s     Checking `Expect predicate `existsNoRetry == 1` for object "next" Button`
+    t =    53.05s         Checking existence of `"next" Button`
+    t =    53.16s Checking existence of `"secondPicture" Button`
+    t =    53.20s Waiting 15.0s for "goAhead" Button to exist
+    t =    54.24s     Checking `Expect predicate `existsNoRetry == 1` for object "goAhead" Button`
+    t =    54.24s         Checking existence of `"goAhead" Button`
+    t =    54.30s Tap "goAhead" Button
+    t =    54.30s     Wait for app.ohthree.camera to idle
+    t =    54.30s     Find the "goAhead" Button
+    t =    54.33s     Check for interrupting elements affecting "goAhead" Button
+    t =    54.41s     Synthesize event
+    t =    54.42s         Scroll element to visible
+    t =    54.43s         Find the "goAhead" Button
+    t =    54.49s         Computed hit point {-1, -1} after scrolling to visible
+    t =    54.81s     Wait for app.ohthree.camera to idle
+    t =    55.22s Waiting 10.0s for Button (First Match) to exist
+    t =    56.30s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    56.30s         Checking existence of `Button (First Match)`
+    t =    56.50s         Capturing element debug description
+    t =    57.23s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    57.23s         Checking existence of `Button (First Match)`
+    t =    57.28s         Capturing element debug description
+    t =    58.22s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    58.22s         Checking existence of `Button (First Match)`
+    t =    58.28s         Capturing element debug description
+    t =    59.24s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    59.24s         Checking existence of `Button (First Match)`
+    t =    59.29s         Capturing element debug description
+    t =    60.24s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    60.24s         Checking existence of `Button (First Match)`
+    t =    60.29s         Capturing element debug description
+    t =    61.23s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    61.23s         Checking existence of `Button (First Match)`
+    t =    61.32s         Capturing element debug description
+    t =    62.30s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    62.30s         Checking existence of `Button (First Match)`
+    t =    62.38s         Capturing element debug description
+    t =    63.23s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    63.23s         Checking existence of `Button (First Match)`
+    t =    63.33s         Capturing element debug description
+    t =    64.24s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    64.24s         Checking existence of `Button (First Match)`
+    t =    64.30s         Capturing element debug description
+    t =    65.22s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    65.22s         Checking existence of `Button (First Match)`
+    t =    65.28s         Capturing element debug description
+    t =    65.28s     Checking existence of `Button (First Match)`
+    t =    65.35s Collecting debug information to assist test failure triage
+    t =    65.35s     Requesting snapshot of accessibility hierarchy for app with pid 4846
+    t =    65.43s Checking existence of `Any (First Match)`
+    t =    66.61s Tear Down
+Test Case '-[OhThreeUITests.ScreenTests testTheLimitOfTheCameraPickedForAnOldPhoto]' passed (67.046 seconds).
+Test Suite 'ScreenTests' passed at 2026-12-28 06:04:50.523.
+	 Executed 1 test, with 0 failures (0 unexpected) in 67.046 (67.048) seconds
+Test Suite 'OhThreeUITests.xctest' passed at 2026-12-28 06:04:50.524.
+	 Executed 1 test, with 0 failures (0 unexpected) in 67.046 (67.049) seconds
+Test Suite 'Selected tests' passed at 2026-12-28 06:04:50.524.
+	 Executed 1 test, with 0 failures (0 unexpected) in 67.046 (67.050) seconds
+2026-12-28 06:04:52.016 xcodebuild[7991:816623] [MT] IDETestOperationsObserverDebug: 76.866 elapsed -- Testing started completed.
+2026-12-28 06:04:52.016 xcodebuild[7991:816623] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 06:04:52.016 xcodebuild[7991:816623] [MT] IDETestOperationsObserverDebug: 76.866 sec, +76.866 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_06-03-32-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

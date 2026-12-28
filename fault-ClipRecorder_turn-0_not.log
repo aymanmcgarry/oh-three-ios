@@ -1,0 +1,51 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeTests/PictureTests/testALongClipHeldSideways"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 04:36:38.665895+0000 OhThree[46716:130336] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 04:36:38.666906+0000 OhThree[46716:130336] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 04:36:38.667590+0000 OhThree[46716:130336] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 04:36:38.667724+0000 OhThree[46716:130336] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 04:36:38.668120+0000 OhThree[46716:130336] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 04:36:38.668268+0000 OhThree[46716:130336] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 04:36:38.668700+0000 OhThree[46716:130336] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 04:36:38.668839+0000 OhThree[46716:130336] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 04:36:38.668952+0000 OhThree[46716:130336] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 04:36:38.669026+0000 OhThree[46716:130336] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 04:36:39.908573+0000 OhThree[46716:130336] [trace] root draws: finished none, pay none
+2026-12-28 04:36:40.466838+0000 OhThree[46716:130336] [trace] plan: look 2, state -1, price list false, open false
+2026-12-28 04:36:40.469318+0000 OhThree[46716:130336] [trace] plan: look 1, state -1, price list false, open false
+2026-12-28 04:36:40.536498+0000 OhThree[46716:130336] [trace] plan: look 3, state -1, price list false, open false
+Test Suite 'Selected tests' started at 2026-12-28 04:36:44.375.
+Test Suite 'OhThreeTests.xctest' started at 2026-12-28 04:36:44.375.
+Test Suite 'PictureTests' started at 2026-12-28 04:36:44.375.
+Test Case '-[OhThreeTests.PictureTests testALongClipHeldSideways]' started.
+2026-12-28 04:36:44.424755+0000 OhThree[46716:131500] [] (Fig) signalled err=0 at <>:85
+2026-12-28 04:36:44.468102+0000 OhThree[46716:131500] [trace] clip: file open, sound false
+2026-12-28 04:36:46.465050+0000 OhThree[46716:131876] [] (Fig) signalled err=-12900 at <>:1233
+2026-12-28 04:36:46.546466+0000 OhThree[46716:131500] [trace] clip: file open, sound false
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:283: error: -[OhThreeTests.PictureTests testALongClipHeldSideways] : XCTAssertGreaterThan failed: ("0") is not greater than ("15") - the date in its corner, 90.0
+2026-12-28 04:36:47.178016+0000 OhThree[46716:131904] [] (Fig) signalled err=-12900 at <>:1233
+2026-12-28 04:36:47.231596+0000 OhThree[46716:131500] [trace] clip: file open, sound false
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:283: error: -[OhThreeTests.PictureTests testALongClipHeldSideways] : XCTAssertGreaterThan failed: ("0") is not greater than ("15") - the date in its corner, -90.0
+2026-12-28 04:36:47.861452+0000 OhThree[46716:131916] [] (Fig) signalled err=-12900 at <>:1233
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:283: error: -[OhThreeTests.PictureTests testALongClipHeldSideways] : XCTAssertGreaterThan failed: ("0") is not greater than ("15") - the date in its corner, 180.0
+Test Case '-[OhThreeTests.PictureTests testALongClipHeldSideways]' failed (3.551 seconds).
+Test Suite 'PictureTests' failed at 2026-12-28 04:36:47.927.
+	 Executed 1 test, with 3 failures (0 unexpected) in 3.551 (3.552) seconds
+Test Suite 'OhThreeTests.xctest' failed at 2026-12-28 04:36:47.928.
+	 Executed 1 test, with 3 failures (0 unexpected) in 3.551 (3.553) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 04:36:47.928.
+	 Executed 1 test, with 3 failures (0 unexpected) in 3.551 (3.554) seconds
+2026-12-28 04:37:17.928 xcodebuild[46229:128969] [MT] IDETestOperationsObserverDebug: 49.239 elapsed -- Testing started completed.
+2026-12-28 04:37:17.929 xcodebuild[46229:128969] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 04:37:17.929 xcodebuild[46229:128969] [MT] IDETestOperationsObserverDebug: 49.239 sec, +49.239 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_04-36-24-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

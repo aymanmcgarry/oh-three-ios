@@ -1,0 +1,121 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeUITests/ScreenTests/testSettingsWithAPlan"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+{ platform:iOS Simulator, arch:x86_64, id:88EECD21-4741-4BE3-BBE4-2E48ABCA1FE2, OS:26.2, name:check-screens1 }
+2026-12-28 05:32:12.797153+0000 OhThreeUITests-Runner[14603:570426] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 05:32:17.041.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-28 05:32:17.042.
+Test Suite 'ScreenTests' started at 2026-12-28 05:32:17.042.
+Test Case '-[OhThreeUITests.ScreenTests testSettingsWithAPlan]' started.
+    t =     0.00s Start Test at 2026-12-28 05:32:17.043
+    t =     0.04s Set Up
+    t =     0.15s Open app.ohthree.camera
+    t =     0.15s     Launch app.ohthree.camera
+    t =     3.31s         Setting up automation session
+    t =     4.85s         Wait for app.ohthree.camera to idle
+    t =     6.76s Tap "start" Button
+    t =     6.76s     Wait for app.ohthree.camera to idle
+    t =     6.77s     Find the "start" Button
+    t =     6.89s     Check for interrupting elements affecting "start" Button
+    t =     6.95s     Synthesize event
+    t =     7.29s     Wait for app.ohthree.camera to idle
+    t =     7.45s Waiting 10.0s for "mainButton" Button to exist
+    t =     8.50s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =     8.50s         Checking existence of `"mainButton" Button`
+    t =     8.53s Tap "Options" Button
+    t =     8.53s     Wait for app.ohthree.camera to idle
+    t =     8.54s     Find the "Options" Button
+    t =     8.58s     Check for interrupting elements affecting "options" Button
+    t =     8.63s     Synthesize event
+    t =     8.96s     Wait for app.ohthree.camera to idle
+    t =     9.47s Waiting 5.0s for Button (First Match) to exist
+    t =    10.47s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    10.47s         Checking existence of `Button (First Match)`
+    t =    10.58s Find the Button (First Match)
+    t =    10.67s Find the "settings" Button
+    t =    10.74s Find the "settings" Button
+    t =    10.82s Find the "settings" Button
+    t =    10.91s Tap "settings" Button
+    t =    10.91s     Wait for app.ohthree.camera to idle
+    t =    10.91s     Find the "settings" Button
+    t =    10.98s     Check for interrupting elements affecting "settings" Button
+    t =    11.01s     Synthesize event
+    t =    11.31s     Wait for app.ohthree.camera to idle
+    t =    11.72s Waiting 5.0s for "Restore purchase" Button to exist
+    t =    12.74s     Checking `Expect predicate `existsNoRetry == 1` for object "Restore purchase" Button`
+    t =    12.74s         Checking existence of `"Restore purchase" Button`
+    t =    13.82s Checking existence of `Any (First Match)`
+    t =    13.86s Checking existence of `"Free" StaticText`
+    t =    13.89s Checking existence of `"Manage or cancel plan" Button`
+    t =    13.93s Tap "seeAll" Button
+    t =    13.93s     Wait for app.ohthree.camera to idle
+    t =    13.93s     Find the "seeAll" Button
+    t =    13.97s     Check for interrupting elements affecting "seeAll" Button
+    t =    14.00s     Synthesize event
+    t =    14.30s     Wait for app.ohthree.camera to idle
+    t =    14.67s Waiting 10.0s for "closePrices" Button to exist
+    t =    15.70s     Checking `Expect predicate `existsNoRetry == 1` for object "closePrices" Button`
+    t =    15.70s         Checking existence of `"closePrices" Button`
+    t =    15.77s Waiting 15.0s for "buy" Button to exist
+    t =    16.81s     Checking `Expect predicate `existsNoRetry == 1` for object "buy" Button`
+    t =    16.81s         Checking existence of `"buy" Button`
+    t =    16.85s Tap "buy" Button
+    t =    16.85s     Wait for app.ohthree.camera to idle
+    t =    16.85s     Find the "buy" Button
+    t =    16.89s     Check for interrupting elements affecting "buy" Button
+    t =    16.94s     Synthesize event
+    t =    17.24s     Wait for app.ohthree.camera to idle
+    t =    17.25s Waiting 8.0s for "The full set is open" StaticText to exist
+    t =    18.30s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    18.30s         Checking existence of `"The full set is open" StaticText`
+    t =    18.36s Waiting 20.0s for "The full set is open" StaticText to exist
+    t =    19.42s     Checking `Expect predicate `existsNoRetry == 1` for object "The full set is open" StaticText`
+    t =    19.43s         Checking existence of `"The full set is open" StaticText`
+    t =    19.48s Checking existence of `"buy" Button`
+    t =    19.53s Tap "Done" Button
+    t =    19.53s     Wait for app.ohthree.camera to idle
+    t =    19.53s     Find the "Done" Button
+    t =    19.59s     Check for interrupting elements affecting "Done" Button
+    t =    19.64s     Synthesize event
+    t =    19.95s     Wait for app.ohthree.camera to idle
+    t =    19.95s Waiting 5.0s for "The full set is open" StaticText to not exist
+    t =    21.00s     Checking `Expect predicate `existsNoRetry == 0` for object "The full set is open" StaticText`
+    t =    21.00s         Checking existence of `"The full set is open" StaticText`
+    t =    21.07s         Capturing element debug description
+    t =    22.00s     Checking `Expect predicate `existsNoRetry == 0` for object "The full set is open" StaticText`
+    t =    22.00s         Checking existence of `"The full set is open" StaticText`
+    t =    22.07s         Capturing element debug description
+    t =    23.00s     Checking `Expect predicate `existsNoRetry == 0` for object "The full set is open" StaticText`
+    t =    23.01s         Checking existence of `"The full set is open" StaticText`
+    t =    23.06s         Capturing element debug description
+    t =    24.00s     Checking `Expect predicate `existsNoRetry == 0` for object "The full set is open" StaticText`
+    t =    24.00s         Checking existence of `"The full set is open" StaticText`
+    t =    24.05s         Capturing element debug description
+    t =    24.96s     Checking `Expect predicate `existsNoRetry == 0` for object "The full set is open" StaticText`
+    t =    24.96s         Checking existence of `"The full set is open" StaticText`
+    t =    25.00s         Capturing element debug description
+    t =    25.00s     Checking existence of `"The full set is open" StaticText`
+    t =    25.03s Collecting debug information to assist test failure triage
+    t =    25.03s     Requesting snapshot of accessibility hierarchy for app with pid 15046
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/ScreenTests.swift:681: error: -[OhThreeUITests.ScreenTests testSettingsWithAPlan] : XCTAssertTrue failed
+    t =    25.33s Tear Down
+Test Case '-[OhThreeUITests.ScreenTests testSettingsWithAPlan]' failed (25.604 seconds).
+Test Suite 'ScreenTests' failed at 2026-12-28 05:32:42.647.
+	 Executed 1 test, with 1 failure (0 unexpected) in 25.604 (25.605) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-28 05:32:42.647.
+	 Executed 1 test, with 1 failure (0 unexpected) in 25.604 (25.606) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 05:32:42.648.
+	 Executed 1 test, with 1 failure (0 unexpected) in 25.604 (25.607) seconds
+2026-12-28 05:33:07.406 xcodebuild[14373:569754] [MT] IDETestOperationsObserverDebug: 58.793 elapsed -- Testing started completed.
+2026-12-28 05:33:07.407 xcodebuild[14373:569754] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 05:33:07.407 xcodebuild[14373:569754] [MT] IDETestOperationsObserverDebug: 58.793 sec, +58.793 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_05-32-06-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started
