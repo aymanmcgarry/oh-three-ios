@@ -41,7 +41,8 @@ CameraScreen/(model-prefs-oneAfter/not(/2)?|model-prefs-flash-(off|auto)/not) | 
 CameraScreen/isVideo/not/[46] | nobody | only which drawing the button has, looked at in the pictures
 CameraScreen/model-camera-isRecording/not/4 | nobody | the white square in the red button, looked at in the pictures. Its name is tested
 CameraScreen/(words-.*|await-model-camera-start/skip|model-camera-state-running/not) | OhThreeUITests/ScreenTests/testACameraThatStopsStartsAgain
-CameraScreen/(1/not|showsYears-.*|hasSeenYears.*|isBusy/.*|model-prefs-picturesTaken-.*|2/number|showsYears/not|model-chooseYear/still) | OhThreeUITests/ScreenTests/testTheHintAndTheYears
+CameraScreen/1/not | nobody | the years are hidden while the camera is busy and gone afterwards, either way
+CameraScreen/(showsYears-.*|hasSeenYears.*|isBusy/.*|model-prefs-picturesTaken-.*|2/number|showsYears/not|model-chooseYear/still) | OhThreeUITests/ScreenTests/testTheHintAndTheYears
 CameraScreen/model-prefs-stampText/none | OhThreeUITests/ScreenTests/testTheHintAndTheYears
 CameraScreen/model-choose/still | OhThreeUITests/ScreenTests/testTheRowOfCameras
 CameraScreen/model-camera-turnAround/skip | OhThreeUITests/ScreenTests/testZoom
@@ -66,6 +67,7 @@ YearDial/0/number/2 | OhThreeUITests/HardTests/testYearOnTheDate
 YearDial/.* | OhThreeUITests/ScreenTests/testTheHintAndTheYears
 
 # --- The finished picture and the album
+ItemView/player-pause/skip | nobody | only makes the sound stop a moment sooner, because the player goes away with its page. Tests can't hear. On the list for the real iPhone
 ItemView/0-playing/not | nobody | the player would only show a moment sooner, over the same first picture
 ItemView/(item-isVideo/not|player.*|isPlaying.*|0-object-.*|ended-.*|current-.*) | OhThreeUITests/ScreenTests/testAClipPlaysAndIsKept
 ItemView/asks.* | OhThreeUITests/ScreenTests/testDeletingTheOneAfter
