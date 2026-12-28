@@ -803,6 +803,7 @@ final class LargeTextTests: AppCase {
         XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 10))
         sleep(1)
         keep("44-large-paid-screen")
+        XCTAssertGreaterThan(app.scrollViews.containing(NSPredicate(format: "label == 'Shoot with the full set'")).count, 0, "the words scroll, so none get lost")
         for name in ["buy", "Not now", "Restore", "Privacy"] { XCTAssertTrue(app.buttons[name].firstMatch.isHittable, "\(name): \(app.buttons.matching(NSPredicate(format: "label == %@", name)).debugDescription)") }
         app.buttons["Not now"].tap()
         app.buttons["Privacy"].tap()

@@ -5,6 +5,7 @@
 OhThreeApp/await-model-purchases-load/skip | OhThreeUITests/ScreenTests/testEveryButtonOnThePricePage
 OhThreeApp/model-becameActive/skip | OhThreeUITests/ScreenTests/testLeavingAndComingBack
 OhThreeApp/model-camera-stop/skip | OhThreeUITests/HardTests/testLeavingWhileFilmingKeepsTheClip
+RootView/model-payReason/stuck | nobody | only iOS writes here, when a page is swiped away. This one covers the whole screen and can't be
 RootView/model-prefs-hasStarted/not | OhThreeUITests/ScreenTests/testLeavingAndComingBack
 RootView/model-camera-state-refused/not | OhThreeUITests/WalkthroughTests/testCameraRefused
 RootView/model-finished-nil/not | nobody | only VoiceOver hears it, and tests also see what is hidden from VoiceOver. On the list for the real iPhone
@@ -64,7 +65,7 @@ YearDial/0/number/2 | OhThreeUITests/HardTests/testYearOnTheDate
 YearDial/.* | OhThreeUITests/ScreenTests/testTheHintAndTheYears
 
 # --- The finished picture and the album
-ItemView/state-playing/not | nobody | the player would only show a moment sooner, over the same first picture
+ItemView/0-playing/not | nobody | the player would only show a moment sooner, over the same first picture
 ItemView/(item-isVideo/not|player.*|isPlaying.*|0-object-.*|ended-.*|current-.*) | OhThreeUITests/ScreenTests/testAClipPlaysAndIsKept
 ItemView/asks.* | OhThreeUITests/ScreenTests/testDeletingTheOneAfter
 ItemView/items-count-2/not | OhThreeUITests/ScreenTests/testDeletingTheOneAfter
@@ -97,6 +98,7 @@ Thumbnail/.* | OhThreeUITests/ScreenTests/testTheFinishedPicture
 OldPhotoScreen/(look-usesLightInk/.*|startsRight/not|startsRight/not/2) | nobody | colors and sides, looked at in the pictures, also in Arabic
 OldPhotoScreen/(needsBefore/not|Task-isCancelled/not) | nobody | only saves drawing the first picture again
 OldPhotoScreen/(isSaving.*) | nobody | the page closes a moment after the press. testBuyingForAnOldPhoto looks at the button after the price page
+OldPhotoScreen/payReason/stuck | nobody | only iOS writes here, when a page is swiped away. This one covers the whole screen and can't be
 OldPhotoScreen/(payReason-nil/skip/2) | OhThreeUITests/ScreenTests/testBuyingForAnOldPhoto
 OldPhotoScreen/(lookID-model-look-id/skip|split-.*|startsRight/not/3|dismiss/skip|before.*|made-0/none) | OhThreeUITests/ScreenTests/testTheRestOfTheOldPhotoPage
 OldPhotoScreen/.* | OhThreeUITests/ScreenTests/testTheLimitOfTheCameraPickedForAnOldPhoto
@@ -117,7 +119,8 @@ SettingsScreen/isRestoring/not | nobody | the small wheel while it asks, looked 
 SettingsScreen/isRestoring-true/skip | nobody | the store answers at once, so there is nothing to press twice
 SettingsScreen/prefs-sounds/stuck | OhThreeUITests/HardTests/testEveryChoiceSurvivesAReopening
 SettingsScreen/(showsPrivacy.*|dismiss/skip.*|isRestoring.*|restore/skip) | OhThreeUITests/ScreenTests/testSettingsWithoutAPlan
-SettingsScreen/(showsPay-true/skip|showsPay/stuck|showsPay-false/skip) | OhThreeUITests/ScreenTests/testEveryButtonOnThePricePage
+SettingsScreen/showsPay/stuck | nobody | only iOS writes here, when a page is swiped away. This one covers the whole screen and can't be
+SettingsScreen/(showsPay-true/skip|showsPay-false/skip) | OhThreeUITests/ScreenTests/testEveryButtonOnThePricePage
 SettingsScreen/.* | OhThreeUITests/ScreenTests/testSettingsWithAPlan
 
 # --- The price page
@@ -128,7 +131,7 @@ PayScreen/isBought-true/skip/3 | nobody | a plan that was found is news as well,
 PayScreen/isBought-true/skip/2 | nobody | the same: a purchase is news as well
 PayScreen/isBought-true/skip | OhThreeUITests/HardTests/testApprovedLater
 PayScreen/message-nil/skip | OhThreeUITests/ScreenTests/testApprovedWhileTheNoteIsOpen
-PayScreen/Waiting-for-approval-.* | OhThreeUITests/ScreenTests/testApprovedWhileTheNoteIsOpen
+PayScreen/(Waiting-for-approval-.*|message-String-localized-Waiting-.*|1/not) | OhThreeUITests/ScreenTests/testApprovedWhileTheNoteIsOpen
 PayScreen/(1-ready/not) | OhThreeUITests/ScreenTests/testAPageWithoutAPriceIsNotCounted
 PayScreen/model-prefs-hasSeenPrices-true/skip | OhThreeUITests/HardTests/testPricePageStaysAwayOnceSeen
 PayScreen/(shop-shelf-failed/not|await-shop-load/skip) | OhThreeUITests/ScreenTests/testThePriceLoadsWhenThePageOpens
@@ -140,7 +143,7 @@ PayScreen/id-reason/and | OhThreeUITests/ScreenTests/testBuyingForAnOldPhoto
 PayScreen/(isBusy-true/skip) | OhThreeUITests/HardTests/testBuyingBringsYouBack
 PayScreen/isBusy-true/skip/2 | nobody | the store answers at once, so there is nothing to press twice
 PayScreen/(isBusy-false/skip|message-words/skip) | OhThreeUITests/ScreenTests/testAPaymentThatFails
-PayScreen/(done/still|buy-product/skip|1/not|isBought/not) | OhThreeUITests/ScreenTests/testSettingsWithAPlan
+PayScreen/(done/still|buy-product/skip|isBought/not) | OhThreeUITests/ScreenTests/testSettingsWithAPlan
 PayScreen/.* | OhThreeUITests/ScreenTests/testEveryButtonOnThePricePage
 
 # --- Shared by all screens

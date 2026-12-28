@@ -13,8 +13,17 @@ struct ItemView: View {
             // The first frame gives the clip its shape, and fills in until it plays.
             Thumbnail(item: item, edge: 2048, fits: true)
                 .accessibilityHidden(true)
-                .overlay { if let player { VideoPlayer(player: player).opacity(isPlaying ? 1 : 0) } }
-                .task { await play() }
+                .overlay {
+                    if let player {
+                        VideoPlayer(player: player).opacity(isPlaying ? 1 : 0)
+                            // Heard as a subscriber. The same news as an async sequence can miss the moment it starts, and then the still picture stays on top.
+                            .onReceive(player.publisher(for: \.timeControlStatus).receive(on: DispatchQueue.main)) {
+                                trace("player: \($0.rawValue), waits for \(player.reasonForWaitingToPlay?.rawValue ?? "nothing"), \(player.currentItem?.error?.localizedDescription ?? "no error")")
+                                if $0 == .playing { isPlaying = true }
+                            }
+                    }
+                }
+                .onAppear(perform: play)
                 .onReceive(NotificationCenter.default.publisher(for: AVPlayerItem.didPlayToEndTimeNotification).receive(on: DispatchQueue.main)) {
                     if let ended = $0.object as? AVPlayerItem, ended === player?.currentItem { player?.seek(to: .zero) }
                 }
@@ -25,7 +34,7 @@ struct ItemView: View {
         }
     }
 
-    private func play() async {
+    private func play() {
         let current = player ?? AVPlayer(url: item.url)
         if player == nil {
             // The same clip starts over by itself, with nothing to swap in and out.
@@ -33,10 +42,6 @@ struct ItemView: View {
             player = current
         }
         current.play()
-        for await state in current.publisher(for: \.timeControlStatus).values {
-            trace("player: \(state.rawValue), waits for \(current.reasonForWaitingToPlay?.rawValue ?? "nothing"), \(current.currentItem?.error?.localizedDescription ?? "no error")")
-            if state == .playing { isPlaying = true; break }
-        }
     }
 }
 

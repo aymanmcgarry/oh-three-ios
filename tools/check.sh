@@ -27,7 +27,7 @@ hide_and_seek() {
     # A fault can make a test wait forever. Then the test is stopped, which counts as noticed, and if even that fails the whole run is.
     TEST_RUNNER_BREAK="$fault" perl -e 'alarm 1200; exec @ARGV' xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination "id=$1" -derivedDataPath build \
       -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 420 "-only-testing:$test" > "$RESULTS/fault-${fault//\//_}.log" 2>&1 < /dev/null && { echo "NOT NOTICED $fault ($test)"; FAILED=1; continue; }
-    why=$(grep -m1 -E "swift:[0-9]+: error: -" "$RESULTS/fault-${fault//\//_}.log" | sed 's/.*error: //' | cut -c1-300)
+    why=$(grep -m1 -E "^[^ ]+: error: -\[" "$RESULTS/fault-${fault//\//_}.log" | sed 's/.*error: //' | cut -c1-300)
     [ -n "$why" ] && echo "noticed $fault: $why" || { echo "UNCLEAR $fault: the test did not run properly"; FAILED=1; }
   done < <($list)
 }

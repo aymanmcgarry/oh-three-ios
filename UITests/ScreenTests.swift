@@ -302,6 +302,7 @@ final class ScreenTests: AppCase {
         openWithoutThePricePage(["-longPause"])
         let flash = app.buttons["Flash"], timer = app.buttons["Self timer"], after = app.buttons["oneAfter"]
         XCTAssertEqual(flash.value as? String, "Auto")
+        let empty = try dots(app.buttons["album"])
         for wanted in ["On", "Off", "Auto"] { flash.tap(); XCTAssertEqual(flash.value as? String, wanted) }
         for wanted in ["Off", "On"] { after.tap(); XCTAssertEqual(after.value as? String, wanted) }
         for wanted in ["3 seconds", "10 seconds"] { timer.tap(); XCTAssertEqual(timer.value as? String, wanted) }
@@ -331,6 +332,7 @@ final class ScreenTests: AppCase {
         XCTAssertTrue(app.buttons["Photo"].firstMatch.waitForExistence(timeout: 5))
         app.buttons["close"].firstMatch.tap()
         sleep(1)
+        XCTAssertGreaterThan(difference(empty, try dots(app.buttons["album"]), "album button before and after"), 0.1, "no longer the sign for an empty album")
         XCTAssertGreaterThan(try variety(app.buttons["album"], "album button"), 0.03, "the album button shows the newest picture")
     }
 
@@ -365,13 +367,17 @@ final class ScreenTests: AppCase {
             app.launch()
             XCTAssertTrue(date.waitForExistence(timeout: 10))
             XCTAssertEqual(hint.exists, isThere)
-            guard isThere else { continue }
+            if !isThere {
+                date.tap()
+                XCTAssertTrue(years.waitForExistence(timeout: 5))
+            }
             button.tap()
             waitFor("no hint while the timer runs", 2) { !hint.exists }
             XCTAssertFalse(app.buttons["next"].exists, "still counting")
             XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 25))
             sleep(1)
             leave()
+            XCTAssertFalse(years.exists, "taking a picture puts the years away for good")
         }
     }
 
@@ -486,6 +492,7 @@ final class ScreenTests: AppCase {
     private func pickAnOldPhoto() {
         let old = app.buttons["oldPhoto"]
         waitFor("the button can be pressed") { old.exists && old.isEnabled && old.isHittable }
+        XCTAssertEqual(old.label, "Use a photo you already have")
         old.tap()
         let first = app.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo'")).firstMatch
         XCTAssertTrue(first.waitForExistence(timeout: 60))
@@ -733,6 +740,14 @@ final class ScreenTests: AppCase {
         sleep(6)
         keep("82-apples-plan-page")
         XCTAssertFalse(manage.exists && manage.isHittable, "Apple's page lies on top")
+        // Pulled away, it can be opened again.
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)))
+        waitFor("back in the settings", 10) { manage.exists && manage.isHittable }
+        sleep(1)
+        manage.tap()
+        sleep(6)
+        keep("83-apples-plan-page-again")
+        XCTAssertFalse(manage.exists && manage.isHittable, "Apple's page lies on top again")
     }
 
     func testSettingsWithoutAPlan() {
@@ -742,6 +757,7 @@ final class ScreenTests: AppCase {
         XCTAssertTrue(answer.waitForExistence(timeout: 20))
         answer.buttons["OK"].tap()
         XCTAssertTrue(answer.waitForNonExistence(timeout: 5)); sleep(1); XCTAssertFalse(app.alerts.firstMatch.exists)
+        XCTAssertTrue(app.buttons["Restore purchase"].isEnabled, "ready for the next press")
         app.buttons["privacy"].tap()
         XCTAssertTrue(text("Your photos stay on your phone").waitForExistence(timeout: 5))
         sleep(1)
