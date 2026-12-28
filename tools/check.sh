@@ -22,6 +22,8 @@ hide_and_seek() {
   local list="python3 tools/breaks.py list"; [ -n "${3:-}" ] && list="python3 tools/every_switch.py list $3"
   while IFS='|' read -r fault test; do
     [ -n "${2// /}" ] && [[ " $2 " != *" $fault "* ]] && continue
+    # The Mac is taken away after 200 minutes, so stop before that and say what is left.
+    [ "$SECONDS" -gt 10800 ] && { echo "NOT RUN $fault"; FAILED=1; continue; }
     TEST_RUNNER_BREAK="$fault" xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination "id=$1" -derivedDataPath build \
       -parallel-testing-enabled NO "-only-testing:$test" > "$RESULTS/fault-${fault//\//_}.log" 2>&1 < /dev/null && { echo "NOT NOTICED $fault ($test)"; FAILED=1; continue; }
     why=$(grep -m1 -E "swift:[0-9]+: error: -" "$RESULTS/fault-${fault//\//_}.log" | sed 's/.*error: //' | cut -c1-300)
