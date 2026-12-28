@@ -1,0 +1,28 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=DC654A86-2C1F-47ED-9D6E-F3FB5791D3E8 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeTests/PictureTests/testAFailedClipSaysSo"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:DC654A86-2C1F-47ED-9D6E-F3FB5791D3E8, OS:26.2, name:check-screens3 }
+{ platform:iOS Simulator, arch:x86_64, id:DC654A86-2C1F-47ED-9D6E-F3FB5791D3E8, OS:26.2, name:check-screens3 }
+2026-12-28 08:20:04.412514+0000 OhThree[19694:63427] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 08:20:04.413507+0000 OhThree[19694:63427] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 08:20:04.414028+0000 OhThree[19694:63427] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 08:20:04.414163+0000 OhThree[19694:63427] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 08:20:04.414561+0000 OhThree[19694:63427] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 08:20:04.414708+0000 OhThree[19694:63427] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 08:20:04.415031+0000 OhThree[19694:63427] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 08:20:04.415157+0000 OhThree[19694:63427] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 08:20:04.415312+0000 OhThree[19694:63427] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 08:20:04.415416+0000 OhThree[19694:63427] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 08:20:05.077059+0000 OhThree[19694:63427] [trace] root draws: finished none, pay none
+2026-12-28 08:20:17.587248+0000 OhThree[19694:63727] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-28 08:20:17.769754+0000 OhThree[19694:65500] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2026-12-28 08:20:17.848673+0000 OhThree[19694:63427] [trace] plan: look 2, state -1, price list false, open false
+2026-12-28 08:20:17.849411+0000 OhThree[19694:63427] [trace] plan: look 1, state -1, price list false, open false
+2026-12-28 08:20:17.946799+0000 OhThree[19694:63427] [trace] plan: look 3, state -1, price list false, open false
+Test Suite 'Selected tests' started at 2026-12-28 08:20:21.670.
+Test Suite 'OhThreeTests.xctest' started at 2026-12-28 08:20:21.671.
+Test Suite 'PictureTests' started at 2026-12-28 08:20:21.671.
+Test Case '-[OhThreeTests.PictureTests testAFailedClipSaysSo]' started.
+SWIFT TASK CONTINUATION MISUSE: testAFailedClipSaysSo() leaked its continuation without resuming it. This may cause tasks waiting on it to remain suspended forever.
+2026-12-28 08:20:21.674456+0000 OhThree[19694:65513] SWIFT TASK CONTINUATION MISUSE: testAFailedClipSaysSo() leaked its continuation without resuming it. This may cause tasks waiting on it to remain suspended forever.
