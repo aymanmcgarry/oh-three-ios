@@ -265,7 +265,7 @@ final class PictureTests: XCTestCase {
         for turn in [90.0, -90, 180] {
             let recorder = ClipRecorder(stamp: "'03 12 24", turn: turn, withSound: false)
             XCTAssertEqual(recorder.seconds, 0); XCTAssertFalse(recorder.hasFailed)
-            for second in [0.0, 0.1, 0.2, 59, 61, 60.5, 125] {
+            for second in [0.0, 0.1, 0.2, 59, 61, 60.5, 124.9, 125] { // The last frame stays as long as the one before it.
                 recorder.add(gray, at: CMTime(seconds: 500 + second, preferredTimescale: 600))
                 try await Task.sleep(for: .milliseconds(60))
                 XCTAssertEqual(recorder.seconds, second == 60.5 ? 61 : second, accuracy: 0.01, "a frame from the past is left out")

@@ -154,7 +154,7 @@ struct CameraScreen: View {
             }
             .accessibilityLabel("Album")
             .accessibilityIdentifier("album")
-            .opacity(model.camera.isRecording ? 0 : 1)
+            .opacity(model.camera.isRecording ? 0 : 1).accessibilityHidden(model.camera.isRecording) // VoiceOver still finds what is only see-through.
             Spacer()
             mainButton
             Spacer()
@@ -162,7 +162,7 @@ struct CameraScreen: View {
                 RoundIcon(symbol: isVideo ? "camera" : "video", size: 52, back: look.tint, front: look.front)
             }
             .accessibilityLabel(isVideo ? "Switch to photos" : "Switch to video").accessibilityIdentifier("mode")
-            .opacity(model.camera.isRecording ? 0 : 1)
+            .opacity(model.camera.isRecording ? 0 : 1).accessibilityHidden(model.camera.isRecording) // VoiceOver still finds what is only see-through.
         }
         .padding(.horizontal, 30)
         .disabled(model.isTaking)

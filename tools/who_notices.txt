@@ -38,7 +38,7 @@ CameraScreen/(width-300/not|300/number) | nobody | closer buttons on the smalles
 CameraScreen/model-isTaking-model-isOneMoreComing-.*/not | nobody | the white flash of the screen, looked at in the pictures
 CameraScreen/(model-prefs-oneAfter/not(/2)?|model-prefs-flash-(off|auto)/not) | nobody | only which drawing the button has, looked at in the pictures. Its spoken value is tested
 CameraScreen/isVideo/not/[46] | nobody | only which drawing the button has, looked at in the pictures
-CameraScreen/model-camera-isRecording/not/4 | nobody | the white square in the red button, looked at in the pictures. Its name is tested
+CameraScreen/model-camera-isRecording/not/6 | nobody | the white square in the red button, looked at in the pictures. Its name is tested
 CameraScreen/(words-.*|await-model-camera-start/skip|model-camera-state-running/not) | OhThreeUITests/ScreenTests/testACameraThatStopsStartsAgain
 CameraScreen/(1/not|showsYears-.*|hasSeenYears.*|isBusy/.*|model-prefs-picturesTaken-.*|2/number|showsYears/not|model-chooseYear/still) | OhThreeUITests/ScreenTests/testTheHintAndTheYears
 CameraScreen/model-prefs-stampText/none | OhThreeUITests/ScreenTests/testTheHintAndTheYears

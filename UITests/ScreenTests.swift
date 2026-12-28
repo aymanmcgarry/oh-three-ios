@@ -11,8 +11,9 @@ final class ScreenTests: AppCase {
     private var live: XCUIElement { any("Live picture") }
 
     /// A piece of the screen as 24 x 24 dots of 0...1, so small noise doesn't count.
-    private func dots(_ element: XCUIElement) throws -> [Double] {
-        let image = try XCTUnwrap(element.screenshot().image.cgImage)
+    private func dots(_ element: XCUIElement, middle: Bool = false) throws -> [Double] {
+        let whole = try XCTUnwrap(element.screenshot().image.cgImage)
+        let image = middle ? try XCTUnwrap(whole.cropping(to: CGRect(x: whole.width * 7 / 20, y: whole.height * 2 / 5, width: whole.width * 3 / 10, height: whole.height / 5))) : whole
         var pixels = [UInt8](repeating: 0, count: 24 * 24 * 4)
         let paper = try XCTUnwrap(CGContext(data: &pixels, width: 24, height: 24, bitsPerComponent: 8, bytesPerRow: 96, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
         paper.interpolationQuality = .high
@@ -106,7 +107,8 @@ final class ScreenTests: AppCase {
         XCTAssertTrue(app.alerts["Delete from this album?"].waitForExistence(timeout: 5))
         sleep(1)
         app.alerts.buttons[choice].firstMatch.tap()
-        XCTAssertTrue(app.alerts.firstMatch.waitForNonExistence(timeout: 5))
+        // By its name, because a finished picture counts as an alert too.
+        XCTAssertTrue(app.alerts["Delete from this album?"].waitForNonExistence(timeout: 5))
     }
 
     func testDeletingTheOneAfter() {
@@ -405,13 +407,14 @@ final class ScreenTests: AppCase {
             live.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: from)).press(forDuration: 0.05, thenDragTo: live.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: to)))
             usleep(400_000)
         }
-        let plain = try dots(live), normal = try light(live)
+        let plain = try dots(live, middle: true), normal = try light(live)
         drag(0.6, 0.3)
         XCTAssertEqual(try light(live), normal, accuracy: 0.02, "nothing happens without the square")
+        let noise = difference(plain, try dots(live, middle: true), "without the square")
         live.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         usleep(400_000)
-        let marked = difference(plain, try dots(live), "with the square")
-        XCTAssertGreaterThan(marked, 0.002)
+        let marked = difference(plain, try dots(live, middle: true), "with the square")
+        XCTAssertGreaterThan(marked, noise + 0.006)
         drag(0.6, 0.35)
         let bright = try light(live)
         XCTAssertGreaterThan(bright, normal + 0.04)
@@ -615,10 +618,10 @@ final class ScreenTests: AppCase {
         XCTAssertTrue(answer.waitForNonExistence(timeout: 5)); sleep(1); XCTAssertFalse(answer.exists)
         XCTAssertFalse(app.staticTexts["The full set is open"].exists)
         XCTAssertTrue(app.buttons["buy"].isEnabled && app.buttons["Restore"].isEnabled, "ready for the next press")
-        app.buttons["Privacy"].tap()
+        app.buttons.matching(NSPredicate(format: "label == 'Privacy' AND identifier != 'privacy'")).firstMatch.tap() // not the one of the settings below
         XCTAssertTrue(text("Your photos stay on your phone").waitForExistence(timeout: 5))
         sleep(1)
-        app.buttons["close"].firstMatch.tap()
+        app.buttons.matching(identifier: "close").allElementsBoundByIndex.last { $0.isHittable }?.tap()
         XCTAssertTrue(text("Your photos stay on your phone").waitForNonExistence(timeout: 5))
         app.buttons["closePrices"].tap()
         XCTAssertTrue(app.buttons["closePrices"].waitForNonExistence(timeout: 5))
@@ -641,8 +644,14 @@ final class ScreenTests: AppCase {
         }
         try await store.setSimulatedError(nil, forAPI: .purchase)
         await MainActor.run {
-            buy()
-            XCTAssertTrue(app.staticTexts["The full set is open"].waitForExistence(timeout: 20))
+            // The pretend store can refuse once more before it hears of the change.
+            let again = app.alerts["The purchase didn’t go through. Try again in a moment."], thanks = app.staticTexts["The full set is open"]
+            for _ in 0..<4 where !thanks.exists {
+                app.buttons["buy"].tap()
+                waitFor("an answer", 20) { thanks.exists || again.exists }
+                if again.exists { again.buttons["OK"].tap(); sleep(2) }
+            }
+            XCTAssertTrue(thanks.exists)
         }
     }
 
@@ -717,8 +726,9 @@ final class ScreenTests: AppCase {
             waitFor(name) { row.value as? String != was }
         }
         func pick(_ row: String, _ now: String, _ wanted: String) {
-            let menu = app.buttons.matching(NSPredicate(format: "(label CONTAINS %@ OR value CONTAINS %@) AND (label CONTAINS %@ OR identifier == %@)", now, now, row, row)).firstMatch
-            XCTAssertTrue(menu.waitForExistence(timeout: 5), row)
+            // The camera below has buttons of the same name, on the left.
+            guard let menu = app.buttons.matching(NSPredicate(format: "label == %@ OR identifier == %@", row, row)).allElementsBoundByIndex.last(where: { $0.frame.minX > 250 }) else { return XCTFail(row) }
+            XCTAssertEqual(menu.value as? String, now, row)
             menu.tap()
             let choice = app.buttons[wanted].firstMatch
             for _ in 0..<4 where !(choice.exists && choice.isHittable) { app.swipeUp() }
