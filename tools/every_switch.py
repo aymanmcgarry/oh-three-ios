@@ -200,6 +200,10 @@ if __name__ == "__main__":
     if ask == "drop":
         todo, texts = json.loads(STATE.read_text())
         bad = {(f, int(n)) for f, n in re.findall(r"/OhThree/((?:Screens|App|Camera)/\w+\.swift):(\d+):\d+: error", pathlib.Path(sys.argv[2]).read_text(errors="replace"))}
+        # Some errors stand at the closing bracket. Then it is the last switch before it.
+        for file, line in list(bad):
+            above = [t["line"] for t in todo if t["file"] == file and line - 8 <= t["line"] <= line]
+            if above: bad.add((file, max(above)))
         left = [t for t in todo if (t["file"], t["line"]) not in bad]
         for t in todo:
             if t not in left: print("no switch possible:", t["name"], file=sys.stderr)

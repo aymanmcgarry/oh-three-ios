@@ -231,8 +231,10 @@ final class ScreenTests: AppCase {
         XCTAssertGreaterThan(difference(try dots(video), [Double](repeating: 0.5, count: 24 * 24 * 3), "video and gray"), 0.12, "its first frame is there")
         video.tap()
         XCTAssertTrue(app.buttons["Close"].waitForExistence(timeout: 5))
-        app.buttons["Close"].tap()
-        XCTAssertTrue(app.buttons["Close"].waitForNonExistence(timeout: 5) || app.buttons["oldPhoto"].isHittable)
+        // The album below has a Close of its own.
+        XCTAssertFalse(app.buttons["oldPhoto"].isHittable, "the video covers the album")
+        app.buttons.matching(NSPredicate(format: "label == 'Close'")).allElementsBoundByIndex.last { $0.isHittable }?.tap()
+        waitFor("back in the album") { app.buttons["oldPhoto"].isHittable }
     }
 
     /// More than a minute of filming, with a clock that runs thirty times as fast. The number on the screen and the one VoiceOver says go on counting.
