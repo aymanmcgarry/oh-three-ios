@@ -22,7 +22,7 @@ HeadsUpCard/.* | OhThreeUITests/ScreenTests/testTheFinishedPicture
 # --- Clips on their way into a file
 ClipRecorder/(self-turn-.*|last-map-.*|sideways/not|video-transform-.*|began/short|last/short|last-time/skip|turn-0/not|StampArt-.*|stampLayer.*|stamp/short|writer-nil/not|picture-stampLayer-.*) | OhThreeTests/PictureTests/testALongClipHeldSideways
 ClipRecorder/(audio-append-.*|audio/short|withSound/not|writer-canAdd-audio/not|writer-add-audio/skip|began/short/2|writer/short/2|writer-status-writing/not/2|audio-isReady.*|CMSampleBufferGetPresentationTimeStamp-.*) | OhThreeTests/PictureTests/testAClipHasItsSound
-ClipRecorder/(writer/short/3|answer-give-failure-.*) | OhThreeTests/PictureTests/testAFailedClipSaysSo
+ClipRecorder/(answer-give-failure-.*) | OhThreeTests/PictureTests/testAFailedClipSaysSo
 ClipRecorder/writer-movieFragmentInterval-.* | OhThreeTests/PictureTests/testAClipCutOffByACrashIsRescued
 ClipRecorder/(15/number|try-await-Task-sleep-.*|answer-give-await-.*|await-Album-isPlayable-.*|clock-cancel/skip) | nobody | only when iPhone's video service has stopped answering for 15 seconds, which can't be called up
 ClipRecorder/(failed-true/.*|failed/not) | nobody | only when iPhone can't open a file at all. The camera's own test covers what follows (testClipsThatAreCutShort)
