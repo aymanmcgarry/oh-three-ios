@@ -10,13 +10,20 @@ import pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "OhThree"
 HARD, SHOP, MODEL, PICS = "OhThreeUITests/HardTests/", "OhThreeTests/PurchaseTests/", "OhThreeTests/ModelTests/", "OhThreeTests/PictureTests/"
+SCREENS = "OhThreeUITests/ScreenTests/"
 # name, file, what is there, what the fault makes of it, tests. An expression is swapped for another one, a line that starts with "-" is left out.
 BREAKS = [
+    # Places where tools/every_switch.py can't put a switch, so they are written by hand. Between two @@ is the part that is swapped.
+    ("hint-stays-after-the-years", "Screens/CameraScreen.swift", "!hasSeenYears", "true", SCREENS + "testTheHintAndTheYears"),
+    ("hint-while-busy", "Screens/CameraScreen.swift", "@@!isBusy@@, model.prefs", "true", SCREENS + "testTheHintAndTheYears"),
+    ("hint-one-picture-too-long", "Screens/CameraScreen.swift", "model.prefs.picturesTaken < 2", "model.prefs.picturesTaken < 3", SCREENS + "testTheHintAndTheYears"),
+    ("pair-does-not-open", "Screens/ResultScreen.swift", "open: @@{ open = $0 }@@)", "{ _ in }", SCREENS + "testDeletingTheOneAfter"),
+    ("clip-forgets-how-it-was-held", "Camera/ClipRecorder.swift", "turn.truncatingRemainder(dividingBy: 360)", "0", PICS + "testALongClipHeldSideways"),
     # Free tries
     ("copy-is-free", "App/AppModel.swift", "useTry(look))\n            Task { await saveToPhotos([copy])", "nil", MODEL + "testThreeCopiesWithAPaidCameraAndThenThePrices"),
     ("copy-is-free-on-screen", "App/AppModel.swift", "useTry(look))\n            Task { await saveToPhotos([copy])", "nil", HARD + "testCopiesOfOldPhotosUseTries"),
     ("clip-is-free", "App/AppModel.swift", "useTry(clipLook)", "nil", HARD + "testVideoOnAPaidCameraUsesOneTry"),
-    ("copy-ignores-the-limit", "Screens/OldPhotoScreen.swift", "!model.access(to: look).isAllowed", "false", HARD + "testCopiesOfOldPhotosUseTries"),
+    ("copy-ignores-the-limit", "App/AppModel.swift", "guard @@access(to: look).isAllowed@@ else { return .needsPlan }", "true", HARD + "testCopiesOfOldPhotosUseTries"),
     ("prices-keep-the-paid-camera", "Screens/RootView.swift", "model.keepFreeCameras", "{ model.payReason = nil }", "OhThreeUITests/WalkthroughTests/testFromFirstOpenToPaidScreen"),
     # The plan
     ("open-app-misses-the-end", "Store/Purchases.swift", "(isPaid && (paidUntil ?? .distantFuture) <= .now)", "false", SHOP + "testThePressNoticesTheEndOfTheMonth"),
@@ -59,6 +66,7 @@ for name, file, old, new, _ in BREAKS:
         path.write_text(text.replace(f'brk("{first}"', f'brk("{first}", "{name}"', 1))
         continue
     done[file, old] = name
+    chosen, old = old.split("@@")[1] if "@@" in old else "", old.replace("@@", "")
     what = old.lstrip("-") if old.startswith("-") else old
     assert text.count(what) == 1, f"{name}: found {text.count(what)} times in {file}"
     if old.startswith("-"):
@@ -68,7 +76,7 @@ for name, file, old, new, _ in BREAKS:
         inside = f'{space}if !brk("{name}") {{ {step.strip()} }}'
         path.write_text(text.replace(what, what.replace(step, inside, 1), 1))
     else:
-        part = "useTry(look)" if old.startswith("useTry(look)") else old.split(")")[0] if old.startswith('"') else "nil" if old.endswith("stamp: nil") else old
+        part = chosen if chosen else "useTry(look)" if old.startswith("useTry(look)") else old.split(")")[0] if old.startswith('"') else "nil" if old.endswith("stamp: nil") else old
         fault = new.split("stamp: ")[1] if old.endswith("stamp: nil") else new
         swapped = f'(brk("{name}") ? {fault} : {part})'
         at = what.index(part)

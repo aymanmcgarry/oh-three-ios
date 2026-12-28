@@ -363,7 +363,13 @@ final class ScreenTests: AppCase {
             app.launch()
             XCTAssertTrue(date.waitForExistence(timeout: 10))
             XCTAssertEqual(hint.exists, isThere)
-            if isThere { shoot(); leave() }
+            guard isThere else { continue }
+            button.tap()
+            waitFor("no hint while the timer runs", 2) { !hint.exists }
+            XCTAssertFalse(app.buttons["next"].exists, "still counting")
+            XCTAssertTrue(app.buttons["next"].waitForExistence(timeout: 25))
+            sleep(1)
+            leave()
         }
     }
 
