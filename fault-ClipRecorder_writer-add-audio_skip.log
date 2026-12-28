@@ -1,0 +1,97 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=A6D5256D-4B5F-48D4-A0EC-8CA72B31E934 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeTests/PictureTests/testAClipHasItsSound"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:A6D5256D-4B5F-48D4-A0EC-8CA72B31E934, OS:26.2, name:check-screens2 }
+{ platform:iOS Simulator, arch:x86_64, id:A6D5256D-4B5F-48D4-A0EC-8CA72B31E934, OS:26.2, name:check-screens2 }
+2026-12-28 05:51:38.586006+0000 OhThree[25853:74503] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 05:51:38.588066+0000 OhThree[25853:74503] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 05:51:38.589101+0000 OhThree[25853:74503] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 05:51:38.589578+0000 OhThree[25853:74503] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 05:51:38.590308+0000 OhThree[25853:74503] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 05:51:38.590618+0000 OhThree[25853:74503] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 05:51:38.591111+0000 OhThree[25853:74503] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 05:51:38.591407+0000 OhThree[25853:74503] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 05:51:38.591648+0000 OhThree[25853:74503] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 05:51:38.591729+0000 OhThree[25853:74503] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 05:51:39.438651+0000 OhThree[25853:74503] [trace] root draws: finished none, pay none
+2026-12-28 05:51:39.816104+0000 OhThree[25853:74952] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-28 05:51:40.048578+0000 OhThree[25853:74945] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2026-12-28 05:51:40.119981+0000 OhThree[25853:74503] [trace] plan: look 2, state -1, price list false, open false
+2026-12-28 05:51:40.137238+0000 OhThree[25853:74503] [trace] plan: look 1, state -1, price list false, open false
+2026-12-28 05:51:40.177168+0000 OhThree[25853:74503] [trace] plan: look 3, state -1, price list false, open false
+Test Suite 'Selected tests' started at 2026-12-28 05:51:44.339.
+Test Suite 'OhThreeTests.xctest' started at 2026-12-28 05:51:44.340.
+Test Suite 'PictureTests' started at 2026-12-28 05:51:44.340.
+Test Case '-[OhThreeTests.PictureTests testAClipHasItsSound]' started.
+2026-12-28 05:51:44.524454+0000 OhThree[25853:74949] [] (Fig) signalled err=0 at <>:85
+2026-12-28 05:51:44.613865+0000 OhThree[25853:74949] [trace] clip: file open, sound true
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:317: error: -[OhThreeTests.PictureTests testAClipHasItsSound] : *** -[AVAssetWriterInput markAsFinished] Cannot call method when status is 0 (NSInternalInconsistencyException)
+2026-12-28 05:51:46.725882+0000 OhThree[25853:74955] [Default] Flushing outgoing messages to the IDE with timeout 30.00s
+2026-12-28 05:51:46.737952+0000 OhThree[25853:74952] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-28 05:51:46.757489+0000 OhThree[25853:74955] *** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: '*** -[AVAssetWriterInput markAsFinished] Cannot call method when status is 0'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x00000001804f71d0 __exceptionPreprocess + 172
+	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+	2   AVFCore                             0x00000001debf41d4 -[AVAssetWriterInputHelper markCurrentPassAsFinished] + 0
+	3   AVFCore                             0x00000001debefb20 -[AVAssetWriterInput markAsFinished] + 112
+	4   OhThree.debug.dylib                 0x0000000103aca93c $s7OhThree12ClipRecorderC6finish2on_ySo17OS_dispatch_queueC_ys6ResultOy10Foundation3URLVs5Error_pGctF + 1528
+	5   OhThreeTests                        0x0000000105b9e800 $s12OhThreeTests07PictureC0C20testAClipHasItsSoundyyYaKFyScCy10Foundation3URLVs5Error_pGXEfU_ + 244
+	6   libswift_Concurrency.dylib          0x00000002575b2930 $ss23withCheckedContinuation9isolation8f
+*** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: '*** -[AVAssetWriterInput markAsFinished] Cannot call method when status is 0'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x00000001804f71d0 __exceptionPreprocess + 172
+	1   libobjc.A.dylib                     0x000000018009c094 objc_exception_throw + 72
+	2   AVFCore                             0x00000001debf41d4 -[AVAssetWriterInputHelper markCurrentPassAsFinished] + 0
+	3   AVFCore                             0x00000001debefb20 -[AVAssetWriterInput markAsFinished] + 112
+	4   OhThree.debug.dylib                 0x0000000103aca93c $s7OhThree12ClipRecorderC6finish2on_ySo17OS_dispatch_queueC_ys6ResultOy10Foundation3URLVs5Error_pGctF + 1528
+	5   OhThreeTests                        0x0000000105b9e800 $s12OhThreeTests07PictureC0C20testAClipHasItsSoundyyYaKFyScCy10Foundation3URLVs5Error_pGXEfU_ + 244
+	6   libswift_Concurrency.dylib          0x00000002575b2930 $ss23withCheckedContinuation9isolation8function_xScA_pSgYi_SSyScCyxs5NeverOGXEtYalFyBcXEfU_Tm + 92
+	7   libswift_Concurrency.dylib          0x00000002575b2a18 $ss31withCheckedThrowingContinuation9isolation8function_xScA_pSgYi_SSyScCyxs5Error_pGXEtYaKlFTY0_ + 92
+	8   OhThreeTests                        0x0000000105b9cc89 $s12OhThreeTests07PictureC0C20testAClipHasItsSoundyyYaKFTQ3_ + 1
+	9   OhThreeTests                        0x0000000105b9ead9 $s12OhThreeTests07PictureC0C20testAClipHasItsSoundyyYaKFyyYacfU_ToTQ0_ + 1
+	10  OhThreeTests                        0x0000000105b9ecad $s12OhThreeTests07PictureC0C20testAClipHasItsSoundyyYaKFyyYacfU_ToTATQ0_ + 1
+	11  OhThreeTests                        0x0000000105b62959 $sIeghH_IeAgH_TRTQ0_ + 1
+	12  OhThreeTests                        0x0000000105b62ab5 $sIeghH_IeAgH_TRTATQ0_ + 1
+	13  OhThreeTests                        0x0000000105b62b91 $sIeAgH_ytIeAgHr_TRTQ0_ + 1
+	14  OhThreeTests                        0x0000000105b62cf5 $sIeAgH_ytIeAgHr_TRTATQ0_ + 1
+	15  OhThreeTests                        0x0000000105b6346d $sxIeAgHr_xs5Error_pIegHrzo_s8SendableRzs5NeverORs_r0_lTRyt_Tgq5TQ0_ + 1
+	16  OhThreeTests                        0x0000000105b635b5 $sxIeAgHr_xs5Error_pIegHrzo_s8SendableRzs5NeverORs_r0_lTRyt_Tgq5TATQ0_ + 1
+	17  libswift_Concurrency.dylib          0x00000002575f9d69 _ZL23completeTaskWithClosurePN5swift12AsyncContextEPNS_10SwiftErrorE + 1
+)
+libc++abi: terminating due to uncaught exception of type NSException
+2026-12-28 05:52:14.646366+0000 OhThree[27658:78841] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 05:52:14.646567+0000 OhThree[27658:78841] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 05:52:14.646918+0000 OhThree[27658:78841] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 05:52:14.647040+0000 OhThree[27658:78841] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 05:52:14.647127+0000 OhThree[27658:78841] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 05:52:14.647212+0000 OhThree[27658:78841] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 05:52:14.647321+0000 OhThree[27658:78841] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 05:52:14.647397+0000 OhThree[27658:78841] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 05:52:14.647505+0000 OhThree[27658:78841] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 05:52:14.647571+0000 OhThree[27658:78841] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 05:52:15.612307+0000 OhThree[27658:78841] [trace] root draws: finished none, pay none
+2026-12-28 05:52:16.236835+0000 OhThree[27658:78841] [trace] plan: look 1, state -1, price list false, open false
+2026-12-28 05:52:16.236972+0000 OhThree[27658:78841] [trace] plan: look 2, state -1, price list false, open false
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+2026-12-28 05:52:20.069155+0000 OhThree[27658:78841] [trace] plan: look 3, state -1, price list false, open false
+Test Suite 'Selected tests' started at 2026-12-28 05:52:20.080.
+Test Suite 'OhThreeTests.xctest' started at 2026-12-28 05:52:20.081.
+Test Suite 'OhThreeTests.xctest' passed at 2026-12-28 05:52:20.081.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-28 05:52:20.081.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+2026-12-28 05:53:08.195 xcodebuild[25189:72706] [MT] IDETestOperationsObserverDebug: 100.748 elapsed -- Testing started completed.
+2026-12-28 05:53:08.195 xcodebuild[25189:72706] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 05:53:08.196 xcodebuild[25189:72706] [MT] IDETestOperationsObserverDebug: 100.749 sec, +100.749 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_05-51-21-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

@@ -1,0 +1,30 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=A6D5256D-4B5F-48D4-A0EC-8CA72B31E934 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeTests/PictureTests/testClipIsWritten"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:A6D5256D-4B5F-48D4-A0EC-8CA72B31E934, OS:26.2, name:check-screens2 }
+{ platform:iOS Simulator, arch:x86_64, id:A6D5256D-4B5F-48D4-A0EC-8CA72B31E934, OS:26.2, name:check-screens2 }
+2026-12-28 06:00:50.920248+0000 OhThree[51758:144884] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 06:00:50.920931+0000 OhThree[51758:144884] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 06:00:50.921405+0000 OhThree[51758:144884] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 06:00:50.921668+0000 OhThree[51758:144884] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 06:00:50.922075+0000 OhThree[51758:144884] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 06:00:50.922208+0000 OhThree[51758:144884] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 06:00:50.922533+0000 OhThree[51758:144884] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 06:00:50.922706+0000 OhThree[51758:144884] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 06:00:50.922864+0000 OhThree[51758:144884] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 06:00:50.922958+0000 OhThree[51758:144884] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 06:00:51.800326+0000 OhThree[51758:144884] [trace] root draws: finished none, pay none
+2026-12-28 06:00:52.190168+0000 OhThree[51758:145144] [] <<< FFR_Movie >>> signalled err=-12848 at <>:6826
+2026-12-28 06:00:52.191048+0000 OhThree[51758:145144] [] <<< FFR_Common >>> signalled err=-12848 at <>:4018
+2026-12-28 06:00:52.195704+0000 OhThree[51758:144884] [trace] plan: look 2, state -1, price list false, open false
+2026-12-28 06:00:52.195943+0000 OhThree[51758:144884] [trace] plan: look 1, state -1, price list false, open false
+2026-12-28 06:00:55.358550+0000 OhThree[51758:144884] [trace] plan: look 3, state -1, price list false, open false
+Test Suite 'Selected tests' started at 2026-12-28 06:00:55.385.
+Test Suite 'OhThreeTests.xctest' started at 2026-12-28 06:00:55.386.
+Test Suite 'PictureTests' started at 2026-12-28 06:00:55.386.
+Test Case '-[OhThreeTests.PictureTests testClipIsWritten]' started.
+2026-12-28 06:00:55.688706+0000 OhThree[51758:145125] [] (Fig) signalled err=0 at <>:85
+2026-12-28 06:00:55.763811+0000 OhThree[51758:145125] [trace] clip: file open, sound false
+SWIFT TASK CONTINUATION MISUSE: testClipIsWritten() leaked its continuation without resuming it. This may cause tasks waiting on it to remain suspended forever.
+2026-12-28 06:00:57.444130+0000 OhThree[51758:145126] SWIFT TASK CONTINUATION MISUSE: testClipIsWritten() leaked its continuation without resuming it. This may cause tasks waiting on it to remain suspended forever.

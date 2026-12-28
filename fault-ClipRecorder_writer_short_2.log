@@ -1,0 +1,45 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=A6D5256D-4B5F-48D4-A0EC-8CA72B31E934 -derivedDataPath build -parallel-testing-enabled NO "-only-testing:OhThreeTests/PictureTests/testAClipHasItsSound"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:A6D5256D-4B5F-48D4-A0EC-8CA72B31E934, OS:26.2, name:check-screens2 }
+{ platform:iOS Simulator, arch:x86_64, id:A6D5256D-4B5F-48D4-A0EC-8CA72B31E934, OS:26.2, name:check-screens2 }
+2026-12-28 05:54:06.989263+0000 OhThree[31749:90161] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 05:54:06.990452+0000 OhThree[31749:90161] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 05:54:06.990933+0000 OhThree[31749:90161] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 05:54:06.991104+0000 OhThree[31749:90161] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 05:54:06.991646+0000 OhThree[31749:90161] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 05:54:06.992044+0000 OhThree[31749:90161] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 05:54:06.992826+0000 OhThree[31749:90161] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:988
+2026-12-28 05:54:06.992974+0000 OhThree[31749:90161] [] (Fig) signalled err=-12710 at <>:601
+2026-12-28 05:54:06.993129+0000 OhThree[31749:90161] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 05:54:06.993215+0000 OhThree[31749:90161] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+2026-12-28 05:54:07.658528+0000 OhThree[31749:90161] [trace] root draws: finished none, pay none
+2026-12-28 05:54:08.219408+0000 OhThree[31749:90161] [trace] plan: look 1, state -1, price list false, open false
+2026-12-28 05:54:08.231965+0000 OhThree[31749:90161] [trace] plan: look 2, state -1, price list false, open false
+2026-12-28 05:54:12.330454+0000 OhThree[31749:90161] [trace] plan: look 3, state -1, price list false, open false
+Test Suite 'Selected tests' started at 2026-12-28 05:54:12.499.
+Test Suite 'OhThreeTests.xctest' started at 2026-12-28 05:54:12.502.
+Test Suite 'PictureTests' started at 2026-12-28 05:54:12.502.
+Test Case '-[OhThreeTests.PictureTests testAClipHasItsSound]' started.
+2026-12-28 05:54:12.637325+0000 OhThree[31749:90974] [] (Fig) signalled err=0 at <>:85
+2026-12-28 05:54:12.748831+0000 OhThree[31749:90974] [trace] clip: file open, sound true
+2026-12-28 05:54:14.345253+0000 OhThree[31749:90980] [trace] clip: file open, sound false
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:319: error: -[OhThreeTests.PictureTests testAClipHasItsSound] : XCTAssertEqual failed: ("0") is not equal to ("1")
+Test Case '-[OhThreeTests.PictureTests testAClipHasItsSound]' failed (3.078 seconds).
+Test Suite 'PictureTests' failed at 2026-12-28 05:54:15.581.
+	 Executed 1 test, with 1 failure (0 unexpected) in 3.078 (3.079) seconds
+Test Suite 'OhThreeTests.xctest' failed at 2026-12-28 05:54:15.582.
+	 Executed 1 test, with 1 failure (0 unexpected) in 3.078 (3.080) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 05:54:15.582.
+	 Executed 1 test, with 1 failure (0 unexpected) in 3.078 (3.083) seconds
+2026-12-28 05:54:59.412 xcodebuild[29966:85499] [MT] IDETestOperationsObserverDebug: 64.099 elapsed -- Testing started completed.
+2026-12-28 05:54:59.413 xcodebuild[29966:85499] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 05:54:59.413 xcodebuild[29966:85499] [MT] IDETestOperationsObserverDebug: 64.100 sec, +64.100 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.28_05-53-48-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started
