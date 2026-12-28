@@ -142,30 +142,36 @@ struct CameraScreen: View {
 
     private var controls: some View {
         HStack {
-            Button { showsAlbum = true } label: {
-                Group {
-                    if let newest = model.album.newest {
-                        Thumbnail(item: newest)
-                    } else {
-                        Image(systemName: "photo").font(.system(size: 22, weight: .medium)).foregroundStyle(look.front)
-                    }
-                }
-                .frame(width: 52, height: 52).background(look.tint).clipShape(.rect(cornerRadius: 12))
-            }
-            .accessibilityLabel("Album")
-            .accessibilityIdentifier("album")
-            .opacity(model.camera.isRecording ? 0 : 1).accessibilityHidden(model.camera.isRecording) // VoiceOver still finds what is only see-through.
+            // Gone while filming, not only see-through, because VoiceOver still finds those.
+            if model.camera.isRecording { Color.clear.frame(width: 52, height: 52) } else { albumButton }
             Spacer()
             mainButton
             Spacer()
-            Button { model.mode = isVideo ? .photo : .video } label: {
-                RoundIcon(symbol: isVideo ? "camera" : "video", size: 52, back: look.tint, front: look.front)
-            }
-            .accessibilityLabel(isVideo ? "Switch to photos" : "Switch to video").accessibilityIdentifier("mode")
-            .opacity(model.camera.isRecording ? 0 : 1).accessibilityHidden(model.camera.isRecording) // VoiceOver still finds what is only see-through.
+            if model.camera.isRecording { Color.clear.frame(width: 52, height: 52) } else { modeButton }
         }
         .padding(.horizontal, 30)
         .disabled(model.isTaking)
+    }
+
+    private var albumButton: some View {
+        Button { showsAlbum = true } label: {
+            Group {
+                if let newest = model.album.newest {
+                    Thumbnail(item: newest)
+                } else {
+                    Image(systemName: "photo").font(.system(size: 22, weight: .medium)).foregroundStyle(look.front)
+                }
+            }
+            .frame(width: 52, height: 52).background(look.tint).clipShape(.rect(cornerRadius: 12))
+        }
+        .accessibilityLabel("Album").accessibilityIdentifier("album")
+    }
+
+    private var modeButton: some View {
+        Button { model.mode = isVideo ? .photo : .video } label: {
+            RoundIcon(symbol: isVideo ? "camera" : "video", size: 52, back: look.tint, front: look.front)
+        }
+        .accessibilityLabel(isVideo ? "Switch to photos" : "Switch to video").accessibilityIdentifier("mode")
     }
 
     private var mainButton: some View {
