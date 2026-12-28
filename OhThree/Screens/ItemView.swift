@@ -33,7 +33,10 @@ struct ItemView: View {
             player = current
         }
         current.play()
-        for await state in current.publisher(for: \.timeControlStatus).values where state == .playing { isPlaying = true; break }
+        for await state in current.publisher(for: \.timeControlStatus).values {
+            trace("player: \(state.rawValue), waits for \(current.reasonForWaitingToPlay?.rawValue ?? "nothing"), \(current.currentItem?.error?.localizedDescription ?? "no error")")
+            if state == .playing { isPlaying = true; break }
+        }
     }
 }
 

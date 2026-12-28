@@ -246,6 +246,7 @@ final class ScreenTests: AppCase {
         answerSystemQuestion()
         XCTAssertTrue(text("Saved to Photos").waitForExistence(timeout: 10))
         XCTAssertFalse(any("counter").exists)
+        keep("80-clip-starts")
         XCTAssertTrue(try moves("clip"), "it plays by itself")
         sleep(8)
         XCTAssertTrue(try moves("clip after its end"), "it goes round and round")
@@ -340,8 +341,9 @@ final class ScreenTests: AppCase {
         date.tap()
         XCTAssertTrue(years.waitForExistence(timeout: 5))
         XCTAssertFalse(hint.exists, "found it")
-        years.adjust(toNormalizedSliderPosition: 1)
-        waitFor("2009") { date.label.hasPrefix("Date stamp '09") }
+        // The finger of the test sometimes stops short of the end.
+        for _ in 0..<3 where !date.label.hasPrefix("Date stamp '09") { years.adjust(toNormalizedSliderPosition: 1); sleep(1) }
+        XCTAssertTrue(date.label.hasPrefix("Date stamp '09"), date.label)
         date.tap()
         XCTAssertTrue(years.waitForNonExistence(timeout: 5), "a second press puts it away")
         XCTAssertFalse(hint.exists)

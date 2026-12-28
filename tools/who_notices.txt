@@ -64,6 +64,7 @@ YearDial/0/number/2 | OhThreeUITests/HardTests/testYearOnTheDate
 YearDial/.* | OhThreeUITests/ScreenTests/testTheHintAndTheYears
 
 # --- The finished picture and the album
+ItemView/state-playing/not | nobody | the player would only show a moment sooner, over the same first picture
 ItemView/(item-isVideo/not|player.*|isPlaying.*|0-object-.*|ended-.*|current-.*) | OhThreeUITests/ScreenTests/testAClipPlaysAndIsKept
 ItemView/asks.* | OhThreeUITests/ScreenTests/testDeletingTheOneAfter
 ItemView/items-count-2/not | OhThreeUITests/ScreenTests/testDeletingTheOneAfter
