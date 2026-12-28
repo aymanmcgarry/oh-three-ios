@@ -795,6 +795,7 @@ final class LargeTextTests: AppCase {
         app.buttons["Options"].tap()
         sleep(1)
         keep("42-large-options")
+        XCTAssertLessThan(app.buttons["yearPicker"].firstMatch.frame.minX, 100, "the answer has a line of its own")
         app.buttons["Done"].tap()
         openSettings()
         keep("43-large-settings")

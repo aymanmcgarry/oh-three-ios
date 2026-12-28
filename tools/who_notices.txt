@@ -54,7 +54,8 @@ CameraPicker/(isLocked/not/3|choose-CameraLook-[^/]*/skip|way-increment/not) | n
 CameraPicker/(isLocked/not/4|isLocked/not/2|isLocked/not|drag-max-.*|reduceMotion/not|drag-reduceMotion-.*) | nobody | how the row moves under the finger, looked at. The camera itself can't change meanwhile, which ScreenTests looks at
 CameraPicker/.* | OhThreeUITests/ScreenTests/testTheRowOfCameras
 LivePicture/(camera-setZoom-camera-zoom-.*|way-increment/not|camera-setBrightness-camera-.*|0-5/number.*) | nobody | what VoiceOver offers for zoom and light, which tests can't press. On the list for the real iPhone
-LivePicture/(camera-zoom-1-04/not|camera-setZoom-.*|1/number|zoomBefore-start/skip|zoomBefore-nil/skip) | OhThreeUITests/ScreenTests/testZoom
+LivePicture/(camera-zoom-1-04/not|camera-setZoom-.*|zoomBefore-start/skip|zoomBefore-nil/skip) | OhThreeUITests/ScreenTests/testZoom
+LivePicture/1/number | nobody | the camera never goes below 1, so a smaller number does the same. CameraTests looks at that
 LivePicture/(1-04/number) | OhThreeUITests/ScreenTests/testZoom
 LivePicture/(spot-nil/skip/[23]|Task-isCancelled/not|brightnessBefore-nil/not) | nobody | only how long the square stays on the screen, looked at
 LivePicture/(camera-aim-.*) | nobody | the pretend iPhone can't focus. CameraTests looks at what the camera is told, and the light starting fresh
@@ -108,6 +109,7 @@ OptionsSheet/(model-camera-cover-.*|showsSettings/not) | nobody | only saves bat
 OptionsSheet/symbol/short | nobody | the small signs beside the words, looked at in the pictures
 OptionsSheet/textSize-isAccessibilitySize/not/2 | OhThreeUITests/ScreenTests/testTheOptionsReachTheCamera
 OptionsSheet/(textSize-.*) | OhThreeUITests/LargeTextTests/testLargestText
+OptionsSheet/showsSettings/stuck | OhThreeUITests/ScreenTests/testSettingsWithoutAPlan
 OptionsSheet/(prefs-keepPlainCopy/stuck|showsSettings.*) | OhThreeUITests/HardTests/testEveryChoiceSurvivesAReopening
 OptionsSheet/.* | OhThreeUITests/ScreenTests/testTheOptionsReachTheCamera
 SettingsScreen/(Every-camera-renews-monthly|Every-camera-Cancelled)/words | nobody | only when Apple names no day, which the pretend store always does
