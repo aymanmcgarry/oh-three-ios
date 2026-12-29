@@ -1,0 +1,38 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F8B6D409-1C0D-41EE-ADC2-9527209E693B",
+        "deviceName" : "check-repeat3",
+        "exportedFileName" : "9F7EF9FC-DE18-4160-B8B2-575DD79502FF.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "screen-84-plan-page-outside_0_8FB36183-D7F2-4FFC-B71D-6B31908C4586.png",
+        "timestamp" : 1798556357.351
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F8B6D409-1C0D-41EE-ADC2-9527209E693B",
+        "deviceName" : "check-repeat3",
+        "exportedFileName" : "BA5E845E-597A-4F1F-B272-122D2949482F.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 2,
+        "suggestedHumanReadableName" : "screen-84-plan-page-outside_0_3A46E407-0048-4BAF-AFE6-E2F2A26FFD0D.png",
+        "timestamp" : 1798556449.577
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F8B6D409-1C0D-41EE-ADC2-9527209E693B",
+        "deviceName" : "check-repeat3",
+        "exportedFileName" : "6D245CB5-6877-4640-BBE3-B5EA2EC17651.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 3,
+        "suggestedHumanReadableName" : "screen-84-plan-page-outside_0_5BBE37A2-15F1-47AA-B0CF-6DB19523B4DD.png",
+        "timestamp" : 1798556555.939
+      }
+    ],
+    "testIdentifier" : "ScreenTests/testThePlanPageThatDoesNotCome()",
+    "testIdentifierURL" : "test://com.apple.xcode/OhThree/OhThreeUITests/ScreenTests/testThePlanPageThatDoesNotCome"
+  }
+]
