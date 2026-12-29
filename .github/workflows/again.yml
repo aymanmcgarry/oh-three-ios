@@ -14,6 +14,9 @@ jobs:
       RUN: "${{ github.event.workflow_run.id }}"
     steps:
       - run: |
+          # In a second round GitHub copies the dropped jobs without their message. Such a copy ended before it began.
+          copy=$(gh api "$REPO/actions/runs/$RUN/jobs" -q '[.jobs[] | select(.conclusion == "cancelled" and (.steps | length) == 0 and .completed_at < .started_at) | .id][0] // empty')
+          [ -n "$copy" ] && { gh api -X POST "$REPO/actions/jobs/$copy/rerun"; echo "Asked again for $copy"; exit 0; }
           for job in $(gh api "$REPO/actions/runs/$RUN/jobs" -q '.jobs[] | select(.conclusion != "success" and (.steps | length) == 0) | .id'); do
             if gh api "$REPO/check-runs/$job/annotations" -q '.[].message' | grep -q "not acquired by Runner"; then
               gh api -X POST "$REPO/actions/jobs/$job/rerun"; echo "Asked again for $job"; exit 0

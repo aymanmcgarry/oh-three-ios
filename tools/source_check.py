@@ -3,7 +3,7 @@ import json, pathlib, plistlib, re, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 wrong = []
-ALLOWED_LINKS = {f"https://jobcatcherapp.com/{page}" for page in ("terms", "privacy/oh-three", "support/oh-three")}
+ALLOWED_LINKS = {f"https://jobcatcherapp.com/{page}" for page in ("terms", "privacy/oh-three", "support/oh-three")} | {"https://apps.apple.com/account/subscriptions"}
 SHORTCUTS = ("processInfo.arguments", "processInfo.environment")
 # Apple wants a reason in the privacy file for each of these.
 REASONS = {"UserDefaults": r"\bUserDefaults\b", "DiskSpace": r"volumeAvailableCapacity|systemFreeSize", "FileTimestamp": r"creationDate|modificationDate|contentModificationDate",

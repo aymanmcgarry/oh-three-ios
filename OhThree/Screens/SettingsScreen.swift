@@ -4,9 +4,9 @@ import SwiftUI
 struct SettingsScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     @State private var showsPay = false
     @State private var showsPrivacy = false
-    @State private var showsPlan = false
     @State private var restoreAnswer: String?
     @State private var isRestoring = false
 
@@ -23,7 +23,7 @@ struct SettingsScreen: View {
                         Button { showsPay = true } label: { OptionRow(title: "See all cameras") { Chevron() } }.accessibilityIdentifier("seeAll")
                     }
                     if model.purchases.plan != .none {
-                        Button { showsPlan = true } label: { OptionRow(title: "Manage or cancel plan") { Chevron() } }
+                        Button { managePlan() } label: { OptionRow(title: "Manage or cancel plan") { Chevron() } }
                     }
                     Button { restore() } label: {
                         OptionRow(title: "Restore purchase") { if isRestoring { ProgressView() } else { Chevron() } }
@@ -50,8 +50,6 @@ struct SettingsScreen: View {
         .preferredColorScheme(.light)
         .fullScreenCover(isPresented: $showsPay) { PayScreen(reason: .asked, close: { showsPay = false }, done: { showsPay = false }) }
         .sheet(isPresented: $showsPrivacy) { PrivacyScreen() }
-        .manageSubscriptionsSheet(isPresented: $showsPlan)
-        .onChange(of: showsPlan) { if !$1 { Task { await model.purchases.refresh() } } }
         .alert(restoreAnswer ?? "", isPresented: Binding(get: { restoreAnswer != nil }, set: { if !$0 { restoreAnswer = nil } })) {
             Button("OK", role: .cancel) {}
         }
@@ -67,6 +65,25 @@ struct SettingsScreen: View {
         case .ends(nil): "Every camera. Cancelled"
         case .paymentProblem(stillOpen: true): "Apple couldn’t take your last payment. Your cameras are still open for now"
         case .paymentProblem(stillOpen: false): "Apple couldn’t take your last payment. Update it under Manage or cancel plan"
+        }
+    }
+
+    /// Apple's page over this one. When iOS can't show it, the same page opens outside the app, so that nobody is kept from cancelling.
+    private func managePlan() {
+        Task {
+            let scene = UIApplication.shared.connectedScenes.lazy.compactMap { $0 as? UIWindowScene }.first { $0.activationState == .foregroundActive }
+            trace("plan page: asked, scene \(scene != nil)")
+            do {
+                guard let scene else { throw CancellationError() }
+                try await AppStore.showManageSubscriptions(in: scene)
+                trace("plan page: came back")
+            } catch StoreKitError.userCancelled {
+                trace("plan page: closed")
+            } catch {
+                trace("plan page: \(error)")
+                openURL(AppInfo.plansURL)
+            }
+            await model.purchases.refresh()
         }
     }
 

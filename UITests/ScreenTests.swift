@@ -740,18 +740,23 @@ final class ScreenTests: AppCase {
         XCTAssertTrue(answer.waitForNonExistence(timeout: 5)); sleep(1); XCTAssertFalse(app.alerts.firstMatch.exists)
         XCTAssertTrue(app.buttons["Restore purchase"].isEnabled)
         let manage = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Manage or cancel plan'")).firstMatch
+        let settings = try dots(app)
+        // Apple's page isn't part of the app, and iOS 27 even says the button below it can be pressed. So this looks at the screen. Outside the app counts too.
+        func isOpen() throws -> Bool { app.state != .runningForeground ? true : difference(settings, try dots(app), "settings and Apple's page") > 0.015 }
         manage.tap()
         sleep(6)
         keep("82-apples-plan-page")
-        XCTAssertFalse(manage.exists && manage.isHittable, "Apple's page lies on top")
+        XCTAssertTrue(try isOpen(), "Apple's page lies on top")
         // Pulled away, it can be opened again.
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)))
-        waitFor("back in the settings", 10) { manage.exists && manage.isHittable }
-        sleep(1)
+        if app.state == .runningForeground {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)))
+        } else { app.activate() }
+        sleep(3)
+        XCTAssertFalse(try isOpen(), "back in the settings")
         manage.tap()
         sleep(6)
         keep("83-apples-plan-page-again")
-        XCTAssertFalse(manage.exists && manage.isHittable, "Apple's page lies on top again")
+        XCTAssertTrue(try isOpen(), "Apple's page lies on top again")
     }
 
     func testSettingsWithoutAPlan() {
@@ -922,7 +927,6 @@ final class ScreenTests: AppCase {
         app.buttons["Open iPhone Settings"].tap()
         let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
         XCTAssertTrue(settings.wait(for: .runningForeground, timeout: 20))
-        settings.terminate()
     }
 
     /// Out of the app and back: the camera stops meanwhile and runs again afterwards.
