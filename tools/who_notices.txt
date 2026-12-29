@@ -118,7 +118,8 @@ SettingsScreen/(Every-camera-renews-monthly|Every-camera-Cancelled)/words | nobo
 SettingsScreen/Every-camera-until-.* | OhThreeUITests/HardTests/testSettingsNamesTheRightDay
 SettingsScreen/Apple-couldn-t-take-your-last-payment-Your-ca/words | OhThreeUITests/ArabicTests/testPaymentLate
 SettingsScreen/Apple-couldn-t-take-your-last-payment-Update/words | OhThreeUITests/ArabicTests/testPaymentRefused
-SettingsScreen/(scene/short|openURL-AppInfo-plansURL/skip) | nobody | only when iOS can't show Apple's plan page. On the list for the real iPhone
+SettingsScreen/(scene/short|3/number) | nobody | no scene never happens with the app open, and 3 seconds only keeps a double press from leaving the app
+SettingsScreen/(openURL-AppInfo-plansURL/.*|Date-now-.*|planPageAsked/short|planPageAsked-now/.*) | OhThreeUITests/ScreenTests/testThePlanPageThatDoesNotCome
 SettingsScreen/(await-model-purchases-refresh/skip) | nobody | Apple's news comes at the same moment, so the line is right either way
 SettingsScreen/isRestoring/not | nobody | the small wheel while it asks, looked at
 SettingsScreen/isRestoring-true/skip | nobody | the store answers at once, so there is nothing to press twice

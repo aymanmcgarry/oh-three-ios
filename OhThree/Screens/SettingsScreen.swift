@@ -9,6 +9,7 @@ struct SettingsScreen: View {
     @State private var showsPrivacy = false
     @State private var restoreAnswer: String?
     @State private var isRestoring = false
+    @State private var planPageAsked: Date?
 
     var body: some View {
         @Bindable var prefs = model.prefs
@@ -69,12 +70,25 @@ struct SettingsScreen: View {
     }
 
     /// Apple's page over this one. When iOS can't show it, the same page opens outside the app, so that nobody is kept from cancelling.
+    /// On iOS 27 Apple's page sometimes doesn't come, without an error. Then this button is still free, and a second press opens the page outside.
     private func managePlan() {
+        if let planPageAsked {
+            trace("plan page: pressed again")
+            if Date.now.timeIntervalSince(planPageAsked) > 3 { openURL(AppInfo.plansURL) }
+            return
+        }
+        planPageAsked = .now
         Task {
+            defer { planPageAsked = nil }
             let scene = UIApplication.shared.connectedScenes.lazy.compactMap { $0 as? UIWindowScene }.first { $0.activationState == .foregroundActive }
             trace("plan page: asked, scene \(scene != nil)")
             do {
                 guard let scene else { throw CancellationError() }
+                #if targetEnvironment(simulator)
+                // For the tests: Apple's page never comes, or iOS says that it can't.
+                if ProcessInfo.processInfo.arguments.contains("-planPageStays") { try await Task.sleep(for: .seconds(600)) }
+                if ProcessInfo.processInfo.arguments.contains("-planPageFails") { throw CancellationError() }
+                #endif
                 try await AppStore.showManageSubscriptions(in: scene)
                 trace("plan page: came back")
             } catch StoreKitError.userCancelled {

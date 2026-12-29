@@ -743,20 +743,58 @@ final class ScreenTests: AppCase {
         let settings = try dots(app)
         // Apple's page isn't part of the app, and iOS 27 even says the button below it can be pressed. So this looks at the screen. Outside the app counts too.
         func isOpen() throws -> Bool { app.state != .runningForeground ? true : difference(settings, try dots(app), "settings and Apple's page") > 0.015 }
-        manage.tap()
-        sleep(6)
-        keep("82-apples-plan-page")
-        XCTAssertTrue(try isOpen(), "Apple's page lies on top")
-        // Pulled away, it can be opened again.
+        // On iOS 27 Apple's page sometimes doesn't come at all. A second press then has to lead out of the app, to the same page.
+        func open(_ name: String) throws {
+            manage.tap()
+            for _ in 1...8 where try !isOpen() { sleep(2) }
+            if try !isOpen() {
+                if #unavailable(iOS 27) { XCTFail("Apple's page lies on top") }
+                print("AUDIT Apple's page didn't come: \(name)")
+                manage.tap()
+                XCTAssertTrue(app.wait(for: .runningBackground, timeout: 20) || app.state != .runningForeground, "the second press opens the page outside")
+                sleep(3)
+            }
+            keep(name)
+        }
+        try open("82-apples-plan-page")
+        // Closed with Apple's own X, it can be opened again.
         if app.state == .runningForeground {
-            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)))
+            sleep(2)
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.895, dy: 0.118)).tap()
         } else { app.activate() }
         sleep(3)
+        keep("82b-back-in-the-settings")
         XCTAssertFalse(try isOpen(), "back in the settings")
+        try open("83-apples-plan-page-again")
+        if #unavailable(iOS 27) { XCTAssertEqual(app.state, .runningForeground, "over the app again, not outside") }
+    }
+
+    /// When Apple's page doesn't come, the same page opens outside the app: at the second press, or at once if iOS says that it can't show it.
+    func testThePlanPageThatDoesNotCome() throws {
+        if #unavailable(iOS 26) { throw XCTSkip("the pretend store answers only inside the app on this version of iOS") }
+        let manage = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Manage or cancel plan'")).firstMatch
+        app.launchArguments.append("-planPageStays")
+        openCamera(); openSettings(); openPrices()
+        XCTAssertTrue(app.buttons["buy"].waitForExistence(timeout: 15))
+        buy()
+        XCTAssertTrue(app.staticTexts["The full set is open"].waitForExistence(timeout: 20))
+        app.buttons["Done"].firstMatch.tap()
+        XCTAssertTrue(manage.waitForExistence(timeout: 10)); sleep(1)
         manage.tap()
-        sleep(6)
-        keep("83-apples-plan-page-again")
-        XCTAssertTrue(try isOpen(), "Apple's page lies on top again")
+        sleep(5)
+        XCTAssertEqual(app.state, .runningForeground, "one press waits for Apple's page")
+        manage.tap()
+        sleep(5)
+        keep("84-plan-page-outside")
+        XCTAssertNotEqual(app.state, .runningForeground, "the second press opens the page outside")
+
+        app.terminate()
+        app.launchArguments = ["-freshStart", "-planPageFails"]
+        openCamera(); openSettings()
+        XCTAssertTrue(manage.waitForExistence(timeout: 20)); sleep(1)
+        manage.tap()
+        sleep(5)
+        XCTAssertNotEqual(app.state, .runningForeground, "opens outside at once")
     }
 
     func testSettingsWithoutAPlan() {
