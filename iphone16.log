@@ -1,0 +1,1056 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=7CF9432A-28FA-4190-9E31-9AAC7DB2077C -derivedDataPath build -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 1200 -resultBundlePath out-iphone16.xcresult "-only-testing:OhThreeUITests/WalkthroughTests" "-only-testing:OhThreeTests/PurchaseTests" "-only-testing:OhThreeTests/PictureTests"
+
+Writing result bundle at path:
+	/Users/runner/work/oh-three-ios/oh-three-ios/out-iphone16.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:7CF9432A-28FA-4190-9E31-9AAC7DB2077C, OS:18.6, name:check-iphone16 }
+{ platform:iOS Simulator, arch:x86_64, id:7CF9432A-28FA-4190-9E31-9AAC7DB2077C, OS:18.6, name:check-iphone16 }
+2026-12-29 20:35:53.195626+0000 OhThree[63525:166642] [library] load_eligibility_plist: Failed to open /Users/runner/Library/Developer/CoreSimulator/Devices/7CF9432A-28FA-4190-9E31-9AAC7DB2077C/data/Containers/Data/Application/3DC17A14-EB41-4B74-B42C-25B7777093D0/private/var/db/eligibilityd/eligibility.plist: No such file or directory(2)
+2026-12-29 20:35:53.272336+0000 OhThree[63525:166642] [trace] root draws: finished none, pay none
+Test Suite 'Selected tests' started at 2026-12-29 20:35:57.156.
+Test Suite 'OhThreeTests.xctest' started at 2026-12-29 20:35:57.156.
+Test Suite 'PictureTests' started at 2026-12-29 20:35:57.156.
+Test Case '-[OhThreeTests.PictureTests testAClipCutOffByACrashIsRescued]' started.
+2026-12-29 20:35:57.523774+0000 OhThree[63525:167637] [Default] Error enumerating all current transactions: Error Domain=ASDErrorDomain Code=509 "No active account" UserInfo={NSLocalizedDescription=No active account}
+2026-12-29 20:35:57.583854+0000 OhThree[63525:167636] [trace] clip: file open, sound false
+2026-12-29 20:35:57.601614+0000 OhThree[63525:167633] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-29 20:35:57.601992+0000 OhThree[63525:167633] Errors found! Invalidating cache...
+2026-12-29 20:35:58.141423+0000 OhThree[63525:167633] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-29 20:35:58.141649+0000 OhThree[63525:167633] Errors found! Invalidating cache...
+2026-12-29 20:35:58.636180+0000 OhThree[63525:167637] [Default] Error enumerating all current transactions: Error Domain=ASDErrorDomain Code=509 "No active account" UserInfo={NSLocalizedDescription=No active account}
+2026-12-29 20:35:58.731377+0000 OhThree[63525:167607] [Default] Error enumerating unfinished transactions for first transaction listener: Error Domain=ASDErrorDomain Code=509 "No active account" UserInfo={NSLocalizedDescription=No active account}
+2026-12-29 20:35:59.390239+0000 OhThree[63525:167636] [Default] Error enumerating all current transactions: Error Domain=ASDErrorDomain Code=509 "No active account" UserInfo={NSLocalizedDescription=No active account}
+2026-12-29 20:35:59.857551+0000 OhThree[63525:166642] [trace] plan: look 1, state -1, price list false, open false
+2026-12-29 20:35:59.858030+0000 OhThree[63525:167640] [Default] Error enumerating ohthree.all.monthly transactions: Error Domain=ASDErrorDomain Code=509 "No active account" UserInfo={NSLocalizedDescription=No active account}
+2026-12-29 20:36:00.800318+0000 OhThree[63525:166642] [trace] plan: look 2, state -1, price list false, open false
+2026-12-29 20:36:00.801494+0000 OhThree[63525:167631] [Default] Error enumerating ohthree.all.monthly transactions: Error Domain=ASDErrorDomain Code=509 "No active account" UserInfo={NSLocalizedDescription=No active account}
+2026-12-29 20:36:00.880500+0000 OhThree[63525:166642] [trace] plan: look 3, state -1, price list false, open false
+2026-12-29 20:36:00.880835+0000 OhThree[63525:167631] [Default] Error enumerating ohthree.all.monthly transactions: Error Domain=ASDErrorDomain Code=509 "No active account" UserInfo={NSLocalizedDescription=No active account}
+Test Case '-[OhThreeTests.PictureTests testAClipCutOffByACrashIsRescued]' passed (7.218 seconds).
+Test Case '-[OhThreeTests.PictureTests testAClipHasItsSound]' started.
+2026-12-29 20:36:04.521359+0000 OhThree[63525:167637] [trace] clip: file open, sound true
+2026-12-29 20:36:05.912181+0000 OhThree[63525:167631] [trace] clip: file open, sound false
+Test Case '-[OhThreeTests.PictureTests testAClipHasItsSound]' passed (2.711 seconds).
+Test Case '-[OhThreeTests.PictureTests testAFailedClipSaysSo]' started.
+Test Case '-[OhThreeTests.PictureTests testAFailedClipSaysSo]' passed (0.006 seconds).
+Test Case '-[OhThreeTests.PictureTests testALongClipHeldSideways]' started.
+2026-12-29 20:36:07.098831+0000 OhThree[63525:167640] [trace] clip: file open, sound false
+2026-12-29 20:36:07.895150+0000 OhThree[63525:167633] [trace] clip: file open, sound false
+2026-12-29 20:36:08.594391+0000 OhThree[63525:167632] [trace] clip: file open, sound false
+Test Case '-[OhThreeTests.PictureTests testALongClipHeldSideways]' passed (2.197 seconds).
+Test Case '-[OhThreeTests.PictureTests testASilentMicrophoneDoesNotStopTheVideo]' started.
+2026-12-29 20:36:09.317026+0000 OhThree[63525:167631] [trace] clip: file open, sound true
+Test Case '-[OhThreeTests.PictureTests testASilentMicrophoneDoesNotStopTheVideo]' passed (8.062 seconds).
+Test Case '-[OhThreeTests.PictureTests testClipIsWritten]' started.
+2026-12-29 20:36:17.389185+0000 OhThree[63525:167637] [trace] clip: file open, sound false
+Test Case '-[OhThreeTests.PictureTests testClipIsWritten]' passed (2.031 seconds).
+Test Case '-[OhThreeTests.PictureTests testEveryCameraMakesAPhoto]' started.
+Test Case '-[OhThreeTests.PictureTests testEveryCameraMakesAPhoto]' passed (21.437 seconds).
+Test Case '-[OhThreeTests.PictureTests testEveryFrameOfAClipIsWhole]' started.
+2026-12-29 20:36:40.906095+0000 OhThree[63525:169617] [trace] clip: file open, sound false
+Test Case '-[OhThreeTests.PictureTests testEveryFrameOfAClipIsWhole]' passed (7.689 seconds).
+Test Case '-[OhThreeTests.PictureTests testFilmingDoesNotEatMemory]' started.
+2026-12-29 20:36:48.554360+0000 OhThree[63525:171419] [trace] clip: file open, sound false
+memory: 174 MB, then 174 MB
+Test Case '-[OhThreeTests.PictureTests testFilmingDoesNotEatMemory]' passed (79.625 seconds).
+Test Case '-[OhThreeTests.PictureTests testGrainDoesNotShiftBrightness]' started.
+Test Case '-[OhThreeTests.PictureTests testGrainDoesNotShiftBrightness]' passed (0.116 seconds).
+Test Case '-[OhThreeTests.PictureTests testHandheldHasFourShades]' started.
+Test Case '-[OhThreeTests.PictureTests testHandheldHasFourShades]' passed (0.738 seconds).
+Test Case '-[OhThreeTests.PictureTests testInkedCamerasTakeTheirInkColor]' started.
+Test Case '-[OhThreeTests.PictureTests testInkedCamerasTakeTheirInkColor]' passed (0.107 seconds).
+Test Case '-[OhThreeTests.PictureTests testLiveFrameIsQuick]' started.
+/Users/runner/work/oh-three-ios/oh-three-ios/Tests/PictureTests.swift:172: Test Case '-[OhThreeTests.PictureTests testLiveFrameIsQuick]' measured [Time, seconds] average: 0.552, relative standard deviation: 14.721%, values: [0.537304, 0.578671, 0.533871, 0.549248, 0.483495, 0.755564, 0.588042, 0.502272, 0.564261, 0.430375], performanceMetricID:com.apple.XCTPerformanceMetric_WallClockTime, baselineName: "", baselineAverage: , polarity: prefers smaller, maxPercentRegression: 10.000%, maxPercentRelativeStandardDeviation: 10.000%, maxRegression: 0.100, maxStandardDeviation: 0.100
+Test Case '-[OhThreeTests.PictureTests testLiveFrameIsQuick]' passed (6.342 seconds).
+Test Case '-[OhThreeTests.PictureTests testMonoHasNoColor]' started.
+Test Case '-[OhThreeTests.PictureTests testMonoHasNoColor]' passed (0.137 seconds).
+Test Case '-[OhThreeTests.PictureTests testOddOldPhotos]' started.
+Test Case '-[OhThreeTests.PictureTests testOddOldPhotos]' passed (0.488 seconds).
+Test Case '-[OhThreeTests.PictureTests testTheDateIsOnThePictureOnlyWhenWanted]' started.
+2026-12-29 20:38:19.450168+0000 OhThree[63525:166642] [trace] finished 1798576699420-EDBA.jpg
+2026-12-29 20:38:20.357441+0000 OhThree[63525:167640] [Default] Error enumerating all current transactions: Error Domain=ASDErrorDomain Code=509 "No active account" UserInfo={NSLocalizedDescription=No active account}
+2026-12-29 20:38:20.840965+0000 OhThree[63525:167632] [Default] Error enumerating all current transactions: Error Domain=ASDErrorDomain Code=509 "No active account" UserInfo={NSLocalizedDescription=No active account}
+2026-12-29 20:38:20.943890+0000 OhThree[63525:166642] [trace] plan: look 1, state -1, price list false, open false
+2026-12-29 20:38:20.944226+0000 OhThree[63525:171419] [Default] Error enumerating ohthree.all.monthly transactions: Error Domain=ASDErrorDomain Code=509 "No active account" UserInfo={NSLocalizedDescription=No active account}
+2026-12-29 20:38:21.303488+0000 OhThree[63525:166642] [trace] plan: look 2, state -1, price list false, open false
+2026-12-29 20:38:21.305277+0000 OhThree[63525:167632] [Default] Error enumerating ohthree.all.monthly transactions: Error Domain=ASDErrorDomain Code=509 "No active account" UserInfo={NSLocalizedDescription=No active account}
+2026-12-29 20:38:21.967893+0000 OhThree[63525:166642] [trace] finished 1798576701959-07FB.jpg
+AUDIT date on the photo: [false: 0, true: 36]
+2026-12-29 20:38:23.251857+0000 OhThree[63525:166642] [trace] finished 1798576703229-95AE.jpg
+2026-12-29 20:38:23.573219+0000 OhThree[63525:166642] [trace] clip: file open, sound false
+AUDIT date on the clip: 36
+2026-12-29 20:38:24.877021+0000 OhThree[63525:166642] [trace] clip: file open, sound false
+AUDIT date on the clip: 0
+Test Case '-[OhThreeTests.PictureTests testTheDateIsOnThePictureOnlyWhenWanted]' passed (9.853 seconds).
+Test Case '-[OhThreeTests.PictureTests testThePictureAgesWithTheYear]' started.
+Test Case '-[OhThreeTests.PictureTests testThePictureAgesWithTheYear]' passed (5.287 seconds).
+Test Case '-[OhThreeTests.PictureTests testWidePicturesStayWide]' started.
+Test Case '-[OhThreeTests.PictureTests testWidePicturesStayWide]' passed (0.005 seconds).
+Test Suite 'PictureTests' passed at 2026-12-29 20:38:31.223.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 154.050 (154.067) seconds
+Test Suite 'PurchaseTests' started at 2026-12-29 20:38:31.232.
+Test Case '-[OhThreeTests.PurchaseTests testAMonthThatRunsOutWhileTheAppStaysOpen]' started.
+2026-12-29 20:38:33.865906+0000 OhThree[63525:166642] [trace] plan: look 1, state -1, price list true, open false
+2026-12-29 20:38:33.868192+0000 OhThree[63525:166642] [trace] plan: look 2, state -1, price list true, open false
+2026-12-29 20:38:46.775562+0000 OhThree[63525:166642] [trace] finished 1798576726772-C96F.jpg
+2026-12-29 20:39:10.400888+0000 OhThree[63525:166642] [trace] plan: look 3, state 2, price list true, open false
+2026-12-29 20:39:10.402566+0000 OhThree[63525:166642] [trace] plan: look 3, state 2, price list false, open false
+2026-12-29 20:39:10.407272+0000 OhThree[63525:166642] [trace] plan: look 4, state 2, price list false, open false
+2026-12-29 20:39:10.418784+0000 OhThree[63525:166642] [trace] plan: look 4, state 2, price list false, open false
+2026-12-29 20:39:10.438491+0000 OhThree[63525:166642] [trace] plan: look 5, state 2, price list false, open false
+2026-12-29 20:39:10.448150+0000 OhThree[63525:166642] [trace] plan: look 5, state 2, price list false, open false
+2026-12-29 20:39:10.453884+0000 OhThree[63525:166642] [trace] plan: look 6, state 2, price list false, open false
+2026-12-29 20:39:10.974702+0000 OhThree[63525:166642] [trace] plan: look 6, state 2, price list false, open false
+2026-12-29 20:39:11.000242+0000 OhThree[63525:166642] [trace] plan: look 7, state 2, price list false, open false
+Test Case '-[OhThreeTests.PurchaseTests testAMonthThatRunsOutWhileTheAppStaysOpen]' passed (90.976 seconds).
+Test Case '-[OhThreeTests.PurchaseTests testCancelChangesNothing]' started.
+2026-12-29 20:40:02.314250+0000 OhThree[63525:166642] [trace] plan: look 1, state -1, price list true, open false
+2026-12-29 20:40:02.317291+0000 OhThree[63525:166642] [trace] plan: look 2, state -1, price list true, open false
+Test Case '-[OhThreeTests.PurchaseTests testCancelChangesNothing]' passed (0.346 seconds).
+Test Case '-[OhThreeTests.PurchaseTests testCancelledPlanStaysOpenUntilItsLastDay]' started.
+2026-12-29 20:40:02.658559+0000 OhThree[63525:166642] [trace] plan: look 2, state -1, price list true, open false
+2026-12-29 20:40:02.670041+0000 OhThree[63525:166642] [trace] plan: look 1, state -1, price list true, open false
+2026-12-29 20:40:02.913418+0000 OhThree[63525:166642] [trace] plan: look 8, state 1, price list false, open true
+2026-12-29 20:40:02.927610+0000 OhThree[63525:166642] [trace] plan: look 7, state 1, price list false, open true
+2026-12-29 20:40:02.932667+0000 OhThree[63525:166642] [trace] plan: look 3, state 1, price list true, open true
+2026-12-29 20:40:02.938078+0000 OhThree[63525:166642] [trace] plan: look 4, state 1, price list true, open true
+2026-12-29 20:40:03.184835+0000 OhThree[63525:166642] [trace] plan: look 6, state 1, price list true, open true
+2026-12-29 20:40:03.187314+0000 OhThree[63525:166642] [trace] plan: look 5, state 1, price list true, open true
+2026-12-29 20:40:03.272088+0000 OhThree[63525:166642] [trace] plan: look 8, state 1, price list false, open true
+2026-12-29 20:40:03.301395+0000 OhThree[63525:166642] [trace] plan: look 9, state 1, price list false, open true
+2026-12-29 20:40:03.311910+0000 OhThree[63525:166642] [trace] plan: look 7, state 1, price list true, open true
+2026-12-29 20:40:03.745674+0000 OhThree[63525:166642] [trace] plan: look 9, state 2, price list true, open false
+Test Case '-[OhThreeTests.PurchaseTests testCancelledPlanStaysOpenUntilItsLastDay]' passed (1.192 seconds).
+Test Case '-[OhThreeTests.PurchaseTests testComingBack]' started.
+2026-12-29 20:40:03.817685+0000 OhThree[63525:166642] [trace] plan: look 10, state -1, price list true, open false
+2026-12-29 20:40:03.821474+0000 OhThree[63525:166642] [trace] plan: look 8, state -1, price list true, open false
+2026-12-29 20:40:03.823386+0000 OhThree[63525:166642] [trace] plan: look 11, state -1, price list false, open false
+2026-12-29 20:40:03.827091+0000 OhThree[63525:166642] [trace] plan: look 9, state -1, price list false, open false
+2026-12-29 20:40:03.915448+0000 OhThree[63525:166642] [trace] plan: look 10, state -1, price list false, open false
+2026-12-29 20:40:03.920811+0000 OhThree[63525:166642] [trace] plan: look 10, state -1, price list false, open false
+2026-12-29 20:40:03.936249+0000 OhThree[63525:166642] [trace] plan: look 1, state -1, price list true, open false
+2026-12-29 20:40:03.948307+0000 OhThree[63525:166642] [trace] plan: look 2, state -1, price list true, open false
+2026-12-29 20:40:03.953373+0000 OhThree[63525:166642] [trace] plan: look 12, state -1, price list false, open false
+2026-12-29 20:40:03.955574+0000 OhThree[63525:166642] [trace] plan: look 11, state -1, price list false, open false
+2026-12-29 20:40:04.559286+0000 OhThree[63525:166642] [trace] plan: look 12, state 1, price list false, open true
+2026-12-29 20:40:04.565952+0000 OhThree[63525:166642] [trace] plan: look 13, state 1, price list false, open true
+2026-12-29 20:40:04.570684+0000 OhThree[63525:166642] [trace] plan: look 3, state 1, price list true, open true
+2026-12-29 20:40:07.752488+0000 OhThree[63525:166642] [trace] plan: look 4, state 1, price list true, open true
+2026-12-29 20:40:07.828207+0000 OhThree[63525:166642] [trace] plan: look 5, state 1, price list true, open true
+2026-12-29 20:40:07.832478+0000 OhThree[63525:166642] [trace] plan: look 13, state 1, price list false, open true
+2026-12-29 20:40:07.837113+0000 OhThree[63525:166642] [trace] plan: look 14, state 1, price list false, open true
+2026-12-29 20:40:07.849715+0000 OhThree[63525:166642] [trace] plan: look 6, state 1, price list true, open true
+2026-12-29 20:40:08.135950+0000 OhThree[63525:166642] [trace] plan: look 7, state 1, price list true, open true
+2026-12-29 20:40:08.431328+0000 OhThree[63525:166642] [trace] plan: look 8, state 2, price list true, open false
+2026-12-29 20:40:08.446375+0000 OhThree[63525:166642] [trace] plan: look 9, state 2, price list true, open false
+2026-12-29 20:40:08.447686+0000 OhThree[63525:166642] [trace] plan: look 15, state 2, price list false, open false
+2026-12-29 20:40:08.453740+0000 OhThree[63525:166642] [trace] plan: look 14, state 2, price list false, open false
+2026-12-29 20:40:08.457424+0000 OhThree[63525:166642] [trace] plan: look 16, state 2, price list false, open false
+2026-12-29 20:40:08.459091+0000 OhThree[63525:166642] [trace] plan: look 10, state 2, price list true, open false
+2026-12-29 20:40:08.460889+0000 OhThree[63525:166642] [trace] plan: look 15, state 2, price list false, open false
+2026-12-29 20:40:08.552308+0000 OhThree[63525:166642] [trace] plan: look 11, state 2, price list true, open false
+2026-12-29 20:40:08.603167+0000 OhThree[63525:166642] [trace] plan: look 12, state 2, price list true, open false
+2026-12-29 20:40:08.609212+0000 OhThree[63525:166642] [trace] plan: look 16, state 2, price list false, open false
+2026-12-29 20:40:08.615749+0000 OhThree[63525:166642] [trace] plan: look 17, state 2, price list false, open false
+2026-12-29 20:40:08.620930+0000 OhThree[63525:166642] [trace] plan: look 13, state 2, price list true, open false
+2026-12-29 20:40:08.695140+0000 OhThree[63525:166642] [trace] plan: look 17, state 2, price list false, open false
+2026-12-29 20:40:08.706749+0000 OhThree[63525:166642] [trace] plan: look 18, state 2, price list false, open false
+2026-12-29 20:40:08.829072+0000 OhThree[63525:166642] [trace] plan: look 14, state 1, price list true, open true
+Test Case '-[OhThreeTests.PurchaseTests testComingBack]' passed (5.082 seconds).
+Test Case '-[OhThreeTests.PurchaseTests testComingBackToTheAppLooksAgain]' started.
+2026-12-29 20:40:08.871398+0000 OhThree[63525:166642] [trace] plan: look 15, state -1, price list true, open true
+2026-12-29 20:40:08.998557+0000 OhThree[63525:166642] [trace] plan: look 19, state -1, price list false, open true
+2026-12-29 20:40:09.000460+0000 OhThree[63525:166642] [trace] plan: look 18, state -1, price list false, open true
+2026-12-29 20:40:09.030629+0000 OhThree[63525:166642] [trace] plan: look 1, state -1, price list true, open false
+2026-12-29 20:40:09.035416+0000 OhThree[63525:166642] [trace] plan: look 2, state -1, price list true, open false
+2026-12-29 20:40:09.296566+0000 OhThree[63525:166642] [trace] plan: look 19, state 1, price list false, open true
+2026-12-29 20:40:09.309500+0000 OhThree[63525:166642] [trace] plan: look 20, state 1, price list false, open true
+2026-12-29 20:40:09.695647+0000 OhThree[63525:166642] [trace] plan: look 3, state 1, price list true, open true
+2026-12-29 20:40:09.722205+0000 OhThree[63525:166642] [trace] plan: look 20, state 1, price list false, open true
+2026-12-29 20:40:09.725343+0000 OhThree[63525:166642] [trace] plan: look 21, state 1, price list false, open true
+2026-12-29 20:40:10.317142+0000 OhThree[63525:166642] [trace] plan: look 21, state 2, price list false, open false
+2026-12-29 20:40:10.320630+0000 OhThree[63525:166642] [trace] plan: look 22, state 2, price list false, open false
+2026-12-29 20:40:10.323022+0000 OhThree[63525:166642] [trace] plan: look 23, state 2, price list false, open false
+2026-12-29 20:40:10.325573+0000 OhThree[63525:166642] [trace] plan: look 22, state 2, price list false, open false
+2026-12-29 20:40:10.339332+0000 OhThree[63525:166642] [trace] plan: look 23, state 2, price list false, open false
+2026-12-29 20:40:10.340959+0000 OhThree[63525:166642] [trace] plan: look 24, state 2, price list false, open false
+2026-12-29 20:40:12.821325+0000 OhThree[63525:166642] [trace] plan: look 4, state 2, price list true, open false
+Test Case '-[OhThreeTests.PurchaseTests testComingBackToTheAppLooksAgain]' passed (4.959 seconds).
+Test Case '-[OhThreeTests.PurchaseTests testFailedPaymentSaysSoAndCanBeTriedAgain]' started.
+2026-12-29 20:40:13.862552+0000 OhThree[63525:166642] [trace] plan: look 1, state -1, price list true, open false
+2026-12-29 20:40:13.864115+0000 OhThree[63525:166642] [trace] plan: look 2, state -1, price list true, open false
+2026-12-29 20:40:13.980749+0000 OhThree[63525:180054] [Default] Purchase did not return a transaction: Error Domain=ASDErrorDomain Code=511 "Received failure in response from Xcode" UserInfo={NSDebugDescription=Received failure in response from Xcode, NSUnderlyingError=0x600000d00ed0 {Error Domain=AMSErrorDomain Code=305 "Server Error The server encountered an error" UserInfo={AMSURL=http://localhost:65162/WebObjects/MZBuy.woa/wa/inAppBuy, AMSDescription=Server Error, NSDebugDescription=Server Error The server encountered an error, AMSServerErrorCode=511, AMSStatusCode=200, AMSServerPayload={
+    "app-list" =     (
+                {
+            "app-item-id" = 0;
+            bid = "app.ohthree.camera";
+            environment = Xcode;
+            "offer-name" = "ohthree.all.monthly";
+            "original-purchase-date" = "2026-12-29 20:40:13 +0000";
+            "purchase-date" = "2026-12-29 20:40:13 +0000";
+            quantity = 1;
+            "transaction-id" = 0;
+            "transaction-receipt" = "eyJ4NWMiOlsiTUlJQnpEQ0NBWEdnQXdJQkFnSUJBVEFLQmdncWhrak9QUVFEQWpCSU1TSXdJQVlEVlFRREV4bFRkRzl5WlV0cGRDQlVaWE4wYVc1bklHbHVJRmhqYjJSbE1TSXdJQVlEVlFRS0V4bFRkRzl5WlV0cGRDQlVaWE4wYVc1bklHbHVJRmhqYjJSbE1CNFhEVEkyTVRJeU9USXdNemd6TkZvWERUSTNNVEl5T1RJd016Z3pORm93U0RFaU1DQUdBMVVFQXhNWlUzUnZjbVZMYVhRZ1ZHVnpkR2x1WnlCcGJpQllZMjlrWlRFaU1DQUdBMVVFQ2hNWlUzUnZjbVZMYVhRZ1ZHVnpkR2x1WnlCcGJpQllZMjlrWlRCWk1CTUdCeXFHU000OUFnRUdDQ3FHU000OUF3RUhBMElBQktxaFdQa0pHYW8yVHJJKzcxUkFCdHFHSTZjcmtHeFEyVFFOVGt2UmpXK3BZc1JiTDZJMGh4YW5ZWDNJRVlTblpncWZzeVJ1b1I1NGFKa2M1ODNMRXppalREQktNQklHQTFVZEV3RUJcL3dRSU1BWUJBZjhDQVFBd0pBWURWUjBSQkIwd0c0RVpVM1J2Y21WTGFYUWdWR1Z6ZEdsdVp5QnBiaUJZWTI5a1pUQU9CZ05WSFE4QkFmOEVCQU1DQjRBd0NnWUlLb1pJemowRUF3SURTUUF3UmdJaEFOXC9GQ3VqMThHZXo2bmNsN0IxMjhBMHhWMkpMb0YrMDlxcEZOWGc1U1Q0WUFpRUF1djBYc0NBWVFTd3JIUWM2cUhIdE1kRnd2aW41c2FZK21ucWJRVllWNUF3PSJdLCJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IkFwcGxlX1hjb2RlX0tleSJ9.eyJvcmlnaW5hbFRyYW5zYWN0aW9uSWQiOiIwIiwicHVyY2hhc2VEYXRlIjoxNzk4NTc2ODEzODg2LCJxdWFudGl0eSI6MSwic3RvcmVmcm9udCI6IlVTQSIsInR5cGUiOiJBdXRvLVJlbmV3YWJsZSBTdWJzY3JpcHRpb24iLCJpbkFwcE93bmVyc2hpcFR5cGUiOiJQVVJDSEFTRUQiLCJ3ZWJPcmRlckxpbmVJdGVtSWQiOiIwIiwiZGV2aWNlVmVyaWZpY2F0aW9uTm9uY2UiOiI0ZDBkYTUyOC01NjI0LTQ5NTUtYWFiNS03NzhjODMzY2RhNzIiLCJhcHBUcmFuc2FjdGlvbklkIjoiMCIsImV4cGlyZXNEYXRlIjoxODAxMjU1MjEzODg2LCJ0cmFuc2FjdGlvbklkIjoiMCIsImN1cnJlbmN5IjoiVVNEIiwiZW52aXJvbm1lbnQiOiJYY29kZSIsImRldmljZVZlcmlmaWNhdGlvbiI6ImdQam0yRHhqOE1abThUR29MTGVuYVwvRXg2MUF6YUNzK2dsbCtyVGowSnpZcDdKTmtLdVlIVE9WVlhINmoyWVcxIiwicHJpY2UiOjQ5OTAsImJ1bmRsZUlkIjoiYXBwLm9odGhyZWUuY2FtZXJhIiwidHJhbnNhY3Rpb25SZWFzb24iOiJQVVJDSEFTRSIsInByb2R1Y3RJZCI6Im9odGhyZWUuYWxsLm1vbnRobHkiLCJzdWJzY3JpcHRpb25Hcm91cElkZW50aWZpZXIiOiIyMTcwMDAwMSIsImlzVXBncmFkZWQiOmZhbHNlLCJvcmlnaW5hbFB1cmNoYXNlRGF0ZSI6MTc5ODU3NjgxMzg4Niwic3RvcmVmcm9udElkIjoiMTQzNDQxIiwic2lnbmVkRGF0ZSI6MTc5ODU3NjgxMzg4N30.ZEDSqZY4Fg8UrTMdKStCBTmgUdYj0uU0CRIOOqWvLTF9t6FQDR_BD9y4pZqx_E96sARxnJkZNd8uCtAXA9ssUg";
+        }
+    );
+    "cancel-purchase-batch" = 1;
+    "download-queue-item-count" = 1;
+    dsid = 17322632127;
+    failureType = 511;
+    jingleAction = inAppBuy;
+    jingleDocType = inAppSuccess;
+    pings =     (
+    );
+}, AMSFailureReason=The server encountered an error}}}
+2026-12-29 20:40:14.244595+0000 OhThree[63525:166642] [trace] plan: look 3, state 1, price list true, open true
+Test Case '-[OhThreeTests.PurchaseTests testFailedPaymentSaysSoAndCanBeTriedAgain]' passed (0.456 seconds).
+Test Case '-[OhThreeTests.PurchaseTests testGracePeriodKeepsTheCamerasOpen]' started.
+2026-12-29 20:40:14.282024+0000 OhThree[63525:166642] [trace] plan: look 4, state -1, price list true, open true
+2026-12-29 20:40:14.297183+0000 OhThree[63525:166642] [trace] plan: look 25, state -1, price list false, open true
+2026-12-29 20:40:14.299734+0000 OhThree[63525:166642] [trace] plan: look 24, state -1, price list false, open true
+2026-12-29 20:40:14.360212+0000 OhThree[63525:166642] [trace] plan: look 1, state -1, price list true, open false
+2026-12-29 20:40:14.361629+0000 OhThree[63525:166642] [trace] plan: look 2, state -1, price list true, open false
+2026-12-29 20:40:14.532281+0000 OhThree[63525:166642] [trace] plan: look 25, state 1, price list false, open true
+2026-12-29 20:40:14.537124+0000 OhThree[63525:166642] [trace] plan: look 26, state 1, price list false, open true
+2026-12-29 20:40:14.542633+0000 OhThree[63525:166642] [trace] plan: look 3, state 1, price list true, open true
+2026-12-29 20:40:14.570268+0000 OhThree[63525:166642] [trace] plan: look 5, state 1, price list true, open true
+2026-12-29 20:40:14.572720+0000 OhThree[63525:166642] [trace] plan: look 27, state 1, price list false, open true
+2026-12-29 20:40:14.580378+0000 OhThree[63525:166642] [trace] plan: look 4, state 1, price list true, open true
+2026-12-29 20:40:14.603143+0000 OhThree[63525:166642] [trace] plan: look 26, state 1, price list false, open true
+2026-12-29 20:40:14.618473+0000 OhThree[63525:166642] [trace] plan: look 6, state 1, price list true, open true
+2026-12-29 20:40:14.889439+0000 OhThree[63525:166642] [trace] plan: look 7, state 1, price list true, open true
+2026-12-29 20:40:15.008100+0000 OhThree[63525:166642] [trace] plan: look 28, state 4, price list false, open true
+2026-12-29 20:40:15.010055+0000 OhThree[63525:166642] [trace] plan: look 27, state 4, price list false, open true
+2026-12-29 20:40:15.016180+0000 OhThree[63525:166642] [trace] plan: look 8, state 4, price list true, open true
+2026-12-29 20:40:15.018774+0000 OhThree[63525:166642] [trace] plan: look 28, state 4, price list false, open true
+2026-12-29 20:40:15.021433+0000 OhThree[63525:166642] [trace] plan: look 9, state 4, price list true, open true
+2026-12-29 20:40:15.023351+0000 OhThree[63525:166642] [trace] plan: look 29, state 4, price list false, open true
+2026-12-29 20:40:15.034316+0000 OhThree[63525:166642] [trace] plan: look 30, state 4, price list false, open true
+2026-12-29 20:40:15.036106+0000 OhThree[63525:166642] [trace] plan: look 29, state 4, price list false, open true
+2026-12-29 20:40:15.037860+0000 OhThree[63525:166642] [trace] plan: look 10, state 4, price list true, open true
+2026-12-29 20:40:15.169914+0000 OhThree[63525:166642] [trace] plan: look 11, state 4, price list true, open true
+Test Case '-[OhThreeTests.PurchaseTests testGracePeriodKeepsTheCamerasOpen]' passed (0.924 seconds).
+Test Case '-[OhThreeTests.PurchaseTests testInterruptedPurchaseFinishesLaterAndIsPaidOnce]' started.
+2026-12-29 20:40:15.229335+0000 OhThree[63525:166642] [trace] plan: look 1, state -1, price list true, open false
+2026-12-29 20:40:15.234440+0000 OhThree[63525:166642] [trace] plan: look 2, state -1, price list true, open false
+2026-12-29 20:40:15.351974+0000 OhThree[63525:166642] [trace] plan: look 3, state -1, price list true, open false
+2026-12-29 20:40:15.625028+0000 OhThree[63525:166642] [trace] plan: look 4, state -1, price list true, open false
+2026-12-29 20:40:15.841627+0000 OhThree[63525:166642] [trace] plan: look 30, state 1, price list false, open true
+2026-12-29 20:40:15.842972+0000 OhThree[63525:166642] [trace] plan: look 31, state 1, price list false, open true
+2026-12-29 20:40:15.844858+0000 OhThree[63525:166642] [trace] plan: look 5, state 1, price list true, open true
+2026-12-29 20:40:16.101176+0000 OhThree[63525:166642] [trace] plan: look 6, state 1, price list true, open true
+Test Case '-[OhThreeTests.PurchaseTests testInterruptedPurchaseFinishesLaterAndIsPaidOnce]' passed (0.932 seconds).
+Test Case '-[OhThreeTests.PurchaseTests testParentApproves]' started.
+2026-12-29 20:40:16.137617+0000 OhThree[63525:166642] [trace] plan: look 32, state -1, price list false, open true
+2026-12-29 20:40:16.167012+0000 OhThree[63525:166642] [trace] plan: look 7, state -1, price list true, open true
+2026-12-29 20:40:16.169349+0000 OhThree[63525:166642] [trace] plan: look 31, state -1, price list false, open true
+2026-12-29 20:40:16.174314+0000 OhThree[63525:166642] [trace] plan: look 32, state -1, price list false, open true
+2026-12-29 20:40:16.187743+0000 OhThree[63525:166642] [trace] plan: look 33, state -1, price list false, open true
+2026-12-29 20:40:16.188139+0000 OhThree[63525:166642] [trace] plan: look 8, state -1, price list true, open true
+2026-12-29 20:40:16.195595+0000 OhThree[63525:166642] [trace] plan: look 1, state -1, price list true, open false
+2026-12-29 20:40:16.196975+0000 OhThree[63525:166642] [trace] plan: look 2, state -1, price list true, open false
+2026-12-29 20:40:16.321130+0000 OhThree[63525:166642] [trace] plan: look 3, state -1, price list true, open false
+2026-12-29 20:40:16.586807+0000 OhThree[63525:166642] [trace] plan: look 4, state -1, price list true, open false
+2026-12-29 20:40:16.792927+0000 OhThree[63525:166642] [trace] plan: look 33, state 1, price list false, open true
+2026-12-29 20:40:16.797169+0000 OhThree[63525:166642] [trace] plan: look 34, state 1, price list false, open true
+2026-12-29 20:40:16.798554+0000 OhThree[63525:166642] [trace] plan: look 5, state 1, price list true, open true
+2026-12-29 20:40:16.947182+0000 OhThree[63525:166642] [trace] plan: look 6, state 1, price list true, open true
+Test Case '-[OhThreeTests.PurchaseTests testParentApproves]' passed (0.846 seconds).
+Test Case '-[OhThreeTests.PurchaseTests testParentSaysNo]' started.
+2026-12-29 20:40:16.957659+0000 OhThree[63525:166642] [trace] plan: look 7, state 1, price list true, open true
+2026-12-29 20:40:16.966291+0000 OhThree[63525:166642] [trace] plan: look 36, state -1, price list false, open true
+2026-12-29 20:40:16.998365+0000 OhThree[63525:166642] [trace] plan: look 8, state -1, price list true, open true
+2026-12-29 20:40:17.001403+0000 OhThree[63525:166642] [trace] plan: look 35, state -1, price list false, open true
+2026-12-29 20:40:17.010852+0000 OhThree[63525:166642] [trace] plan: look 35, state -1, price list false, open true
+2026-12-29 20:40:17.039500+0000 OhThree[63525:166642] [trace] plan: look 34, state -1, price list false, open true
+2026-12-29 20:40:17.047855+0000 OhThree[63525:166642] [trace] plan: look 1, state -1, price list true, open false
+2026-12-29 20:40:17.049569+0000 OhThree[63525:166642] [trace] plan: look 2, state -1, price list true, open false
+2026-12-29 20:40:19.201181+0000 OhThree[63525:166642] [trace] plan: look 3, state -1, price list true, open false
+Test Case '-[OhThreeTests.PurchaseTests testParentSaysNo]' passed (2.253 seconds).
+Test Case '-[OhThreeTests.PurchaseTests testPriceComesFromApple]' started.
+2026-12-29 20:40:19.286219+0000 OhThree[63525:166642] [trace] plan: look 1, state -1, price list true, open false
+2026-12-29 20:40:19.312950+0000 OhThree[63525:166642] [trace] plan: look 2, state -1, price list true, open false
+Test Case '-[OhThreeTests.PurchaseTests testPriceComesFromApple]' passed (0.112 seconds).
+Test Case '-[OhThreeTests.PurchaseTests testRefundClosesTheCameras]' started.
+2026-12-29 20:40:19.411648+0000 OhThree[63525:166642] [trace] plan: look 1, state -1, price list true, open false
+2026-12-29 20:40:19.415055+0000 OhThree[63525:166642] [trace] plan: look 2, state -1, price list true, open false
+2026-12-29 20:40:19.647007+0000 OhThree[63525:166642] [trace] plan: look 4, state 1, price list true, open true
+2026-12-29 20:40:19.652491+0000 OhThree[63525:166642] [trace] plan: look 3, state 1, price list true, open true
+2026-12-29 20:40:19.720286+0000 OhThree[63525:166642] [trace] plan: look 36, state 1, price list false, open true
+2026-12-29 20:40:19.722930+0000 OhThree[63525:166642] [trace] plan: look 37, state 1, price list false, open true
+2026-12-29 20:40:19.732517+0000 OhThree[63525:166642] [trace] plan: look 5, state 1, price list true, open true
+2026-12-29 20:40:20.030299+0000 OhThree[63525:166642] [trace] plan: look 6, state 5, price list true, open true
+2026-12-29 20:40:20.049217+0000 OhThree[63525:166642] [trace] plan: look 7, state 5, price list true, open false
+2026-12-29 20:40:20.081573+0000 OhThree[63525:166642] [trace] plan: look 38, state 5, price list false, open false
+2026-12-29 20:40:20.084620+0000 OhThree[63525:166642] [trace] plan: look 37, state 5, price list false, open false
+2026-12-29 20:40:20.315932+0000 OhThree[63525:166642] [trace] plan: look 8, state 5, price list true, open false
+2026-12-29 20:40:20.378813+0000 OhThree[63525:166642] [trace] plan: look 39, state 5, price list false, open false
+2026-12-29 20:40:20.381762+0000 OhThree[63525:166642] [trace] plan: look 38, state 5, price list false, open false
+2026-12-29 20:40:20.383897+0000 OhThree[63525:166642] [trace] plan: look 9, state 5, price list true, open false
+2026-12-29 20:40:20.392607+0000 OhThree[63525:166642] [trace] plan: look 10, state 5, price list true, open false
+Test Case '-[OhThreeTests.PurchaseTests testRefundClosesTheCameras]' passed (1.079 seconds).
+Test Case '-[OhThreeTests.PurchaseTests testRefusedCardClosesTheCamerasAndSaysWhy]' started.
+2026-12-29 20:40:20.417155+0000 OhThree[63525:166642] [trace] plan: look 39, state -1, price list false, open false
+2026-12-29 20:40:20.431591+0000 OhThree[63525:166642] [trace] plan: look 40, state -1, price list false, open false
+2026-12-29 20:40:20.452313+0000 OhThree[63525:166642] [trace] plan: look 1, state -1, price list true, open false
+2026-12-29 20:40:20.453335+0000 OhThree[63525:166642] [trace] plan: look 2, state -1, price list true, open false
+2026-12-29 20:40:20.800085+0000 OhThree[63525:166642] [trace] plan: look 41, state 1, price list false, open true
+2026-12-29 20:40:20.803230+0000 OhThree[63525:166642] [trace] plan: look 4, state 1, price list true, open true
+2026-12-29 20:40:20.805790+0000 OhThree[63525:166642] [trace] plan: look 3, state 1, price list true, open true
+2026-12-29 20:40:20.833829+0000 OhThree[63525:166642] [trace] plan: look 40, state 1, price list false, open true
+2026-12-29 20:40:20.881015+0000 OhThree[63525:166642] [trace] plan: look 5, state 1, price list true, open true
+2026-12-29 20:40:21.149749+0000 OhThree[63525:166642] [trace] plan: look 6, state 3, price list true, open false
+2026-12-29 20:40:21.174495+0000 OhThree[63525:166642] [trace] plan: look 7, state 3, price list true, open false
+2026-12-29 20:40:21.191822+0000 OhThree[63525:166642] [trace] plan: look 42, state 3, price list false, open false
+2026-12-29 20:40:21.195047+0000 OhThree[63525:166642] [trace] plan: look 42, state 3, price list false, open false
+2026-12-29 20:40:21.205215+0000 OhThree[63525:166642] [trace] plan: look 41, state 3, price list false, open false
+2026-12-29 20:40:21.213872+0000 OhThree[63525:166642] [trace] plan: look 8, state 3, price list true, open false
+2026-12-29 20:40:21.219253+0000 OhThree[63525:166642] [trace] plan: look 43, state 3, price list false, open false
+2026-12-29 20:40:21.229439+0000 OhThree[63525:166642] [trace] plan: look 9, state 3, price list true, open false
+2026-12-29 20:40:21.250905+0000 OhThree[63525:166642] [trace] plan: look 10, state 3, price list true, open false
+2026-12-29 20:40:21.253108+0000 OhThree[63525:166642] [trace] plan: look 44, state 3, price list false, open false
+2026-12-29 20:40:21.255625+0000 OhThree[63525:166642] [trace] plan: look 43, state 3, price list false, open false
+2026-12-29 20:40:21.575595+0000 OhThree[63525:166642] [trace] plan: look 46, state 1, price list false, open true
+2026-12-29 20:40:21.584344+0000 OhThree[63525:166642] [trace] plan: look 45, state 1, price list false, open true
+2026-12-29 20:40:21.593847+0000 OhThree[63525:166642] [trace] plan: look 45, state 1, price list false, open true
+2026-12-29 20:40:21.596343+0000 OhThree[63525:166642] [trace] plan: look 13, state 1, price list true, open true
+2026-12-29 20:40:21.598819+0000 OhThree[63525:166642] [trace] plan: look 11, state 1, price list true, open true
+2026-12-29 20:40:21.601279+0000 OhThree[63525:166642] [trace] plan: look 12, state 1, price list true, open true
+Test Case '-[OhThreeTests.PurchaseTests testRefusedCardClosesTheCamerasAndSaysWhy]' passed (1.208 seconds).
+Test Case '-[OhThreeTests.PurchaseTests testRenewalKeepsTheCamerasOpen]' started.
+2026-12-29 20:40:21.616505+0000 OhThree[63525:166642] [trace] plan: look 44, state 1, price list false, open true
+2026-12-29 20:40:21.690734+0000 OhThree[63525:166642] [trace] plan: look 1, state -1, price list true, open false
+2026-12-29 20:40:21.692667+0000 OhThree[63525:166642] [trace] plan: look 2, state -1, price list true, open false
+2026-12-29 20:40:21.934341+0000 OhThree[63525:166642] [trace] plan: look 3, state 1, price list true, open true
+2026-12-29 20:40:21.942569+0000 OhThree[63525:166642] [trace] plan: look 46, state 1, price list false, open true
+2026-12-29 20:40:21.952600+0000 OhThree[63525:166642] [trace] plan: look 4, state 1, price list true, open true
+2026-12-29 20:40:22.062871+0000 OhThree[63525:166642] [trace] plan: look 5, state 1, price list true, open true
+2026-12-29 20:40:22.133783+0000 OhThree[63525:166642] [trace] plan: look 47, state 1, price list false, open true
+2026-12-29 20:40:22.136897+0000 OhThree[63525:166642] [trace] plan: look 47, state 1, price list false, open true
+2026-12-29 20:40:22.214834+0000 OhThree[63525:166642] [trace] plan: look 48, state 1, price list false, open true
+2026-12-29 20:40:22.407921+0000 OhThree[63525:166642] [trace] plan: look 6, state 1, price list true, open true
+2026-12-29 20:40:22.430415+0000 OhThree[63525:166642] [trace] plan: look 49, state 1, price list false, open true
+2026-12-29 20:40:22.434302+0000 OhThree[63525:166642] [trace] plan: look 48, state 1, price list false, open true
+2026-12-29 20:40:22.628469+0000 OhThree[63525:166642] [trace] plan: look 7, state 1, price list true, open true
+2026-12-29 20:40:22.632937+0000 OhThree[63525:166642] [trace] plan: look 50, state 1, price list false, open true
+2026-12-29 20:40:22.694084+0000 OhThree[63525:166642] [trace] plan: look 8, state 1, price list true, open true
+2026-12-29 20:40:22.695633+0000 OhThree[63525:166642] [trace] plan: look 51, state 1, price list false, open true
+2026-12-29 20:40:22.699044+0000 OhThree[63525:166642] [trace] plan: look 50, state 1, price list false, open true
+2026-12-29 20:40:22.701845+0000 OhThree[63525:166642] [trace] plan: look 49, state 1, price list false, open true
+2026-12-29 20:40:22.723836+0000 OhThree[63525:166642] [trace] plan: look 9, state 1, price list true, open true
+2026-12-29 20:40:22.725560+0000 OhThree[63525:166642] [trace] plan: look 52, state 1, price list false, open true
+2026-12-29 20:40:22.727455+0000 OhThree[63525:166642] [trace] plan: look 51, state 1, price list false, open true
+2026-12-29 20:40:24.020294+0000 OhThree[63525:166642] [trace] plan: look 10, state 1, price list true, open true
+Test Case '-[OhThreeTests.PurchaseTests testRenewalKeepsTheCamerasOpen]' passed (2.420 seconds).
+Test Case '-[OhThreeTests.PurchaseTests testRestore]' started.
+2026-12-29 20:40:24.164652+0000 OhThree[63525:166642] [trace] plan: look 1, state -1, price list true, open false
+2026-12-29 20:40:24.167586+0000 OhThree[63525:166642] [trace] plan: look 2, state -1, price list true, open false
+2026-12-29 20:40:24.206440+0000 OhThree[63525:166642] [trace] plan: look 3, state -1, price list true, open false
+2026-12-29 20:40:24.456373+0000 OhThree[63525:166642] [trace] plan: look 53, state 1, price list false, open true
+2026-12-29 20:40:24.475029+0000 OhThree[63525:166642] [trace] plan: look 5, state 1, price list true, open true
+2026-12-29 20:40:24.477676+0000 OhThree[63525:166642] [trace] plan: look 4, state 1, price list true, open true
+2026-12-29 20:40:24.482608+0000 OhThree[63525:166642] [trace] plan: look 52, state 1, price list false, open true
+2026-12-29 20:40:24.581927+0000 OhThree[63525:166642] [trace] plan: look 53, state 1, price list false, open true
+2026-12-29 20:40:24.584043+0000 OhThree[63525:166642] [trace] plan: look 6, state 1, price list true, open true
+2026-12-29 20:40:24.586110+0000 OhThree[63525:166642] [trace] plan: look 1, state 1, price list false, open true
+2026-12-29 20:40:24.589267+0000 OhThree[63525:166642] [trace] plan: look 2, state 1, price list false, open true
+Test Case '-[OhThreeTests.PurchaseTests testRestore]' passed (0.567 seconds).
+Test Case '-[OhThreeTests.PurchaseTests testStoreOutOfReach]' started.
+2026-12-29 20:40:24.647725+0000 OhThree[63525:166642] [trace] plan: look 54, state -1, price list false, open true
+2026-12-29 20:40:24.690477+0000 OhThree[63525:166642] [trace] plan: look 1, state -1, price list true, open false
+2026-12-29 20:40:24.692181+0000 OhThree[63525:166642] [trace] plan: look 2, state -1, price list true, open false
+2026-12-29 20:40:24.872025+0000 OhThree[63525:166642] [trace] plan: look 54, state 1, price list false, open true
+2026-12-29 20:40:24.879618+0000 OhThree[63525:166642] [trace] plan: look 55, state 1, price list false, open true
+2026-12-29 20:40:24.885759+0000 OhThree[63525:166642] [trace] plan: look 3, state 1, price list true, open true
+2026-12-29 20:40:24.896950+0000 OhThree[63525:166642] [trace] plan: look 4, state 1, price list true, open true
+2026-12-29 20:40:24.907293+0000 OhThree[63525:180054] [Default] [a656ff79_SK2] Finished product request with error Error Domain=ASDErrorDomain Code=511 "(null)"
+2026-12-29 20:40:24.945264+0000 OhThree[63525:166642] [trace] plan: look 55, state 1, price list false, open true
+2026-12-29 20:40:24.951581+0000 OhThree[63525:166642] [trace] plan: look 56, state 1, price list false, open true
+2026-12-29 20:40:24.960744+0000 OhThree[63525:166642] [trace] plan: look 5, state 1, price list true, open true
+2026-12-29 20:40:24.964051+0000 OhThree[63525:166642] [trace] plan: look 1, state 1, price list false, open true
+2026-12-29 20:40:24.965870+0000 OhThree[63525:166642] [trace] plan: look 2, state 1, price list false, open true
+2026-12-29 20:40:25.066527+0000 OhThree[63525:166642] [trace] plan: look 3, state 1, price list true, open true
+2026-12-29 20:40:25.071161+0000 OhThree[63525:166642] [trace] plan: look 4, state 1, price list true, open true
+Test Case '-[OhThreeTests.PurchaseTests testStoreOutOfReach]' passed (0.481 seconds).
+Test Case '-[OhThreeTests.PurchaseTests testTheAppHearsOfApprovalsAndRefundsByItself]' started.
+2026-12-29 20:40:25.147130+0000 OhThree[63525:166642] [trace] plan: look 1, state -1, price list true, open false
+2026-12-29 20:40:25.149216+0000 OhThree[63525:166642] [trace] plan: look 2, state -1, price list true, open false
+2026-12-29 20:40:25.773094+0000 OhThree[63525:166642] [trace] plan: look 56, state 1, price list false, open true
+2026-12-29 20:40:25.778896+0000 OhThree[63525:166642] [trace] plan: look 57, state 1, price list false, open true
+2026-12-29 20:40:25.783232+0000 OhThree[63525:166642] [trace] plan: look 3, state 1, price list true, open true
+2026-12-29 20:40:26.027816+0000 OhThree[63525:166642] [trace] plan: look 4, state 5, price list true, open false
+2026-12-29 20:40:26.043060+0000 OhThree[63525:166642] [trace] plan: look 5, state 5, price list true, open false
+2026-12-29 20:40:26.047262+0000 OhThree[63525:166642] [trace] plan: look 59, state 5, price list false, open false
+2026-12-29 20:40:26.050721+0000 OhThree[63525:166642] [trace] plan: look 57, state 5, price list false, open false
+2026-12-29 20:40:26.054411+0000 OhThree[63525:166642] [trace] plan: look 58, state 5, price list false, open false
+2026-12-29 20:40:26.055474+0000 OhThree[63525:166642] [trace] plan: look 58, state 5, price list false, open false
+Test Case '-[OhThreeTests.PurchaseTests testTheAppHearsOfApprovalsAndRefundsByItself]' passed (1.067 seconds).
+Test Case '-[OhThreeTests.PurchaseTests testThePressNoticesTheEndOfTheMonth]' started.
+2026-12-29 20:40:26.253471+0000 OhThree[63525:166642] [trace] plan: look 1, state -1, price list true, open false
+2026-12-29 20:40:26.259357+0000 OhThree[63525:166642] [trace] plan: look 2, state -1, price list true, open false
+2026-12-29 20:40:26.640493+0000 OhThree[63525:166642] [trace] plan: look 59, state 1, price list false, open true
+2026-12-29 20:40:26.649628+0000 OhThree[63525:166642] [trace] plan: look 3, state 1, price list true, open true
+2026-12-29 20:40:26.661585+0000 OhThree[63525:166642] [trace] plan: look 61, state 1, price list false, open true
+2026-12-29 20:40:26.680924+0000 OhThree[63525:166642] [trace] plan: look 60, state 1, price list false, open true
+2026-12-29 20:40:26.683605+0000 OhThree[63525:166642] [trace] plan: look 60, state 1, price list false, open true
+2026-12-29 20:40:26.702507+0000 OhThree[63525:166642] [trace] plan: look 61, state 1, price list false, open true
+2026-12-29 20:40:26.705640+0000 OhThree[63525:166642] [trace] plan: look 62, state 1, price list false, open true
+2026-12-29 20:40:27.240020+0000 OhThree[63525:166642] [trace] plan: look 63, state 1, price list false, open true
+2026-12-29 20:40:27.242959+0000 OhThree[63525:166642] [trace] plan: look 62, state 1, price list false, open true
+2026-12-29 20:40:57.245652+0000 OhThree[63525:166642] [trace] plan: look 64, state 2, price list false, open false
+2026-12-29 20:40:57.251901+0000 OhThree[63525:166642] [trace] plan: look 63, state 2, price list false, open false
+2026-12-29 20:41:41.790392+0000 OhThree[63525:166642] [trace] plan: look 4, state 2, price list true, open false
+Test Case '-[OhThreeTests.PurchaseTests testThePressNoticesTheEndOfTheMonth]' passed (75.657 seconds).
+Test Suite 'PurchaseTests' passed at 2026-12-29 20:41:41.799.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 190.559 (190.567) seconds
+Test Suite 'OhThreeTests.xctest' passed at 2026-12-29 20:41:41.799.
+	 Executed 36 tests, with 0 failures (0 unexpected) in 344.609 (344.643) seconds
+Test Suite 'Selected tests' passed at 2026-12-29 20:41:41.801.
+	 Executed 36 tests, with 0 failures (0 unexpected) in 344.609 (344.646) seconds
+2026-12-29 20:41:47.013656+0000 OhThreeUITests-Runner[79954:205375] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-29 20:41:54.752.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-29 20:41:54.753.
+Test Suite 'WalkthroughTests' started at 2026-12-29 20:41:54.754.
+Test Case '-[OhThreeUITests.WalkthroughTests testCameraRefused]' started.
+    t =     0.00s Start Test at 2026-12-29 20:41:54.755
+    t =     0.85s Set Up
+    t =     0.99s Open app.ohthree.camera
+    t =     0.99s     Launch app.ohthree.camera
+    t =     3.93s         Setting up automation session
+    t =     5.59s         Wait for app.ohthree.camera to idle
+    t =     7.35s Tap "start" Button
+    t =     7.35s     Wait for app.ohthree.camera to idle
+    t =     7.36s     Find the "start" Button
+    t =     7.43s     Check for interrupting elements affecting "start" Button
+    t =     7.53s     Synthesize event
+    t =     8.00s     Wait for app.ohthree.camera to idle
+    t =     8.01s Waiting 5.0s for "Open iPhone Settings" Button to exist
+    t =     9.05s     Checking `Expect predicate `existsNoRetry == 1` for object "Open iPhone Settings" Button`
+    t =     9.05s         Checking existence of `"Open iPhone Settings" Button`
+    t =     9.19s Added attachment named 'screen-12-camera-off'
+    t =     9.19s Tear Down
+Test Case '-[OhThreeUITests.WalkthroughTests testCameraRefused]' passed (9.470 seconds).
+Test Case '-[OhThreeUITests.WalkthroughTests testClip]' started.
+    t =     0.00s Start Test at 2026-12-29 20:42:04.225
+    t =     0.03s Set Up
+    t =     0.07s Open app.ohthree.camera
+    t =     0.07s     Launch app.ohthree.camera
+    t =     0.07s         Terminate app.ohthree.camera:80617
+    t =     1.36s         Setting up automation session
+    t =     3.07s         Wait for app.ohthree.camera to idle
+    t =     4.36s Tap "start" Button
+    t =     4.36s     Wait for app.ohthree.camera to idle
+    t =     4.36s     Find the "start" Button
+    t =     4.42s     Check for interrupting elements affecting "start" Button
+    t =     4.44s     Synthesize event
+    t =     4.78s     Wait for app.ohthree.camera to idle
+    t =     4.83s Waiting 5.0s for "mainButton" Button to exist
+    t =     5.92s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =     5.93s         Checking existence of `"mainButton" Button`
+    t =     6.06s Tap "Switch to video" Button
+    t =     6.06s     Wait for app.ohthree.camera to idle
+    t =     6.07s     Find the "Switch to video" Button
+    t =     6.10s     Check for interrupting elements affecting "mode" Button
+    t =     6.17s     Synthesize event
+    t =     6.50s     Wait for app.ohthree.camera to idle
+    t =     7.10s Tap "mainButton" Button
+    t =     7.10s     Wait for app.ohthree.camera to idle
+    t =     7.11s     Find the "mainButton" Button
+    t =     7.24s     Check for interrupting elements affecting "mainButton" Button
+    t =     7.34s     Synthesize event
+    t =     7.64s     Wait for app.ohthree.camera to idle
+    t =     7.64s Waiting 15.0s for "goAhead" Button to exist
+    t =     8.65s     Checking `Expect predicate `existsNoRetry == 1` for object "goAhead" Button`
+    t =     8.65s         Checking existence of `"goAhead" Button`
+    t =     8.69s Tap "goAhead" Button
+    t =     8.69s     Wait for app.ohthree.camera to idle
+    t =     8.70s     Find the "goAhead" Button
+    t =     8.73s     Check for interrupting elements affecting "goAhead" Button
+    t =     8.77s     Synthesize event
+    t =     9.10s     Wait for app.ohthree.camera to idle
+    t =     9.13s Waiting 10.0s for Button (First Match) to exist
+    t =    10.20s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    10.20s         Checking existence of `Button (First Match)`
+    t =    10.39s Checking existence of `"Allow" Button`
+    t =    10.46s Tap "Allow" Button
+    t =    10.46s     Wait for com.apple.springboard to idle
+    t =    10.46s     Find the "Allow" Button
+    t =    10.56s     Check for interrupting elements affecting "Allow" Button
+    t =    10.62s     Synthesize event
+    t =    10.91s     Wait for com.apple.springboard to idle
+    t =    11.18s Waiting 10.0s for "Stop" Button to exist
+    t =    12.20s     Checking `Expect predicate `existsNoRetry == 1` for object "Stop" Button`
+    t =    12.20s         Checking existence of `"Stop" Button`
+    t =    12.23s Waiting 12.0s for Any (First Match) to exist
+    t =    13.26s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    13.26s         Checking existence of `Any (First Match)`
+    t =    13.30s Checking existence of `"The camera stopped. Tap to start it again." Button`
+    t =    13.54s Added attachment named 'screen-10-recording'
+    t =    13.54s Tap "mainButton" Button
+    t =    13.54s     Wait for app.ohthree.camera to idle
+    t =    13.54s     Find the "mainButton" Button
+    t =    13.65s     Check for interrupting elements affecting "mainButton" Button
+    t =    13.75s     Synthesize event
+    t =    14.10s     Wait for app.ohthree.camera to idle
+    t =    14.13s Waiting 25.0s for "Next clip" Button to exist
+    t =    15.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Next clip" Button`
+    t =    15.13s         Checking existence of `"Next clip" Button`
+    t =    15.19s Waiting 15.0s for "goAhead" Button to exist
+    t =    16.22s     Checking `Expect predicate `existsNoRetry == 1` for object "goAhead" Button`
+    t =    16.22s         Checking existence of `"goAhead" Button`
+    t =    16.25s Tap "goAhead" Button
+    t =    16.25s     Wait for app.ohthree.camera to idle
+    t =    16.25s     Find the "goAhead" Button
+    t =    16.29s     Check for interrupting elements affecting "goAhead" Button
+    t =    16.36s     Synthesize event
+    t =    16.66s     Wait for app.ohthree.camera to idle
+    t =    16.67s Waiting 10.0s for Button (First Match) to exist
+    t =    17.71s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    17.71s         Checking existence of `Button (First Match)`
+    t =    17.93s Checking existence of `"Allow" Button`
+    t =    18.03s Tap "Allow" Button
+    t =    18.03s     Wait for com.apple.springboard to idle
+    t =    18.03s     Find the "Allow" Button
+    t =    18.09s     Check for interrupting elements affecting "Allow" Button
+    t =    18.17s     Synthesize event
+    t =    18.49s     Wait for com.apple.springboard to idle
+    t =    19.78s Checking existence of `StaticText (First Match)`
+    t =    20.10s Added attachment named 'screen-11-clip'
+    t =    20.10s Tear Down
+Test Case '-[OhThreeUITests.WalkthroughTests testClip]' passed (20.350 seconds).
+Test Case '-[OhThreeUITests.WalkthroughTests testCloseWorksAfterScrolling]' started.
+    t =     0.02s Start Test at 2026-12-29 20:42:24.591
+    t =     0.07s Set Up
+    t =     0.31s Open app.ohthree.camera
+    t =     0.31s     Launch app.ohthree.camera
+    t =     0.31s         Terminate app.ohthree.camera:81138
+    t =     1.84s         Setting up automation session
+    t =     3.61s         Wait for app.ohthree.camera to idle
+    t =     4.97s Tap "start" Button
+    t =     4.97s     Wait for app.ohthree.camera to idle
+    t =     4.97s     Find the "start" Button
+    t =     5.07s     Check for interrupting elements affecting "start" Button
+    t =     5.09s     Synthesize event
+    t =     5.40s     Wait for app.ohthree.camera to idle
+    t =     5.55s Waiting 5.0s for "Options" Button to exist
+    t =     6.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Options" Button`
+    t =     6.60s         Checking existence of `"Options" Button`
+    t =     6.63s Tap "Options" Button
+    t =     6.63s     Wait for app.ohthree.camera to idle
+    t =     6.64s     Find the "Options" Button
+    t =     6.67s     Check for interrupting elements affecting "options" Button
+    t =     6.70s     Synthesize event
+    t =     7.02s     Wait for app.ohthree.camera to idle
+    t =     7.31s Swipe up Target Application 'app.ohthree.camera'
+    t =     7.31s     Wait for app.ohthree.camera to idle
+    t =     7.77s     Find the Target Application 'app.ohthree.camera'
+    t =     7.96s     Check for interrupting elements affecting "Oh Three" Application
+    t =     8.06s     Synthesize event
+    t =     8.50s     Wait for app.ohthree.camera to idle
+    t =     9.02s Tap Button (First Match)
+    t =     9.02s     Wait for app.ohthree.camera to idle
+    t =     9.03s     Find the Button (First Match)
+    t =     9.14s     Check for interrupting elements affecting "settings" Button
+    t =     9.19s     Synthesize event
+    t =     9.51s     Wait for app.ohthree.camera to idle
+    t =     9.92s Waiting 5.0s for "Restore purchase" Button to exist
+    t =    10.95s     Checking `Expect predicate `existsNoRetry == 1` for object "Restore purchase" Button`
+    t =    10.95s         Checking existence of `"Restore purchase" Button`
+    t =    12.06s Swipe up Target Application 'app.ohthree.camera'
+    t =    12.06s     Wait for app.ohthree.camera to idle
+    t =    12.06s     Find the Target Application 'app.ohthree.camera'
+    t =    12.10s     Check for interrupting elements affecting "Oh Three" Application
+    t =    12.17s     Synthesize event
+    t =    12.59s     Wait for app.ohthree.camera to idle
+    t =    15.19s Added attachment named 'screen-14-settings-scrolled'
+    t =    15.19s Tap "close" Button
+    t =    15.20s     Wait for app.ohthree.camera to idle
+    t =    15.20s     Find the "close" Button
+    t =    15.23s     Check for interrupting elements affecting "close" Button
+    t =    15.28s     Synthesize event
+    t =    15.59s     Wait for app.ohthree.camera to idle
+    t =    16.00s Waiting 5.0s for "Restore purchase" Button to not exist
+    t =    17.03s     Checking `Expect predicate `existsNoRetry == 0` for object "Restore purchase" Button`
+    t =    17.03s         Checking existence of `"Restore purchase" Button`
+    t =    17.18s Added attachment named 'screen-15-settings-closed'
+    t =    17.19s Tear Down
+Test Case '-[OhThreeUITests.WalkthroughTests testCloseWorksAfterScrolling]' passed (17.419 seconds).
+Test Case '-[OhThreeUITests.WalkthroughTests testFromFirstOpenToPaidScreen]' started.
+    t =     0.00s Start Test at 2026-12-29 20:42:41.995
+    t =     0.03s Set Up
+    t =     0.06s Open app.ohthree.camera
+    t =     0.06s     Launch app.ohthree.camera
+    t =     0.06s         Terminate app.ohthree.camera:82276
+    t =     1.43s         Setting up automation session
+    t =     2.89s         Wait for app.ohthree.camera to idle
+    t =     4.21s Waiting 10.0s for "start" Button to exist
+    t =     5.28s     Checking `Expect predicate `existsNoRetry == 1` for object "start" Button`
+    t =     5.28s         Checking existence of `"start" Button`
+    t =     5.41s Added attachment named 'screen-01-first-open'
+    t =     5.42s Tap "start" Button
+    t =     5.42s     Wait for app.ohthree.camera to idle
+    t =     5.42s     Find the "start" Button
+    t =     5.43s     Check for interrupting elements affecting "start" Button
+    t =     5.44s     Synthesize event
+    t =     5.75s     Wait for app.ohthree.camera to idle
+    t =     5.76s Waiting 5.0s for "mainButton" Button to exist
+    t =     6.76s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =     6.76s         Checking existence of `"mainButton" Button`
+    t =     8.00s Added attachment named 'screen-02-camera'
+    t =     8.01s Tap "Options" Button
+    t =     8.01s     Wait for app.ohthree.camera to idle
+    t =     8.01s     Find the "Options" Button
+    t =     8.04s     Check for interrupting elements affecting "options" Button
+    t =     8.08s     Synthesize event
+    t =     8.38s     Wait for app.ohthree.camera to idle
+    t =     8.42s Waiting 3.0s for "Done" Button to exist
+    t =     9.46s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =     9.46s         Checking existence of `"Done" Button`
+    t =    10.74s Added attachment named 'screen-03-options'
+    t =    10.74s Tap "Done" Button
+    t =    10.74s     Wait for app.ohthree.camera to idle
+    t =    10.74s     Find the "Done" Button
+    t =    10.80s     Check for interrupting elements affecting "done" Button
+    t =    10.86s     Synthesize event
+    t =    11.18s     Wait for app.ohthree.camera to idle
+    t =    11.57s Tap "mainButton" Button
+    t =    11.58s     Wait for app.ohthree.camera to idle
+    t =    11.60s     Find the "mainButton" Button
+    t =    11.64s     Check for interrupting elements affecting "mainButton" Button
+    t =    11.68s     Synthesize event
+    t =    12.00s     Wait for app.ohthree.camera to idle
+    t =    12.02s Waiting 25.0s for "Next photo" Button to exist
+    t =    13.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    13.07s         Checking existence of `"Next photo" Button`
+    t =    13.25s         Capturing element debug description
+    t =    14.08s     Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    14.09s         Checking existence of `"Next photo" Button`
+    t =    14.13s         Capturing element debug description
+    t =    15.10s     Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    15.10s         Checking existence of `"Next photo" Button`
+    t =    15.28s Added attachment named 'screen-04-allow-saving'
+    t =    15.28s Waiting 15.0s for "goAhead" Button to exist
+    t =    16.31s     Checking `Expect predicate `existsNoRetry == 1` for object "goAhead" Button`
+    t =    16.31s         Checking existence of `"goAhead" Button`
+    t =    16.33s Tap "goAhead" Button
+    t =    16.33s     Wait for app.ohthree.camera to idle
+    t =    16.33s     Find the "goAhead" Button
+    t =    16.36s     Check for interrupting elements affecting "goAhead" Button
+    t =    16.42s     Synthesize event
+    t =    16.72s     Wait for app.ohthree.camera to idle
+    t =    16.74s Waiting 10.0s for Button (First Match) to exist
+    t =    17.77s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    17.77s         Checking existence of `Button (First Match)`
+    t =    17.83s Checking existence of `"Allow" Button`
+    t =    17.89s Tap "Allow" Button
+    t =    17.89s     Wait for com.apple.springboard to idle
+    t =    17.89s     Find the "Allow" Button
+    t =    17.94s     Check for interrupting elements affecting "Allow" Button
+    t =    17.99s     Synthesize event
+    t =    18.29s     Wait for com.apple.springboard to idle
+    t =    18.58s Waiting 10.0s for StaticText (First Match) to exist
+    t =    19.63s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    19.63s         Checking existence of `StaticText (First Match)`
+    t =    19.87s Added attachment named 'screen-05-photo'
+    t =    19.87s Tap "Next photo" Button
+    t =    19.87s     Wait for app.ohthree.camera to idle
+    t =    19.88s     Find the "Next photo" Button
+    t =    19.90s     Check for interrupting elements affecting "next" Button
+    t =    19.96s     Synthesize event
+    t =    20.29s     Wait for app.ohthree.camera to idle
+    t =    20.68s Waiting 3.0s for "Not now" Button to exist
+    t =    21.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    21.73s         Checking existence of `"Not now" Button`
+    t =    22.77s Tap "Not now" Button
+    t =    22.77s     Wait for app.ohthree.camera to idle
+    t =    22.77s     Find the "Not now" Button
+    t =    22.81s     Check for interrupting elements affecting "closePrices" Button
+    t =    22.85s     Synthesize event
+    t =    23.15s     Wait for app.ohthree.camera to idle
+    t =    23.50s Waiting 5.0s for "Next photo" Button to exist
+    t =    24.51s     Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    24.51s         Checking existence of `"Next photo" Button`
+    t =    25.54s Tap "Next photo" Button
+    t =    25.54s     Wait for app.ohthree.camera to idle
+    t =    25.55s     Find the "Next photo" Button
+    t =    25.57s     Check for interrupting elements affecting "next" Button
+    t =    25.62s     Synthesize event
+    t =    25.91s     Wait for app.ohthree.camera to idle
+    t =    26.93s Swipe left "cameraPicker" Any
+    t =    26.93s     Wait for app.ohthree.camera to idle
+    t =    26.93s     Find the "cameraPicker" Any
+    t =    26.99s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    27.03s     Synthesize event
+    t =    27.53s     Wait for app.ohthree.camera to idle
+    t =    28.61s Swipe left "cameraPicker" Other
+    t =    28.62s     Wait for app.ohthree.camera to idle
+    t =    28.62s     Find the "cameraPicker" Other
+    t =    28.92s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    29.04s     Synthesize event
+    t =    29.61s     Wait for app.ohthree.camera to idle
+    t =    30.64s Swipe left "cameraPicker" Other
+    t =    30.65s     Wait for app.ohthree.camera to idle
+    t =    30.65s     Find the "cameraPicker" Other
+    t =    30.73s     Check for interrupting elements affecting "cameraPicker" Other
+    t =    30.79s     Synthesize event
+    t =    31.27s     Wait for app.ohthree.camera to idle
+    t =    32.29s Find the "cameraPicker" Other
+    t =    32.67s Added attachment named 'screen-06-paid-camera'
+    t =    32.68s Tap "mainButton" Button
+    t =    32.68s     Wait for app.ohthree.camera to idle
+    t =    32.68s     Find the "mainButton" Button
+    t =    32.72s     Check for interrupting elements affecting "mainButton" Button
+    t =    32.79s     Synthesize event
+    t =    33.12s     Wait for app.ohthree.camera to idle
+    t =    33.14s Waiting 25.0s for "Next photo" Button to exist
+    t =    34.17s     Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    34.18s         Checking existence of `"Next photo" Button`
+    t =    35.12s         Capturing element debug description
+    t =    35.21s     Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    35.21s         Checking existence of `"Next photo" Button`
+    t =    35.24s         Capturing element debug description
+    t =    36.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    36.17s         Checking existence of `"Next photo" Button`
+    t =    36.20s         Capturing element debug description
+    t =    37.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    37.15s         Checking existence of `"Next photo" Button`
+    t =    37.22s Tap "Next photo" Button
+    t =    37.22s     Wait for app.ohthree.camera to idle
+    t =    37.24s     Find the "Next photo" Button
+    t =    37.43s     Check for interrupting elements affecting "next" Button
+    t =    37.54s     Synthesize event
+    t =    37.85s     Wait for app.ohthree.camera to idle
+    t =    37.86s Waiting 3.0s for "Not now" Button to exist
+    t =    38.88s     Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    38.88s         Checking existence of `"Not now" Button`
+    t =    38.90s         Capturing element debug description
+    t =    39.92s     Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    39.92s         Checking existence of `"Not now" Button`
+    t =    39.94s         Capturing element debug description
+    t =    40.87s     Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    40.87s         Checking existence of `"Not now" Button`
+    t =    40.90s         Capturing element debug description
+    t =    40.90s     Checking existence of `"Not now" Button`
+    t =    40.92s Collecting debug information to assist test failure triage
+    t =    40.93s     Requesting snapshot of accessibility hierarchy for app with pid 83066
+    t =    40.96s Checking existence of `"Next photo" Button`
+    t =    42.02s Tap "mainButton" Button
+    t =    42.02s     Wait for app.ohthree.camera to idle
+    t =    42.02s     Find the "mainButton" Button
+    t =    42.04s     Check for interrupting elements affecting "mainButton" Button
+    t =    42.06s     Synthesize event
+    t =    42.37s     Wait for app.ohthree.camera to idle
+    t =    42.38s Waiting 25.0s for "Next photo" Button to exist
+    t =    43.41s     Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    43.41s         Checking existence of `"Next photo" Button`
+    t =    43.44s         Capturing element debug description
+    t =    44.39s     Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    44.39s         Checking existence of `"Next photo" Button`
+    t =    44.44s         Capturing element debug description
+    t =    45.48s     Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    45.48s         Checking existence of `"Next photo" Button`
+    t =    45.50s         Capturing element debug description
+    t =    46.44s     Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    46.44s         Checking existence of `"Next photo" Button`
+    t =    46.49s Tap "Next photo" Button
+    t =    46.49s     Wait for app.ohthree.camera to idle
+    t =    46.49s     Find the "Next photo" Button
+    t =    46.55s     Check for interrupting elements affecting "next" Button
+    t =    46.60s     Synthesize event
+    t =    46.91s     Wait for app.ohthree.camera to idle
+    t =    46.92s Waiting 3.0s for "Not now" Button to exist
+    t =    47.98s     Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    47.98s         Checking existence of `"Not now" Button`
+    t =    48.00s         Capturing element debug description
+    t =    48.93s     Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    48.93s         Checking existence of `"Not now" Button`
+    t =    48.95s         Capturing element debug description
+    t =    49.92s     Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    49.92s         Checking existence of `"Not now" Button`
+    t =    49.94s         Capturing element debug description
+    t =    49.94s     Checking existence of `"Not now" Button`
+    t =    49.95s Collecting debug information to assist test failure triage
+    t =    49.95s     Requesting snapshot of accessibility hierarchy for app with pid 83066
+    t =    49.97s Checking existence of `"Next photo" Button`
+    t =    51.01s Tap "mainButton" Button
+    t =    51.01s     Wait for app.ohthree.camera to idle
+    t =    51.01s     Find the "mainButton" Button
+    t =    51.06s     Check for interrupting elements affecting "mainButton" Button
+    t =    51.09s     Synthesize event
+    t =    51.41s     Wait for app.ohthree.camera to idle
+    t =    51.42s Waiting 25.0s for "Next photo" Button to exist
+    t =    52.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    52.47s         Checking existence of `"Next photo" Button`
+    t =    52.75s         Capturing element debug description
+    t =    53.48s     Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    53.48s         Checking existence of `"Next photo" Button`
+    t =    53.50s         Capturing element debug description
+    t =    54.43s     Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    54.43s         Checking existence of `"Next photo" Button`
+    t =    55.76s Added attachment named 'screen-07-last-free-photo'
+    t =    55.76s Tap "Next photo" Button
+    t =    55.76s     Wait for app.ohthree.camera to idle
+    t =    55.77s     Find the "Next photo" Button
+    t =    55.83s     Check for interrupting elements affecting "next" Button
+    t =    55.94s     Synthesize event
+    t =    56.25s     Wait for app.ohthree.camera to idle
+    t =    56.25s Waiting 3.0s for "Not now" Button to exist
+    t =    57.28s     Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    57.28s         Checking existence of `"Not now" Button`
+    t =    57.30s         Capturing element debug description
+    t =    58.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    58.31s         Checking existence of `"Not now" Button`
+    t =    58.33s         Capturing element debug description
+    t =    59.25s     Checking `Expect predicate `existsNoRetry == 1` for object "Not now" Button`
+    t =    59.25s         Checking existence of `"Not now" Button`
+    t =    59.27s         Capturing element debug description
+    t =    59.27s     Checking existence of `"Not now" Button`
+    t =    59.30s Collecting debug information to assist test failure triage
+    t =    59.30s     Requesting snapshot of accessibility hierarchy for app with pid 83066
+    t =    59.33s Checking existence of `"Next photo" Button`
+    t =    60.35s Tap "mainButton" Button
+    t =    60.35s     Wait for app.ohthree.camera to idle
+    t =    60.35s     Find the "mainButton" Button
+    t =    60.38s     Check for interrupting elements affecting "mainButton" Button
+    t =    60.41s     Synthesize event
+    t =    60.73s     Wait for app.ohthree.camera to idle
+    t =    61.13s Waiting 5.0s for "Keep my 3 free cameras" Button to exist
+    t =    62.18s     Checking `Expect predicate `existsNoRetry == 1` for object "Keep my 3 free cameras" Button`
+    t =    62.18s         Checking existence of `"Keep my 3 free cameras" Button`
+    t =    62.20s Waiting 10.0s for "buy" Button to exist
+    t =    63.24s     Checking `Expect predicate `existsNoRetry == 1` for object "buy" Button`
+    t =    63.24s         Checking existence of `"buy" Button`
+    t =    65.43s Added attachment named 'screen-08-paid-screen'
+    t =    65.43s Tap "Keep my 3 free cameras" Button
+    t =    65.43s     Wait for app.ohthree.camera to idle
+    t =    65.43s     Find the "Keep my 3 free cameras" Button
+    t =    65.45s     Check for interrupting elements affecting "closePrices" Button
+    t =    65.49s     Synthesize event
+    t =    65.83s     Wait for app.ohthree.camera to idle
+    t =    67.17s Find the "cameraPicker" Other
+    t =    67.23s Tap "Album" Button
+    t =    67.23s     Wait for app.ohthree.camera to idle
+    t =    67.24s     Find the "Album" Button
+    t =    67.26s     Check for interrupting elements affecting "album" Button
+    t =    67.30s     Synthesize event
+    t =    67.61s     Wait for app.ohthree.camera to idle
+    t =    68.09s Waiting 3.0s for "Use a photo you already have" Button to exist
+    t =    69.11s     Checking `Expect predicate `existsNoRetry == 1` for object "Use a photo you already have" Button`
+    t =    69.11s         Checking existence of `"Use a photo you already have" Button`
+    t =    70.29s Get number of matches for: Elements matching predicate 'label == "Photo"'
+    t =    70.52s Added attachment named 'screen-09-album'
+    t =    70.52s Tear Down
+Test Case '-[OhThreeUITests.WalkthroughTests testFromFirstOpenToPaidScreen]' passed (70.756 seconds).
+Test Case '-[OhThreeUITests.WalkthroughTests testOldPhoto]' started.
+    t =     0.00s Start Test at 2026-12-29 20:43:52.752
+    t =     0.05s Set Up
+    t =     0.25s Open app.ohthree.camera
+    t =     0.25s     Launch app.ohthree.camera
+    t =     0.25s         Terminate app.ohthree.camera:83066
+    t =     2.07s         Setting up automation session
+    t =     4.19s         Wait for app.ohthree.camera to idle
+    t =     5.57s Tap "start" Button
+    t =     5.57s     Wait for app.ohthree.camera to idle
+    t =     5.58s     Find the "start" Button
+    t =     5.74s     Check for interrupting elements affecting "start" Button
+    t =     5.85s     Synthesize event
+    t =     6.21s     Wait for app.ohthree.camera to idle
+    t =     6.47s Waiting 5.0s for "Album" Button to exist
+    t =     7.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Album" Button`
+    t =     7.55s         Checking existence of `"Album" Button`
+    t =     7.65s Tap "Album" Button
+    t =     7.66s     Wait for app.ohthree.camera to idle
+    t =     7.66s     Find the "Album" Button
+    t =     7.71s     Check for interrupting elements affecting "album" Button
+    t =     7.78s     Synthesize event
+    t =     8.09s     Wait for app.ohthree.camera to idle
+    t =     8.57s Waiting 5.0s for "Use a photo you already have" Button to exist
+    t =     9.62s     Checking `Expect predicate `existsNoRetry == 1` for object "Use a photo you already have" Button`
+    t =     9.62s         Checking existence of `"Use a photo you already have" Button`
+    t =     9.77s Added attachment named 'screen-14-empty-album'
+    t =     9.77s Tap "Use a photo you already have" Button
+    t =     9.77s     Wait for app.ohthree.camera to idle
+    t =     9.77s     Find the "Use a photo you already have" Button
+    t =     9.81s     Check for interrupting elements affecting "oldPhoto" Button
+    t =     9.85s     Synthesize event
+    t =    10.17s     Wait for app.ohthree.camera to idle
+    t =    10.23s Waiting 60.0s for Image (First Match) to exist
+    t =    11.29s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    11.29s         Checking existence of `Image (First Match)`
+    t =    11.47s         Capturing element debug description
+    t =    12.32s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    12.32s         Checking existence of `Image (First Match)`
+    t =    12.99s         Capturing element debug description
+    t =    13.27s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    13.27s         Checking existence of `Image (First Match)`
+    t =    13.88s         Capturing element debug description
+    t =    14.27s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    14.27s         Checking existence of `Image (First Match)`
+    t =    14.84s         Capturing element debug description
+    t =    15.27s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    15.27s         Checking existence of `Image (First Match)`
+    t =    15.91s         Capturing element debug description
+    t =    16.31s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    16.31s         Checking existence of `Image (First Match)`
+    t =    19.23s Added attachment named 'screen-15-photo-picker'
+    t =    19.23s Tap Image (First Match)[0.50, 0.50]
+    t =    19.23s     Wait for app.ohthree.camera to idle
+    t =    19.24s     Find the Image (First Match)
+    t =    19.71s     Check for interrupting elements affecting "PXGGridLayout-Info" Image
+    t =    20.00s     Synthesize event
+    t =    20.00s         Find the "PXGGridLayout-Info" Image
+    t =    20.53s         Find the "PXGGridLayout-Info" Image
+    t =    21.03s         Find the "PXGGridLayout-Info" Image
+    t =    21.75s     Wait for app.ohthree.camera to idle
+    t =    21.75s Waiting 15.0s for "Save a copy" Button to exist
+    t =    22.76s     Checking `Expect predicate `existsNoRetry == 1` for object "Save a copy" Button`
+    t =    22.76s         Checking existence of `"Save a copy" Button`
+    t =    23.59s Waiting 20.0s for "Your photo, before and after" Any to exist
+    t =    24.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Your photo, before and after" Any`
+    t =    24.64s         Checking existence of `"Your photo, before and after" Any`
+    t =    25.12s         Capturing element debug description
+    t =    25.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Your photo, before and after" Any`
+    t =    25.64s         Checking existence of `"Your photo, before and after" Any`
+    t =    26.07s         Capturing element debug description
+    t =    26.61s     Checking `Expect predicate `existsNoRetry == 1` for object "Your photo, before and after" Any`
+    t =    26.61s         Checking existence of `"Your photo, before and after" Any`
+    t =    27.92s Added attachment named 'screen-16-give-it-a-look'
+    t =    27.93s Find the "Your photo, before and after" Any
+    t =    28.11s Find the "Save a copy" Button
+    t =    28.17s Find the Target Application 'app.ohthree.camera'
+    t =    28.22s Tap "Save a copy" Button
+    t =    28.22s     Wait for app.ohthree.camera to idle
+    t =    28.22s     Find the "Save a copy" Button
+    t =    28.25s     Check for interrupting elements affecting "Save a copy" Button
+    t =    28.34s     Synthesize event
+    t =    28.68s     Wait for app.ohthree.camera to idle
+    t =    28.70s Waiting 25.0s for "Next photo" Button to exist
+    t =    29.75s     Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    29.75s         Checking existence of `"Next photo" Button`
+    t =    29.79s         Capturing element debug description
+    t =    30.78s     Checking `Expect predicate `existsNoRetry == 1` for object "Next photo" Button`
+    t =    30.78s         Checking existence of `"Next photo" Button`
+    t =    30.93s Waiting 15.0s for "goAhead" Button to exist
+    t =    31.98s     Checking `Expect predicate `existsNoRetry == 1` for object "goAhead" Button`
+    t =    31.98s         Checking existence of `"goAhead" Button`
+    t =    32.00s Tap "goAhead" Button
+    t =    32.00s     Wait for app.ohthree.camera to idle
+    t =    32.00s     Find the "goAhead" Button
+    t =    32.04s     Check for interrupting elements affecting "goAhead" Button
+    t =    32.15s     Synthesize event
+    t =    32.48s     Wait for app.ohthree.camera to idle
+    t =    32.49s Waiting 10.0s for Button (First Match) to exist
+    t =    33.52s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    33.52s         Checking existence of `Button (First Match)`
+    t =    33.66s Checking existence of `"Allow" Button`
+    t =    33.76s Tap "Allow" Button
+    t =    33.76s     Wait for com.apple.springboard to idle
+    t =    33.76s     Find the "Allow" Button
+    t =    33.88s     Check for interrupting elements affecting "Allow" Button
+    t =    33.94s     Synthesize event
+    t =    34.25s     Wait for com.apple.springboard to idle
+    t =    35.67s Added attachment named 'screen-17-copy-saved'
+    t =    35.68s Tear Down
+Test Case '-[OhThreeUITests.WalkthroughTests testOldPhoto]' passed (35.951 seconds).
+Test Case '-[OhThreeUITests.WalkthroughTests testPaying]' started.
+    t =     0.00s Start Test at 2026-12-29 20:44:28.704
+    t =     0.04s Set Up
+    t =     0.09s Open app.ohthree.camera
+    t =     0.09s     Launch app.ohthree.camera
+    t =     0.09s         Terminate app.ohthree.camera:86681
+    t =     1.65s         Setting up automation session
+    t =     3.62s         Wait for app.ohthree.camera to idle
+    t =     4.98s Tap "start" Button
+    t =     4.98s     Wait for app.ohthree.camera to idle
+    t =     4.98s     Find the "start" Button
+    t =     5.04s     Check for interrupting elements affecting "start" Button
+    t =     5.07s     Synthesize event
+    t =     5.38s     Wait for app.ohthree.camera to idle
+    t =     5.53s Waiting 5.0s for "Options" Button to exist
+    t =     6.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Options" Button`
+    t =     6.57s         Checking existence of `"Options" Button`
+    t =     6.61s Tap "Options" Button
+    t =     6.61s     Wait for app.ohthree.camera to idle
+    t =     6.62s     Find the "Options" Button
+    t =     6.64s     Check for interrupting elements affecting "options" Button
+    t =     6.66s     Synthesize event
+    t =     6.96s     Wait for app.ohthree.camera to idle
+    t =     7.18s Tap Button (First Match)
+    t =     7.18s     Wait for app.ohthree.camera to idle
+    t =     7.66s     Find the Button (First Match)
+    t =     8.04s     Check for interrupting elements affecting "settings" Button
+    t =     8.13s     Synthesize event
+    t =     8.44s     Wait for app.ohthree.camera to idle
+    t =     8.84s Tap "See all cameras" Button
+    t =     8.84s     Wait for app.ohthree.camera to idle
+    t =     8.85s     Find the "See all cameras" Button
+    t =     8.98s     Check for interrupting elements affecting "seeAll" Button
+    t =     9.03s     Synthesize event
+    t =     9.33s     Wait for app.ohthree.camera to idle
+    t =     9.71s Waiting 10.0s for "buy" Button to exist
+    t =    10.77s     Checking `Expect predicate `existsNoRetry == 1` for object "buy" Button`
+    t =    10.77s         Checking existence of `"buy" Button`
+    t =    12.01s Added attachment named 'screen-18-paid-from-settings'
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/WalkthroughTests.swift:121: -[OhThreeUITests.WalkthroughTests testPaying] : Test skipped - bought in PurchaseTests on this version of iOS
+    t =    12.06s Tear Down
+Test Case '-[OhThreeUITests.WalkthroughTests testPaying]' skipped (12.286 seconds).
+Test Case '-[OhThreeUITests.WalkthroughTests testSettings]' started.
+    t =     0.00s Start Test at 2026-12-29 20:44:40.990
+    t =     0.03s Set Up
+    t =     0.06s Open app.ohthree.camera
+    t =     0.06s     Launch app.ohthree.camera
+    t =     0.06s         Terminate app.ohthree.camera:87744
+    t =     1.57s         Setting up automation session
+    t =     3.11s         Wait for app.ohthree.camera to idle
+    t =     4.49s Tap "start" Button
+    t =     4.49s     Wait for app.ohthree.camera to idle
+    t =     4.49s     Find the "start" Button
+    t =     4.54s     Check for interrupting elements affecting "start" Button
+    t =     4.57s     Synthesize event
+    t =     4.88s     Wait for app.ohthree.camera to idle
+    t =     4.99s Waiting 5.0s for "Options" Button to exist
+    t =     6.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Options" Button`
+    t =     6.02s         Checking existence of `"Options" Button`
+    t =     6.05s Tap "Options" Button
+    t =     6.05s     Wait for app.ohthree.camera to idle
+    t =     6.06s     Find the "Options" Button
+    t =     6.14s     Check for interrupting elements affecting "options" Button
+    t =     6.17s     Synthesize event
+    t =     6.48s     Wait for app.ohthree.camera to idle
+    t =     6.62s Swipe up Target Application 'app.ohthree.camera'
+    t =     6.62s     Wait for app.ohthree.camera to idle
+    t =     7.09s     Find the Target Application 'app.ohthree.camera'
+    t =     7.25s     Check for interrupting elements affecting "Oh Three" Application
+    t =     7.32s     Synthesize event
+    t =     7.77s     Wait for app.ohthree.camera to idle
+    t =     8.24s Tap Button (First Match)
+    t =     8.24s     Wait for app.ohthree.camera to idle
+    t =     8.25s     Find the Button (First Match)
+    t =     8.47s     Check for interrupting elements affecting "settings" Button
+    t =     8.53s     Synthesize event
+    t =     8.83s     Wait for app.ohthree.camera to idle
+    t =     9.21s Waiting 5.0s for "Restore purchase" Button to exist
+    t =    10.23s     Checking `Expect predicate `existsNoRetry == 1` for object "Restore purchase" Button`
+    t =    10.23s         Checking existence of `"Restore purchase" Button`
+    t =    11.41s Added attachment named 'screen-13-settings'
+    t =    11.41s Tear Down
+Test Case '-[OhThreeUITests.WalkthroughTests testSettings]' passed (11.633 seconds).
+Test Suite 'WalkthroughTests' passed at 2026-12-29 20:44:52.623.
+	 Executed 7 tests, with 1 test skipped and 0 failures (0 unexpected) in 177.865 (177.870) seconds
+Test Suite 'OhThreeUITests.xctest' passed at 2026-12-29 20:44:52.624.
+	 Executed 7 tests, with 1 test skipped and 0 failures (0 unexpected) in 177.865 (177.870) seconds
+Test Suite 'Selected tests' passed at 2026-12-29 20:44:52.624.
+	 Executed 7 tests, with 1 test skipped and 0 failures (0 unexpected) in 177.865 (177.872) seconds
+2026-12-29 20:44:54.035 xcodebuild[61944:162753] [MT] IDETestOperationsObserverDebug: 553.939 elapsed -- Testing started completed.
+2026-12-29 20:44:54.035 xcodebuild[61944:162753] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 20:44:54.035 xcodebuild[61944:162753] [MT] IDETestOperationsObserverDebug: 553.939 sec, +553.939 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/out-iphone16.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
