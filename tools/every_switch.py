@@ -71,7 +71,7 @@ def trim(code, a, b):
 def places(code):
     """(start, end, kind) of everything that can be broken."""
     found = set()
-    for m in re.finditer(r"\b(if|guard|while)\b (?!#)", code):
+    for m in re.finditer(r"(?<!#)\b(if|guard|while)\b (?!#)", code):
         i, depth = m.end(), 0
         while True:
             if code[i] in "([": depth += 1

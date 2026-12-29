@@ -719,6 +719,9 @@ final class ScreenTests: AppCase {
 
     // MARK: Settings and options
 
+    /// For a while after a jump out of the app, the app still counts as the one in front. So tests ask the browser instead.
+    private let browser = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+
     func testSettingsWithAPlan() throws {
         if #unavailable(iOS 26) { throw XCTSkip("the pretend store answers only inside the app on this version of iOS") }
         openCamera(); openSettings()
@@ -751,8 +754,7 @@ final class ScreenTests: AppCase {
                 if #unavailable(iOS 27) { XCTFail("Apple's page lies on top") }
                 print("AUDIT Apple's page didn't come: \(name)")
                 manage.tap()
-                XCTAssertTrue(app.wait(for: .runningBackground, timeout: 20) || app.state != .runningForeground, "the second press opens the page outside")
-                sleep(3)
+                XCTAssertTrue(browser.wait(for: .runningForeground, timeout: 60), "the second press opens the page outside")
             }
             keep(name)
         }
@@ -766,7 +768,7 @@ final class ScreenTests: AppCase {
         keep("82b-back-in-the-settings")
         XCTAssertFalse(try isOpen(), "back in the settings")
         try open("83-apples-plan-page-again")
-        if #unavailable(iOS 27) { XCTAssertEqual(app.state, .runningForeground, "over the app again, not outside") }
+        if #unavailable(iOS 27) { XCTAssertFalse(browser.wait(for: .runningForeground, timeout: 10), "over the app again, not outside") }
     }
 
     /// When Apple's page doesn't come, the same page opens outside the app: at the second press, or at once if iOS says that it can't show it.
@@ -781,20 +783,19 @@ final class ScreenTests: AppCase {
         app.buttons["Done"].firstMatch.tap()
         XCTAssertTrue(manage.waitForExistence(timeout: 10)); sleep(1)
         manage.tap()
-        sleep(5)
-        XCTAssertEqual(app.state, .runningForeground, "one press waits for Apple's page")
+        XCTAssertFalse(browser.wait(for: .runningForeground, timeout: 10), "one press waits for Apple's page")
         manage.tap()
+        XCTAssertTrue(browser.wait(for: .runningForeground, timeout: 60), "the second press opens the page outside")
         sleep(5)
         keep("84-plan-page-outside")
-        XCTAssertNotEqual(app.state, .runningForeground, "the second press opens the page outside")
 
+        browser.terminate()
         app.terminate()
         app.launchArguments = ["-freshStart", "-planPageFails"]
         openCamera(); openSettings()
         XCTAssertTrue(manage.waitForExistence(timeout: 20)); sleep(1)
         manage.tap()
-        sleep(5)
-        XCTAssertNotEqual(app.state, .runningForeground, "opens outside at once")
+        XCTAssertTrue(browser.wait(for: .runningForeground, timeout: 60), "opens outside at once")
     }
 
     func testSettingsWithoutAPlan() {
