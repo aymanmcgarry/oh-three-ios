@@ -19,11 +19,16 @@ BREAKS = [
     ("hint-one-picture-too-long", "Screens/CameraScreen.swift", "model.prefs.picturesTaken < 2", "model.prefs.picturesTaken < 3", SCREENS + "testTheHintAndTheYears"),
     ("pair-does-not-open", "Screens/ResultScreen.swift", "open: @@{ open = $0 }@@)", "{ _ in }", SCREENS + "testDeletingTheOneAfter"),
     ("clip-forgets-how-it-was-held", "Camera/ClipRecorder.swift", "turn.truncatingRemainder(dividingBy: 360)", "0", PICS + "testALongClipHeldSideways"),
+    # The four mistakes of the second planted round that no test noticed at the time, as they were planted.
+    ("planted-price-is-not-loaded", "Screens/PayScreen.swift", "Task { await @@shop.load@@() } }.buttonStyle(WideButton", "shop.refresh", SCREENS + "testThePriceLoadsAtTheSecondTry"),
+    ("planted-deletes-the-pose", "Screens/ItemView.swift", "@@items[1]@@]); deleted() }", "items[0]", SCREENS + "testDeletingTheOneAfter"),
+    ("planted-clock-starts-over", "Camera/CameraController.swift", "self.clipSeconds = @@seconds@@ }", "seconds.truncatingRemainder(dividingBy: 60)", SCREENS + "testTheCounterPastAMinute"),
     # Free tries
     ("copy-is-free", "App/AppModel.swift", "useTry(look))\n            Task { await saveToPhotos([copy])", "nil", MODEL + "testThreeCopiesWithAPaidCameraAndThenThePrices"),
     ("copy-is-free-on-screen", "App/AppModel.swift", "useTry(look))\n            Task { await saveToPhotos([copy])", "nil", HARD + "testCopiesOfOldPhotosUseTries"),
     ("clip-is-free", "App/AppModel.swift", "useTry(clipLook)", "nil", HARD + "testVideoOnAPaidCameraUsesOneTry"),
     ("copy-ignores-the-limit", "App/AppModel.swift", "guard @@access(to: look).isAllowed@@ else { return .needsPlan }", "true", HARD + "testCopiesOfOldPhotosUseTries"),
+    ("planted-copy-asks-the-wrong-camera", "App/AppModel.swift", "@@access(to: look)@@.isAllowed) else { return .needsPlan }", "access(to: self.look)", SCREENS + "testTheLimitOfTheCameraPickedForAnOldPhoto"),
     ("prices-keep-the-paid-camera", "Screens/RootView.swift", "model.keepFreeCameras", "{ model.payReason = nil }", "OhThreeUITests/WalkthroughTests/testFromFirstOpenToPaidScreen"),
     # The plan
     ("open-app-misses-the-end", "Store/Purchases.swift", "(isPaid && (paidUntil ?? .distantFuture) <= .now)", "false", SHOP + "testThePressNoticesTheEndOfTheMonth"),

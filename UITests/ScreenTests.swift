@@ -760,11 +760,14 @@ final class ScreenTests: AppCase {
         }
         try open("82-apples-plan-page")
         // Closed with Apple's own X, it can be opened again.
+        // The page is blank at first, so the X may need a second try.
         if app.state == .runningForeground {
-            sleep(2)
-            app.coordinate(withNormalizedOffset: CGVector(dx: 0.895, dy: 0.118)).tap()
-        } else { app.activate() }
-        sleep(3)
+            for _ in 1...8 where try isOpen() {
+                sleep(2)
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.895, dy: 0.118)).tap()
+                sleep(3)
+            }
+        } else { app.activate(); sleep(3) }
         keep("82b-back-in-the-settings")
         XCTAssertFalse(try isOpen(), "back in the settings")
         try open("83-apples-plan-page-again")
