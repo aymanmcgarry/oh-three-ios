@@ -1,0 +1,35 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "733E6E67-816B-4419-A06F-B09E6DE8C409",
+        "deviceName" : "check-planfour",
+        "exportedFileName" : "30B6729F-E400-4E4D-A925-13D0569B8844.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "screen-83-apples-plan-page-again_0_23958881-D9C4-44B1-B255-54EE33073D25.png",
+        "timestamp" : 1798573777.386
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "733E6E67-816B-4419-A06F-B09E6DE8C409",
+        "deviceName" : "check-planfour",
+        "exportedFileName" : "CB23C1B1-63CE-402F-BDE5-5182466F7C19.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "screen-82b-back-in-the-settings_0_AEFD0C42-3F7C-4810-86EC-CD5AE953031C.png",
+        "timestamp" : 1798573772.002
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "733E6E67-816B-4419-A06F-B09E6DE8C409",
+        "deviceName" : "check-planfour",
+        "exportedFileName" : "5B1A85F1-AEA4-4AA6-8B8C-3F31C1FAFEA8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "screen-82-apples-plan-page_0_5D22577E-94E7-4CE8-B820-3E84BE7AACD8.png",
+        "timestamp" : 1798573764.295
+      }
+    ],
+    "testIdentifier" : "ScreenTests/testSettingsWithAPlan()",
+    "testIdentifierURL" : "test://com.apple.xcode/OhThree/OhThreeUITests/ScreenTests/testSettingsWithAPlan"
+  }
+]

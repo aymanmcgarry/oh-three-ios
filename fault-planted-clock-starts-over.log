@@ -1,0 +1,86 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project OhThree.xcodeproj -scheme OhThree -destination id=CF08835E-EABD-4BCE-8CD6-E93107B5A6D3 -derivedDataPath build -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 420 "-only-testing:OhThreeUITests/ScreenTests/testTheCounterPastAMinute"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:CF08835E-EABD-4BCE-8CD6-E93107B5A6D3, OS:26.2, name:check-planted }
+{ platform:iOS Simulator, arch:x86_64, id:CF08835E-EABD-4BCE-8CD6-E93107B5A6D3, OS:26.2, name:check-planted }
+2026-12-29 19:38:20.306124+0000 OhThreeUITests-Runner[23601:70370] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-29 19:38:28.506.
+Test Suite 'OhThreeUITests.xctest' started at 2026-12-29 19:38:28.513.
+Test Suite 'ScreenTests' started at 2026-12-29 19:38:28.513.
+Test Case '-[OhThreeUITests.ScreenTests testTheCounterPastAMinute]' started.
+    t =     0.02s Start Test at 2026-12-29 19:38:28.532
+    t =     0.37s Set Up
+    t =     0.73s Open app.ohthree.camera
+    t =     0.74s     Launch app.ohthree.camera
+    t =     7.37s         Setting up automation session
+    t =    10.38s         Wait for app.ohthree.camera to idle
+    t =    12.65s Tap "start" Button
+    t =    12.65s     Wait for app.ohthree.camera to idle
+    t =    12.65s     Find the "start" Button
+    t =    13.11s     Check for interrupting elements affecting "start" Button
+    t =    13.24s     Synthesize event
+    t =    13.71s     Wait for app.ohthree.camera to idle
+    t =    14.22s Waiting 10.0s for "mainButton" Button to exist
+    t =    15.22s     Checking `Expect predicate `existsNoRetry == 1` for object "mainButton" Button`
+    t =    15.22s         Checking existence of `"mainButton" Button`
+    t =    15.27s Tap "mode" Button
+    t =    15.28s     Wait for app.ohthree.camera to idle
+    t =    15.28s     Find the "mode" Button
+    t =    15.34s     Check for interrupting elements affecting "mode" Button
+    t =    15.39s     Synthesize event
+    t =    15.72s     Wait for app.ohthree.camera to idle
+    t =    17.14s Tap "mainButton" Button
+    t =    17.14s     Wait for app.ohthree.camera to idle
+    t =    17.16s     Find the "mainButton" Button
+    t =    17.43s     Check for interrupting elements affecting "mainButton" Button
+    t =    17.58s     Synthesize event
+    t =    17.96s     Wait for app.ohthree.camera to idle
+    t =    17.96s Waiting 15.0s for "goAhead" Button to exist
+    t =    19.02s     Checking `Expect predicate `existsNoRetry == 1` for object "goAhead" Button`
+    t =    19.02s         Checking existence of `"goAhead" Button`
+    t =    19.07s Tap "goAhead" Button
+    t =    19.07s     Wait for app.ohthree.camera to idle
+    t =    19.07s     Find the "goAhead" Button
+    t =    19.09s     Check for interrupting elements affecting "goAhead" Button
+    t =    19.18s     Synthesize event
+    t =    19.51s     Wait for app.ohthree.camera to idle
+    t =    19.58s Waiting 10.0s for Button (First Match) to exist
+    t =    20.62s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    20.63s         Checking existence of `Button (First Match)`
+    t =    21.19s Tap Button (First Match)
+    t =    21.19s     Wait for com.apple.springboard to idle
+    t =    21.25s     Find the Button (First Match)
+    t =    21.48s     Check for interrupting elements affecting "Don’t Allow" Button
+    t =    21.53s     Synthesize event
+    t =    21.85s     Wait for com.apple.springboard to idle
+    t =    22.24s Find the "mainButton" Button
+    t =    22.32s Find the "counter" Any
+2026-12-29 19:38:52.122210+0000 OhThreeUITests-Runner[23601:71159] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-29 19:38:52.122865+0000 OhThreeUITests-Runner[23601:71159] Errors found! Invalidating cache...
+2026-12-29 19:38:53.429254+0000 OhThreeUITests-Runner[23601:71159] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-29 19:38:53.429471+0000 OhThreeUITests-Runner[23601:71159] Errors found! Invalidating cache...
+    t =    28.05s Find the "counter" Any
+    t =    35.99s Find the "counter" Any
+    t =    42.29s Find the "counter" Any
+    t =    49.01s Find the "counter" Any
+/Users/runner/work/oh-three-ios/oh-three-ios/UITests/ScreenTests.swift:283: error: -[OhThreeUITests.ScreenTests testTheCounterPastAMinute] : XCTAssertGreaterThanOrEqual failed: ("9") is less than ("48") - it never goes back
+    t =    50.36s Tear Down
+Test Case '-[OhThreeUITests.ScreenTests testTheCounterPastAMinute]' failed (51.506 seconds).
+Test Suite 'ScreenTests' failed at 2026-12-29 19:39:20.036.
+	 Executed 1 test, with 1 failure (0 unexpected) in 51.506 (51.523) seconds
+Test Suite 'OhThreeUITests.xctest' failed at 2026-12-29 19:39:20.037.
+	 Executed 1 test, with 1 failure (0 unexpected) in 51.506 (51.524) seconds
+Test Suite 'Selected tests' failed at 2026-12-29 19:39:20.037.
+	 Executed 1 test, with 1 failure (0 unexpected) in 51.506 (51.531) seconds
+2026-12-29 19:40:18.811 xcodebuild[22551:67661] [MT] IDETestOperationsObserverDebug: 136.255 elapsed -- Testing started completed.
+2026-12-29 19:40:18.812 xcodebuild[22551:67661] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 19:40:18.812 xcodebuild[22551:67661] [MT] IDETestOperationsObserverDebug: 136.255 sec, +136.255 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oh-three-ios/oh-three-ios/build/Logs/Test/Test-OhThree-2026.12.29_19-37-51-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started
