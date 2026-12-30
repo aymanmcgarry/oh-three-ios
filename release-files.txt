@@ -1,0 +1,15 @@
+release/Build/Products/Release-iphoneos/OhThree.app/AppIcon60x60@2x.png
+release/Build/Products/Release-iphoneos/OhThree.app/AppIcon76x76@2x~ipad.png
+release/Build/Products/Release-iphoneos/OhThree.app/Assets.car
+release/Build/Products/Release-iphoneos/OhThree.app/beep.wav
+release/Build/Products/Release-iphoneos/OhThree.app/en.lproj/InfoPlist.strings
+release/Build/Products/Release-iphoneos/OhThree.app/en.lproj/Localizable.strings
+release/Build/Products/Release-iphoneos/OhThree.app/HostGrotesk-Bold.ttf
+release/Build/Products/Release-iphoneos/OhThree.app/HostGrotesk-ExtraBold.ttf
+release/Build/Products/Release-iphoneos/OhThree.app/HostGrotesk-Medium.ttf
+release/Build/Products/Release-iphoneos/OhThree.app/HostGrotesk-SemiBold.ttf
+release/Build/Products/Release-iphoneos/OhThree.app/Info.plist
+release/Build/Products/Release-iphoneos/OhThree.app/OhThree
+release/Build/Products/Release-iphoneos/OhThree.app/PkgInfo
+release/Build/Products/Release-iphoneos/OhThree.app/PrivacyInfo.xcprivacy
+release/Build/Products/Release-iphoneos/OhThree.app/VT323-Regular.ttf
