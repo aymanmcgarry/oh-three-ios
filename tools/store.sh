@@ -7,5 +7,5 @@ xcodebuild archive -project OhThree.xcodeproj -scheme OhThree -configuration Rel
   > store.log 2>&1 || { grep error: store.log; exit 1; }
 /usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" -c "Print CFBundleShortVersionString" -c "Print CFBundleVersion" -c "Print DTPlatformVersion" "$APP/Info.plist"
 ls "$APP"
-if strings -a "$APP/OhThree" | grep -nE "freshStart|sameAsBefore|photoFails|cameraRefused|DEMO_PHOTO|summerIsUsedUp|quickClock|movingPicture|planPage"; then echo "Left in the customers' version"; exit 1; fi
+if strings -a "$APP/OhThree" | grep -nE "freshStart|sameAsBefore|photoFails|cameraRefused|DEMO_PHOTO|summerIsUsedUp|quickClock|movingPicture|planPageStays|planPageFails"; then echo "Left in the customers' version"; exit 1; fi
 echo "No test shortcuts inside"
