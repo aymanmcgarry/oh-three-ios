@@ -1,0 +1,16 @@
+# Tries the build that customers get. By hand only. It has no key and sends nothing anywhere.
+name: Store
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo xcode-select -s /Applications/Xcode_26.2.app
+      - run: python3 tools/source_check.py
+      - run: which xcodegen || brew install xcodegen
+      - run: xcodegen generate
+      - run: tools/store.sh
+        env: { BUILD: "${{ github.run_number }}" }
