@@ -10,7 +10,13 @@ class AppCase: XCTestCase {
         continueAfterFailure = false
         store = try SKTestSession(configurationFileNamed: "OhThree")
         store.resetToDefaultState()
-        store.clearTransactions()
+        // A refused card is tried again, and that can bring back the plan of the test before this one just after it was cleared.
+        for _ in 1...10 {
+            store.clearTransactions()
+            usleep(300_000)
+            if store.allTransactions().isEmpty { break }
+            print("AUDIT the store still had a plan from the test before")
+        }
         store.disableDialogs = true
         app = XCUIApplication()
         app.resetAuthorizationStatus(for: .photos)
@@ -19,6 +25,11 @@ class AppCase: XCTestCase {
         app.launchEnvironment["DEMO_PHOTO"] = ProcessInfo.processInfo.environment["DEMO_PHOTO"] ?? ""
         // Only tools/breaks.py uses this, to see whether the tests notice a fault.
         app.launchEnvironment["BREAK"] = ProcessInfo.processInfo.environment["BREAK"] ?? ""
+    }
+
+    override func tearDownWithError() throws {
+        app?.terminate()
+        store?.clearTransactions()
     }
 
     func keep(_ name: String) {
