@@ -2,7 +2,7 @@
 # A job that really started is never repeated, so a failed test stays failed. Neither is a run that was stopped by hand.
 name: Ask for a Mac again
 on:
-  workflow_run: { workflows: [Check], types: [completed, Store] }
+  workflow_run: { workflows: [Check, Store], types: [completed] }
 permissions: { actions: write, checks: read }
 jobs:
   again:
